@@ -4,6 +4,9 @@
  * Cukup edit file ini sebelum go-live. Tidak ada konfigurasi lain.
  */
 return [
+    // Versi aplikasi (tampil sebagai chip di footer; catat setiap upgrade di WORKLOG.md)
+    'app_version' => '4.0.0',
+
     // Nama situs (dipakai di title, JSON-LD, footer)
     'site_name' => 'SEMESTA PERDANA',
     'tagline'   => 'Dunia Nomor Cantik dalam Satu Semesta.',

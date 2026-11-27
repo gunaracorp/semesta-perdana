@@ -102,6 +102,14 @@
     var cp = e.target.closest('[data-copy]');
     if (!cp) return;
     copyText(cp.getAttribute('data-copy'));
+    /* v4.0.0: kilat emas sekali pada kartu yang tersalin */
+    var card = cp.closest('.num-card') || cp.closest('.info-card');
+    if (card && !REDUCED) {
+      card.classList.remove('flash');
+      void card.offsetWidth; /* restart animasi */
+      card.classList.add('flash');
+      setTimeout(function () { card.classList.remove('flash'); }, 750);
+    }
   });
 
   /* reveal on scroll */
@@ -113,6 +121,13 @@
       });
     }, { threshold: 0.12 });
     reveals.forEach(function (el) { io.observe(el); });
+    /* v4.0.0: stagger otomatis — anak grid tanpa data-d diberi --i berurutan */
+    d.querySelectorAll('.grid, .cat-grid, .adv-grid, .mini-grid, .hero-stats').forEach(function (grid) {
+      var i = 0;
+      grid.querySelectorAll(':scope > .reveal').forEach(function (el) {
+        if (!el.hasAttribute('data-d')) el.style.setProperty('--i', Math.min(i++, 9));
+      });
+    });
   } else {
     reveals.forEach(function (el) { el.classList.add('in'); });
   }

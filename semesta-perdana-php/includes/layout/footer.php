@@ -92,13 +92,13 @@ function layout_footer($page) {
     <p class="f-group"><?= e(t('footer.group')) ?> <a href="https://basmallahperdana.com" target="_blank" rel="noopener">basmallahperdana.com groups</a></p>
   </div>
   <div class="container f-bottom">
-    <p class="copy">© <?= date('Y') ?> <?= e($CFG['site_name']) ?> · <?= e(preg_replace('#^https?://#', '', SP_CANONICAL)) ?> — <?= e(t('footer.rights')) ?></p>
+    <p class="copy">© <?= date('Y') ?> <?= e($CFG['site_name']) ?> · <?= e(preg_replace('#^https?://#', '', SP_CANONICAL)) ?> — <?= e(t('footer.rights')) ?><span class="v-chip" title="Versi aplikasi">v<?= e($CFG['app_version'] ?? '4.0.0') ?></span></p>
     <p class="disclaimer"><?= e(t('footer.disclaimer')) ?></p>
   </div>
 </footer>
 <button class="backtop" id="backTop" type="button" aria-label="<?= e(t('actions.back_top')) ?>"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="<?= e(SP_BASE_URL . '/assets/js/main.js?v=1') ?>" defer></script>
+<script src="<?= e(SP_BASE_URL . '/assets/js/main.js?v=3') ?>" defer></script>
 </body>
 </html>
     <?php
