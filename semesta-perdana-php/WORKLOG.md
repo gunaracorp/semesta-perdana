@@ -16,11 +16,56 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | v3.0.0 | pertengahan Nov 2026 | Multibahasa 10 bahasa + RTL | ✅ Rilis |
 | v3.1.0 | 2026-11-27 | Footer branded premium (kredit & kepemilikan PT) | ✅ Rilis |
 | v3.1.1 | 2026-11-27 | Auto-update mingguan (mode FRESH) sukses perdananya | ✅ Operasional |
-| **v4.0.0** | **2026-11-27** | **Aurum Motion — animasi ringan berbranding emas + chip versi** | ✅ **Rilis (versi aktif)** |
+| v4.0.0 | 2026-11-27 | Aurum Motion — animasi ringan berbranding emas + chip versi | ✅ Rilis |
+| v4.1.0 | 2026-11-28 | Worklog-99 Hari 1 — Panel Kesehatan Data (/admin) | ✅ Selesai |
+| v4.2.0 | 2026-11-28 | Worklog-99 Hari 2 — Validasi format nomor otomatis | ✅ Selesai |
+| v4.3.0 | 2026-11-28 | Worklog-99 Hari 3 — Dedup nomor_bersih antar batch | ✅ Selesai |
+| v4.4.0 | 2026-11-28 | Worklog-99 Hari 4 — Histori harga + badge harga turun | ✅ Selesai |
+| **v4.5.0** | **2026-11-28** | **Worklog-99 Hari 5 — Monitoring sumber + alert Telegram** | ✅ **Selesai (versi aktif)** |
 
 ---
 
-## v4.0.0 — Aurum Motion (2026-11-27) 🔥 VERSI AKTIF
+## v4.5.0 — Monitoring Sumber + Alert Telegram (2026-11-28) 🔥 VERSI AKTIF
+
+**Worklog-99 Hari 5.** Gerbang data baru di pipeline mingguan: `scripts/bp_monitor.py` membandingkan `total_unik` run ini vs `stats-snapshot.json` run sebelumnya. Anjlok **>10%** → alert **Telegram** (secrets `TELEGRAM_BOT_TOKEN`/`TELEGRAM_CHAT_ID` opsional; tanpa secrets cukup log CI) + **exit 1** — job berhenti sebelum commit, dataset lama di repo tetap utuh. Snapshot + riwayat 30 run terakhir disimpan di `semesta-perdana-php/data/` dan terbawa commit mingguan. Langkah baru di workflow `update-dataset.yml` (setelah Finalisasi, sebelum CSV situs).
+
+**File:** `scripts/bp_monitor.py` (baru), `.github/workflows/update-dataset.yml`, `semesta-perdana-php/data/stats-snapshot.json` + `monitor-history.json` (dibuat pipeline).
+
+---
+
+## v4.4.0 — Histori Harga + Badge Harga Turun (2026-11-28)
+
+**Worklog-99 Hari 4.** Pipeline premium kini menulis `data/price-history.json`: riwayat harga per nomor (maks 12 titik, entri >120 hari dibuang untuk kendali ukuran). Saat harga terakhir lebih rendah dari sebelumnya, kartu nomor menampilkan badge hijau **"▼ Harga turun"** (`sp_price_flags()` di helpers.php), diterjemahkan ke 10 bahasa. Cache-bust `?v=4`.
+
+**File:** `scripts/sp_build_premium.py`, `includes/helpers.php`, `assets/css/style.css`, `includes/layout/header.php`, `lang/*.php`.
+
+---
+
+## v4.3.0 — Dedup Nomor Bersih (2026-11-28)
+
+**Worklog-99 Hari 3.** Dedup tahap kedua pada `nomor_bersih` setelah normalisasi nol ganda depan (mis. `00821…` → `0821…`) — sumber kadang mengirim format berbeda untuk nomor yang sama. Entri pertama dipertahankan beserta metadata sumbernya; hitungan `duplikat_bersih` masuk `stats.json`.
+
+**File:** `scripts/bp_finalize.py`.
+
+---
+
+## v4.2.0 — Validasi Format Nomor Otomatis (2026-11-28)
+
+**Worklog-99 Hari 2.** `validate_nomor()` di pipeline: panjang 10–13 digit, awalan `08`, **40 prefix resmi** 6 operator (Telkomsel, Indosat, XL, Axis, TRI, Smartfren), **kecocokan operator ↔ prefix**, harga wajar. Ringkasan per jenis masalah masuk `stats.json`. Diverifikasi dengan 7 kasus uji.
+
+**File:** `scripts/bp_finalize.py`.
+
+---
+
+## v4.1.0 — Panel Kesehatan Data (2026-11-28)
+
+**Worklog-99 Hari 1.** Halaman operasional `/admin`: total nomor, umur data, sinkron terakhir, rentang & median harga, komposisi per operator/status, status berkas data (`numbers.csv`, `price-history.json`), dan versi aplikasi. Tanpa tautan navigasi (khusus operasional); i18n 13 kunci × 10 bahasa.
+
+**File:** `pages/admin.php` (baru), `index.php`, `lang/*.php`.
+
+---
+
+## v4.0.0 — Aurum Motion (2026-11-27)
 
 **Tema:** Animasi ringan tapi keren, sepenuhnya berbranding emas. Semua animasi hanya memakai `transform`/`opacity` (GPU-composited) sehingga tetap enteng di HP. Hormat pada `prefers-reduced-motion` (animasi otomatis dimatikan).
 

@@ -39,36 +39,36 @@
 
 - **Rencana:** Halaman admin status sinkronisasi: jumlah nomor, umur data, status sumber, versi aplikasi.
 - **File/Area:** scripts/, pages/admin
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (28-11-2026)
+- **Catatan kerja:** Halaman /admin dibuat: total nomor, umur data (mtime), sinkron terakhir, rentang & median harga, per operator/status, status berkas, versi aplikasi. Rute baru + i18n 13 kunci x 10 bahasa. Tanpa tautan nav — khusus operasional. Komit cb85b29.
 
 ### Hari 2 · Minggu, 29-11-2026 · `v4.2.0` — Validasi format nomor otomatis
 
 - **Rencana:** Saat ingest: cek prefix resmi operator + panjang 10–13 digit; tolak data rusak dengan log.
 - **File/Area:** scripts/fresh_*.py
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (28-11-2026)
+- **Catatan kerja:** validate_nomor(): panjang 10–13 digit, awalan 08, 40 prefix resmi 6 operator (Telkomsel/Indosat/XL/Axis/TRI/Smartfren), kecocokan operator↔prefix, harga wajar. 7 kasus uji lolos (2 ekspektasi awal saya salah hitung — fungsi terbukti benar). Ringkasan masuk stats.json. Komit 8482881.
 
 ### Hari 3 · Senin, 30-11-2026 · `v4.3.0` — Deduplikasi nomor
 
 - **Rencana:** Deteksi nomor ganda antar batch crawl; simpan metadata sumber pertama.
 - **File/Area:** scripts/, data/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (28-11-2026)
+- **Catatan kerja:** Dedup tahap-2 pada nomor_bersih setelah normalisasi nol ganda (00821… → 0821…); entri pertama dipertahankan beserta metadata sumber. Uji sintetis 3 baris → 2 unik + 1 dibuang ✓. Hitungan duplikat_bersih masuk stats.json. Komit 16a3c38.
 
 ### Hari 4 · Selasa, 01-12-2026 · `v4.4.0` — Histori harga nomor
 
 - **Rencana:** Simpan harga lama→baru; tanda 'harga turun' di kartu nomor.
 - **File/Area:** data/, assets/, includes/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (28-11-2026)
+- **Catatan kerja:** sp_build_premium.py menulis price-history.json (maks 12 titik/nomor, entri >120 hari dibuang); helpers.php sp_price_flags() + badge hijau '▼ Harga turun' di kartu; i18n chip_drop x10; cache-bust v4. Komit 5148844.
 
 ### Hari 5 · Rabu, 02-12-2026 · `v4.5.0` — Monitoring sumber + alert Telegram
 
 - **Rencana:** Jika crawl gagal atau jumlah nomor anjlok >10%, kirim pesan Telegram otomatis.
 - **File/Area:** scripts/, .github/workflows/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (28-11-2026)
+- **Catatan kerja:** bp_monitor.py: pembanding stats.json vs stats-snapshot.json; anjlok >10% → alert Telegram (secrets opsional, tanpa secrets cukup log CI) + exit 1 → job berhenti sebelum commit, data lama utuh. Snapshot + riwayat 30 run dibawa commit mingguan. Uji 2 kasus lolos. Komit c13b3c1.
 
 ### Hari 6 · Kamis, 03-12-2026 · `v4.6.0` — 404 & 500 berbranding
 
