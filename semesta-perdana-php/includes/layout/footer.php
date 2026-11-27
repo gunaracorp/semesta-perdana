@@ -1,11 +1,25 @@
 <?php
 /**
  * Footer global. Dipanggil: layout_footer($page);
+ * Kredit & kepemilikan: PT Solusi Digital Bisnis Manajemen — Tasikmalaya (sejak 2015).
  */
 function layout_footer($page) {
     global $CFG, $LNG;
     $cats = sp_cat_meta();
     $footerCats = ['kembar', 'pasangan', 'berurutan', 'ekor88', 'tahun'];
+    // kredit mitra: [ikon, label-i18n, nama, domain, url|'']
+    $credits = [
+        ['server',  'footer.hosting', 'Juragan Website', 'juraganwebsite.web.id', 'https://juraganwebsite.web.id'],
+        ['gear',    'footer.manage',  'Digiman.id · PT Digital Bisnis Manajemen', 'digiman.id', 'https://digiman.id'],
+        ['design',  'footer.design',  'PT Top Konsultan Internasional', 'Top Konsultan Internasional', ''],
+        ['shield',  'footer.permit',  'Pusat Perizinan', 'pusatperizinan.com', 'https://pusatperizinan.com'],
+    ];
+    $icons = [
+        'server' => '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>',
+        'gear'   => '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg>',
+        'design' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>',
+        'shield' => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>',
+    ];
     ?>
 </main>
 <footer class="site-footer">
@@ -44,6 +58,38 @@ function layout_footer($page) {
         <li><a href="<?= e(url('/sitemap.xml')) ?>">Sitemap</a></li>
       </ul>
     </div>
+  </div>
+  <div class="container f-credits">
+    <h4 class="f-credits-title"><?= e(t('footer.credits')) ?></h4>
+    <div class="credit-grid">
+      <?php foreach ($credits as [$ico, $label, $name, $dom, $href]): ?>
+      <?php if ($href !== ''): ?>
+      <a class="credit-card" href="<?= e($href) ?>" target="_blank" rel="noopener">
+      <?php else: ?>
+      <div class="credit-card">
+      <?php endif; ?>
+        <span class="c-ico"><?= $icons[$ico] ?></span>
+        <span class="c-label"><?= e(t($label)) ?></span>
+        <span class="c-name"><?= e($name) ?></span>
+        <span class="c-dom"><?= e($dom) ?></span>
+      <?php if ($href !== ''): ?>
+      </a>
+      <?php else: ?>
+      </div>
+      <?php endif; ?>
+      <?php endforeach; ?>
+    </div>
+    <div class="f-own">
+      <svg class="own-crest" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 4l22 8v16c0 15-9.5 25.5-22 32C19.5 53.5 10 43 10 28V12l22-8z" fill="rgba(217,180,91,.08)" stroke="#d9b45b" stroke-width="2"/>
+        <path d="M32 12l14 5v11c0 10-6 17-14 21-8-4-14-11-14-21V17l14-5z" fill="none" stroke="rgba(217,180,91,.45)" stroke-width="1.2"/>
+        <text x="32" y="40" font-family="Georgia,serif" font-size="24" fill="#f3d98b" text-anchor="middle">SP</text>
+      </svg>
+      <p class="own-label"><?= e(t('footer.own')) ?></p>
+      <p class="own-name">PT Solusi Digital Bisnis Manajemen</p>
+      <p class="own-sub">Tasikmalaya · <?= e(t('footer.since')) ?> 2015</p>
+    </div>
+    <p class="f-group"><?= e(t('footer.group')) ?> <a href="https://basmallahperdana.com" target="_blank" rel="noopener">basmallahperdana.com groups</a></p>
   </div>
   <div class="container f-bottom">
     <p class="copy">© <?= date('Y') ?> <?= e($CFG['site_name']) ?> · <?= e(preg_replace('#^https?://#', '', SP_CANONICAL)) ?> — <?= e(t('footer.rights')) ?></p>

@@ -218,5 +218,6 @@ return [
     'about' => 'An Indonesian golden-number marketplace with a premium search experience — fast, transparent, and trusted.',
     'nav' => 'Navigation', 'cats' => 'Popular Categories', 'help' => 'Help', 'rights' => 'All rights reserved.',
     'disclaimer' => 'This site is a demo preview: the inventory is sample data and will be synced from the official source once the partnership integration is active. SEMESTA PERDANA is an independent brand and is not affiliated with any telecom operator or other site.',
+    'credits' => 'Credits & Partners', 'hosting' => 'Hosting by', 'manage' => 'Managed by', 'design' => 'Design by', 'permit' => 'Licensed by', 'own' => 'Officially owned by', 'since' => 'since', 'group' => 'Part of the group',
 ],
 ];

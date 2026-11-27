@@ -218,5 +218,6 @@ return [
     'about' => 'Pasaran nombor cantik Indonesia dengan pengalaman carian premium — pantas, telus dan dipercayai.',
     'nav' => 'Navigasi', 'cats' => 'Kategori Popular', 'help' => 'Bantuan', 'rights' => 'Hak cipta terpelihara.',
     'disclaimer' => 'Laman ini adalah pratonton demo: inventori adalah data contoh dan akan disegerakkan daripada sumber rasmi selepas integrasi perkongsian aktif. SEMESTA PERDANA ialah jenama bebas dan tidak bersekutu dengan mana-mana operator telekomunikasi atau laman lain.',
+    'credits' => 'Kredit & Rakan', 'hosting' => 'Hos oleh', 'manage' => 'Urus oleh', 'design' => 'Reka bentuk oleh', 'permit' => 'Permit oleh', 'own' => 'Milik rasmi', 'since' => 'sejak', 'group' => 'Bahagian daripada kumpulan',
 ],
 ];

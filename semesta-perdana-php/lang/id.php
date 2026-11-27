@@ -218,5 +218,6 @@ return [
     'about' => 'Marketplace nomor cantik Indonesia dengan pengalaman pencarian premium — cepat, transparan, dan tepercaya.',
     'nav' => 'Navigasi', 'cats' => 'Kategori Populer', 'help' => 'Bantuan', 'rights' => 'Seluruh hak cipta.',
     'disclaimer' => 'Situs ini adalah pratinjau demo: inventaris bersifat contoh dan akan disinkronkan dari sumber resmi setelah integrasi kemitraan aktif. SEMESTA PERDANA adalah merek independen dan tidak berafiliasi dengan operator telekomunikasi maupun situs lain mana pun.',
+    'credits' => 'Kredit & Mitra', 'hosting' => 'Hosting oleh', 'manage' => 'Manajemen oleh', 'design' => 'Desain oleh', 'permit' => 'Perizinan oleh', 'own' => 'Situs resmi milik', 'since' => 'sejak', 'group' => 'Bagian dari grup',
 ],
 ];

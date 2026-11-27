@@ -218,5 +218,6 @@ return [
     'about' => 'Marketplace indonesio de números dorados con una experiencia de búsqueda premium — rápida, transparente y confiable.',
     'nav' => 'Navegación', 'cats' => 'Categorías populares', 'help' => 'Ayuda', 'rights' => 'Todos los derechos reservados.',
     'disclaimer' => 'Este sitio es una vista previa demo: el inventario son datos de muestra y se sincronizará desde la fuente oficial cuando la integración de asociación esté activa. SEMESTA PERDANA es una marca independiente y no está afiliada a ninguna operadora ni a ningún otro sitio.',
+    'credits' => 'Créditos y socios', 'hosting' => 'Alojamiento por', 'manage' => 'Gestionado por', 'design' => 'Diseño por', 'permit' => 'Licencia por', 'own' => 'Propiedad oficial de', 'since' => 'desde', 'group' => 'Parte del grupo',
 ],
 ];
