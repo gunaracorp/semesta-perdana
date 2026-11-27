@@ -1,0 +1,769 @@
+# 🗺️ ROADMAP 99 — WORKLOG 99
+
+**SEMESTA PERDANA** — Dunia Nomor Cantik dalam Satu Semesta.
+
+**Tujuan:** 99 hari upgrade bertahap — satu fitur per hari — dari v4.0.0 (Aurum Motion) menuju aplikasi nomor cantik yang **sempurna**.
+**Mulai:** Hari 1 · Sabtu, 28 November 2026 — **Selesai target:** Hari 99 (tanggal otomatis di bawah)
+**Pemilik:** PT Solusi Digital Bisnis Manajemen — Tasikmalaya · sejak 2015 · grup basmallahperdana.com groups
+
+---
+
+## 📏 Aturan Main
+
+1. **Satu hari, satu item.** Kerjakan item hari itu — sekecil apa pun hasilnya, anggap menang dan tutup hari.
+2. **Setiap selesai:** ubah `⬜ Rencana` → `✅ Selesai`, isi **Catatan kerja** (apa yang dibuat, kendala, keputusan).
+3. **Naikkan versi:** item hari ke-N = `v4.N.0` — perbarui `'app_version'` di `config.php` (chip di footer ikut berubah) + tambah baris di [WORKLOG.md](WORKLOG.md).
+4. **Push setiap hari** ke GitHub dengan pesan commit `feat(v4.N.0): <judul hari-N>`.
+5. **Terlambat?** Geser jadwal, jangan loncat item — urutan fase dirancang bertumpu.
+6. **Hari Minggu (libur):** boleh jadi hari perbaikan kecil / istirahat — item digeser, catat di catatan kerja.
+
+---
+
+## 📊 Peta Fase
+
+| Fase | Hari | Tema | Hasil Akhir Fase |
+|---|---|---|---|
+| 1 | 1–14 | Fondasi & Kualitas Data | Data bersih, SEO dasar, monitoring jalan |
+| 2 | 15–28 | Pencarian & Discovery | Mencari nomor jadi pengalaman premium |
+| 3 | 29–42 | Trust, Legal & Komunikasi | Calon pembeli percaya & berani chat |
+| 4 | 43–56 | Fitur Komersial | Booking, QRIS, invoice, dashboard admin |
+| 5 | 57–70 | Teknologi & Performa | Cepat, aman, PWA, auto-deploy |
+| 6 | 71–84 | Growth & Brand | Trafik naik, brand kuat, pelanggan betah |
+| 7 | 85–99 | Penyempurnaan Menuju Sempurna | Audit, UAT, rilis 🏆 SEMESTA 99 |
+
+---
+
+## Fase 1 — Fondasi & Kualitas Data (Hari 1–14)
+
+### Hari 1 · Sabtu, 28-11-2026 · `v4.1.0` — Panel kesehatan data
+
+- **Rencana:** Halaman admin status sinkronisasi: jumlah nomor, umur data, status sumber, versi aplikasi.
+- **File/Area:** scripts/, pages/admin
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 2 · Minggu, 29-11-2026 · `v4.2.0` — Validasi format nomor otomatis
+
+- **Rencana:** Saat ingest: cek prefix resmi operator + panjang 10–13 digit; tolak data rusak dengan log.
+- **File/Area:** scripts/fresh_*.py
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 3 · Senin, 30-11-2026 · `v4.3.0` — Deduplikasi nomor
+
+- **Rencana:** Deteksi nomor ganda antar batch crawl; simpan metadata sumber pertama.
+- **File/Area:** scripts/, data/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 4 · Selasa, 01-12-2026 · `v4.4.0` — Histori harga nomor
+
+- **Rencana:** Simpan harga lama→baru; tanda 'harga turun' di kartu nomor.
+- **File/Area:** data/, assets/, includes/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 5 · Rabu, 02-12-2026 · `v4.5.0` — Monitoring sumber + alert Telegram
+
+- **Rencana:** Jika crawl gagal atau jumlah nomor anjlok >10%, kirim pesan Telegram otomatis.
+- **File/Area:** scripts/, .github/workflows/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 6 · Kamis, 03-12-2026 · `v4.6.0` — 404 & 500 berbranding
+
+- **Rencana:** Halaman error tema semesta + kotak saran pencarian populer.
+- **File/Area:** includes/, router, assets/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 7 · Jumat, 04-12-2026 · `v4.7.0` — Sitemap per kategori + ping
+
+- **Rencana:** Sitemap terpisah kategori/operator + ping search engine saat regenerasi.
+- **File/Area:** includes/, sitemap.xml
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 8 · Sabtu, 05-12-2026 · `v4.8.0` — Meta description unik per halaman
+
+- **Rencana:** Deskripsi SEO khas per kategori/operator (bukan template sama).
+- **File/Area:** includes/layout/header.php
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 9 · Minggu, 06-12-2026 · `v4.9.0` — JSON-LD Product + Offer
+
+- **Rencana:** Structured data di halaman detail nomor: nama, harga, ketersediaan.
+- **File/Area:** pages/, includes/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 10 · Senin, 07-12-2026 · `v4.10.0` — Audit Core Web Vitals
+
+- **Rencana:** Lighthouse: perbaiki LCP/CLS/INP halaman berat (katalog, detail).
+- **File/Area:** assets/css, assets/js
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 11 · Selasa, 08-12-2026 · `v4.11.0` — Optimasi aset
+
+- **Rencana:** Kompresi gambar, preload font kritis, font-display swap.
+- **File/Area:** assets/, includes/layout/header.php
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 12 · Rabu, 09-12-2026 · `v4.12.0` — Atribusi sumber resmi di katalog
+
+- **Rencana:** Badge + tautan basmallahperdana.com groups di halaman katalog (kepercayaan).
+- **File/Area:** includes/layout/footer.php, pages/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 13 · Kamis, 10-12-2026 · `v4.13.0` — Backup mingguan otomatis
+
+- **Rencana:** Data JSON + konfigurasi di-backup ke branch backup tiap minggu (action).
+- **File/Area:** .github/workflows/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 14 · Jumat, 11-12-2026 · `v4.14.0` — Rilis stabil Fase 1
+
+- **Rencana:** Changelog publik v4.14.0 + uji regresi manual seluruh halaman utama.
+- **File/Area:** WORKLOG.md, config.php
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+---
+
+## Fase 2 — Pencarian & Discovery (Hari 15–28)
+
+### Hari 15 · Sabtu, 12-12-2026 · `v4.15.0` — Pencarian semantik
+
+- **Rencana:** 'nomor gajian', 'nomor bos', 'nomor kembar' → filter pintar otomatis.
+- **File/Area:** includes/helpers.php, pages/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 16 · Minggu, 13-12-2026 · `v4.16.0` — Pencarian fuzzy
+
+- **Rencana:** Toleransi salah ketik + saran koreksi ('maksud Anda: 0812…').
+- **File/Area:** includes/, assets/js
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 17 · Senin, 14-12-2026 · `v4.17.0` — Filter rentang harga
+
+- **Rencana:** Slider min–max + urutan harga naik/turun.
+- **File/Area:** pages/katalog, assets/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 18 · Selasa, 15-12-2026 · `v4.18.0` — Filter prefiks operator multi-pilih
+
+- **Rencana:** Centang 811/812/813/851… sekaligus dalam satu query.
+- **File/Area:** pages/, includes/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 19 · Rabu, 16-12-2026 · `v4.19.0` — Filter tingkat kembaran
+
+- **Rencana:** Mis. minimal 4 angka kembar / 3 angka berurutan.
+- **File/Area:** includes/helpers.php
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 20 · Kamis, 17-12-2026 · `v4.20.0` — Spin Semesta (nomor keberuntungan)
+
+- **Rencana:** Tombol acak sesuai budget → 1 nomor disorot dengan animasi emas.
+- **File/Area:** pages/, assets/js
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 21 · Jumat, 18-12-2026 · `v4.21.0` — Perbandingan nomor
+
+- **Rencana:** Pilih 2–3 nomor → tabel perbandingan pola/harga/kategori.
+- **File/Area:** pages/, assets/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 22 · Sabtu, 19-12-2026 · `v4.22.0` — Riwayat pencarian lokal
+
+- **Rencana:** Simpan 10 pencarian terakhir di localStorage (privasi aman).
+- **File/Area:** assets/js
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 23 · Minggu, 20-12-2026 · `v4.23.0` — Wishlist / favorit
+
+- **Rencana:** Tandai nomor favorit (localStorage) + kirim daftar via WA.
+- **File/Area:** assets/js, pages/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 24 · Senin, 21-12-2026 · `v4.24.0` — Deteksi nomor impan
+
+- **Rencana:** Pengunjung ketik nomor sendiri → sistem cari pola mirip yang dijual.
+- **File/Area:** includes/, pages/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 25 · Selasa, 22-12-2026 · `v4.25.0` — Peta panas harga
+
+- **Rencana:** Statistik harga min/median/max per kategori dalam grafik ringkas.
+- **File/Area:** pages/, charts
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 26 · Rabu, 23-12-2026 · `v4.26.0` — Rekomendasi nomor sejenis
+
+- **Rencana:** Di halaman detail: 4 nomor serupa (pola/kategori) sebagai upsell.
+- **File/Area:** pages/nomor
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 27 · Kamis, 24-12-2026 · `v4.27.0` — Hybrid scroll
+
+- **Rencana:** Infinite scroll untuk manusia, paginasi tetap ada untuk robot SEO.
+- **File/Area:** pages/, assets/js
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 28 · Jumat, 25-12-2026 · `v4.28.0` — Rilis stabil Fase 2
+
+- **Rencana:** Uji UX pencarian dengan skenario nyata + perbaikan masukan.
+- **File/Area:** WORKLOG.md, config.php
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+---
+
+## Fase 3 — Trust, Legal & Komunikasi (Hari 29–42)
+
+### Hari 29 · Sabtu, 26-12-2026 · `v4.29.0` — Kebijakan Privasi (PDPL)
+
+- **Rencana:** Halaman privasi sesuai UU PDP Indonesia, versi ID + EN.
+- **File/Area:** lang/, pages/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 30 · Minggu, 27-12-2026 · `v4.30.0` — Syarat & Ketentuan
+
+- **Rencana:** Ketentuan layanan + kebijakan pengembalian/pembatalan nomor.
+- **File/Area:** pages/, lang/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 31 · Senin, 28-12-2026 · `v4.31.0` — Profil PT lengkap
+
+- **Rencana:** Halaman Tentang: legalitas, visi-misi, alamat Tasikmalaya, kontak PT.
+- **File/Area:** pages/tentang
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 32 · Selasa, 29-12-2026 · `v4.32.0` — Dokumen perizinan tampil
+
+- **Rencana:** Halaman trust: nomor izin + tautan pusatperizinan.com.
+- **File/Area:** pages/, includes/layout/footer.php
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 33 · Rabu, 30-12-2026 · `v4.33.0` — Testimoni pembeli
+
+- **Rencana:** Kurasi testimoni + schema Review untuk bintang di hasil pencarian.
+- **File/Area:** pages/, includes/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 34 · Kamis, 31-12-2026 · `v4.34.0` — Halaman status layanan
+
+- **Rencana:** Uptime, sinkronisasi terakhir, versi aplikasi, status komponen.
+- **File/Area:** pages/status
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 35 · Jumat, 01-01-2027 · `v4.35.0` — FAQ 20+ pertanyaan
+
+- **Rencana:** Perluas FAQ + akordeon ramah SEO (heading per pertanyaan).
+- **File/Area:** pages/faq, lang/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 36 · Sabtu, 02-01-2027 · `v4.36.0` — WhatsApp Business
+
+- **Rencana:** Template balasan cepat + katalog WA untuk admin.
+- **File/Area:** docs/SOP-wa.md
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 37 · Minggu, 03-01-2027 · `v4.37.0` — Pesan WA kontekstual
+
+- **Rencana:** Tombol WA otomatis mengisi nama nomor + harga + halaman asal.
+- **File/Area:** includes/helpers.php
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 38 · Senin, 04-01-2027 · `v4.38.0` — Form konsultasi budget
+
+- **Rencana:** Pengunjung isi budget & keinginan → rekomendasi dari admin.
+- **File/Area:** pages/kontak, lang/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 39 · Selasa, 05-01-2027 · `v4.39.0` — Anti-spam form
+
+- **Rencana:** Honeypot + rate limit sederhana + notifikasi admin rapi.
+- **File/Area:** includes/, router
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 40 · Rabu, 06-01-2027 · `v4.40.0` — Badge keamanan
+
+- **Rencana:** HTTPS, 'tanpa penyimpanan data pribadi', kebijakan data di footer/header.
+- **File/Area:** includes/layout/footer.php
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 41 · Kamis, 07-01-2027 · `v4.41.0` — Blog 'Ilmu Angka & Budi' awal
+
+- **Rencana:** 3 artikel SEO perdana (makna angka, tips memilih nomor, tren).
+- **File/Area:** pages/artikel, data/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 42 · Jumat, 08-01-2027 · `v4.42.0` — Rilis stabil Fase 3
+
+- **Rencana:** Review legal + uji alur komunikasi WA end-to-end.
+- **File/Area:** WORKLOG.md, config.php
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+---
+
+## Fase 4 — Fitur Komersial (Hari 43–56)
+
+### Hari 43 · Sabtu, 09-01-2027 · `v4.43.0` — Status ketersediaan real-time
+
+- **Rencana:** Tersedia/booking/terjual langsung dari data sumber terbaru.
+- **File/Area:** data/, includes/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 44 · Minggu, 10-01-2027 · `v4.44.0` — Sistem booking nomor
+
+- **Rencana:** Hold 24–48 jam via WA + catatan kedaluwarsa di dashboard admin.
+- **File/Area:** pages/, docs/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 45 · Senin, 11-01-2027 · `v4.45.0` — Keranjang multi-nomor
+
+- **Rencana:** Pilih banyak nomor → 1 pesan WA rapi berisi daftar + total.
+- **File/Area:** assets/js, includes/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 46 · Selasa, 12-01-2027 · `v4.46.0` — Kalkulator bundling
+
+- **Rencana:** Beli 2+ nomor → hitung diskon bundling otomatis di keranjang.
+- **File/Area:** assets/js
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 47 · Rabu, 13-01-2027 · `v4.47.0` — Integrasi QRIS
+
+- **Rencana:** Pembayaran QRIS (statis dulu, dinamis menyusul) + instruksi jelas.
+- **File/Area:** pages/, assets/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 48 · Kamis, 14-01-2027 · `v4.48.0` — Invoice otomatis PDF
+
+- **Rencana:** Invoice berbranding: nomor, harga, PT, tanggal — siap kirim WA.
+- **File/Area:** scripts/, pages/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 49 · Jumat, 15-01-2027 · `v4.49.0` — Notifikasi booking
+
+- **Rencana:** Telegram admin + konfirmasi WA pembeli saat booking dibuat.
+- **File/Area:** scripts/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 50 · Sabtu, 16-01-2027 · `v4.50.0` — Dashboard admin
+
+- **Rencana:** Penjualan hari ini, nomor booking aktif, stok per kategori.
+- **File/Area:** pages/admin
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 51 · Minggu, 17-01-2027 · `v4.51.0` — Harga dinamis berjenjang
+
+- **Rencana:** Markup otomatis per kategori dari harga sumber (aturan terpusat).
+- **File/Area:** config.php, scripts/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 52 · Senin, 18-01-2027 · `v4.52.0` — Kupon musiman
+
+- **Rencana:** Kode promo via WA (mis. Ramadan, tahun baru) dengan masa aktif.
+- **File/Area:** config.php, includes/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 53 · Selasa, 19-01-2027 · `v4.53.0` — Program referral
+
+- **Rencana:** Tautan unik per pelanggan + pelacakan sederhana via parameter.
+- **File/Area:** includes/, assets/js
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 54 · Rabu, 20-01-2027 · `v4.54.0` — Paket korporat
+
+- **Rencana:** Halaman 'Nomor Korporat': bulk untuk perusahaan + form penawaran.
+- **File/Area:** pages/, lang/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 55 · Kamis, 21-01-2027 · `v4.55.0` — Feed reseller
+
+- **Rencana:** JSON/CSV stok-harga untuk mitra grup basmallahperdana.
+- **File/Area:** scripts/, data/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 56 · Jumat, 22-01-2027 · `v4.56.0` — Rilis stabil Fase 4
+
+- **Rencana:** Uji end-to-end: cari → booking → bayar QRIS → invoice → serah nomor.
+- **File/Area:** WORKLOG.md, config.php
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+---
+
+## Fase 5 — Teknologi & Performa (Hari 57–70)
+
+### Hari 57 · Sabtu, 23-01-2027 · `v4.57.0` — Cache layer katalog
+
+- **Rencana:** Cache statis halaman katalog; invalidasi otomatis saat sync mingguan.
+- **File/Area:** includes/, scripts/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 58 · Minggu, 24-01-2027 · `v4.58.0` — API publik read-only
+
+- **Rencana:** Endpoint JSON (/api/nomor?filter=…) + dokumentasi pemakaian.
+- **File/Area:** router, docs/api.md
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 59 · Senin, 25-01-2027 · `v4.59.0` — PWA dasar
+
+- **Rencana:** Manifest + service worker + halaman offline ringkas.
+- **File/Area:** assets/, includes/layout/header.php
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 60 · Selasa, 26-01-2027 · `v4.60.0` — Pencarian instan client-side
+
+- **Rencana:** Index chunked untuk 177 ribu nomor; hasil <100 ms tanpa server.
+- **File/Area:** assets/js, scripts/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 61 · Rabu, 27-01-2027 · `v4.61.0` — SQLite opsional
+
+- **Rencana:** Jika query kompleks dibutuhkan: SQLite + fallback JSON (jangan patah).
+- **File/Area:** includes/, database/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 62 · Kamis, 28-01-2027 · `v4.62.0` — Auto-deploy
+
+- **Rencana:** Push main → deploy host (FTP/SFTP action) + smoke test pasca-deploy.
+- **File/Area:** .github/workflows/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 63 · Jumat, 29-01-2027 · `v4.63.0` — Observabilitas
+
+- **Rencana:** Log error ringkas + halaman admin kesehatan tampil error terakhir.
+- **File/Area:** includes/, pages/admin
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 64 · Sabtu, 30-01-2027 · `v4.64.0` — Security headers
+
+- **Rencana:** CSP, X-Frame-Options, Referrer-Policy; sanitize seluruh input.
+- **File/Area:** includes/layout/header.php
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 65 · Minggu, 31-01-2027 · `v4.65.0` — Rate limit + anti-bot
+
+- **Rencana:** Batas permintaan form + tantangan ringan untuk bot.
+- **File/Area:** includes/, router
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 66 · Senin, 01-02-2027 · `v4.66.0` — Uji beban ringan
+
+- **Rencana:** ab/k6: pastikan katalog tetap responsif saat ramai.
+- **File/Area:** scripts/, docs/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 67 · Selasa, 02-02-2027 · `v4.67.0` — Aksesibilitas
+
+- **Rencana:** Kontras AA, aria-label, navigasi keyboard, fokus bergaya emas.
+- **File/Area:** assets/css, includes/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 68 · Rabu, 03-02-2027 · `v4.68.0` — Light mode opsional
+
+- **Rencana:** Tema terang semesta — tetap berbranding emas + toggle di header.
+- **File/Area:** assets/css, includes/layout/header.php
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 69 · Kamis, 04-02-2027 · `v4.69.0` — Optimasi mobile
+
+- **Rencana:** Bottom-nav mobile, tap target ≥44 px, header ringkas.
+- **File/Area:** assets/css, includes/layout/header.php
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 70 · Jumat, 05-02-2027 · `v4.70.0` — Rilis stabil Fase 5
+
+- **Rencana:** Benchmark sebelum/sesudah + dokumen hasil uji beban.
+- **File/Area:** WORKLOG.md, docs/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+---
+
+## Fase 6 — Growth & Brand (Hari 71–84)
+
+### Hari 71 · Sabtu, 06-02-2027 · `v4.71.0` — Blog SEO otomatis
+
+- **Rencana:** 1 artikel/pekan dari data: tren nomor populer, statistik kategori.
+- **File/Area:** scripts/, pages/artikel
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 72 · Minggu, 07-02-2027 · `v4.72.0` — Landing per operator
+
+- **Rencana:** Halaman pendaran khusus (Telkomsel/Indosat/XL/…) untuk iklan.
+- **File/Area:** pages/operator
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 73 · Senin, 08-02-2027 · `v4.73.0` — OG image dinamis
+
+- **Rencana:** Kartu share cantik (nomor + harga + logo) untuk WA/sosmed.
+- **File/Area:** scripts/, includes/layout/header.php
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 74 · Selasa, 09-02-2027 · `v4.74.0` — Tombol bagikan
+
+- **Rencana:** WA/FB/X dengan pesan branding + pelacakan kampanye.
+- **File/Area:** includes/, assets/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 75 · Rabu, 10-02-2027 · `v4.75.0` — Notifikasi Telegram pelanggan
+
+- **Rencana:** Langganan kata kunci ('ekor 88, 812') → kabar nomor baru.
+- **File/Area:** scripts/, pages/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 76 · Kamis, 11-02-2027 · `v4.76.0` — Gamifikasi kolektor
+
+- **Rencana:** Lencana koleksi favorit (opsional publik) — bikin betah.
+- **File/Area:** pages/, assets/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 77 · Jumat, 12-02-2027 · `v4.77.0` — Papan peringkat pencarian
+
+- **Rencana:** 'Nomor paling dicari minggu ini' dari data pencarian nyata.
+- **File/Area:** pages/, scripts/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 78 · Sabtu, 13-02-2027 · `v4.78.0` — Rutin i18n
+
+- **Rencana:** Semua istilah fitur baru dilengkapi ke 10 bahasa (cek otomatis).
+- **File/Area:** lang/*.py check
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 79 · Minggu, 14-02-2027 · `v4.79.0` — Badge grup resmi
+
+- **Rencana:** Penanda kemitraan basmallahperdana.com groups di katalog & detail.
+- **File/Area:** includes/layout/footer.php
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 80 · Senin, 15-02-2027 · `v4.80.0` — SEO lokal Tasikmalaya
+
+- **Rencana:** Landing lokal + tautan Google Business Profile PT.
+- **File/Area:** pages/, lang/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 81 · Selasa, 16-02-2027 · `v4.81.0` — Newsletter bulanan
+
+- **Rencana:** Template email ringkas: nomor baru unggulan + artikel terbaru.
+- **File/Area:** scripts/, docs/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 82 · Rabu, 17-02-2027 · `v4.82.0` — Analitik privasi-friendly
+
+- **Rencana:** Metrik tanpa cookie (self-host) untuk keputusan fitur.
+- **File/Area:** includes/, docs/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 83 · Kamis, 18-02-2027 · `v4.83.0` — A/B test hero & CTA
+
+- **Rencana:** 2 varian judul hero; ukur klik WA; pemenang dijadikan tetap.
+- **File/Area:** assets/js, includes/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 84 · Jumat, 19-02-2027 · `v4.84.0` — Rilis stabil Fase 6
+
+- **Rencana:** Review metrik growth + susun strategi 30 hari berikutnya.
+- **File/Area:** WORKLOG.md, docs/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+---
+
+## Fase 7 — Penyempurnaan Menuju Sempurna (Hari 85–99)
+
+### Hari 85 · Sabtu, 20-02-2027 · `v4.85.0` — Audit keamanan menyeluruh
+
+- **Rencana:** Checklist OWASP untuk PHP app: injection, XSS, sesi, upload.
+- **File/Area:** docs/audit-keamanan.md
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 86 · Minggu, 21-02-2027 · `v4.86.0` — Audit SEO menyeluruh
+
+- **Rencana:** Search Console: coverage, canonical, hreflang, struktur internal link.
+- **File/Area:** docs/audit-seo.md
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 87 · Senin, 22-02-2027 · `v4.87.0` — Audit performa & aksesibilitas
+
+- **Rencana:** Target skor 90+ (perf/a11y/SEO) di halaman kunci.
+- **File/Area:** docs/, lighthouse
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 88 · Selasa, 23-02-2027 · `v4.88.0` — Rapikan arsitektur kode
+
+- **Rencana:** Konvensi penamaan, komentar seperlunya, hapus kode mati.
+- **File/Area:** includes/, scripts/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 89 · Rabu, 24-02-2027 · `v4.89.0` — Dokumentasi teknis
+
+- **Rencana:** README final: instalasi, konfigurasi, operasional, arsitektur data.
+- **File/Area:** README.md
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 90 · Kamis, 25-02-2027 · `v4.90.0` — Dokumentasi bisnis (SOP)
+
+- **Rencana:** SOP admin: booking, kirim nomor, refund, eskalasi, jam layanan.
+- **File/Area:** docs/SOP.md
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 91 · Jumat, 26-02-2027 · `v4.91.0` — Handover & pelatihan
+
+- **Rencana:** Video panduan singkat + sesi tanya jawab admin PT.
+- **File/Area:** docs/, video
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 92 · Sabtu, 27-02-2027 · `v4.92.0` — Simulasi pemulihan bencana
+
+- **Rencana:** Restore backup, rotasi token, uji recovery penuh (dokumentasikan).
+- **File/Area:** docs/, scripts/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 93 · Minggu, 28-02-2027 · `v4.93.0` — UAT pengunjung nyata
+
+- **Rencana:** 5 pengunjung uji alur utama; catat semua gesekan.
+- **File/Area:** docs/uat.md
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 94 · Senin, 01-03-2027 · `v4.94.0` — Bug bash massal
+
+- **Rencana:** Perbaiki seluruh temuan UAT; tidak ada fitur baru hari ini.
+- **File/Area:** semua area
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 95 · Selasa, 02-03-2027 · `v4.95.0` — Optimasi biaya
+
+- **Rencana:** Review hosting juraganwebsite.web.id + opsi CDN; dokumen hemat.
+- **File/Area:** docs/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 96 · Rabu, 03-03-2027 · `v4.96.0` — Finalisasi legal konten
+
+- **Rencana:** Periksa lisensi/atribusi seluruh konten & gambar; rapikan.
+- **File/Area:** docs/, pages/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 97 · Kamis, 04-03-2027 · `v4.97.0` — Feature freeze + regresi penuh
+
+- **Rencana:** Bekukan fitur; uji regresi seluruh halaman & alur utama.
+- **File/Area:** docs/regresi.md
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 98 · Jumat, 05-03-2027 · `v4.98.0` — Polish visual akhir
+
+- **Rencana:** Konsistensi branding emas, ikon, foto nyata, detail mikroskopis.
+- **File/Area:** assets/, includes/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+### Hari 99 · Sabtu, 06-03-2027 · `v4.99.0` — 🏆 RILIS SEMPURNA 'SEMESTA 99' 🏆
+
+- **Rencana:** Versi stabil penuh v4.99.0: pengumuman rilis, apresiasi mitra & pelanggan.
+- **File/Area:** WORKLOG.md, config.php, pages/
+- **Status:** ⬜ Rencana
+- **Catatan kerja:** —
+
+---
+
+## 🏁 Definisi SEMPURNA (Hari 99)
+
+Aplikasi disebut **sempurna** bila semua ini terpenuhi:
+
+- [ ] Data 177 ribu+ nomor bersih, tervalidasi, tersinkron otomatis tiap minggu dengan monitoring.
+- [ ] Pencarian pintar & menyenangkan; pengunjung menemukan nomor impian < 1 menit.
+- [ ] Alur komersial penuh: cari → booking → QRIS → invoice → serah nomor, tanpa drama.
+- [ ] Kepercayaan penuh: legalitas PT jelas, testimoni nyata, privasi aman.
+- [ ] Performa & keamanan skor 90+, PWA terpasang, deploy otomatis.
+- [ ] Brand SEMESTA PERDANA dikenali: konten SEO hidup, sosial share cantik, pelanggan kembali.
+- [ ] Dokumentasi & SOP lengkap — siap ditumbuhkan siapa pun setelah Hari 99.
+
+*Catatan jujur: 'sempurna' adalah arah, bukan tujuan akhir — setelah Hari 99, roadmap baru disusun dari data nyata (analitik + masukan pelanggan).*
