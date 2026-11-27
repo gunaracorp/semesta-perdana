@@ -1,6 +1,6 @@
 -- SEMESTA PERDANA — data nomor hasil scrape basmallahperdana.com
 -- 177855 baris • diproses 
--- dibuat: 2026-11-27 17:38 • pakai bersama database/schema.sql
+-- dibuat: 2026-11-27 18:27 • pakai bersama database/schema.sql
 -- Jalankan SETELAH schema.sql. Batching 1000 baris per INSERT.
 
 SET NAMES utf8mb4;
