@@ -1,0 +1,112 @@
+<?php
+/**
+ * Header global. Dipanggil: layout_header($page);
+ * $page keys: title, desc, path, nav, ld (array JSON-LD), body_class, crumbs (opsional)
+ */
+function layout_header($page) {
+    global $CFG, $LNG, $L;
+    $langCode = $LNG['code'];
+    $dir = ($langCode === 'ar') ? 'rtl' : 'ltr';
+    $path = isset($page['path']) ? $page['path'] : '/';
+    $canonical = canonical_url($path);
+    $title = $page['title'] . ' | ' . $CFG['site_name'];
+    $desc = isset($page['desc']) ? $page['desc'] : $CFG['tagline'];
+    $nav = isset($page['nav']) ? $page['nav'] : '';
+    $siteUrl = SP_BASE_URL;
+    ?>
+<!DOCTYPE html>
+<html lang="<?= e($langCode) ?>" dir="<?= e($dir) ?>">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><?= e($title) ?></title>
+<meta name="description" content="<?= e($desc) ?>">
+<meta name="robots" content="<?= isset($page['noindex']) ? 'noindex, follow' : 'index, follow' ?>">
+<link rel="canonical" href="<?= e($canonical) ?>">
+<?php foreach ($CFG['langs_enabled'] as $hc):
+    if ($hc === $langCode) continue; ?>
+<link rel="alternate" hreflang="<?= e($hc) ?>" href="<?= e(canonical_url($path) . '?lang=' . $hc) ?>">
+<?php endforeach; ?>
+<link rel="alternate" hreflang="x-default" href="<?= e(canonical_url($path)) ?>">
+<meta name="theme-color" content="#060a18">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="<?= e($CFG['site_name']) ?>">
+<meta property="og:title" content="<?= e($page['title']) ?>">
+<meta property="og:description" content="<?= e($desc) ?>">
+<meta property="og:url" content="<?= e($canonical) ?>">
+<meta property="og:locale" content="<?= e($langCode) ?>">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="<?= e($page['title']) ?>">
+<meta name="twitter:description" content="<?= e($desc) ?>">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23060a18'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%23d9b45b' stroke-width='2.5'/%3E%3Ccircle cx='53' cy='14' r='3.5' fill='%23f3d98b'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23d9b45b' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="<?= e($siteUrl . '/assets/css/style.css?v=1') ?>">
+<?php
+// JSON-LD sitewide
+$sitewide = [
+    ['@context' => 'https://schema.org', '@type' => 'Organization',
+        'name' => $CFG['site_name'], 'url' => SP_CANONICAL . '/', 'description' => $CFG['tagline'], 'slogan' => $CFG['tagline']],
+    ['@context' => 'https://schema.org', '@type' => 'WebSite',
+        'name' => $CFG['site_name'], 'url' => SP_CANONICAL . '/', 'inLanguage' => $langCode,
+        'potentialAction' => ['@type' => 'SearchAction', 'target' => SP_CANONICAL . '/katalog?q={search_term_string}', 'query-input' => 'required name=search_term_string']],
+];
+$faqsAll = tr('faqs');
+if (is_array($faqsAll) && count($faqsAll) > 0) {
+    $entities = [];
+    foreach ($faqsAll as $f) {
+        $entities[] = ['@type' => 'Question', 'name' => $f['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a']]];
+    }
+    $sitewide[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $entities];
+}
+$allLd = array_merge($sitewide, isset($page['ld']) && is_array($page['ld']) ? $page['ld'] : []);
+foreach ($allLd as $ld): ?>
+<script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
+<?php endforeach; ?>
+</head>
+<body class="<?= e(isset($page['body_class']) ? $page['body_class'] : 'page') ?>" data-wa-admin="<?= e($CFG['wa_admin']) ?>" data-toast-copied="<?= e(t('number_page.copied')) ?>">
+<a class="skip" href="#main"><?= e(t('skip')) ?></a>
+<?php if (!empty($CFG['demo'])): ?>
+<div class="demo-banner" id="demoBanner">
+  <span><?= e(t('demo_badge')) ?></span>
+  <button id="demoClose" type="button" aria-label="<?= e(t('actions.close')) ?>">&times;</button>
+</div>
+<?php endif; ?>
+<header class="site-header" id="siteHeader">
+  <div class="container h-in">
+    <a class="brand" href="<?= e(url('/')) ?>" aria-label="<?= e($CFG['site_name']) ?>">
+      <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="rgba(217,180,91,.08)" stroke="rgba(217,180,91,.5)"/><circle cx="32" cy="32" r="24" fill="none" stroke="#d9b45b" stroke-width="1.6"/><ellipse cx="32" cy="32" rx="30" ry="12" fill="none" stroke="rgba(243,217,139,.35)" stroke-width="1" transform="rotate(-18 32 32)"/><circle cx="53" cy="20" r="2.6" fill="#f3d98b"/><text x="32" y="41" font-family="Georgia,serif" font-size="26" fill="#f3d98b" text-anchor="middle">S</text></svg>
+      <span class="brand-txt"><span class="brand-name"><?= e($CFG['site_name']) ?></span><span class="brand-tag"><?= e(t('brand_tag')) ?></span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="<?= e(t('nav.aria')) ?>">
+      <ul>
+        <li><a href="<?= e(url('/')) ?>"<?= $nav === 'home' ? ' class="active"' : '' ?>><?= e(t('nav.home')) ?></a></li>
+        <li><a href="<?= e(url('/katalog')) ?>"<?= $nav === 'catalog' ? ' class="active"' : '' ?>><?= e(t('nav.catalog')) ?></a></li>
+        <li><a href="<?= e(url('/kategori/kembar')) ?>"<?= $nav === 'categories' ? ' class="active"' : '' ?>><?= e(t('nav.categories')) ?></a></li>
+        <li><a href="<?= e(url('/cara-pembelian')) ?>"<?= $nav === 'buy' ? ' class="active"' : '' ?>><?= e(t('nav.buy')) ?></a></li>
+        <li><a href="<?= e(url('/faq')) ?>"<?= $nav === 'faq' ? ' class="active"' : '' ?>><?= e(t('nav.faq')) ?></a></li>
+        <li><a href="<?= e(url('/artikel')) ?>"<?= $nav === 'articles' ? ' class="active"' : '' ?>><?= e(t('nav.articles')) ?></a></li>
+        <li><a href="<?= e(url('/kontak')) ?>"<?= $nav === 'contact' ? ' class="active"' : '' ?>><?= e(t('nav.contact')) ?></a></li>
+      </ul>
+    </nav>
+    <div class="h-actions">
+      <div class="lang">
+        <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="<?= e(t('actions.lang')) ?>">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9z"/></svg>
+          <span id="langCur"><?= e(sp_lang_names()[$langCode]) ?></span>
+          <svg class="caret" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <ul class="lang-menu" id="langMenu" aria-label="<?= e(t('actions.lang')) ?>">
+          <?php foreach ($CFG['langs_enabled'] as $lc): ?>
+          <li><a href="<?= e(url($path, $lc)) ?>"<?= $lc === $langCode ? ' class="sel"' : '' ?> hreflang="<?= e($lc) ?>"><span><?= e(sp_lang_names()[$lc]) ?></span><?php if ($lc === $langCode): ?><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12l5 5L20 7"/></svg><?php endif; ?></a></li>
+          <?php endforeach; ?>
+        </ul>
+      </div>
+      <button class="burger" id="burger" type="button" aria-label="<?= e(t('actions.menu')) ?>" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+    <?php
+}

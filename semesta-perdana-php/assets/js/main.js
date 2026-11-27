@@ -1,0 +1,184 @@
+/* SEMESTA PERDANA — interaksi ringan (vanilla JS, tanpa dependensi) */
+(function () {
+  'use strict';
+  var d = document;
+  var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* banner demo */
+  var banner = d.getElementById('demoBanner');
+  var demoClose = d.getElementById('demoClose');
+  try { if (sessionStorage.getItem('sp_demo_closed') === '1' && banner) banner.style.display = 'none'; } catch (e) {}
+  if (demoClose && banner) demoClose.addEventListener('click', function () {
+    banner.style.display = 'none';
+    try { sessionStorage.setItem('sp_demo_closed', '1'); } catch (e) {}
+  });
+
+  /* header & back-to-top */
+  var header = d.getElementById('siteHeader');
+  var backTop = d.getElementById('backTop');
+  window.addEventListener('scroll', function () {
+    if (header) header.classList.toggle('scrolled', window.scrollY > 8);
+    if (backTop) backTop.classList.toggle('show', window.scrollY > 600);
+  }, { passive: true });
+  if (backTop) backTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' });
+  });
+
+  /* menu mobile */
+  var burger = d.getElementById('burger');
+  var nav = d.getElementById('mainNav');
+  if (burger && nav) {
+    burger.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      burger.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', open);
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) {
+        nav.classList.remove('open');
+        burger.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  /* pemilih bahasa */
+  var langBtn = d.getElementById('langBtn');
+  var langMenu = d.getElementById('langMenu');
+  if (langBtn && langMenu) {
+    langBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = langMenu.classList.toggle('open');
+      langBtn.setAttribute('aria-expanded', open);
+    });
+    d.addEventListener('click', function (e) {
+      if (!e.target.closest('.lang')) {
+        langMenu.classList.remove('open');
+        langBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    d.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { langMenu.classList.remove('open'); langBtn.setAttribute('aria-expanded', 'false'); }
+    });
+  }
+
+  /* akordeon FAQ */
+  d.querySelectorAll('.acc').forEach(function (acc) {
+    acc.addEventListener('click', function (e) {
+      var b = e.target.closest('.acc-btn');
+      if (!b) return;
+      var it = b.parentElement;
+      var open = it.classList.toggle('open');
+      b.setAttribute('aria-expanded', open);
+      var body = it.querySelector('.acc-body');
+      if (body) body.style.maxHeight = open ? body.scrollHeight + 'px' : '0';
+    });
+  });
+
+  /* salin nomor */
+  function copyText(txt) {
+    var done = function () {
+      var toast = d.getElementById('toast');
+      if (toast) {
+        toast.textContent = d.body.getAttribute('data-toast-copied') || txt;
+        toast.classList.add('show');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+      }
+    };
+    var fb = function () {
+      var ta = d.createElement('textarea');
+      ta.value = txt;
+      ta.style.cssText = 'position:fixed;opacity:0';
+      d.body.appendChild(ta); ta.select();
+      try { d.execCommand('copy'); done(); } catch (e) {}
+      ta.remove();
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done).catch(fb);
+    else fb();
+  }
+  var toastMsg = d.getElementById('toast');
+  d.addEventListener('click', function (e) {
+    var cp = e.target.closest('[data-copy]');
+    if (!cp) return;
+    copyText(cp.getAttribute('data-copy'));
+  });
+
+  /* reveal on scroll */
+  var reveals = d.querySelectorAll('.reveal');
+  if (reveals.length && 'IntersectionObserver' in window && !REDUCED) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* starfield (hanya di halaman dengan #stars) */
+  var cv = d.getElementById('stars');
+  if (cv && cv.getContext) {
+    var ctx = cv.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = 0, h = 0, stars = [], met = null, raf = null, ts = 0;
+    function resize() {
+      var r = cv.parentElement.getBoundingClientRect();
+      w = r.width; h = r.height;
+      cv.width = w * dpr; cv.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.min(150, Math.round(w * h / 9000));
+      stars = [];
+      for (var i = 0; i < n; i++) {
+        stars.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.3 + 0.3,
+          p: Math.random() * Math.PI * 2, s: 0.4 + Math.random() * 1.2, g: Math.random() < 0.18 });
+      }
+    }
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < stars.length; i++) {
+        var st = stars[i];
+        var a = 0.25 + 0.55 * Math.abs(Math.sin(ts * 0.012 * st.s + st.p));
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, 7);
+        ctx.fillStyle = st.g ? 'rgba(243,217,139,' + a + ')' : 'rgba(214,222,246,' + (a * 0.9) + ')';
+        ctx.fill();
+      }
+      if (met) {
+        met.x += met.vx; met.y += met.vy; met.life--;
+        ctx.beginPath();
+        ctx.moveTo(met.x, met.y);
+        ctx.lineTo(met.x - met.vx * 6, met.y - met.vy * 6);
+        ctx.strokeStyle = 'rgba(243,217,139,.6)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        if (met.life <= 0 || met.x > w + 40) met = null;
+      } else if (Math.random() < 0.004) {
+        met = { x: Math.random() * w * 0.7, y: Math.random() * h * 0.4, vx: 3 + Math.random() * 3, vy: 1.4 + Math.random(), life: 60 };
+      }
+    }
+    function loop() { ts++; draw(); raf = requestAnimationFrame(loop); }
+    resize();
+    window.addEventListener('resize', resize);
+    if (REDUCED) { ts = 1; draw(); } else {
+      loop();
+      d.addEventListener('visibilitychange', function () {
+        if (d.hidden) { cancelAnimationFrame(raf); raf = null; }
+        else if (!raf) loop();
+      });
+    }
+  }
+})();
+
+/* form kontak → WhatsApp (tanpa penyimpanan data) */
+function sp_wa_submit(ev) {
+  ev.preventDefault();
+  var name = (document.getElementById('cfName') || {}).value || '';
+  var msg = (document.getElementById('cfMsg') || {}).value || '';
+  var body = name ? name + ' — ' + msg : msg;
+  var wa = document.body.getAttribute('data-wa-admin') || '';
+  if (!wa) return false;
+  window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(body || 'Halo SEMESTA PERDANA'), '_blank', 'noopener');
+  return false;
+}

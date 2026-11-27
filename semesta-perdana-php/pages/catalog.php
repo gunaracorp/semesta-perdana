@@ -1,0 +1,108 @@
+<?php
+/* Halaman: Katalog (pencarian + filter + pagination server-side) */
+global $CFG;
+$q      = isset($_GET['q']) ? (string)$_GET['q'] : '';
+$op     = isset($_GET['op']) ? (string)$_GET['op'] : '';
+$cat    = isset($_GET['cat']) ? (string)$_GET['cat'] : '';
+$status = isset($_GET['status']) ? (string)$_GET['status'] : '';
+$price  = isset($_GET['price']) ? (string)$_GET['price'] : '';
+$sort   = isset($_GET['sort']) ? (string)$_GET['sort'] : 'new';
+$pageno = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
+
+$ops = sp_op_meta();
+if ($op !== '' && !isset($ops[$op])) $op = '';
+$catKeys = array_keys(sp_cat_meta());
+if ($cat !== '' && !in_array($cat, $catKeys, true)) $cat = '';
+if (!in_array($status, ['AVAILABLE', 'RESERVED', 'SOLD'], true)) $status = '';
+if (!in_array($sort, ['new', 'asc', 'desc'], true)) $sort = 'new';
+$ranges = price_ranges();
+if ($price !== '' && !isset($ranges[(int)$price])) $price = '';
+
+$filters = ['q' => $q, 'op' => $op, 'cat' => $cat, 'status' => $status, 'price' => $price, 'sort' => $sort];
+$list = filter_numbers($filters);
+$perPage = (int)$CFG['per_page'];
+$total = count($list);
+$pages = max(1, (int)ceil($total / $perPage));
+$pageno = min($pageno, $pages);
+$shown = array_slice($list, ($pageno - 1) * $perPage, $perPage);
+
+$page = [
+    'title' => $pageno > 1
+        ? t('catalog_page.title') . ' — ' . t('pager.page', ['n' => fmt_num($pageno)])
+        : t('catalog_page.title'),
+    'desc'  => t('catalog_page.sub'),
+    'path'  => '/katalog' . ($pageno > 1 ? '?page=' . $pageno : ''),
+    'nav'   => 'catalog',
+    'body_class' => 'page-catalog',
+];
+layout_header($page);
+$selPrice = function ($r) use ($price) {
+    if (!isset($r['min'])) return t('price_range.below', ['v' => fmt_compact($r['max'])]);
+    if (!isset($r['max'])) return t('price_range.above', ['v' => fmt_compact($r['min'])]);
+    return t('price_range.between', ['a' => fmt_compact($r['min']), 'b' => fmt_compact($r['max'])]);
+};
+?>
+<?= page_hero(t('catalog_page.kicker'), t('catalog_page.title'), t('catalog_page.sub'), false) ?>
+<div class="container" style="padding-top:6px">
+  <?= crumb_html([[t('nav.home'), '/'], [t('catalog_page.crumb'), '']]) ?>
+
+  <form class="filters reveal" method="get" action="<?= e(url('/katalog')) ?>">
+    <div class="search-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" name="q" value="<?= e($q) ?>" autocomplete="off" placeholder="<?= e(t('hero.search_ph')) ?>" aria-label="<?= e(t('hero.search_aria')) ?>">
+      <?php if ($q !== ''): ?><a class="clear-q show" href="<?= e(url('/katalog')) ?>" aria-label="<?= e(t('results.empty_title')) ?>">&times;</a><?php endif; ?>
+    </div>
+    <div class="select-row">
+      <div class="field"><label for="fOp"><?= e(t('fields.op')) ?></label>
+        <select class="select" id="fOp" name="op">
+          <option value=""><?= e(t('fields.all_op')) ?></option>
+          <?php foreach (array_keys($ops) as $o): ?><option value="<?= e($o) ?>"<?= $o === $op ? ' selected' : '' ?>><?= e($o) ?></option><?php endforeach; ?>
+        </select></div>
+      <div class="field"><label for="fCat"><?= e(t('fields.cat')) ?></label>
+        <select class="select" id="fCat" name="cat">
+          <option value=""><?= e(t('fields.all_cat')) ?></option>
+          <?php foreach (sp_cat_meta() as $k => $m): ?><option value="<?= e($k) ?>"<?= $k === $cat ? ' selected' : '' ?>><?= e(t('cats.' . $k)) ?></option><?php endforeach; ?>
+        </select></div>
+      <div class="field"><label for="fStatus"><?= e(t('fields.status')) ?></label>
+        <select class="select" id="fStatus" name="status">
+          <option value=""><?= e(t('fields.all_status')) ?></option>
+          <?php foreach (['AVAILABLE', 'RESERVED', 'SOLD'] as $s): ?><option value="<?= e($s) ?>"<?= $s === $status ? ' selected' : '' ?>><?= e(status_label($s)) ?></option><?php endforeach; ?>
+        </select></div>
+      <div class="field"><label for="fPrice"><?= e(t('fields.price')) ?></label>
+        <select class="select" id="fPrice" name="price">
+          <option value=""><?= e(t('price_range.all')) ?></option>
+          <?php foreach ($ranges as $i => $r): ?><option value="<?= $i ?>"<?= (string)$i === $price ? ' selected' : '' ?>><?= e($selPrice($r)) ?></option><?php endforeach; ?>
+        </select></div>
+      <div class="field"><label for="fSort"><?= e(t('fields.sort')) ?></label>
+        <select class="select" id="fSort" name="sort">
+          <?php foreach (['new', 'asc', 'desc'] as $sk): ?><option value="<?= e($sk) ?>"<?= $sk === $sort ? ' selected' : '' ?>><?= e(t('sorts.' . $sk)) ?></option><?php endforeach; ?>
+        </select></div>
+    </div>
+    <div class="filter-submit"><button class="btn btn-gold" type="submit"><?= e(t('actions.search')) ?></button>
+      <a class="link-btn" href="<?= e(url('/katalog')) ?>"><?= e(t('actions.reset')) ?></a></div>
+  </form>
+
+  <div class="results-head">
+    <p id="resCount"><?= $total > 0 ? t('results.showing', ['a' => fmt_num(count($shown)), 'b' => fmt_num($total)]) : '' ?></p>
+    <a class="link-btn" href="<?= e(url('/katalog')) ?>"><?= e(t('actions.reset')) ?></a>
+  </div>
+
+  <?php if ($total === 0): ?>
+  <div class="empty">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M8.5 11h5"/></svg>
+    <h3><?= e(t('results.empty_title')) ?></h3>
+    <p><?= e(t('results.empty_sub')) ?></p>
+  </div>
+  <?php else: ?>
+  <div class="grid"><?php foreach ($shown as $x) echo card_html($x); ?></div>
+  <?php endif; ?>
+  <?= pagination_html($total, $perPage, $pageno, '/katalog') ?>
+</div>
+<?php
+/* JSON-LD BreadcrumbList */
+$crumbLd = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [
+    ['@type' => 'ListItem', 'position' => 1, 'name' => t('nav.home'), 'item' => canonical_url('/')],
+    ['@type' => 'ListItem', 'position' => 2, 'name' => t('catalog_page.crumb'), 'item' => canonical_url('/katalog')],
+]];
+echo '<script type="application/ld+json">' . json_encode($crumbLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>';
+layout_footer($page);

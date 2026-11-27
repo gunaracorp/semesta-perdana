@@ -1,0 +1,87 @@
+<?php
+/* Halaman: Detail nomor (/nomor/{id}/{slug}) */
+global $CFG;
+$id = (int)$matches[1];
+$slug = isset($matches[2]) ? $matches[2] : '';
+$x = null;
+foreach ($GLOBALS['INDEX'] as $v) { if ($v['id'] === $id) { $x = $v; break; } }
+if (!$x) { http_response_code(404); require SP_BASE_DIR . '/pages/404.php'; return; }
+$wantSlug = number_slug($x['n']);
+if ($slug !== $wantSlug) { header('Location: ' . url($x['path']), true, 301); exit; }
+
+$page = [
+    'title' => t('number_page.title_tpl', ['n' => fnum($x['n']), 'op' => $x['op']]),
+    'desc'  => t('number_page.desc_tpl', ['n' => fnum($x['n']), 'op' => $x['op'], 'p' => fmt_idr($x['p'])]),
+    'path'  => $x['path'],
+    'nav'   => 'catalog',
+    'body_class' => 'page-number',
+];
+layout_header($page);
+
+/* nomor serupa: kategori utama sama, fallback operator sama */
+$sim = [];
+foreach ($GLOBALS['INDEX'] as $v) {
+    if ($v['id'] === $x['id'] || $v['s'] !== 'AVAILABLE') continue;
+    if ($x['primary'] && $v['primary'] === $x['primary']) $sim[] = $v;
+}
+if (count($sim) < 3) {
+    foreach ($GLOBALS['INDEX'] as $v) {
+        if ($v['id'] === $x['id'] || $v['s'] !== 'AVAILABLE' || in_array($v, $sim, true)) continue;
+        if ($v['op'] === $x['op']) $sim[] = $v;
+        if (count($sim) >= 3) break;
+    }
+}
+$sim = array_slice($sim, 0, 3);
+
+$ld = [
+    ['@context' => 'https://schema.org', '@type' => 'Product',
+        'name' => 'Nomor ' . fnum($x['n']),
+        'category' => $x['primary'] ? t('cats.' . $x['primary']) : $x['op'],
+        'description' => t('number_page.desc_tpl', ['n' => fnum($x['n']), 'op' => $x['op'], 'p' => fmt_idr($x['p'])]),
+        'offers' => ['@type' => 'Offer', 'price' => $x['p'], 'priceCurrency' => 'IDR',
+            'availability' => $x['s'] === 'AVAILABLE' ? 'https://schema.org/InStock' : ($x['s'] === 'SOLD' ? 'https://schema.org/SoldOut' : 'https://schema.org/LimitedAvailability'),
+            'url' => canonical_url($x['path'])]],
+    ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [
+        ['@type' => 'ListItem', 'position' => 1, 'name' => t('nav.home'), 'item' => canonical_url('/')],
+        ['@type' => 'ListItem', 'position' => 2, 'name' => t('nav.catalog'), 'item' => canonical_url('/katalog')],
+        ['@type' => 'ListItem', 'position' => 3, 'name' => fnum($x['n']), 'item' => canonical_url($x['path'])]],
+    ],
+];
+?>
+<section class="page-hero page-hero-slim"><div class="container">
+  <?= crumb_html([[t('nav.home'), '/'], [t('nav.catalog'), '/katalog'], [fnum($x['n']), '']]) ?>
+  <div class="num-hero reveal">
+    <div class="nh-top">
+      <span class="op-chip"><?= e($x['op']) ?></span>
+      <span class="status-chip <?= status_class($x['s']) ?>"><?= e(status_label($x['s'])) ?></span>
+    </div>
+    <div class="num nh-num"><?= e(fnum($x['n'])) ?></div>
+    <div class="pat m-pat"><?php foreach (chip_labels($x) as $c): ?><span class="p-chip"><?= e($c) ?></span><?php endforeach; ?></div>
+    <div class="m-price"><?= e(fmt_idr($x['p'])) ?></div>
+    <div class="m-meta">
+      <div><?= e(t('number_page.m_operator')) ?><b><?= e($x['op']) ?></b></div>
+      <div><?= e(t('number_page.m_cat')) ?><b><?= e($x['primary'] ? t('cats.' . $x['primary']) : '—') ?></b></div>
+      <div><?= e(t('number_page.m_updated')) ?><b><?= e(fdate($x['added'])) ?></b></div>
+      <div><?= e(t('number_page.m_source')) ?><b><?= e(t('number_page.m_source_val')) ?></b></div>
+    </div>
+    <div class="m-actions">
+      <a class="btn btn-gold" href="<?= e(wa_link($x)) ?>" target="_blank" rel="noopener"><?= e(t('card.wa')) ?></a>
+      <button class="btn btn-ghost" type="button" data-copy="<?= e(fnum($x['n'])) ?>"><?= e(t('number_page.copy')) ?></button>
+    </div>
+    <p class="m-note"><?= e(t('number_page.note')) ?></p>
+  </div>
+</div></section>
+
+<?php if (count($sim) > 0): ?>
+<section class="sec" style="padding-top:28px">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-k"><?= e(t('number_page.similar')) ?></span>
+    </div>
+    <div class="grid"><?php foreach ($sim as $v) echo card_html($v); ?></div>
+  </div>
+</section>
+<?php endif; ?>
+<?php
+echo '<script type="application/ld+json">' . json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>';
+layout_footer($page);

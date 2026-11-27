@@ -1,0 +1,82 @@
+<?php
+/**
+ * SEMESTA PERDANA — front controller & router
+ * Semua URL cantik dari .htaccess masuk lewat file ini.
+ * Kompatibel PHP 7.4+ (tanpa ekstensi tambahan, tanpa database).
+ */
+error_reporting(E_ALL);
+ini_set('display_errors', '0');
+ini_set('default_charset', 'UTF-8');
+
+define('SP_BASE_DIR', __DIR__);
+
+/* ---------- muat konfigurasi ---------- */
+$CFG = require SP_BASE_DIR . '/config.php';
+
+/* ---------- dasar URL ---------- */
+$scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' && $_SERVER['SERVER_PORT'] != 443) ? 'https' : 'http';
+if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') $scheme = 'https';
+$host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'localhost';
+$BASE = rtrim(str_replace('\\', '/', dirname(isset($_SERVER['SCRIPT_NAME']) ? $_SERVER['SCRIPT_NAME'] : '/')), '/');
+define('SP_BASE_URL', $scheme . '://' . $host . $BASE);
+$CANON = rtrim((string)$CFG['canonical_base'], '/');
+define('SP_CANONICAL', $CANON !== '' ? $CANON . $BASE : SP_BASE_URL);
+$GLOBALS['BASE_COOKIE'] = ($BASE === '' || $BASE === '/') ? '/' : $BASE;
+
+/* ---------- helper & i18n ---------- */
+require SP_BASE_DIR . '/includes/helpers.php';
+require SP_BASE_DIR . '/includes/i18n.php';
+require SP_BASE_DIR . '/includes/layout/header.php';
+require SP_BASE_DIR . '/includes/layout/footer.php';
+$LNG = i18n_init($CFG);
+$L = $LNG['data'];
+
+/* ---------- data inventaris (CSV) ---------- */
+$INDEX = sp_build_index();
+$CATS = sp_cat_meta();
+$OPS = sp_op_meta();
+
+/* ---------- tentukan path ---------- */
+$route = isset($_GET['route']) ? (string)$_GET['route'] : (isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '/');
+$path = parse_url($route, PHP_URL_PATH);
+if ($path === null || $path === false) $path = '/';
+if ($BASE !== '' && strpos($path, $BASE) === 0) $path = substr($path, strlen($BASE));
+$path = '/' . trim((string)$path, '/');
+if ($path === '/index.php') $path = '/';
+
+/* ---------- tabel routing ---------- */
+$ROUTES = [
+    ['#^/$#',                    'home'],
+    ['#^/katalog$#',             'catalog'],
+    ['#^/nomor/(\d+)(?:/([a-z0-9\-]+))?$#', 'number'],
+    ['#^/kategori/([a-z0-9\-]+)$#', 'category'],
+    ['#^/operator/([a-z0-9\-]+)$#', 'operator'],
+    ['#^/cara-pembelian$#',      'buy'],
+    ['#^/tentang$#',             'about'],
+    ['#^/faq$#',                 'faq'],
+    ['#^/artikel$#',             'articles'],
+    ['#^/artikel/([a-z0-9\-]+)$#', 'article'],
+    ['#^/kontak$#',              'contact'],
+    ['#^/sitemap\.xml$#',        'sitemap'],
+    ['#^/robots\.txt$#',         'robots'],
+];
+
+$pageName = null;
+$matches = [];
+foreach ($ROUTES as $r) {
+    if (preg_match($r[0], $path, $m)) { $pageName = $r[1]; $matches = $m; break; }
+}
+
+header('Content-Type: text/html; charset=UTF-8');
+header('Vary: Cookie');
+
+/* ---------- dispatch ---------- */
+if ($pageName === null) {
+    http_response_code(404);
+    require SP_BASE_DIR . '/pages/404.php';
+    exit;
+}
+if ($pageName === 'robots') { header('Content-Type: text/plain; charset=UTF-8'); require SP_BASE_DIR . '/pages/robots.php'; exit; }
+if ($pageName === 'sitemap') { header('Content-Type: application/xml; charset=UTF-8'); require SP_BASE_DIR . '/pages/sitemap.php'; exit; }
+
+require SP_BASE_DIR . '/pages/' . $pageName . '.php';

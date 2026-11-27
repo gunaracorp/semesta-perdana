@@ -1,0 +1,411 @@
+<?php
+/**
+ * SEMESTA PERDANA — helper global
+ * Format angka/tanggal tanpa ekstensi intl (aman untuk semua shared hosting).
+ */
+
+/* ---------- escaping & lookup ---------- */
+function e($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
+
+/** ambil nilai nested via dot: tr('hero.badge') — return null jika tidak ada */
+function tr($key) {
+    global $L;
+    $cur = $L;
+    foreach (explode('.', $key) as $p) {
+        if (is_array($cur) && isset($cur[$p])) { $cur = $cur[$p]; } else { return null; }
+    }
+    return $cur;
+}
+
+/** terjemahan string + substitusi {var} */
+function t($key, $vars = []) {
+    $v = tr($key);
+    if ($v === null) return $key;
+    if (!is_string($v)) return $v;
+    foreach ($vars as $k => $val) $v = str_replace('{' . $k . '}', (string)$val, $v);
+    return $v;
+}
+
+/* ---------- format ---------- */
+function fmt_num($n) { return number_format((float)$n, 0, ',', '.'); }
+function fmt_idr($n) { return 'Rp ' . fmt_num($n); }
+
+/** ringkas: 45000 → 45rb, 5200000 → 5,2jt, 125000000 → 125jt */
+function fmt_compact($n) {
+    $n = (float)$n;
+    if ($n >= 1000000000) return trimr(number_format($n / 1000000000, 1, ',', '.')) . ' M';
+    if ($n >= 1000000)    return trimr(number_format($n / 1000000, 1, ',', '.')) . 'jt';
+    if ($n >= 1000)       return trimr(number_format($n / 1000, 1, ',', '.')) . 'rb';
+    return fmt_num($n);
+}
+function trimr($s) { $s = rtrim($s, '0'); return rtrim($s, ','); }
+
+/** tanggal "27 Nov 2026" / waktu "27 Nov 2026 13.50" memakai nama bulan per bahasa */
+function fdate($ts, $withTime = false) {
+    global $L;
+    $months = isset($L['months']) && is_array($L['months']) ? $L['months'] : ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    $d = date('j', $ts); $m = $months[(int)date('n', $ts) - 1]; $y = date('Y', $ts);
+    $s = $d . ' ' . $m . ' ' . $y;
+    if ($withTime) $s .= ' ' . date('H.i', $ts);
+    return $s;
+}
+function sp_now_updated() { return fdate(time(), true); }
+
+/* ---------- URL ---------- */
+/** URL halaman (menyertakan ?lang= jika bukan bahasa default) */
+function url($path = '/', $langCode = null) {
+    global $CFG;
+    $l = $langCode === null ? $GLOBALS['LNG']['code'] : $langCode;
+    $u = SP_BASE_URL . '/' . ltrim($path, '/');
+    if ($l !== $CFG['default_lang']) {
+        $u .= (strpos($u, '?') === false ? '?' : '&') . 'lang=' . $l;
+    }
+    return $u;
+}
+/** URL canonical tanpa parameter bahasa */
+function canonical_url($path = '/') {
+    return SP_CANONICAL . '/' . ltrim($path, '/');
+}
+
+/* ---------- operator & prefix ---------- */
+function sp_op_meta() {
+    return [
+        'TELKOMSEL' => ['prefixes' => ['0811','0812','0813','0821','0822','0823','0851','0852','0853'], 'slug' => 'telkomsel'],
+        'XL'        => ['prefixes' => ['0817','0818','0819','0859','0877','0878'], 'slug' => 'xl'],
+        'AXIS'      => ['prefixes' => ['0831','0832','0833','0838'], 'slug' => 'axis'],
+        'INDOSAT'   => ['prefixes' => ['0814','0815','0816','0855','0856','0857','0858'], 'slug' => 'indosat'],
+        'TRI'       => ['prefixes' => ['0895','0896','0897','0898','0899'], 'slug' => 'tri'],
+        'SMARTFREN' => ['prefixes' => ['0881','0882','0883','0886','0887','0888','0889'], 'slug' => 'smartfren'],
+    ];
+}
+function detect_operator($num) {
+    foreach (sp_op_meta() as $op => $meta) {
+        if (in_array(substr($num, 0, 4), $meta['prefixes'], true)) return $op;
+    }
+    return 'LAINNYA';
+}
+
+/* ---------- kategori pola ---------- */
+function sp_cat_meta() {
+    return [
+        'kembar'    => ['slug' => 'kembar',       'code' => '×2'],
+        'pasangan'  => ['slug' => 'pasangan',     'code' => 'ABCD ABCD'],
+        'berurutan' => ['slug' => 'berurutan',    'code' => '1234 ↑'],
+        'ekor88'    => ['slug' => 'ekor-88',      'code' => '×88'],
+        'ekor00'    => ['slug' => 'ekor-00',      'code' => '×00'],
+        'abab'      => ['slug' => 'pola-ab-ab',   'code' => 'AB AB'],
+        'aabb'      => ['slug' => 'pola-aa-bb',   'code' => 'AA BB'],
+        'abba'      => ['slug' => 'pola-ab-ba',   'code' => 'AB BA'],
+        'tahun'     => ['slug' => 'tahun',        'code' => '20XX'],
+        'simetris'  => ['slug' => 'simetris',     'code' => 'AB BA AB'],
+    ];
+}
+function cat_by_slug($slug) {
+    foreach (sp_cat_meta() as $key => $meta) {
+        if ($meta['slug'] === $slug) return $key;
+    }
+    return null;
+}
+
+/* ---------- format nomor ---------- */
+function fnum($n) {
+    if (strlen($n) === 12) return substr($n, 0, 4) . ' ' . substr($n, 4, 4) . ' ' . substr($n, 8);
+    if (strlen($n) === 11) return substr($n, 0, 4) . ' ' . substr($n, 4, 3) . ' ' . substr($n, 7);
+    return preg_replace('/(\d{4})(?=\d)/', '$1 ', $n);
+}
+function number_slug($n) { return str_replace(' ', '-', fnum($n)); }
+
+/* ---------- mesin pola (nomor asli tidak pernah diubah) ---------- */
+function max_run($s) {
+    $best = ['d' => $s[0], 'len' => 1]; $cur = 1;
+    $len = strlen($s);
+    for ($i = 1; $i < $len; $i++) {
+        if ($s[$i] === $s[$i - 1]) { $cur++; if ($cur > $best['len']) $best = ['d' => $s[$i], 'len' => $cur]; }
+        else $cur = 1;
+    }
+    return $best;
+}
+function serial_dir($s, $i, $len) {
+    $asc = true; $desc = true;
+    for ($k = $i + 1; $k < $i + $len; $k++) {
+        if ((int)$s[$k] !== (int)$s[$k - 1] + 1) $asc = false;
+        if ((int)$s[$k] !== (int)$s[$k - 1] - 1) $desc = false;
+    }
+    if ($asc) return 'asc';
+    if ($desc) return 'desc';
+    return null;
+}
+function is_palin($s) {
+    $j = strlen($s) - 1; $i = 0;
+    while ($i < $j) { if ($s[$i] !== $s[$j]) return false; $i++; $j--; }
+    return true;
+}
+/** struktur pola + daftar kategori; priority primary: pasangan > pat > serial > tahun > ekor > simetris > kembar */
+function analyze_number($num) {
+    $cats = [];
+    $run = max_run($num);
+    if ($run['len'] >= 2) $cats[] = 'kembar';
+    $pas = null;
+    for ($k = 4; $k >= 2; $k--) {
+        if (substr($num, -$k) === substr($num, -2 * $k, -$k)) { $pas = $k; break; }
+    }
+    if ($pas === 4) $cats[] = 'pasangan';
+    elseif ($pas === 3) $cats[] = 'pasangan';
+    elseif ($pas === 2) $cats[] = 'pasangan';
+    $l4 = substr($num, -4); $l6 = substr($num, -6);
+    $a = $l4[0]; $b = $l4[1]; $c = $l4[2]; $d = $l4[3];
+    $pat = null;
+    if ($l6[0] === $l6[2] && $l6[2] === $l6[4] && $l6[1] === $l6[3] && $l6[3] === $l6[5] && $l6[0] !== $l6[1]) {
+        $pat = 'ababab'; $cats[] = 'abab';
+    } elseif ($a === $b && $c === $d && $b !== $c) { $pat = 'aabb'; $cats[] = 'aabb'; }
+    elseif ($a === $c && $b === $d && $a !== $b) { $pat = 'abab'; $cats[] = 'abab'; }
+    elseif ($a === $d && $b === $c && $a !== $b) { $pat = 'abba'; $cats[] = 'abba'; }
+    $serial = null;
+    $start = max(0, strlen($num) - 8);
+    for ($i = $start; $i < strlen($num) - 3; $i++) {
+        $dir = serial_dir($num, $i, 4);
+        if ($dir !== null) { $serial = $dir; $cats[] = 'berurutan'; break; }
+    }
+    $tahun = null;
+    $y = (int)substr($num, -4);
+    if ($y >= 1950 && $y <= 2035) { $tahun = $y; $cats[] = 'tahun'; }
+    $ekor = null;
+    if (substr($num, -2) === '88') { $ekor = '88'; $cats[] = 'ekor88'; }
+    elseif (substr($num, -2) === '00') { $ekor = '00'; $cats[] = 'ekor00'; }
+    $simetris = is_palin($l6) && !in_array('abab', $cats, true) && !in_array('pasangan', $cats, true);
+    if ($simetris) $cats[] = 'simetris';
+    $priority = ['pasangan','abab','aabb','abba','berurutan','tahun','ekor88','ekor00','simetris','kembar'];
+    $primary = null;
+    foreach ($priority as $p) { if (in_array($p, $cats, true)) { $primary = $p; break; } }
+    return [
+        'run' => $run, 'pas' => $pas, 'pat' => $pat, 'serial' => $serial,
+        'tahun' => $tahun, 'ekor' => $ekor, 'simetris' => $simetris,
+        'cats' => $cats, 'primary' => $primary,
+    ];
+}
+/** label chip siap tampil (teks mengikuti bahasa aktif) */
+function chip_labels($x) {
+    $a = isset($x['a']) && is_array($x['a']) ? $x['a'] : $x;
+    $chips = [];
+    $run = $a['run'];
+    if ($run['len'] >= 2) $chips[] = $run['d'] . '×' . $run['len'];
+    if ($a['pas'] === 4) $chips[] = t('chip.pas4');
+    elseif ($a['pas'] === 3) $chips[] = t('chip.pas3');
+    elseif ($a['pas'] === 2) $chips[] = t('chip.pas2');
+    if ($a['pat']) $chips[] = t('chip.' . $a['pat']);
+    if ($a['serial']) $chips[] = $a['serial'] === 'asc' ? '1234 ↑' : '4321 ↓';
+    if ($a['tahun']) $chips[] = t('chip.tahun', ['y' => $a['tahun']]);
+    if ($a['ekor']) $chips[] = t('chip.ekor' . $a['ekor']);
+    if ($a['simetris']) $chips[] = t('chip.simetris');
+    return $chips;
+}
+
+/* ---------- data inventaris (CSV → index) ---------- */
+function sp_load_numbers() {
+    static $rows = null;
+    if ($rows !== null) return $rows;
+    $rows = [];
+    $file = SP_BASE_DIR . '/data/numbers.csv';
+    if (($h = fopen($file, 'r')) !== false) {
+        fgetcsv($h); // header
+        while ($r = fgetcsv($h)) {
+            if (count($r) < 5 || trim($r[0]) === '') continue;
+            $rows[] = [
+                'id' => (int)$r[0],
+                'n'  => preg_replace('/\D/', '', $r[1]),
+                'p'  => (float)$r[2],
+                's'  => trim($r[3]) !== '' ? trim($r[3]) : 'AVAILABLE',
+                'd'  => (int)$r[4],
+            ];
+        }
+        fclose($h);
+    }
+    return $rows;
+}
+function sp_build_index() {
+    $index = [];
+    foreach (sp_load_numbers() as $x) {
+        $a = analyze_number($x['n']);
+        $x['op'] = detect_operator($x['n']);
+        $x['added'] = time() - $x['d'] * 86400;
+        $x['cats'] = $a['cats'];
+        $x['primary'] = $a['primary'];
+        $x['a'] = $a;
+        $x['path'] = '/nomor/' . $x['id'] . '/' . number_slug($x['n']);
+        $index[] = $x;
+    }
+    return $index;
+}
+
+/* ---------- pencarian & filter ---------- */
+function make_matcher($raw) {
+    $q = preg_replace('/[\s\-\.]+/', '', (string)$raw);
+    if ($q === '' || $q === null) return null;
+    $digits = str_replace('*', '', $q);
+    if ($digits === '' || !preg_match('/\d/', $digits)) return null;
+    $lead = $q[0] === '*';
+    $trail = substr($q, -1) === '*';
+    if ($lead && $trail) return function ($n) use ($digits) { return strpos($n, $digits) !== false; };
+    if ($lead) return function ($n) use ($digits) { return substr($n, -strlen($digits)) === $digits; };
+    if ($trail) return function ($n) use ($digits) { return strpos($n, $digits) === 0; };
+    return function ($n) use ($digits) { return strpos($n, $digits) !== false; };
+}
+/** rentang harga (index = nilai select) */
+function price_ranges() {
+    return [
+        ['max' => 50000],
+        ['min' => 50000,   'max' => 100000],
+        ['min' => 100000,  'max' => 200000],
+        ['min' => 200000,  'max' => 500000],
+        ['min' => 500000,  'max' => 1000000],
+        ['min' => 1000000, 'max' => 5000000],
+        ['min' => 5000000, 'max' => 10000000],
+        ['min' => 10000000, 'max' => 50000000],
+        ['min' => 50000000, 'max' => 100000000],
+        ['min' => 100000000],
+    ];
+}
+function filter_numbers($filters) {
+    global $INDEX;
+    $list = [];
+    foreach ($INDEX as $x) {
+        if ($x['s'] === 'HIDDEN') continue;
+        if (!empty($filters['q'])) {
+            $m = make_matcher($filters['q']);
+            if ($m && !$m($x['n'])) continue;
+        }
+        if (!empty($filters['op']) && $x['op'] !== $filters['op']) continue;
+        if (!empty($filters['cat']) && !in_array($filters['cat'], $x['cats'], true)) continue;
+        if (!empty($filters['status']) && $x['s'] !== $filters['status']) continue;
+        if (isset($filters['price']) && $filters['price'] !== '') {
+            $ranges = price_ranges();
+            $i = (int)$filters['price'];
+            if (isset($ranges[$i])) {
+                $r = $ranges[$i];
+                if (isset($r['min']) && $x['p'] < $r['min']) continue;
+                if (isset($r['max']) && $x['p'] >= $r['max']) continue;
+            }
+        }
+        $list[] = $x;
+    }
+    $sort = isset($filters['sort']) ? $filters['sort'] : 'new';
+    if ($sort === 'asc') usort($list, function ($a, $b) { return $a['p'] <=> $b['p']; });
+    elseif ($sort === 'desc') usort($list, function ($a, $b) { return $b['p'] <=> $a['p']; });
+    else usort($list, function ($a, $b) { return $b['added'] <=> $a['added']; });
+    return $list;
+}
+function query_string($overrides = []) {
+    $base = ['q','op','cat','status','price','sort','page'];
+    $out = [];
+    foreach ($base as $k) {
+        $v = isset($overrides[$k]) ? $overrides[$k] : (isset($_GET[$k]) ? $_GET[$k] : '');
+        if ($v !== '' && $v !== null) $out[$k] = $v;
+    }
+    return $out ? '?' . http_build_query($out) : '';
+}
+
+/* ---------- komponen UI ---------- */
+function status_class($s) { return 'st-' . strtolower($s); }
+function status_label($s) { return t('statuses.' . $s); }
+
+function card_html($x) {
+    $chips = '';
+    foreach (array_slice(chip_labels($x), 0, 3) as $c) {
+        $chips .= '<span class="p-chip">' . e($c) . '</span>';
+    }
+    $label = status_label($x['s']);
+    $wa = e(wa_link($x));
+    return '<article class="num-card">'
+        . '<div class="nc-top"><span class="op-chip">' . e($x['op']) . '</span>'
+        . '<span class="status-chip ' . status_class($x['s']) . '">' . e($label) . '</span></div>'
+        . '<div class="num">' . e(fnum($x['n'])) . '</div>'
+        . '<div class="pat">' . $chips . '</div>'
+        . '<div class="price-row"><div><div class="price-lbl">' . e(t('card.price')) . '</div>'
+        . '<div class="price">' . e(fmt_idr($x['p'])) . '</div></div></div>'
+        . '<div class="nc-actions">'
+        . '<a class="btn btn-gold btn-sm" href="' . $wa . '" target="_blank" rel="noopener">' . e(t('card.wa')) . '</a>'
+        . '<a class="btn btn-ghost btn-sm" href="' . e(url($x['path'])) . '">' . e(t('card.detail')) . '</a>'
+        . '</div></article>';
+}
+
+function wa_link($x) {
+    $msg = t('number_page.wa_text', ['n' => fnum($x['n']), 'p' => fmt_idr($x['p'])]);
+    global $CFG;
+    return 'https://wa.me/' . $CFG['wa_admin'] . '?text=' . rawurlencode($msg);
+}
+
+/** breadcrumb */
+function crumb_html($crumbs) {
+    $out = '<nav class="breadcrumb" aria-label="Breadcrumb"><ol>';
+    $last = count($crumbs) - 1;
+    foreach ($crumbs as $i => $c) {
+        $out .= '<li>';
+        if ($i < $last && !empty($c[1])) $out .= '<a href="' . e(url($c[1])) . '">' . e($c[0]) . '</a>';
+        else $out .= '<span aria-current="page">' . e($c[0]) . '</span>';
+        $out .= '</li>';
+    }
+    $out .= '</ol></nav>';
+    return $out;
+}
+
+/* ---------- ikon keunggulan (inline SVG) ---------- */
+function sp_icons() {
+    return [
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 13h5l-1 9 9-12h-6z"/></svg>',
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>',
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 1 0-3.1 6.3L21 20l-.8-3.2A8 8 0 0 0 21 12z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>',
+    ];
+}
+/** hero kecil untuk halaman statis */
+function page_hero($kicker, $title, $sub, $withCanvas = false) {
+    $c = $withCanvas ? '<canvas id="stars" aria-hidden="true"></canvas>' : '';
+    echo '<section class="page-hero">' . $c . '<div class="container">'
+        . '<span class="sec-k">' . e($kicker) . '</span>'
+        . '<h1 class="sec-title">' . e($title) . '</h1>'
+        . ($sub !== '' ? '<p class="sec-sub">' . e($sub) . '</p>' : '')
+        . '</div></section>';
+}
+/** kotak CTA akhir halaman statis */
+function cta_box() {
+    global $CFG;
+    $msg = rawurlencode(t('buy.cta_sub'));
+    echo '<section class="sec" style="padding-top:0"><div class="container"><div class="contact-box reveal">'
+        . '<span class="sec-k">' . e(t('contact_kicker')) . '</span>'
+        . '<h2 class="sec-title">' . e(t('buy.cta_title')) . '</h2>'
+        . '<p class="sec-sub">' . e(t('buy.cta_sub')) . '</p>'
+        . '<div class="contact-actions"><a class="btn btn-gold" href="https://wa.me/' . e($CFG['wa_admin']) . '?text=' . e($msg) . '" target="_blank" rel="noopener">' . e(t('contact_wa')) . '</a></div>'
+        . '</div></div></section>';
+}
+
+/** tanggal terbit artikel (unix ts) — dipakai halaman artikel & indeks */
+function sp_article_meta() {
+    return [
+        'apa-itu-nomor-cantik' => 1767844800,       // 2026-01-08
+        'memilih-nomor-untuk-bisnis' => 1771046400, // 2026-02-14
+        'rahasia-ekor-88' => 1772688000,            // 2026-03-05
+    ];
+}
+
+/** pagination server-side */
+function pagination_html($total, $perPage, $current, $basePath) {
+    $pages = max(1, (int)ceil($total / $perPage));
+    if ($pages <= 1) return '';
+    $out = '<nav class="pagination" aria-label="Pagination"><ol>';
+    $link = function ($p, $label, $cls = '', $rel = '') use ($basePath) {
+        $href = $p <= 1 ? e(url($basePath . query_string(['page' => '']))) : e(url($basePath . query_string(['page' => $p])));
+        return '<li class="' . $cls . '"><a href="' . $href . '"' . ($rel ? ' rel="' . $rel . '"' : '') . '>' . e($label) . '</a></li>';
+    };
+    if ($current > 1) $out .= $link($current - 1, '←', 'pg-prev', 'prev');
+    $win = 2;
+    for ($p = 1; $p <= $pages; $p++) {
+        if ($p === $current) $out .= '<li class="pg-cur" aria-current="page"><span>' . $p . '</span></li>';
+        elseif ($p <= $win || $p > $pages - $win || abs($p - $current) <= $win) $out .= $link($p, (string)$p);
+        else { if ($p === $win + 1 && $current > $win + 2) $out .= '<li class="pg-dots"><span>…</span></li>'; }
+    }
+    if ($current < $pages) $out .= $link($current + 1, '→', 'pg-next', 'next');
+    $out .= '</ol></nav>';
+    return $out;
+}
