@@ -235,4 +235,5 @@ return [
             'ok' => 'Present',
             'no' => 'Missing',
     ],
+    'chip_drop' => 'Price drop',
 ];

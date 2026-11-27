@@ -235,4 +235,5 @@ return [
             'ok' => 'Ada',
             'no' => 'Tiada',
     ],
+    'chip_drop' => 'Harga turun',
 ];

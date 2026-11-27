@@ -88,3 +88,37 @@ with open(SITE, "w", newline="", encoding="utf-8") as f, \
         w.writerow([i, r["nomor"], r["harga"], "AVAILABLE", 1 + (i % 30)])
         wg.writerow([r["nomor"], r["harga"], r["operator"], r["pola"], r["cats"]])
 print(f"TULIS: {SITE} ({TARGET} baris) + {OUT_PREMIUM}")
+
+# ---------- v4.4.0 (Hari 4): histori harga + penanda turun ----------
+# price-history.json: {nomor: {riwayat: [[tanggal, harga], ...], turun: bool}}
+# Maksimal 12 titik per nomor; entri tanpa pembaruan >120 hari dibuang (kendali ukuran).
+import json
+import time
+from datetime import date, timedelta
+
+HIST = os.path.join(os.path.dirname(SITE), "price-history.json")
+try:
+    prev = json.load(open(HIST, encoding="utf-8"))
+except Exception:
+    prev = {}
+CUTOFF = (date.today() - timedelta(days=120)).isoformat()
+today = time.strftime("%Y-%m-%d")
+out = {}
+for n, v in prev.items():
+    riwayat = v.get("riwayat") or []
+    if riwayat and riwayat[-1][0] >= CUTOFF:
+        out[n] = v
+for r in picks:
+    n = r["nomor"]
+    h = int(r["harga"])
+    e = out.get(n) or {}
+    riwayat = e.get("riwayat") or []
+    if not riwayat or riwayat[-1][1] != h:
+        riwayat.append([today, h])
+        riwayat = riwayat[-12:]
+    turun = len(riwayat) >= 2 and riwayat[-1][1] < riwayat[-2][1]
+    out[n] = {"riwayat": riwayat, "turun": turun}
+with open(HIST, "w", encoding="utf-8") as f:
+    json.dump(out, f, ensure_ascii=False)
+nturun = sum(1 for v in out.values() if v["turun"])
+print(f"HISTORI HARGA: {len(out)} nomor → {HIST} | harga turun: {nturun}")

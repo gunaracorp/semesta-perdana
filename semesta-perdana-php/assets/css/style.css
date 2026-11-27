@@ -432,3 +432,6 @@ a.credit-card:hover .c-label{color:var(--gold)}
 .grid>.reveal,.cat-grid>.reveal,.adv-grid>.reveal,.mini-grid>.reveal,.hero-stats>.reveal{transition-delay:calc(var(--i,0)*55ms)}
 /* 8. Chip versi aplikasi di footer */
 .v-chip{display:inline-block;padding:1px 10px;border:1px solid var(--line);border-radius:999px;font-size:.66rem;font-weight:600;letter-spacing:.6px;color:var(--gold);background:rgba(217,180,91,.06);vertical-align:middle;margin-inline-start:6px}
+
+/* ===== v4.4.0 — badge harga turun (Worklog 99 Hari 4) ===== */
+.drop-chip{display:inline-block;padding:1px 8px;margin-inline-start:8px;border:1px solid rgba(57,201,142,.35);border-radius:999px;font-size:.62rem;font-weight:700;letter-spacing:.5px;color:var(--ok);background:rgba(57,201,142,.08);vertical-align:middle;white-space:nowrap}

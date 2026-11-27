@@ -235,4 +235,5 @@ return [
             'ok' => 'Ada',
             'no' => 'Tidak Ada',
     ],
+    'chip_drop' => 'Harga turun',
 ];

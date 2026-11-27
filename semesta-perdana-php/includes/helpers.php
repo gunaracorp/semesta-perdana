@@ -222,6 +222,18 @@ function sp_load_numbers() {
     }
     return $rows;
 }
+/* v4.4.0 (Hari 4): penanda histori harga — nomor dengan harga terakhir turun */
+function sp_price_flags() {
+    static $map = null;
+    if ($map !== null) return $map;
+    $map = [];
+    $f = SP_BASE_DIR . '/data/price-history.json';
+    if (is_readable($f)) {
+        $j = json_decode((string)file_get_contents($f), true);
+        if (is_array($j)) foreach ($j as $n => $v) $map[(string)$n] = !empty($v['turun']);
+    }
+    return $map;
+}
 function sp_build_index() {
     $index = [];
     foreach (sp_load_numbers() as $x) {
@@ -321,7 +333,7 @@ function card_html($x) {
         . '<div class="num">' . e(fnum($x['n'])) . '</div>'
         . '<div class="pat">' . $chips . '</div>'
         . '<div class="price-row"><div><div class="price-lbl">' . e(t('card.price')) . '</div>'
-        . '<div class="price">' . e(fmt_idr($x['p'])) . '</div></div></div>'
+        . '<div class="price">' . e(fmt_idr($x['p'])) . (!empty(sp_price_flags()[$x['n']]) ? ' <span class="drop-chip">▼ ' . e(t('chip_drop')) . '</span>' : '') . '</div></div></div>'
         . '<div class="nc-actions">'
         . '<a class="btn btn-gold btn-sm" href="' . $wa . '" target="_blank" rel="noopener">' . e(t('card.wa')) . '</a>'
         . '<a class="btn btn-ghost btn-sm" href="' . e(url($x['path'])) . '">' . e(t('card.detail')) . '</a>'
