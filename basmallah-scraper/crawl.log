@@ -37,3 +37,5 @@
 [15:36:10] halaman 875/890 — item 175000 — 2304s
 [15:36:52] halaman 890/890 — item 177855 — 2346s
 [15:36:53] SELESAI — halaman 890/890, item 177855 (expect 177855), durasi 2347s
+[17:37:23] mulai crawl — target 890 halaman x 200 item (expect 177855)
+[17:37:24] SELESAI — halaman 890/890, item 177855 (expect 177855), durasi 1s

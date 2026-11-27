@@ -1,9 +1,9 @@
 {
-  "scraped_at": "2026-11-27 15:41:17",
+  "scraped_at": "2026-11-27 17:38:37",
   "total_unik": 177855,
   "expected": 177855,
   "total_live": 177855,
-  "duplikat": 0,
+  "duplikat": 177855,
   "anomali_format": 5,
   "harga_min": 11,
   "harga_max": 10000000,
