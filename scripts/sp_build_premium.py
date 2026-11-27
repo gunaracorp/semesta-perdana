@@ -5,12 +5,16 @@ untuk data/numbers.csv situs SEMESTA PERDANA (mode CSV).
 Target ±600 nomor: variasi pola + operator, harga premium di atas Rp 150rb.
 """
 import csv
+import os
 import random
 from collections import defaultdict, Counter
 
-SRC = "/home/z/my-project/download/basmallah-scraper/basmallah-numbers-kurasi-pattern.csv"
-SITE = "/home/z/my-project/download/semesta-perdana-php/data/numbers.csv"
-OUT_PREMIUM = "/home/z/my-project/download/basmallah-scraper/data-premium-subset.csv"
+SRC = os.path.join(os.environ.get("SP_ROOT", "/home/z/my-project/download"),
+                   "basmallah-scraper", "basmallah-numbers-kurasi-pattern.csv")
+SITE = os.path.join(os.environ.get("SP_ROOT", "/home/z/my-project/download"),
+                    "semesta-perdana-php", "data", "numbers.csv")
+OUT_PREMIUM = os.path.join(os.environ.get("SP_ROOT", "/home/z/my-project/download"),
+                           "basmallah-scraper", "data-premium-subset.csv")
 
 # kuota per pola utama (primary) — proporsional & variatif
 QUOTA = {

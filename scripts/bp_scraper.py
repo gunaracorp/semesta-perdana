@@ -27,7 +27,7 @@ BASE = ("https://basmallahperdana.com/search?search=&operator=&position=&series=
 TOTAL_EXPECTED = 177855
 PAGES = 890
 TAKE = 200
-OUT_DIR = "/home/z/my-project/download/basmallah-scraper"
+OUT_DIR = os.environ.get("SP_DATA_DIR", "/home/z/my-project/download/basmallah-scraper")
 RAW_DIR = os.path.join(OUT_DIR, "raw_pages")
 LOG = os.path.join(OUT_DIR, "crawl.log")
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "

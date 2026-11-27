@@ -13,7 +13,7 @@ import time
 from collections import Counter
 from urllib.request import Request, urlopen
 
-OUT_DIR = "/home/z/my-project/download/basmallah-scraper"
+OUT_DIR = os.environ.get("SP_DATA_DIR", "/home/z/my-project/download/basmallah-scraper")
 ITEMS = os.path.join(OUT_DIR, "items.jsonl")
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")

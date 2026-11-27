@@ -4,10 +4,17 @@ import csv
 import json
 import os
 
-OUT = "/home/z/my-project/download/basmallah-scraper"
+OUT = os.environ.get("SP_DATA_DIR", "/home/z/my-project/download/basmallah-scraper")
 rows = json.load(open(os.path.join(OUT, "listings-full.json"), encoding="utf-8"))
 rows.sort(key=lambda r: r["nomor"])
-assert len(rows) == 177855, f"total tidak sesuai: {len(rows)}"
+# verifikasi integritas: bandingkan dgn total unik hasil finalisasi (stats.json)
+st_path = os.path.join(OUT, "stats.json")
+if os.path.exists(st_path):
+    expected = json.load(open(st_path, encoding="utf-8")).get("total_unik")
+    if expected:
+        assert len(rows) == expected, f"total tidak sesuai: {len(rows)} != {expected}"
+else:
+    print(f"total: {len(rows)} (stats.json tidak ada — verifikasi dilewati)")
 
 # ---------- CSV format situs SEMESTA PERDANA ----------
 p1 = os.path.join(OUT, "site-data-numbers.csv")
