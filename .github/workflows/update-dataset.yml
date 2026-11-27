@@ -47,6 +47,15 @@ jobs:
         env:
           SP_DATA_DIR: ${{ github.workspace }}/basmallah-scraper
 
+      - name: Monitoring & alert Telegram (gerbang anjlok >10%) # v4.5.0 Hari 5
+        if: steps.gate.outputs.ok == 'true' && steps.finalize.outcome == 'success'
+        run: python scripts/bp_monitor.py
+        env:
+          SP_DATA_DIR: ${{ github.workspace }}/basmallah-scraper
+          SP_SNAPSHOT: ${{ github.workspace }}/semesta-perdana-php/data
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
       - name: CSV format situs + dump MySQL
         if: steps.gate.outputs.ok == 'true' && steps.finalize.outcome == 'success'
         run: python scripts/bp_deliver.py
