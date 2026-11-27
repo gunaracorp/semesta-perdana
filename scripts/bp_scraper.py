@@ -97,10 +97,21 @@ def price_to_int(txt):
 
 
 def main():
+    # SP_FRESH=1 → mode refresh mingguan: arsipkan checkpoint lama & mulai items.jsonl baru.
+    # Tanpa flag → perilaku lama (resume dari checkpoint, untuk lanjut crawl yang terputus).
+    fresh = os.environ.get("SP_FRESH", "") == "1"
+    if fresh:
+        stamp = time.strftime("%Y%m%d-%H%M%S")
+        if os.path.isdir(RAW_DIR) and os.listdir(RAW_DIR):
+            os.rename(RAW_DIR, RAW_DIR + f"-arsip-{stamp}")
+            log(f"FRESH: checkpoint lama diarsipkan ke raw_pages-arsip-{stamp}")
+        items_path = os.path.join(OUT_DIR, "items.jsonl")
+        mode = "w"
+    else:
+        items_path = os.path.join(OUT_DIR, "items.jsonl")
+        mode = "a" if os.path.exists(items_path) else "w"
     os.makedirs(RAW_DIR, exist_ok=True)
-    items_path = os.path.join(OUT_DIR, "items.jsonl")
-    mode = "a" if os.path.exists(items_path) else "w"
-    log(f"mulai crawl — target {PAGES} halaman x {TAKE} item (expect {TOTAL_EXPECTED})")
+    log(f"mulai crawl — target {PAGES} halaman x {TAKE} item (expect {TOTAL_EXPECTED}){' [FRESH]' if fresh else ''}")
     out = open(items_path, mode, encoding="utf-8")
     done = 0
     total_items = 0

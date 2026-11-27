@@ -2,6 +2,8 @@ name: Auto-Update Dataset
 
 # Refresh dataset mingguan: scrape etis → finalisasi → premium → statistik → commit.
 # Berjalan tiap Senin 02:00 UTC (09.00 WIB) + bisa dipicu manual dari tab Actions.
+# Mode FRESH: checkpoint lama diarsipkan lokal, items.jsonl ditulis ulang — data selalu segar.
+# Gerbang integritas: jika hasil scrape parsial (<170rb item), TIDAK ada commit — data lama utuh.
 
 on:
   schedule:
@@ -21,14 +23,24 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Scrape katalog publik (etis, rate-limit sopan, checkpoint resume)
+      - name: Scrape katalog publik (etis, rate-limit sopan, mode FRESH mingguan)
         id: scrape
         continue-on-error: true # situs sumber bisa berubah — jangan gagalkan job
         run: python scripts/bp_scraper.py
         env:
           SP_DATA_DIR: ${{ github.workspace }}/basmallah-scraper
+          SP_FRESH: '1'
+
+      - name: Gerbang integritas data (tolak dataset parsial)
+        id: gate
+        run: |
+          n=$(grep -c '' basmallah-scraper/items.jsonl 2>/dev/null || echo 0)
+          echo "items=$n" >> "$GITHUB_OUTPUT"
+          if [ "$n" -ge 170000 ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; fi
+          echo "item terkumpul: $n (ambang 170.000)"
 
       - name: Finalisasi (dedupe, validasi, analisis pola)
+        if: steps.gate.outputs.ok == 'true'
         id: finalize
         continue-on-error: true
         run: python scripts/bp_finalize.py
@@ -36,32 +48,36 @@ jobs:
           SP_DATA_DIR: ${{ github.workspace }}/basmallah-scraper
 
       - name: CSV format situs + dump MySQL
-        if: steps.finalize.outcome == 'success'
+        if: steps.gate.outputs.ok == 'true' && steps.finalize.outcome == 'success'
         run: python scripts/bp_deliver.py
         env:
           SP_DATA_DIR: ${{ github.workspace }}/basmallah-scraper
 
       - name: Subset premium 600 nomor → data situs
+        if: steps.gate.outputs.ok == 'true' && steps.finalize.outcome == 'success'
         run: python scripts/sp_build_premium.py
         env:
           SP_ROOT: ${{ github.workspace }}
 
       - name: Statistik database + aset README + badge dinamis
+        if: steps.gate.outputs.ok == 'true' && steps.finalize.outcome == 'success'
         run: python scripts/readme_stats.py ${{ github.workspace }}
         env:
           SP_ROOT: ${{ github.workspace }}
 
       - name: Salin dump SQL terbaru ke folder database situs
+        if: steps.gate.outputs.ok == 'true' && steps.finalize.outcome == 'success'
         run: |
           if [ -f basmallah-scraper/database-numbers.sql ]; then
             cp basmallah-scraper/database-numbers.sql semesta-perdana-php/database/numbers-full-latest.sql
           fi
 
       - name: Commit & push
+        if: steps.gate.outputs.ok == 'true' && steps.finalize.outcome == 'success'
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: 'chore(data): refresh dataset mingguan otomatis [skip ci]'
-          file_pattern: 'basmallah-scraper/* semesta-perdana-php/data/* semesta-perdana-php/database/* .github/assets/*'
+          file_pattern: 'basmallah-scraper/*.csv basmallah-scraper/*.sql basmallah-scraper/stats.json semesta-perdana-php/data/* semesta-perdana-php/database/* .github/assets/*'
 
   snake:
     runs-on: ubuntu-latest
