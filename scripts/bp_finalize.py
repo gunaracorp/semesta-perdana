@@ -153,6 +153,21 @@ def main():
     val_ok = sum(1 for r in rows if not r["validasi"])
     print(f"VALIDASI: {val_ok} valid | masalah: {dict(val_cnt) or 'tidak ada'}")
 
+    # ---------- 1b. v4.3.0 (Hari 3): dedup pada nomor_bersih ----------
+    # Dedup pertama menahan string mentah; sumber kadang mengirim format berbeda
+    # (nol ganda depan) untuk nomor yang sama. Setelah normalisasi, buang kembar.
+    seen_b, rows_b, dup_b = {}, [], 0
+    for r in rows:
+        b = r["nomor_bersih"]
+        if b in seen_b:
+            dup_b += 1
+            continue
+        seen_b[b] = True  # entri pertama dipertahankan beserta metadata sumbernya
+        rows_b.append(r)
+    dup_bersih = dup_b
+    rows = rows_b
+    print(f"DEDUP BERSIH: {dup_bersih} kembar setelah normalisasi | sisa {len(rows)} nomor")
+
     # ---------- 2. cross-check live ----------
     def surl(extra=""):
         return ("https://basmallahperdana.com/search?search=&operator=&position="
@@ -228,6 +243,7 @@ def main():
         "expected": TOTAL_EXPECTED,
         "total_live": checks.get("total_live"),
         "duplikat": dup,
+        "duplikat_bersih": dup_bersih,  # v4.3.0
         "anomali_format": sum(1 for r in rows if r["catatan"]),
         "harga_min": min((r["harga"] for r in rows if r["harga"]), default=None),
         "harga_max": max((r["harga"] for r in rows if r["harga"]), default=None),
