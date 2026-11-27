@@ -28,6 +28,39 @@ OP_CANON = {
     "SMARTFREN": "SMARTFREN",
 }
 
+# ---------- v4.2.0 (Hari 2): validasi format nomor ----------
+# prefix resmi Indonesia (4 digit pertama) → operator kanonik
+PREFIX_OP = {
+    "0811": "TELKOMSEL", "0812": "TELKOMSEL", "0813": "TELKOMSEL",
+    "0821": "TELKOMSEL", "0822": "TELKOMSEL", "0823": "TELKOMSEL",
+    "0851": "TELKOMSEL", "0852": "TELKOMSEL", "0853": "TELKOMSEL",
+    "0814": "INDOSAT", "0815": "INDOSAT", "0816": "INDOSAT",
+    "0855": "INDOSAT", "0856": "INDOSAT", "0857": "INDOSAT", "0858": "INDOSAT",
+    "0817": "XL", "0818": "XL", "0819": "XL", "0859": "XL", "0877": "XL", "0878": "XL",
+    "0831": "AXIS", "0832": "AXIS", "0833": "AXIS", "0838": "AXIS",
+    "0895": "TRI", "0896": "TRI", "0897": "TRI", "0898": "TRI", "0899": "TRI",
+    "0881": "SMARTFREN", "0882": "SMARTFREN", "0883": "SMARTFREN", "0884": "SMARTFREN",
+    "0885": "SMARTFREN", "0886": "SMARTFREN", "0887": "SMARTFREN",
+    "0888": "SMARTFREN", "0889": "SMARTFREN",
+}
+
+def validate_nomor(nomor_bersih, op_canon, harga):
+    """Kembalikan daftar kode masalah (kosong = valid).
+    Cek: panjang 10–13 digit, prefix dikenal, operator cocok dgn prefix, harga wajar."""
+    masalah = []
+    if not (10 <= len(nomor_bersih) <= 13):
+        masalah.append("panjang-tak-wajar")
+    pre = nomor_bersih[:4] if len(nomor_bersih) >= 4 else ""
+    if not nomor_bersih.startswith("08"):
+        masalah.append("awalan-bukan-08")
+    elif pre not in PREFIX_OP:
+        masalah.append("prefix-tak-dikenal")
+    elif op_canon and PREFIX_OP[pre] != op_canon:
+        masalah.append("operator-tak-cocok")
+    if harga is not None and harga <= 0:
+        masalah.append("harga-tak-wajar")
+    return masalah
+
 # ---------- mesin pola (identik dgn includes/helpers.php) ----------
 def max_run(s):
     best = [s[0], 1]; cur = 1
@@ -111,8 +144,14 @@ def main():
                 it["catatan"] = "format-sumber-anomali"
                 bersih = re.sub(r"^0+", "0", n)  # 00822... → 0822...
                 it["nomor_bersih"] = bersih if re.fullmatch(r"08\d{8,11}", bersih) else n
+            # v4.2.0: validasi format + operator + harga
+            it["validasi"] = validate_nomor(it["nomor_bersih"], it["operator_canon"], it["harga"])
             rows.append(it)
     print(f"ITEM: {len(rows)} unik | duplikat dilewati: {dup} | anomali format sumber: {sum(1 for r in rows if r['catatan'])}")
+    from collections import Counter as _C
+    val_cnt = _C(k for r in rows for k in r["validasi"])
+    val_ok = sum(1 for r in rows if not r["validasi"])
+    print(f"VALIDASI: {val_ok} valid | masalah: {dict(val_cnt) or 'tidak ada'}")
 
     # ---------- 2. cross-check live ----------
     def surl(extra=""):
@@ -197,6 +236,14 @@ def main():
         "operator_match": checks["operator_match"],
         "operator_live": op_counts,
         "kurasi_pattern": len(kur),
+        "validasi": {  # v4.2.0
+            "ok": val_ok,
+            "panjang_tak_wajar": val_cnt.get("panjang-tak-wajar", 0),
+            "awalan_bukan_08": val_cnt.get("awalan-bukan-08", 0),
+            "prefix_tak_dikenal": val_cnt.get("prefix-tak-dikenal", 0),
+            "operator_tak_cocok": val_cnt.get("operator-tak-cocok", 0),
+            "harga_tak_wajar": val_cnt.get("harga-tak-wajar", 0),
+        },
     }
     with open(os.path.join(OUT_DIR, "stats.json"), "w", encoding="utf-8") as f:
         json.dump(st, f, ensure_ascii=False, indent=2)
