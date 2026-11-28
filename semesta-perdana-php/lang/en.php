@@ -251,4 +251,5 @@ return [
     'fav' => ['title' => 'Your Favorites', 'add' => '♡ Favorite', 'on' => '★ Favorite', 'bar' => 'Selected favorites', 'wa' => 'Send via WhatsApp', 'clear' => 'Clear favorites', 'none' => 'No favorites yet — tap ♡ on the cards.', 'wamsg' => 'Hello SEMESTA PERDANA, I am interested in the following numbers:
 {list}
 Please share availability. Thank you!'],
+    'imp' => ['title' => 'Dream Number Detector', 'sub' => 'Type your own number — we read its pattern and find similar ones in the official catalog.', 'ph' => 'Example: 081288997766', 'btn' => 'Check My Number', 'found' => 'Patterns detected in your number:', 'none' => 'No special pattern detected — your number is plain and rare in its own way.', 'similar' => 'Similar patterns available:', 'note' => 'Your number is never stored — the analysis runs momentarily, no trace.'],
 ];

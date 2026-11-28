@@ -251,4 +251,5 @@ return [
     'fav' => ['title' => 'Kegemaran anda', 'add' => '♡ Kegemaran', 'on' => '★ Disimpan', 'bar' => 'Kegemaran dipilih', 'wa' => 'Hantar melalui WhatsApp', 'clear' => 'Padam kegemaran', 'none' => 'Belum ada — sentuh ♡ pada kad.', 'wamsg' => 'Halo SEMESTA PERDANA, saya berminat dengan nombor berikut:
 {list}
 Sila maklumkan ketersediaannya. Terima kasih!'],
+    'imp' => ['title' => 'Pengesan Nombor Impian', 'sub' => 'Taip nombor anda sendiri — kami baca coraknya dan carikan yang serupa dalam katalog rasmi.', 'ph' => 'Contoh: 081288997766', 'btn' => 'Semak Nombor Saya', 'found' => 'Corak dikesan pada nombor anda:', 'none' => 'Tiada corak khas dikesan — nombor anda jarang dengan caranya sendiri.', 'similar' => 'Corak serupa tersedia:', 'note' => 'Nombor anda tidak disimpan — analisis berjalan sesaat, tanpa jejak.'],
 ];

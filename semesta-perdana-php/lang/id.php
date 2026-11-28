@@ -251,4 +251,5 @@ return [
     'fav' => ['title' => 'Favoritmu', 'add' => '♡ Favorit', 'on' => '★ Favorit', 'bar' => 'Favorit terpilih', 'wa' => 'Kirim via WhatsApp', 'clear' => 'Hapus favorit', 'none' => 'Belum ada favorit — tandai ikut ♡ pada kartu.', 'wamsg' => 'Halo SEMESTA PERDANA, saya tertarik dengan nomor berikut:
 {list}
 Mohon info ketersediaannya. Terima kasih!'],
+    'imp' => ['title' => 'Deteksi Nomor Impan', 'sub' => 'Ketik nomormu sendiri — kami baca polanya dan carikan yang serupa di katalog resmi.', 'ph' => 'Contoh: 081288997766', 'btn' => 'Cek Pola Nomor', 'found' => 'Pola terdeteksi di nomormu:', 'none' => 'Tidak ada pola khusus terdeteksi — nomormu polos dan langka dengan caranya sendiri.', 'similar' => 'Pola serupa yang tersedia:', 'note' => 'Nomormu tidak disimpan — analisis berjalan sesaat, tanpa rekam jejak.'],
 ];
