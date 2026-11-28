@@ -75,6 +75,8 @@ $ld = [
       <div><?= e(t('number_page.m_updated')) ?><b><?= e(fdate($x['added'])) ?></b></div>
       <?php /* v4.43.0 (Hari 43): kesegaran data saat halaman dibuka */ $fr = sp_data_freshness(); ?>
       <div><?= e(t('fresh.title')) ?><b><?= e($fr['age'] !== null && $fr['age'] < 1 ? t('fresh.now') : t('fresh.ago', ['m' => fmt_num($fr['age'] ?? 0)])) ?></b></div>
+      <?php /* v4.44.0 (Hari 44): status booking aktif */ $bkMap = sp_bookings_map(); ?>
+      <?php if (isset($bkMap[$x['n']])): ?><div><?= e(t('book.until', ['d' => date('d-m-Y H:i', $bkMap[$x['n']])])) ?></div><?php endif; ?>
       <div><?= e(t('number_page.m_source')) ?><b><?= e(t('number_page.m_source_val')) ?></b></div>
     </div>
     <div class="m-actions">

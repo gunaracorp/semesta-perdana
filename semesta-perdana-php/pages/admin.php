@@ -2,6 +2,21 @@
 /* Halaman: Admin — Panel Kesehatan Data (Worklog 99 Hari 1, v4.1.0)
    Statistik sinkronisasi inventaris: total, umur data, per operator/status,
    rentang harga, berkas data, versi aplikasi. Tanpa data pribadi siapa pun. */
+
+/* v4.44.0 (Hari 44): aksi booking — PRG (Post-Redirect-Get) */
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['bk_action'])) {
+    $act = (string)$_POST['bk_action'];
+    if ($act === 'add' && isset($_POST['bk_num'], $_POST['bk_wa'])) {
+        $n = preg_replace('/\D/', '', (string)$_POST['bk_num']);
+        $wa = preg_replace('/\D/', '', (string)$_POST['bk_wa']);
+        if ($n !== '' && $wa !== '') sp_booking_add($n, $wa, (int)($_POST['bk_hours'] ?? 48));
+    } elseif ($act === 'release' && isset($_POST['bk_rel'])) {
+        sp_booking_release((string)$_POST['bk_rel']);
+    }
+    header('Location: ' . url('/admin') . '#booking');
+    exit;
+}
+
 $page = [
     'title' => t('admin.title'), 'desc' => t('admin.sub'), 'path' => '/admin',
     'nav' => '', 'body_class' => 'page-admin',
@@ -54,6 +69,43 @@ ksort($perOp);
       <span class="p-chip"><?= e($st) ?> · <?= (int)$c ?></span>
     <?php endforeach; ?></div>
   </div>
+  <?php /* v4.44.0 (Hari 44): booking aktif + kedaluwarsa + form hold */
+  $bkAktif = sp_bookings_active();
+  $bkBekas = max(0, count(sp_bookings_all()) - count($bkAktif));
+  ?>
+  <div class="reveal" style="margin-top:26px" id="booking">
+    <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px">Booking aktif (hold 24–48 jam)</h4>
+    <form method="post" action="<?= e(url('/admin')) ?>" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+      <input type="hidden" name="bk_action" value="add">
+      <input class="select" type="text" name="bk_num" placeholder="Nomor (62…)" maxlength="16" required style="max-width:200px">
+      <input class="select" type="text" name="bk_wa" placeholder="WA pembeli (62…)" maxlength="16" required style="max-width:200px">
+      <input class="select" type="number" name="bk_hours" value="48" min="24" max="48" title="durasi hold (jam)" style="max-width:110px">
+      <button class="btn btn-gold btn-sm" type="submit">Hold</button>
+    </form>
+    <?php if (!$bkAktif): ?><p class="m-note">Tidak ada booking aktif.</p><?php endif; ?>
+    <div class="st-rows">
+    <?php foreach ($bkAktif as $r):
+        $sisa = max(0, $r['until'] - time());
+        $pesan = 'Halo! Nomor ' . fnum($r['n']) . ' sudah kami BOOKING untuk Anda sampai '
+            . date('d-m-Y H:i', $r['until']) . ' WIB (' . round($sisa / 3600) . ' jam lagi).'
+            . "\nCara bayar: halaman " . canonical_url('/qris') . ' atau lanjut seperti biasa lewat chat ini.'
+            . "\n— SEMESTA PERDANA"; ?>
+      <div class="st-row">
+        <span class="st-comp"><?= e(fnum($r['n'])) ?></span>
+        <span class="st-val"><?= e('+' . $r['wa']) ?> · sisa <?= e(floor($sisa / 3600) . 'j ' . floor(($sisa % 3600) / 60) . 'm') ?></span>
+        <span style="display:flex;gap:6px;align-items:center">
+          <a class="btn btn-gold btn-sm" href="https://wa.me/<?= e($r['wa']) ?>?text=<?= e(rawurlencode($pesan)) ?>" target="_blank" rel="noopener">Konfirmasi WA</a>
+          <form method="post" action="<?= e(url('/admin')) ?>" style="display:inline">
+            <input type="hidden" name="bk_action" value="release"><input type="hidden" name="bk_rel" value="<?= e($r['n']) ?>">
+            <button class="btn btn-ghost btn-sm" type="submit">Lepas</button>
+          </form>
+        </span>
+      </div>
+    <?php endforeach; ?>
+    </div>
+    <p class="m-note"><?= $bkBekas > 0 ? $bkBekas . ' booking kedaluwarsa/lepas — dipangkas otomatis dari berkas.' : 'Kedaluwarsa dipangkas otomatis saat data dibaca.' ?></p>
+  </div>
+
   <div class="reveal" style="margin-top:26px">
     <p class="m-note">Pipeline mingguan: scrape → gerbang integritas → finalisasi (validasi + dedup) → premium subset → monitoring. Data disegarkan otomatis oleh GitHub Actions; panel ini hanya membaca berkas data lokal.</p>
   </div>

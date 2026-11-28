@@ -282,4 +282,5 @@ Mohon info ketersediaannya. Terima kasih!'],
     'ratelim' => ['msg' => 'Spin sedang ramai — tunggu sebentar (maksimal 30 putaran per menit) lalu coba lagi ya.'],
     'sec' => ['https' => '🔒 Koneksi terenkripsi HTTPS/TLS', 'nodata' => '🛡️ Tanpa penyimpanan data pribadi di server', 'policy' => 'Kebijakan data → lihat Kebijakan Privasi'],
     'fresh' => ['ago' => 'diperbarui {m} mnt lalu', 'now' => 'diperbarui baru saja', 'title' => 'Kesegaran data'],
+    'book' => ['until' => 'Booking s/d {d}'],
 ];

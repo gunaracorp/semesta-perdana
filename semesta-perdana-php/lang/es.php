@@ -282,4 +282,5 @@ Por favor indíquenme la disponibilidad. ¡Gracias!'],
     'ratelim' => ['msg' => 'La ruleta está ocupada — espera un momento (máx. 30 giros por minuto) e inténtalo de nuevo.'],
     'sec' => ['https' => '🔒 Conexión cifrada HTTPS/TLS', 'nodata' => '🛡️ Sin datos personales almacenados en servidores', 'policy' => 'Prácticas de datos → ver Política de Privacidad'],
     'fresh' => ['ago' => 'actualizado hace {m} min', 'now' => 'recién actualizado', 'title' => 'Frescura de datos'],
+    'book' => ['until' => 'Reservado hasta {d}'],
 ];

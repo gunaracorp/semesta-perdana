@@ -282,4 +282,5 @@ Sila maklumkan ketersediaannya. Terima kasih!'],
     'ratelim' => ['msg' => 'Spin sedang sibuk — tunggu sebentar (maksimum 30 putaran per minit) kemudian cuba lagi.'],
     'sec' => ['https' => '🔒 Sambungan disulitkan HTTPS/TLS', 'nodata' => '🛡️ Tiada data peribadi disimpan di pelayan', 'policy' => 'Amalan data → lihat Dasar Privasi'],
     'fresh' => ['ago' => 'dikemas kini {m} min lalu', 'now' => 'baru sahaja dikemas kini', 'title' => 'Kesegaran data'],
+    'book' => ['until' => 'Tempahan s/d {d}'],
 ];

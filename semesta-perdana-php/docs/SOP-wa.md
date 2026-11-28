@@ -111,3 +111,16 @@ Simpan sebagai *quick replies* WhatsApp Business (label pendek, huruf kapital).
 - ❌ Menerima pembayaran ke rekening yang tidak tercantum di /BAYAR.
 
 **Jika ada yang mengaku dari SEMESTA PERDANA dengan nomor lain:** arahkan korban ke halaman Kontak situs resmi dan laporkan ke tim (eskalasi langsung).
+
+---
+
+## 5. Sistem booking (v4.44.0 — Hari 44)
+
+**Aturan hold: 24–48 jam, gratis, tanpa pembayaran di muka.**
+
+1. **Membuat booking:** buka `/admin` → form *Booking aktif* → isi nomor (62…), WA pembeli (62…), durasi (24–48 jam, default 48) → tombol **Hold**. Nomor yang sama tidak bisa dobel-booking.
+2. **Konfirmasi pembeli:** klik **Konfirmasi WA** di baris booking — pesan otomatis berisi nomor, tenggat, dan tautan cara bayar.
+3. **Di katalog:** nomor yang di-hold tampil berbadge ⏳ *Booking s/d {tanggal}* — status stok asli tetap ditampilkan.
+4. **Kedaluwarsa:** otomatis dipangkas dari berkas saat panel dibaca; tidak ada tindakan manual. Bila pembeli minta perpanjangan, buat booking baru.
+5. **Selesai bayar:** tekan **Lepas** setelah nomor terjual (status di sumber data diubah ke SOLD oleh alur sinkronisasi).
+6. **Jangan** meng-hold nomor tanpa kesepakatan pembeli — badge mengubah persepsi ketersediaan.

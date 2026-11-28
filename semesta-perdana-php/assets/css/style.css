@@ -540,3 +540,6 @@ a.sec-badge{color:var(--ok)}
 .fresh-chip{display:inline-flex;align-items:center;gap:5px;margin-inline-start:10px;font-size:.66rem;font-weight:600;color:var(--ok);background:rgba(57,201,142,.08);border:1px solid rgba(57,201,142,.3);border-radius:999px;padding:3px 10px;white-space:nowrap}
 .fresh-chip::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--ok);animation:sp-pulse 2s infinite}
 @keyframes sp-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ===== v4.44.0 — badge booking (Worklog 99 Hari 44) ===== */
+.bk-chip{display:inline-flex;align-items:center;gap:5px;font-size:.62rem;font-weight:700;color:#f3d98b;background:rgba(217,180,91,.12);border:1px solid rgba(217,180,91,.4);border-radius:999px;padding:3px 9px;white-space:nowrap}

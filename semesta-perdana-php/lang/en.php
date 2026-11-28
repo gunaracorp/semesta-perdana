@@ -282,4 +282,5 @@ Please share availability. Thank you!'],
     'ratelim' => ['msg' => 'The spin is busy right now — wait a moment (max 30 spins per minute) and try again.'],
     'sec' => ['https' => '🔒 Encrypted HTTPS/TLS connection', 'nodata' => '🛡️ No personal data stored on servers', 'policy' => 'Data practices → see Privacy Policy'],
     'fresh' => ['ago' => 'updated {m} min ago', 'now' => 'just updated', 'title' => 'Data freshness'],
+    'book' => ['until' => 'Booked until {d}'],
 ];

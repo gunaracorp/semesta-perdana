@@ -490,9 +490,12 @@ function card_html($x) {
     }
     $label = status_label($x['s']);
     $wa = e(wa_link($x));
+    /* v4.44.0 (Hari 44): badge booking aktif untuk nomor ini */
+    $bkMap = sp_bookings_map();
+    $bkChip = isset($bkMap[$x['n']]) ? '<span class="bk-chip">⏳ ' . e(t('book.until', ['d' => date('d-m H:i', $bkMap[$x['n']])])) . '</span>' : '';
     return '<article class="num-card">'
         . '<div class="nc-top"><span class="op-chip">' . e($x['op']) . '</span>'
-        . '<span class="status-chip ' . status_class($x['s']) . '">' . e($label) . '</span></div>'
+        . '<span class="status-chip ' . status_class($x['s']) . '">' . e($label) . '</span>' . $bkChip . '</div>'
         . '<div class="num">' . e(fnum($x['n'])) . '</div>'
         . '<div class="pat">' . $chips . '</div>'
         . '<div class="price-row"><div><div class="price-lbl">' . e(t('card.price')) . '</div>'
@@ -563,6 +566,60 @@ function cta_box() {
         . '<p class="sec-sub">' . e(t('buy.cta_sub')) . '</p>'
         . '<div class="contact-actions"><a class="btn btn-gold" href="https://wa.me/' . e($CFG['wa_admin']) . '?text=' . e($msg) . '" target="_blank" rel="noopener">' . e(t('contact_wa')) . '</a></div>'
         . '</div></div></section>';
+}
+
+/* ---------- v4.44.0 (Hari 44): sistem booking nomor (file-based) ----------
+   Hold 24–48 jam via WA, dicatat di data/tmp/bookings.json (runtime,
+   gitignore, bukan data pribadi permanen). Kedaluwarsa dipangkas otomatis
+   setiap kali data dibaca; nomor yang sama tidak bisa dobel-booking. */
+function sp_bookings_all() {
+    static $c = null;
+    if ($c === null) {
+        $f = SP_BASE_DIR . '/data/tmp/bookings.json';
+        $c = is_file($f) ? json_decode((string)file_get_contents($f), true) : [];
+        if (!is_array($c)) $c = [];
+    }
+    return $c;
+}
+function sp_bookings_save(array $b) {
+    $dir = SP_BASE_DIR . '/data/tmp';
+    if (!is_dir($dir)) @mkdir($dir, 0775, true);
+    @file_put_contents(SP_BASE_DIR . '/data/tmp/bookings.json', json_encode(array_values($b), JSON_UNESCAPED_UNICODE), LOCK_EX);
+}
+function sp_booking_add($n, $wa, $hours = 48) {
+    $now = time();
+    $b = sp_bookings_all();
+    $b = array_values(array_filter($b, function ($r) use ($now, $n) {
+        return isset($r['until']) && $r['until'] > $now && isset($r['n']) && $r['n'] !== (string)$n;
+    }));
+    $b[] = ['n' => (string)$n, 'wa' => (string)$wa, 'created' => $now, 'until' => $now + 3600 * max(24, min(48, (int)$hours))];
+    sp_bookings_save($b);
+    return true;
+}
+function sp_booking_release($n) {
+    $now = time();
+    $b = sp_bookings_all();
+    $b = array_values(array_filter($b, function ($r) use ($now, $n) {
+        return isset($r['until']) && $r['until'] > $now && isset($r['n']) && $r['n'] !== (string)$n;
+    }));
+    sp_bookings_save($b);
+    return true;
+}
+function sp_bookings_active() {
+    $now = time();
+    $act = array_values(array_filter(sp_bookings_all(), function ($r) use ($now) {
+        return isset($r['until']) && $r['until'] > $now;
+    }));
+    usort($act, function ($a, $b) { return $a['until'] <=> $b['until']; });
+    return $act;
+}
+function sp_bookings_map() {
+    static $m = null;
+    if ($m === null) {
+        $m = [];
+        foreach (sp_bookings_active() as $r) $m[$r['n']] = $r['until'];
+    }
+    return $m;
 }
 
 /* ---------- v4.43.0 (Hari 43): kesegaran data sumber ----------
