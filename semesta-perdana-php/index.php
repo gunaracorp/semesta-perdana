@@ -107,6 +107,7 @@ $ROUTES = [
     ['#^/langganan$#',           'langganan'],
     ['#^/lencana$#',             'lencana'],
     ['#^/trending$#',            'trending'],
+    ['#^/tasikmalaya$#',         'lokal'],
     ['#^/sw\.js$#',              'sw'],
     ['#^/offline$#',             'offline'],
     ['#^/admin$#',               'admin'],
