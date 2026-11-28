@@ -51,7 +51,6 @@ return [
 'hero' => [
     'badge' => '印度尼西亚高端靓号交易平台',
     'title' => '寻找您的', 'accent' => '心仪靓号',
-    'sub' => 'SEMESTA PERDANA 汇集印度尼西亚精选靓号：极速搜索、完整号段分类、透明的库存状态，带来高端数字体验。',
     'search_ph' => '搜索靓号…（例如：0812*、*8888、*1212*）',
     'search_aria' => '搜索靓号',
     'search_hint' => '提示：0812* = 开头 · *8888 = 结尾 · *1212* = 包含 · 忽略空格',
@@ -254,4 +253,12 @@ return [
     'imp' => ['title' => '梦想号码检测', 'sub' => '输入你自己的号码 — 我们读取其图案，并在官方目录中寻找相似款。', 'ph' => '示例：081288997766', 'btn' => '检测我的号码', 'found' => '检测到的图案：', 'none' => '未检测到特殊图案 — 你的号码以自己的方式朴素而稀有。', 'similar' => '可用的相似图案：', 'note' => '你的号码不会被存储 — 分析即时运行，不留痕迹。'],
     'heat' => ['title' => '价格热力图', 'sub' => '每个类别与运营商的真实价格区间 — 从实惠到天价，一眼看尽。', 'kmin' => '最低', 'kmed' => '中位数', 'kmax' => '最高', 'kavg' => '平均', 'knum' => '数量', 'cat_title' => '按图案类别', 'op_title' => '按运营商', 'note' => '基于当前目录中AVAILABLE号码。条形采用平方根刻度以覆盖宽价格范围。'],
     'legal' => ['privasi' => '隐私政策', 'ketentuan' => '条款与条件', 'updated' => '最后更新', 'note' => '本页面提供中文与英语完整版本 — 下方显示英语版本。'],
+    'pending' => '正在办理签发 — 官方文件签发后自动显示',
+    'kicker' => '信任与合规',
+    'sub' => 'PT Solusi Digital Bisnis Manajemen（SEMESTA PERDANA 品牌所有者）的许可档案。',
+    'no_row' => '文件',
+    'val_row' => '状态',
+    'verif' => '许可文件的交叉核验见 pusatperizinan.com →',
+    'note' => '文件编号与日期将在正式签发后立即更新于本页 — 签发前不显示任何数字。',
+    'izin' => ['kicker' => '信任与合规', 'sub' => 'PT Solusi Digital Bisnis Manajemen（SEMESTA PERDANA 品牌所有者）的许可档案。', 'val_row' => '状态', 'verif' => '许可文件的交叉核验见 pusatperizinan.com →', 'note' => '文件编号与日期将在正式签发后立即更新于本页 — 签发前不显示任何数字。', 'pending' => '正在办理签发 — 官方文件签发后自动显示'],
 ];

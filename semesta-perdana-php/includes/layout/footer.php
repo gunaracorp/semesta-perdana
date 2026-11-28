@@ -39,6 +39,7 @@ function layout_footer($page) {
         <li><a href="<?= e(url('/kategori/kembar')) ?>"><?= e(t('nav.categories')) ?></a></li>
         <li><a href="<?= e(url('/cara-pembelian')) ?>"><?= e(t('nav.buy')) ?></a></li>
         <li><a href="<?= e(url('/tentang')) ?>"><?= e(t('nav.about')) ?></a></li>
+        <li><a href="<?= e(url('/izin')) ?>"><?= e(t('izin.kicker')) ?></a></li>
       </ul>
     </div>
     <div class="f-col">

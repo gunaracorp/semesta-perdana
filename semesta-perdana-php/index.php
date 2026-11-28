@@ -74,6 +74,7 @@ $ROUTES = [
     ['#^/statistik-harga$#',     'heat'],
     ['#^/privasi$#',             'privasi'],
     ['#^/ketentuan$#',           'ketentuan'],
+    ['#^/izin$#',                'izin'],
     ['#^/admin$#',               'admin'],
     ['#^/sitemap(?:-([a-z]+)(?:-(\d+))?)?\.xml$#', 'sitemap'],
     ['#^/robots\.txt$#',         'robots'],
