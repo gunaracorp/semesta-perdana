@@ -26,7 +26,7 @@ function layout_footer($page) {
   <div class="container f-grid">
     <div class="f-col f-brand">
       <a class="brand" href="<?= e(url('/')) ?>">
-        <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="rgba(217,180,91,.08)" stroke="rgba(217,180,91,.5)"/><circle cx="32" cy="32" r="24" fill="none" stroke="#d9b45b" stroke-width="1.6"/><text x="32" y="41" font-family="Georgia,serif" font-size="26" fill="#f3d98b" text-anchor="middle">S</text></svg>
+        <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="rgba(217,180,91,.08)" stroke="rgba(217,180,91,.5)"/><circle cx="32" cy="32" r="24" fill="none" stroke="#d9b45b" stroke-width="1.7"/><text x="32" y="41" font-family="Georgia,serif" font-size="26" fill="#f3d98b" text-anchor="middle">S</text></svg>
         <span class="brand-txt"><span class="brand-name"><?= e($CFG['site_name']) ?></span></span>
       </a>
       <p class="f-about"><?= e(t('footer.about')) ?></p>

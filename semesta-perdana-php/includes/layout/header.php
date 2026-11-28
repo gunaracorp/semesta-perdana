@@ -49,8 +49,8 @@ function layout_header($page) {
 <?php /* v4.10.0 audit: weight 800 tak terpakai dihapus; v4.11.0 (Hari 11): CSS font non-render-blocking + preload CSS utama */ ?>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="preload" as="style" fetchpriority="high" href="<?= e($siteUrl . '/assets/css/style.css?v=7') ?>">
-<link rel="stylesheet" href="<?= e($siteUrl . '/assets/css/style.css?v=7') ?>">
+<link rel="preload" as="style" fetchpriority="high" href="<?= e($siteUrl . '/assets/css/style.css?v=8') ?>">
+<link rel="stylesheet" href="<?= e($siteUrl . '/assets/css/style.css?v=8') ?>">
 <?php /* v4.59.0 (Hari 59): PWA dasar — manifest + theme-color; SW diregistrasi di main.js */ ?>
 <link rel="manifest" href="<?= e($siteUrl . '/assets/manifest.webmanifest') ?>">
 <meta name="theme-color" content="#060a18">
@@ -111,7 +111,7 @@ foreach ($allLd as $ld): ?>
 <header class="site-header" id="siteHeader">
   <div class="container h-in">
     <a class="brand" href="<?= e(url('/')) ?>" aria-label="<?= e($CFG['site_name']) ?>">
-      <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="rgba(217,180,91,.08)" stroke="rgba(217,180,91,.5)"/><circle cx="32" cy="32" r="24" fill="none" stroke="#d9b45b" stroke-width="1.6"/><ellipse cx="32" cy="32" rx="30" ry="12" fill="none" stroke="rgba(243,217,139,.35)" stroke-width="1" transform="rotate(-18 32 32)"/><circle cx="53" cy="20" r="2.6" fill="#f3d98b"/><text x="32" y="41" font-family="Georgia,serif" font-size="26" fill="#f3d98b" text-anchor="middle">S</text></svg>
+      <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="rgba(217,180,91,.08)" stroke="rgba(217,180,91,.5)"/><circle cx="32" cy="32" r="24" fill="none" stroke="#d9b45b" stroke-width="1.7"/><ellipse cx="32" cy="32" rx="30" ry="12" fill="none" stroke="rgba(243,217,139,.35)" stroke-width="1" transform="rotate(-18 32 32)"/><circle cx="53" cy="20" r="2.6" fill="#f3d98b"/><text x="32" y="41" font-family="Georgia,serif" font-size="26" fill="#f3d98b" text-anchor="middle">S</text></svg>
       <span class="brand-txt"><span class="brand-name"><?= e($CFG['site_name']) ?></span><span class="brand-tag"><?= e(t('brand_tag')) ?></span></span>
     </a>
     <nav class="nav" id="mainNav" aria-label="<?= e(t('nav.aria')) ?>">
@@ -128,7 +128,7 @@ foreach ($allLd as $ld): ?>
     <div class="h-actions">
       <div class="lang">
         <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="<?= e(t('actions.lang')) ?>">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9z"/></svg>
           <span id="langCur"><?= e(sp_lang_names()[$langCode]) ?></span>
           <svg class="caret" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
