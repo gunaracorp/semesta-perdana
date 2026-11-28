@@ -65,7 +65,9 @@ $urls = [];
 if ($seg === 'pages') {
     $urls = [['/', '1.0', $today], ['/katalog', '0.9', $today], ['/statistik-harga', '0.5', $today], ['/privasi', '0.5', $today], ['/ketentuan', '0.5', $today], ['/izin', '0.4', $today], ['/qris', '0.6', $today], ['/promo', '0.5', $today], ['/korporat', '0.6', $today], ['/riwayat-versi', '0.5', $today],
              ['/cara-pembelian', '0.7', $today], ['/tentang', '0.6', $today],
-             ['/faq', '0.6', $today], ['/artikel', '0.7', $today], ['/kontak', '0.6', $today]];
+             ['/faq', '0.6', $today], ['/artikel', '0.7', $today], ['/kontak', '0.6', $today],
+             /* v4.86.0 (Hari 86): halaman Fase 6 masuk peta situs */
+             ['/tasikmalaya', '0.7', $today], ['/trending', '0.5', $today], ['/langganan', '0.4', $today], ['/lencana', '0.4', $today]];
 } elseif ($seg === 'kategori') {
     foreach (sp_cat_meta() as $meta) $urls[] = ['/kategori/' . $meta['slug'], '0.8', $today];
 } elseif ($seg === 'operator') {
