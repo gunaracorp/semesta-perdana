@@ -66,6 +66,14 @@ $selPrice = function ($r) use ($price) {
           <option value=""><?= e(t('fields.all_op')) ?></option>
           <?php foreach (array_keys($ops) as $o): ?><option value="<?= e($o) ?>"<?= $o === $op ? ' selected' : '' ?>><?= e($o) ?></option><?php endforeach; ?>
         </select></div>
+      <?php /* v4.18.0 (Hari 18): operator multi-pilih — menang atas op tunggal */ ?>
+      <div class="field"><label><?= e(t('fields2.ops')) ?></label>
+        <div class="ops-checks">
+          <?php foreach (array_keys($ops) as $o): ?>
+          <label class="op-check"><input type="checkbox" name="ops[]" value="<?= e($o) ?>"<?= in_array($o, $opsSel, true) ? ' checked' : '' ?>><?= e($o) ?></label>
+          <?php endforeach; ?>
+        </div>
+      </div>
       <div class="field"><label for="fCat"><?= e(t('fields.cat')) ?></label>
         <select class="select" id="fCat" name="cat">
           <option value=""><?= e(t('fields.all_cat')) ?></option>
