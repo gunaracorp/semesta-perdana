@@ -36,10 +36,16 @@ $sim = array_slice($sim, 0, 3);
 $ld = [
     ['@context' => 'https://schema.org', '@type' => 'Product',
         'name' => 'Nomor ' . fnum($x['n']),
+        'sku' => preg_replace('/\D/', '', $x['n']), /* v4.9.0 */
         'category' => $x['primary'] ? t('cats.' . $x['primary']) : $x['op'],
         'description' => t('number_page.desc_tpl', ['n' => fnum($x['n']), 'op' => $x['op'], 'p' => fmt_idr($x['p'])]),
+        'brand' => ['@type' => 'Brand', 'name' => $CFG['site_name']], /* v4.9.0 */
+        'itemCondition' => 'https://schema.org/NewCondition', /* v4.9.0 */
+        'url' => canonical_url($x['path']), /* v4.9.0 */
         'offers' => ['@type' => 'Offer', 'price' => $x['p'], 'priceCurrency' => 'IDR',
             'availability' => $x['s'] === 'AVAILABLE' ? 'https://schema.org/InStock' : ($x['s'] === 'SOLD' ? 'https://schema.org/SoldOut' : 'https://schema.org/LimitedAvailability'),
+            'priceValidUntil' => date('Y-m-d', strtotime('+30 days')), /* v4.9.0 */
+            'seller' => ['@type' => 'Organization', 'name' => $CFG['site_name'], 'url' => canonical_url('/')], /* v4.9.0 */
             'url' => canonical_url($x['path'])]],
     ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [
         ['@type' => 'ListItem', 'position' => 1, 'name' => t('nav.home'), 'item' => canonical_url('/')],
