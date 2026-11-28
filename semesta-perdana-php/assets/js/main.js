@@ -237,3 +237,47 @@ function sp_wa_submit(ev) {
   });
   mark(); render();
 })();
+
+/* ===== v4.22.0 (Hari 22): riwayat pencarian lokal — localStorage, 10 terakhir, tanpa server ===== */
+(function () {
+  var L = window.SP_L10N || {};
+  var KEY = 'sp_qhx';
+  var form = document.querySelector('.page-catalog form.filters');
+  if (!form) return;
+  var action = form.getAttribute('action') || '/katalog';
+  function get() { try { return JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { return []; } }
+  function set(v) { try { localStorage.setItem(KEY, JSON.stringify(v.slice(0, 10))); } catch (e) {} }
+  function render() {
+    var host = document.getElementById('spQhx');
+    if (host) host.remove();
+    var list = get().filter(Boolean);
+    if (list.length === 0) return;
+    host = document.createElement('div');
+    host.id = 'spQhx'; host.className = 'q-hx';
+    var t = document.createElement('span'); t.className = 'own-label';
+    t.textContent = L.hx_title || 'Recent';
+    host.appendChild(t);
+    list.forEach(function (q) {
+      var a = document.createElement('a');
+      a.className = 'h-chip';
+      a.href = action + '?q=' + encodeURIComponent(q);
+      a.textContent = q;
+      host.appendChild(a);
+    });
+    var clr = document.createElement('button');
+    clr.type = 'button'; clr.className = 'sp-bar-clear';
+    clr.textContent = L.hx_clear || 'Clear';
+    clr.addEventListener('click', function () { set([]); render(); });
+    host.appendChild(clr);
+    form.parentNode.insertBefore(host, form.nextSibling);
+  }
+  form.addEventListener('submit', function () {
+    var q = (form.querySelector('input[name=q]') || {}).value || '';
+    q = q.trim();
+    if (!q) return;
+    var list = get().filter(function (x) { return x !== q; });
+    list.unshift(q);
+    set(list);
+  });
+  render();
+})();
