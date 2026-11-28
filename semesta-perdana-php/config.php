@@ -59,5 +59,8 @@ return [
 
     // Mode demo: menampilkan banner + label "inventaris demo".
     // Set false HANYA setelah sumber inventaris resmi terhubung.
+    /* v4.85.0 (Hari 85): kunci akses /admin — KOSONG = halaman admin MATI (fail-closed).
+       Wajib diisi di hosting dengan acak panjang >=24 (mis. `openssl rand -hex 16`) dan dijaga rahasia. */
+    'admin_key' => '',
     'demo' => true,
 ];

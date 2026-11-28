@@ -1,9 +1,17 @@
 <?php
 /* Halaman: Admin — Panel Kesehatan Data (Worklog 99 Hari 1, v4.1.0)
    Statistik sinkronisasi inventaris: total, umur data, per operator/status,
-   rentang harga, berkas data, versi aplikasi. Tanpa data pribadi siapa pun. */
+   rentang harga, berkas data, versi aplikasi. Tanpa data pribadi siapa pun.
+   v4.85.0 (Hari 85): GATE — /admin hanya bila config.admin_key terpasang dan
+   cocok (?key=… / POST key). Kosong/salah → 404 (fail-closed). Tanpa session. */
+$spAk = (string)($GLOBALS['CFG']['admin_key'] ?? '');
+if ($spAk === '' || !hash_equals($spAk, (string)($_GET['key'] ?? $_POST['key'] ?? ''))) {
+    http_response_code(404);
+    require SP_BASE_DIR . '/pages/404.php';
+    return;
+}
 
-/* v4.44.0 (Hari 44): aksi booking — PRG (Post-Redirect-Get) */
+/* v4.44.0 (Hari 44): aksi booking — PRG (Post-Redirect-Get); kunci ikut redirect */
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['bk_action'])) {
     $act = (string)$_POST['bk_action'];
     if ($act === 'add' && isset($_POST['bk_num'], $_POST['bk_wa'])) {
@@ -13,7 +21,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['bk_action'
     } elseif ($act === 'release' && isset($_POST['bk_rel'])) {
         sp_booking_release((string)$_POST['bk_rel']);
     }
-    header('Location: ' . url('/admin') . '#booking');
+    header('Location: ' . url('/admin') . '?key=' . rawurlencode($spAk) . '#booking');
     exit;
 }
 

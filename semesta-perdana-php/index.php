@@ -43,6 +43,15 @@ $INDEX = sp_build_index();
 $CATS = sp_cat_meta();
 $OPS = sp_op_meta();
 
+/* ---------- v4.85.0 (Hari 85): security headers (audit keamanan) ----------
+   CSP dgn 'unsafe-inline' untuk gaya & skrip inline (SP_L10N) — diperketat
+   bertahap; fonts.googleapis/fonts.gstatic diizinkan (Google Fonts). */
+header('X-Content-Type-Options: nosniff');
+header('X-Frame-Options: SAMEORIGIN');
+header('Referrer-Policy: strict-origin-when-cross-origin');
+header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
+header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'self'");
+
 /* ---------- v4.53.0 (Hari 53): pencatatan referral dari ?ref=KODE ----------
    Hanya hitungan anonim per kode terdaftar; dibatasi 30/menit/IP. */
 if (isset($_GET['ref']) && sp_rate_limit('ref', 30, 60)) {

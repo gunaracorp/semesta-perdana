@@ -6,5 +6,7 @@ $x = null;
 foreach ($GLOBALS['INDEX'] as $y) if ((int)$y['id'] === $id) { $x = $y; break; }
 if (!$x) { http_response_code(404); require SP_BASE_DIR . '/pages/404.php'; return; }
 sp_track_click($id);
-header('Location: ' . wa_link($x, $_GET['src'] ?? null), true, 302);
+$src = (string)($_GET['src'] ?? null);
+if ($src !== '' && (!str_starts_with($src, '/') || str_starts_with($src, '//'))) $src = null; /* v4.85.0: hanya path internal */
+header('Location: ' . wa_link($x, $src !== '' ? $src : null), true, 302);
 exit;
