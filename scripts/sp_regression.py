@@ -142,7 +142,7 @@ for rute in ["/qris", "/invoice", "/promo", "/korporat", r"/feed\.json", r"/feed
     cek(f"rute Fase4 {rute}", rute in idx_txt)
 cfg = open(os.path.join(APP, "config.php"), encoding="utf-8").read()
 cek("config Fase4 (telegram/markup/coupons/referrals + nomor resmi)", all(x in cfg for x in ["telegram_bot_token", "'markup'", "'coupons'", "'referrals'", "6285858585809"]) and "4.84.0" in cfg)
-cek("helper Fase4 (booking/telegram/markup/kupon/ref/freshness)", all(x in hlp for x in ["sp_booking_add", "sp_telegram_notify", "sp_display_price", "sp_markup_pct", "sp_coupon_find", "sp_ref_log", "sp_data_freshness"]))
+cek("helper Fase4 (booking/telegram/markup/kupon/ref/freshness)", all(x in hlp for x in ["sp_booking_add", "sp_telegram_notify", "sp_display_price", "sp_markup_pct", "sp_coupons_active", "sp_ref_log", "sp_data_freshness"]))
 cek("kupon valid: kode + until + min di config", "TAHUNBARU27" in cfg and "RAMADAN27" in cfg)
 js = open(os.path.join(APP, "assets", "js", "main.js"), encoding="utf-8").read()
 cek("JS Fase4 (keranjang/kupon/rfq/referral)", all(x in js for x in ["spCartBar", "spCouponIn", "sp_rfq_submit", "sp_ref", "document.cookie" not in js and "localStorage"]))
