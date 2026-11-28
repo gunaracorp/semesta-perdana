@@ -79,6 +79,8 @@ foreach ($allLd as $ld): ?>
     'cart_title' => t('cart.title'), 'cart_add' => t('cart.add'), 'cart_on' => t('cart.on'),
     'cart_bar' => t('cart.bar'), 'cart_send' => t('cart.send'), 'cart_clear' => t('cart.clear'),
     'cart_none' => t('cart.none'), 'cart_total' => t('cart.total'), 'cart_wamsg' => t('cart.wamsg'),
+    /* v4.46.0 (Hari 46): kalkulator bundling */
+    'bundle_line' => t('bundle.line'), 'bundle_pay' => t('bundle.pay'),
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;</script>
 </head>
 <body class="<?= e(isset($page['body_class']) ? $page['body_class'] : 'page') ?>" data-wa-admin="<?= e($CFG['wa_admin']) ?>" data-toast-copied="<?= e(t('number_page.copied')) ?>">

@@ -287,4 +287,5 @@ Por favor indíquenme la disponibilidad. ¡Gracias!'],
 {list}
 {total}
 Por favor verifiquen disponibilidad. ¡Gracias!'],
+    'bundle' => ['line' => 'Paquete de {q} números — {d}% de descuento: {amt}', 'pay' => 'Total a pagar'],
 ];

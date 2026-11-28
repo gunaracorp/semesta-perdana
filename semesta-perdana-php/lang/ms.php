@@ -287,4 +287,5 @@ Sila maklumkan ketersediaannya. Terima kasih!'],
 {list}
 {total}
 Sila semak ketersediaan. Terima kasih!'],
+    'bundle' => ['line' => 'Pakej {q} nombor — diskaun {d}%: {amt}', 'pay' => 'Jumlah bayaran'],
 ];

@@ -434,10 +434,17 @@ function sp_consult_submit(ev) {
     var list = get();
     if (list.length === 0) return;
     var total = list.reduce(function (s, i) { return s + (parseInt(i.pn, 10) || 0); }, 0);
+    /* v4.46.0 (Hari 46): kalkulator bundling — diskon berjenjang otomatis */
+    function spBund(q) { return q >= 5 ? 15 : q >= 3 ? 10 : q >= 2 ? 5 : 0; }
+    var disc = spBund(list.length);
+    var pot = Math.round(total * disc / 100);
+    var bayar = total - pot;
     var bar = document.createElement('div');
     bar.id = 'spCartBar'; bar.className = 'sp-bar';
     var txt = document.createElement('span'); txt.className = 'sp-bar-txt';
-    txt.textContent = (L.cart_bar || 'Cart') + ' (' + list.length + '): ' + list.map(function (i) { return i.n; }).join(' · ');
+    var ringkas = (L.cart_bar || 'Cart') + ' (' + list.length + '): ' + list.map(function (i) { return i.n; }).join(' · ');
+    if (disc > 0) ringkas += ' — ' + (L.bundle_line || '').replace('{q}', list.length).replace('{d}', disc).replace('{amt}', '-' + fmtRp(pot));
+    txt.textContent = ringkas;
     var clearB = document.createElement('button');
     clearB.className = 'btn btn-ghost btn-sm'; clearB.type = 'button';
     clearB.textContent = L.cart_clear || 'Clear';
@@ -446,6 +453,8 @@ function sp_consult_submit(ev) {
     wa.className = 'btn btn-gold'; wa.target = '_blank'; wa.rel = 'noopener';
     var lines = list.map(function (i, k) { return (k + 1) + '. ' + i.n + ' — ' + i.p; });
     var msg = (L.cart_wamsg || '{list}').replace('{list}', lines.join('\n')).replace('{total}', fmtRp(total));
+    if (disc > 0) msg += '\n' + (L.bundle_line || '').replace('{q}', list.length).replace('{d}', disc).replace('{amt}', '-' + fmtRp(pot))
+        + '\n' + (L.bundle_pay || '') + ': ' + fmtRp(bayar);
     wa.href = 'https://wa.me/' + (document.body.getAttribute('data-wa-admin') || '') + '?text=' + encodeURIComponent(msg);
     wa.textContent = L.cart_send || 'Order via WA';
     bar.appendChild(txt); bar.appendChild(clearB); bar.appendChild(wa);

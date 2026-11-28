@@ -287,4 +287,5 @@ Please share availability. Thank you!'],
 {list}
 {total}
 Please check availability. Thank you!'],
+    'bundle' => ['line' => 'Bundle of {q} numbers — {d}% off: {amt}', 'pay' => 'Amount due'],
 ];

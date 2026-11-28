@@ -287,4 +287,5 @@ Mohon info ketersediaannya. Terima kasih!'],
 {list}
 {total}
 Mohon dicek ketersediaannya. Terima kasih!'],
+    'bundle' => ['line' => 'Bundling {q} nomor — diskon {d}%: {amt}', 'pay' => 'Total bayar'],
 ];
