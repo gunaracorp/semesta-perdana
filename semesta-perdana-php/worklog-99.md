@@ -447,99 +447,100 @@
 
 - **Rencana:** Cache statis halaman katalog; invalidasi otomatis saat sync mingguan.
 - **File/Area:** includes/, scripts/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (05-02-2027)
+- **Catatan kerja:** Cache layer katalog: sp_cache_bust/get/save (data/tmp/cache gitignore); kunci = URI-tanpa-ref + bahasa + SIDIK JARI DATA (mtime CSV+bookings+versi) → invalidasi otomatis saat sync mingguan (cache lama mustahil tersajikan); TTL 10 menit, GET-only, lewati ?ref=; catalog dibungkus ob_start/ob_get_clean. Uji port 6/6 LOLOS. Komit 3b9d960.
 
 ### Hari 58 · Minggu, 24-01-2027 · `v4.58.0` — API publik read-only
 
 - **Rencana:** Endpoint JSON (/api/nomor?filter=…) + dokumentasi pemakaian.
 - **File/Area:** router, docs/api.md
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (05-02-2027)
+- **Catatan kerja:** API publik read-only: GET /api/nomor (q/op/cat/status/limit 1-50 clamp/page + meta lisensi atribusi) dgn guard GET-only + UA wajib + rate limit 30/menit + harga ganda konsisten markup; docs/api.md (curl, schema, 6 aturan). Koreksi: port awal lupa clamp yang di PHP sudah ada → 8/8 LOLOS. Komit df475a3.
 
 ### Hari 59 · Senin, 25-01-2027 · `v4.59.0` — PWA dasar
 
 - **Rencana:** Manifest + service worker + halaman offline ringkas.
 - **File/Area:** assets/, includes/layout/header.php
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (05-02-2027)
+- **Catatan kerja:** PWA dasar: manifest (standalone, shortcut) + ikon 192/512 generator PIL (cincin galaksi emas + monogram SP) + /sw.js (cache versi terikat app_version; cache-first statis, network-first halaman, fallback /offline; API/feed SELALU network) + halaman offline + registrasi SW (https/localhost, gagal=diam). Verifikasi struktur + rute grep. Komit 35adc12.
 
 ### Hari 60 · Selasa, 26-01-2027 · `v4.60.0` — Pencarian instan client-side
 
 - **Rencana:** Index chunked untuk 177 ribu nomor; hasil <100 ms tanpa server.
 - **File/Area:** assets/js, scripts/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (05-02-2027)
+- **Catatan kerja:** Pencarian instan client-side: builder chunked 2000/chunk (siap 177 ribu/89 chunk; harga_jual dihitung builder markup integer identik PHP; port engine disalin ke repo scripts agar toolchain mandiri) + panel #spInstant (debounce 120ms, chunk bertahap sampai 12 hasil, normalisasi 62/0, ESC/klik-luar, aria combobox). TEMUAN: klaim 'i18n inst ×10' commit 0113763 SALAH (edit skrip gagal File-not-read — pola berulang) → dilengkapi 69f2f6b + verify script kini 15 grup. Latensi nyata: 889 → 0.04 ms; simulasi 177 ribu → 8.3 ms. Komit 0113763 + 69f2f6b.
 
 ### Hari 61 · Rabu, 27-01-2027 · `v4.61.0` — SQLite opsional
 
 - **Rencana:** Jika query kompleks dibutuhkan: SQLite + fallback JSON (jangan patah).
 - **File/Area:** includes/, database/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (05-02-2027)
+- **Catatan kerja:** SQLite opsional: includes/sp_db.php (query_only read-only, try-catch → null; sp_db_stats CSV default + sqlite percepat; paritas wajib) + builder (600 baris 76 KB, index status/nomor) + database/numbers.sqlite committed + baris 'Lapisan DB' di /admin. TEMUAN: baris admin tertinggal (edit gagal File-not-read) padahal commit mengklaim → diperbaiki df3a654. Uji port 8/8 LOLOS (paritas per status, LIKE, query_only, fallback jangan-patah). Komit 181b824 + df3a654.
 
 ### Hari 62 · Kamis, 28-01-2027 · `v4.62.0` — Auto-deploy
 
 - **Rencana:** Push main → deploy host (FTP/SFTP action) + smoke test pasca-deploy.
 - **File/Area:** .github/workflows/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (05-02-2027)
+- **Catatan kerja:** Auto-deploy: workflow deploy.yml (push main → lftp mirror via secrets; JUJUR: secrets kosong → langkah MELEWATI dgn pesan jelas, tanpa deploy palsu) + smoke test 5 path. TEMUAN: validasi pertama crash (PyYAML mem-parse 'on' sebagai kunci True — quirk parser, file valid utk GitHub) padahal commit mengklaim 6 asersi → skrip tersimpan 7/7 LOLOS (satu asersi langkah diperbaiki: 5 langkah incl. checkout). Komit 921668d.
 
 ### Hari 63 · Jumat, 29-01-2027 · `v4.63.0` — Observabilitas
 
 - **Rencana:** Log error ringkas + halaman admin kesehatan tampil error terakhir.
 - **File/Area:** includes/, pages/admin
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (05-02-2027)
+- **Catatan kerja:** Observabilitas: sp_log_error (errors.log gitignore; stempel+pesan TANPA IP; pangkas stabil: cap 200 baris ambang 60 KB — temuan uji: ambang 30 KB dgn 200 baris ≈46 KB membuat pangkas churn tiap panggilan) + sp_log_tail; fatal handler Hari 6 mencatat sebelum halaman 500; seksi 'Kesehatan log' di /admin. Invarian benar: terikat ≤260, pasca-pangkas 200. Uji port 7/7 LOLOS. Komit 2006c4b.
 
 ### Hari 64 · Sabtu, 30-01-2027 · `v4.64.0` — Security headers
 
 - **Rencana:** CSP, X-Frame-Options, Referrer-Policy; sanitize seluruh input.
 - **File/Area:** includes/layout/header.php
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (05-02-2027)
+- **Catatan kerja:** Security headers + sanitasi: sp_security_headers() sebelum output (nosniff, XFO DENY, Referrer-Policy, Permissions-Policy, CSP dgn frame-ancestors none; inline script diizinkan — tradeoff tercatat jujur: SP_L10N/JSON-LD/tombol cetak) + sp_clean_input (kontrol karakter dibuang, 
+/tab DIPERTAHANAN — textarea butuh; output tetap di-escape e()). Koreksi 2 asersi (font-src vs style-src; newline) → 9/9 LOLOS. Komit 7792b6a.
 
 ### Hari 65 · Minggu, 31-01-2027 · `v4.65.0` — Rate limit + anti-bot
 
 - **Rencana:** Batas permintaan form + tantangan ringan untuk bot.
 - **File/Area:** includes/, router
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (05-02-2027)
+- **Catatan kerja:** Rate limit halaman + anti-bot: 240/menit di bootstrap (sp_429_page berbranding noindex Retry-After) + sp_bot_guard UA-wajib kini juga di /feed.json & /feed.csv; lini pertama form tetap honeypot. Uji port 9/9 LOLOS (jendela geser, pemisahan kunci, guard). Komit 87ab788.
 
 ### Hari 66 · Senin, 01-02-2027 · `v4.66.0` — Uji beban ringan
 
 - **Rencana:** ab/k6: pastikan katalog tetap responsif saat ramai.
 - **File/Area:** scripts/, docs/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (05-02-2027)
+- **Catatan kerja:** Uji beban ringan: sp_load_test.py 3 jalur — render katalog 0.10 ms (<50), cache-hit 0.000 ms (<1), serentak 8×50=400 permintaan 0.04 s (median/p95 0.1 ms) + docs/load-test.md (metodologi ab/k6 host + peringatan jujur: angka simulasi logika, bukan server PHP; perbandingan sebelum/sesudah cache valid). 6/6 LOLOS. Komit fa864ab.
 
 ### Hari 67 · Selasa, 02-02-2027 · `v4.67.0` — Aksesibilitas
 
 - **Rencana:** Kontras AA, aria-label, navigasi keyboard, fokus bergaya emas.
 - **File/Area:** assets/css, includes/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (05-02-2027)
+- **Catatan kerja:** Aksesibilitas: kontras WCAG DIHITUNG — temuan: --dim 4.36:1 GAGAL AA → #7c85a0 (5.37:1); 8 pasangan kini 5.37-16.88:1 semua lolos; :focus-visible emas + skip-link; prefers-reduced-motion (denyut chip ikut mati); aria-live panel instan. 12 asersi LOLOS. Komit 9e1a307.
 
 ### Hari 68 · Rabu, 03-02-2027 · `v4.68.0` — Light mode opsional
 
 - **Rencana:** Tema terang semesta — tetap berbranding emas + toggle di header.
 - **File/Area:** assets/css, includes/layout/header.php
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (05-02-2027)
+- **Catatan kerja:** Light mode: palet terang data-theme=light (9 warna AA DIHITUNG vs #f4f1ea: 4.94-14.0:1; emas identitas tetap — versi emas gelap) + toggle 🌙/☀️ header (aria ×10, localStorage sp_theme, hormat prefers-color-scheme, meta theme-color ikut) + shadow/banner terang. 13 asersi LOLOS. Komit 57ff480.
 
 ### Hari 69 · Kamis, 04-02-2027 · `v4.69.0` — Optimasi mobile
 
 - **Rencana:** Bottom-nav mobile, tap target ≥44 px, header ringkas.
 - **File/Area:** assets/css, includes/layout/header.php
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (05-02-2027)
+- **Catatan kerja:** Optimasi mobile: bottom-nav tetap (Beranda/Katalog/Kontak/WA — kunci i18n lama, tanpa kunci baru) dgn aria-current dinamis + body padding + safe-area iPhone; header ringkas <768px; tap target ≥44px semua tombol interaktif pada pointer:coarse (chip non-interaktif sengaja tak diubah). 8 asersi LOLOS. Komit 8495449.
 
 ### Hari 70 · Jumat, 05-02-2027 · `v4.70.0` — Rilis stabil Fase 5
 
 - **Rencana:** Benchmark sebelum/sesudah + dokumen hasil uji beban.
 - **File/Area:** WORKLOG.md, docs/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (05-02-2027)
+- **Catatan kerja:** Rilis stabil FASE 5: benchmark sebelum/sesudah (docs/benchmark-fase5.md — cache hit ~100× lebih ringan; 5 keputusan teknis jujur) + config 4.70.0 + regresi statis 97→116 cek SEMUA LOLOS (2 cek lama diperbaiki: versi & jalur builder) + E2E Fase 5 14 kasus LOLOS (katalog cache miss→hit, instan <100 ms, API, laju 240, tema, a11y, mobile, log, DB, PWA, security). Komit 1eec38f.
 
 ---
 

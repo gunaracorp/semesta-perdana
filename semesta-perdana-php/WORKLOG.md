@@ -73,11 +73,55 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | v4.53.0 | 19-01-2027 | Hari 53 — Program referral (anonim, tanpa cookie) | ✅ Selesai |
 | v4.54.0 | 20-01-2027 | Hari 54 — Paket korporat + form penawaran | ✅ Selesai |
 | v4.55.0 | 21-01-2027 | Hari 55 — Feed reseller JSON/CSV | ✅ Selesai |
-| **v4.56.0** | **22-01-2027** | **Hari 56 — Rilis stabil FASE 4 + E2E 15 kasus + regresi 97 cek** | ✅ **Selesai (versi aktif — Fase 4 tuntas)** |
+| v4.56.0 | 22-01-2027 | Hari 56 — Rilis stabil FASE 4 + E2E 15 kasus + regresi 97 cek | ✅ Selesai |
+| v4.57.0 | 23-01-2027 | Hari 57 — Cache layer katalog (invalidasi otomatis) | ✅ Selesai |
+| v4.58.0 | 24-01-2027 | Hari 58 — API publik read-only + docs/api.md | ✅ Selesai |
+| v4.59.0 | 25-01-2027 | Hari 59 — PWA dasar (manifest + SW + offline) | ✅ Selesai |
+| v4.60.0 | 26-01-2027 | Hari 60 — Pencarian instan client-side (<100 ms) | ✅ Selesai |
+| v4.61.0 | 27-01-2027 | Hari 61 — SQLite opsional + fallback jangan-patah | ✅ Selesai |
+| v4.62.0 | 28-01-2027 | Hari 62 — Auto-deploy workflow (jujur: skip tanpa secrets) | ✅ Selesai |
+| v4.63.0 | 29-01-2027 | Hari 63 — Observabilitas (log error + admin) | ✅ Selesai |
+| v4.64.0 | 30-01-2027 | Hari 64 — Security headers + sanitasi input | ✅ Selesai |
+| v4.65.0 | 31-01-2027 | Hari 65 — Rate limit 240/menit + anti-bot | ✅ Selesai |
+| v4.66.0 | 01-02-2027 | Hari 66 — Uji beban ringan + metodologi ab/k6 | ✅ Selesai |
+| v4.67.0 | 02-02-2027 | Hari 67 — Aksesibilitas AA (kontras dihitung) | ✅ Selesai |
+| v4.68.0 | 03-02-2027 | Hari 68 — Light mode + toggle (9 warna AA) | ✅ Selesai |
+| v4.69.0 | 04-02-2027 | Hari 69 — Mobile: bottom-nav + tap ≥44px | ✅ Selesai |
+| **v4.70.0** | **05-02-2027** | **Hari 70 — Rilis stabil FASE 5 + benchmark + regresi 116 cek** | ✅ **Selesai (versi aktif — Fase 5 tuntas)** |
 
 ---
 
-## v4.56.0 — Rilis Stabil FASE 4 — Fitur Komersial (2027-01-22) 🔥 VERSI AKTIF
+## v4.70.0 — Rilis Stabil FASE 5 — Teknologi & Performa (2027-02-05) 🔥 VERSI AKTIF
+
+**Worklog-99 Hari 70.** Fase 5 (Teknologi & Performa) **tuntas**: cache layer katalog dengan invalidasi otomatis via sidik jari data, API publik read-only, PWA (manifest + service worker + offline), pencarian instan client-side (<100 ms, siap 177 ribu nomor), SQLite opsional dengan fallback jangan-patah, auto-deploy workflow yang jujur (secrets kosong = lewati), observabilitas log error, security headers + sanitasi, rate limit halaman + anti-bot, uji beban ringan, aksesibilitas WCAG AA yang dihitung (bukan dikira), light mode berbranding emas, dan bottom-nav mobile. **Uji:** E2E Fase 5 **14 kasus LOLOS** + regresi statis **97 → 116 cek SEMUA LOLOS** + uji port Fase 5 **112 asersi**. `app_version` → **4.70.0**.
+
+**Integritas:** satu klaim i18n meleset dikoreksi terbuka (Hari 60, pola berulang Hari 43/45) + satu baris admin tertinggal (Hari 61); temuan uji mengubah desain: ambang pangkas log 30→60 KB (anti-churn), --dim dinaikkan demi AA, clamp port ditambah.
+
+**File baru:** `includes/sp_db.php`, `pages/api_nomor.php`, `pages/sw.php`, `pages/offline.php`, `assets/manifest.webmanifest`, `assets/img/icon-192.png`, `assets/img/icon-512.png`, `assets/search/*.json`, `database/numbers.sqlite`, `.github/workflows/deploy.yml`, `docs/api.md`, `docs/load-test.md`, `docs/benchmark-fase5.md`, builder `sp_build_search_index.py` + `sp_build_sqlite.py` (repo scripts).
+
+---
+
+## v4.57.0 – v4.69.0 — Punggung Fase 5 (2027-01-23 → 2027-02-04)
+
+| Versi | Upgrade | Uji/Catatan |
+|---|---|---|
+| v4.57.0 | Cache katalog, invalidasi otomatis | 6/6 |
+| v4.58.0 | API publik + docs | 8/8 |
+| v4.59.0 | PWA dasar | validasi struktur |
+| v4.60.0 | Pencarian instan <100 ms | i18n dikoreksi terbuka |
+| v4.61.0 | SQLite + fallback | 8/8; baris admin dilengkapi |
+| v4.62.0 | Auto-deploy jujur | YAML quirk parser |
+| v4.63.0 | Log error + admin | 7/7; ambang anti-churn |
+| v4.64.0 | Security headers | 9/9 |
+| v4.65.0 | Rate limit + anti-bot | 9/9 |
+| v4.66.0 | Uji beban | 6/6 |
+| v4.67.0 | Aksesibilitas AA | 12/12; dim diperbaiki |
+| v4.68.0 | Light mode | 13/13 |
+| v4.69.0 | Mobile | 8/8 |
+
+---
+
+## v4.56.0 — Rilis Stabil FASE 4 — Fitur Komersial (2027-01-22)
 
 **Worklog-99 Hari 56.** Fase 4 (Fitur Komersial) **tuntas**: status real-time, sistem booking 24-48 jam, keranjang multi-nomor, kalkulator bundling, QRIS, invoice siap-PDF anti-tamper, notifikasi Telegram, dashboard admin, markup berjenjang transparan, kupon musiman, program referral anonim, paket korporat, feed reseller ganda-harga. **Uji:** alur end-to-end **15 kasus LOLOS** (cari → booking → bayar → invoice → serah) + regresi statis **97 cek SEMUA LOLOS**. `app_version` → **4.56.0**.
 
