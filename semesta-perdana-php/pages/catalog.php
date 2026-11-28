@@ -146,6 +146,8 @@ $selPrice = function ($r) use ($price) {
     </p>
     <a class="link-btn" href="<?= e(url('/katalog')) ?>"><?= e(t('actions.reset')) ?></a>
   </div>
+  <?php /* v4.79.0 (Hari 79): badge kemitraan grup resmi */ ?>
+  <a class="grp-badge reveal" href="https://basmallahperdana.com" target="_blank" rel="noopener" title="basmallahperdana.com groups">✦ <?= e(t('footer.group')) ?> <b>basmallahperdana.com groups</b></a>
   <?php /* v4.15.0 (Hari 15): chip filter pintar semantik yang aktif */
   $semFound = sp_semantic_detect($q);
   if ($semFound): ?>

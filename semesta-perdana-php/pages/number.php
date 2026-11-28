@@ -85,6 +85,8 @@ $ld = [
       <?php if (isset($bkMap[$x['n']])): ?><div><?= e(t('book.until', ['d' => date('d-m-Y H:i', $bkMap[$x['n']])])) ?></div><?php endif; ?>
       <div><?= e(t('number_page.m_source')) ?><b><?= e(t('number_page.m_source_val')) ?></b></div>
     </div>
+    <?php /* v4.79.0 (Hari 79): badge kemitraan grup resmi di detail nomor */ ?>
+    <a class="grp-badge" href="https://basmallahperdana.com" target="_blank" rel="noopener" title="basmallahperdana.com groups">✦ <?= e(t('footer.group')) ?> <b>basmallahperdana.com groups</b></a>
     <div class="m-actions">
       <a class="btn btn-gold" href="<?= e(wa_link($x)) ?>" target="_blank" rel="noopener"><?= e(t('card.wa')) ?></a>
       <button type="button" class="cart-btn" data-cart="<?= (int)$x['id'] ?>" data-n="<?= e(fnum($x['n'])) ?>" data-p="<?= e(fmt_idr($x['p'])) ?>" data-pn="<?= (int)$x['p'] ?>" data-path="<?= e($x['path']) ?>">+ <?= e(t('cart.add')) ?></button>

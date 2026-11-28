@@ -643,3 +643,8 @@ html[data-theme="light"] .demo-banner{background:#fff8e0;color:#7a5400}
 .num-card.bd{opacity:.45}
 .num-card.bd.on{opacity:1;border-color:rgba(217,180,91,.5)}
 .num-card.bd.on::after{content:'🏅';position:absolute;top:8px;inset-inline-end:10px;font-size:.9rem}
+
+/* ===== v4.79.0 — badge kemitraan grup resmi ===== */
+.grp-badge{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:7px 14px;border-radius:999px;border:1px solid rgba(217,180,91,.35);background:rgba(217,180,91,.07);color:var(--muted);font-size:.74rem;text-decoration:none;transition:.2s}
+.grp-badge b{color:var(--gold2);font-weight:700}
+.grp-badge:hover{border-color:var(--gold);color:var(--ink)}
