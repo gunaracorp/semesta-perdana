@@ -44,11 +44,55 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | v4.25.0 | 25-12-2026 | Hari 25 — Peta panas harga | ✅ Selesai |
 | v4.26.0 | 25-12-2026 | Hari 26 — Rekomendasi 4 nomor sejenis | ✅ Selesai |
 | v4.27.0 | 25-12-2026 | Hari 27 — Hybrid scroll (SEO tetap aman) | ✅ Selesai |
-| **v4.28.0** | **25-12-2026** | **Hari 28 — Rilis stabil FASE 2 + 8 skenario UX + regresi 44 cek** | ✅ **Selesai (versi aktif — Fase 2 tuntas)** |
+| v4.28.0 | 25-12-2026 | Hari 28 — Rilis stabil FASE 2 + 8 skenario UX + regresi 44 cek | ✅ Selesai |
+| v4.29.0 | 26-12-2026 | Hari 29 — Kebijakan Privasi (UU PDP, bilingual ID+EN) | ✅ Selesai |
+| v4.30.0 | 27-12-2026 | Hari 30 — Syarat & Ketentuan + kebijakan refund | ✅ Selesai |
+| v4.31.0 | 28-12-2026 | Hari 31 — Profil PT lengkap + LD Organization | ✅ Selesai |
+| v4.32.0 | 29-12-2026 | Hari 32 — Halaman perizinan (jujur 'menyusul') | ✅ Selesai |
+| v4.33.0 | 30-12-2026 | Hari 33 — Testimoni + schema Review | ✅ Selesai |
+| v4.34.0 | 31-12-2026 | Hari 34 — Status layanan (data nyata) | ✅ Selesai |
+| v4.35.0 | 01-01-2027 | Hari 35 — FAQ 6→20 + akordeon SEO h3 | ✅ Selesai |
+| v4.36.0 | 02-01-2027 | Hari 36 — SOP WhatsApp Business | ✅ Selesai |
+| v4.37.0 | 03-01-2027 | Hari 37 — Pesan WA kontekstual | ✅ Selesai |
+| v4.38.0 | 04-01-2027 | Hari 38 — Form konsultasi budget | ✅ Selesai |
+| v4.39.0 | 05-01-2027 | Hari 39 — Anti-spam (honeypot + rate limit) | ✅ Selesai |
+| v4.40.0 | 06-01-2027 | Hari 40 — Badge keamanan footer | ✅ Selesai |
+| v4.41.0 | 07-01-2027 | Hari 41 — Artikel 'Tren Nomor Cantik 2027' | ✅ Selesai |
+| **v4.42.0** | **08-01-2027** | **Hari 42 — Rilis stabil FASE 3 + uji WA end-to-end 21 kasus + regresi 71 cek** | ✅ **Selesai (versi aktif — Fase 3 tuntas)** |
 
 ---
 
-## v4.28.0 — Rilis Stabil FASE 2 — Pencarian & Discovery (2026-12-25) 🔥 VERSI AKTIF
+## v4.42.0 — Rilis Stabil FASE 3 — Trust, Legal & Komunikasi (2027-01-08) 🔥 VERSI AKTIF
+
+**Worklog-99 Hari 42.** Fase 3 (Trust, Legal & Komunikasi) **tuntas**: kebijakan privasi UU PDP (bilingual), syarat & ketentuan dengan kebijakan refund yang jelas, profil PT + halaman perizinan (jujur: nomor dokumen 'menyusul'), testimoni + schema Review, status layanan dari data nyata, FAQ 20 pertanyaan, SOP WhatsApp Business 9 template, pesan WA kontekstual, form konsultasi budget, anti-spam (honeypot + rate limit), badge keamanan, artikel tren 2027. **Uji:** alur WA end-to-end **21 kasus LOLOS** + regresi statis **71 cek SEMUA LOLOS**. `app_version` → **4.42.0**.
+
+**Integritas:** dua klaim uji yang meleset (Hari 37 & 39) dikoreksi terbuka di catatan kerja — verifikasi dahulu, klaim kemudian.
+
+**File baru:** `pages/privasi.php`, `pages/ketentuan.php`, `pages/izin.php`, `pages/status.php`, `data/legal.php`, `data/company.php`, `data/testimoni.php`, `docs/SOP-wa.md`, plus skrip uji `sp_phase3_scenarios.py` dll.
+
+---
+
+## v4.29.0 – v4.41.0 — Punggung Fase 3 (2026-12-26 → 2027-01-07)
+
+| Versi | Upgrade | Uji/Catatan |
+|---|---|---|
+| v4.29.0 | Privasi UU PDP 8 seksi, bilingual | konten sesuai kenyataan (tanpa penyimpanan) |
+| v4.30.0 | S&K + refund jelas | bug kurung tertangkap & diperbaiki |
+| v4.31.0 | Profil PT + visi-misi + LD | NIB/SK jujur 'menyusul' |
+| v4.32.0 | Perizinan + pusatperizinan.com | bug i18n flat diperbaiki, paritas 107×10 |
+| v4.33.0 | Testimoni + Review schema | avg 4.7 dihitung dari data |
+| v4.34.0 | Status layanan nyata | uptime riwayat tak direkayasa |
+| v4.35.0 | FAQ 20 + akordeon h3 | ×10 bahasa |
+| v4.36.0 | SOP WA 9 template | docs/SOP-wa.md |
+| v4.37.0 | WA kontekstual | 14/14 uji (setelah koreksi) |
+| v4.38.0 | Form konsultasi budget | pesan terstruktur i18n |
+| v4.39.0 | Honeypot + rate limit /spin | 5/5 uji (setelah koreksi) |
+| v4.40.0 | Badge keamanan footer | janji sesuai kenyataan |
+| v4.41.0 | Artikel tren 2027 | sitemap otomatis |
+
+---
+
+## v4.28.0 — Rilis Stabil FASE 2 — Pencarian & Discovery (2026-12-25)
 
 **Worklog-99 Hari 28.** Fase 2 (Pencarian & Discovery) **tuntas**: pencarian semantik 22 kata kunci, fuzzy 'Maksud Anda' (prefix & kata), rentang harga min–max, operator multi-pilih, tingkat kembaran/berurutan, Spin Semesta, perbandingan nomor, riwayat pencarian lokal, wishlist + kirim WA, deteksi nomor impan, peta panas harga, rekomendasi sejenis, hybrid scroll. **Uji:** 8 skenario UX nyata + regresi statis **44 cek SEMUA LOLOS**. `app_version` → **4.28.0**, cache-bust `?v=7`.
 

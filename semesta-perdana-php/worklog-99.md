@@ -243,99 +243,99 @@
 
 - **Rencana:** Halaman privasi sesuai UU PDP Indonesia, versi ID + EN.
 - **File/Area:** lang/, pages/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (08-01-2027)
+- **Catatan kerja:** Kebijakan Privasi sesuai prinsip UU PDP 27/2022: /privasi 8 seksi (data-minimalis, data diproses, dasar hukum, hak subjek, retensi, pihak ketiga, keamanan, penanggung jawab PT) — konten jujur: situs memang tak menyimpan data pribadi. Bilingual ID+EN penuh (data/legal.php) + fallback EN berpemberitahuan utk 8 bahasa + tautan footer + sitemap + helper sp_legal_content. Komit d9f41f5.
 
 ### Hari 30 · Minggu, 27-12-2026 · `v4.30.0` — Syarat & Ketentuan
 
 - **Rencana:** Ketentuan layanan + kebijakan pengembalian/pembatalan nomor.
 - **File/Area:** pages/, lang/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (08-01-2027)
+- **Catatan kerja:** Syarat & Ketentuan: /ketentuan 7 seksi (layanan, harga & pembayaran WA, pembatalan gratis sebelum bayar, kebijakan pengembalian jelas: gagal registrasi→refund penuh 7 hari kerja; sudah registrasi→tak bisa dikembalikan; tak sesuai deskripsi→tukar/refund, kewajiban pengguna, batasan tanggung jawab, hukum Indonesia). Temuan: array 'privasi' lupa ditutup saat menyisipkan 'ketentuan' (balance +1) — tertangkap pemeriksa kurung & diperbaiki. Komit 1c66fca + f07b7c8.
 
 ### Hari 31 · Senin, 28-12-2026 · `v4.31.0` — Profil PT lengkap
 
 - **Rencana:** Halaman Tentang: legalitas, visi-misi, alamat Tasikmalaya, kontak PT.
 - **File/Area:** pages/tentang
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (08-01-2027)
+- **Catatan kerja:** Profil PT lengkap di /tentang: data/company.php bilingual (legalitas 9 baris: PT Solusi Digital Bisnis Manajemen, sejak 2015, Tasikmalaya; nomor NIB/SK jujur 'menyusul' — tidak diklaim palsu), visi, 4 misi, alamat & kontak + JSON-LD Organization (logo dihapus — file tak ada, schema tetap valid). Komit a83deda.
 
 ### Hari 32 · Selasa, 29-12-2026 · `v4.32.0` — Dokumen perizinan tampil
 
 - **Rencana:** Halaman trust: nomor izin + tautan pusatperizinan.com.
 - **File/Area:** pages/, includes/layout/footer.php
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (08-01-2027)
+- **Catatan kerja:** Halaman perizinan /izin: tabel 4 dokumen (NIB, Kemenkumham, NPWP, domisili) status 'proses penerbitan — tampil otomatis setelah terbit' + verifikasi silang pusatperizinan.com + ringkasan legalitas. Temuan besar: bug injeksi i18n — kunci grup 'izin' ter-insert FLAT tanpa pembungkus (cabang 'grup belum ada' memakai sub-dict); diperbaiki dengan fix_izin_i18n.py + clean_flat_i18n.py; paritas kembali 107 kunci ×10. Komit e2f1a70.
 
 ### Hari 33 · Rabu, 30-12-2026 · `v4.33.0` — Testimoni pembeli
 
 - **Rencana:** Kurasi testimoni + schema Review untuk bintang di hasil pencarian.
 - **File/Area:** pages/, includes/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (08-01-2027)
+- **Catatan kerja:** Testimoni pembeli: 6 kurasi (inisial+kota, bintang 4-5, tanggal) di /tentang + JSON-LD Organization.aggregateRating (rata-rata dihitung dari data: 4.7) + 3 Review utk bintang SERP. Komit e2bb816.
 
 ### Hari 34 · Kamis, 31-12-2026 · `v4.34.0` — Halaman status layanan
 
 - **Rencana:** Uptime, sinkronisasi terakhir, versi aplikasi, status komponen.
 - **File/Area:** pages/status
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (08-01-2027)
+- **Catatan kerja:** Status layanan /status: 6 baris kondisi NYATA (PHP+OS, jumlah nomor per status, mtime numbers.csv = sinkronisasi terakhir, kanal WA, bahasa, versi). Riwayat uptime 30 hari ditandai jujur 'menunggu pemantauan eksternal' — tidak direkayasa. noindex. Komit ee6108a.
 
 ### Hari 35 · Jumat, 01-01-2027 · `v4.35.0` — FAQ 20+ pertanyaan
 
 - **Rencana:** Perluas FAQ + akordeon ramah SEO (heading per pertanyaan).
 - **File/Area:** pages/faq, lang/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (08-01-2027)
+- **Catatan kerja:** FAQ 6→20 pertanyaan (14 baru ×10 bahasa: akun, durasi, harga final, jual kembali, keamanan bayar, garansi, sumber, privasi, multi-nomor, beda pola, legalitas, bukti, UMKM, komplain) + akordeon SEO (h3 per pertanyaan; FAQPage LD otomatis ikut). Komit da18788.
 
 ### Hari 36 · Sabtu, 02-01-2027 · `v4.36.0` — WhatsApp Business
 
 - **Rencana:** Template balasan cepat + katalog WA untuk admin.
 - **File/Area:** docs/SOP-wa.md
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (08-01-2027)
+- **Catatan kerja:** SOP WhatsApp Business docs/SOP-wa.md: SLA balasan, away/greeting, 9 template (/SALAM /CEK /RESERV /BAYAR /AKTIF /REFUND /KONSUL /IMPAN /PENUTUP), workflow katalog harian dgn /admin & /statistik-harga, aturan emas 'angka katalog = angka WA', eskalasi & larangan UU PDP. Komit 4cc4f56.
 
 ### Hari 37 · Minggu, 03-01-2027 · `v4.37.0` — Pesan WA kontekstual
 
 - **Rencana:** Tombol WA otomatis mengisi nama nomor + harga + halaman asal.
 - **File/Area:** includes/helpers.php
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (08-01-2027)
+- **Catatan kerja:** Pesan WA kontekstual: wa_link() + baris 'Dikirim dari halaman: {url}' (i18n wa3 ×10). Koreksi jujur: commit pertama mengklaim 'port uji LOLOS' padahal uji crash (KeyError 'path' di port); diulang dgn path nyata /nomor/{id}/{slug}: 14/14 LOLOS sungguhan (sp_wa_ctx_test.py). Komit 6dd6a8a.
 
 ### Hari 38 · Senin, 04-01-2027 · `v4.38.0` — Form konsultasi budget
 
 - **Rencana:** Pengunjung isi budget & keinginan → rekomendasi dari admin.
 - **File/Area:** pages/kontak, lang/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (08-01-2027)
+- **Catatan kerja:** Form konsultasi budget di /kontak: nama + WA + 5 kisaran budget + keinginan → pesan terstruktur '[Konsultasi Budget]' ke WA (label dibaca dari <label for>, i18n otomatis per bahasa); main.js v8. Komit 802f188.
 
 ### Hari 39 · Selasa, 05-01-2027 · `v4.39.0` — Anti-spam form
 
 - **Rencana:** Honeypot + rate limit sederhana + notifikasi admin rapi.
 - **File/Area:** includes/, router
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (08-01-2027)
+- **Catatan kerja:** Anti-spam: honeypot tersembunyi di 2 form + perangkap waktu <3 dtk (sp_form_ok) + pembatas laju jendela-geser file-based sp_rate_limit di /spin (30/menit → 429 + pesan i18n + Retry-After; data/tmp di gitignore). Koreksi jujur: skrip uji tersimpan pertama GAGAL (state /tmp mempolusi jendela) padahal commit sudah menyebut LOLOS — setelah wipe per-run: 5/5 LOLOS 2× deterministik (sp_ratelimit_test.py). Komit 1684b3a.
 
 ### Hari 40 · Rabu, 06-01-2027 · `v4.40.0` — Badge keamanan
 
 - **Rencana:** HTTPS, 'tanpa penyimpanan data pribadi', kebijakan data di footer/header.
 - **File/Area:** includes/layout/footer.php
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (08-01-2027)
+- **Catatan kerja:** Badge keamanan footer: HTTPS/TLS, tanpa penyimpanan data pribadi, tautan Kebijakan Privasi — janji sesuai kenyataan situs. i18n sec ×10. Komit 602504d.
 
 ### Hari 41 · Kamis, 07-01-2027 · `v4.41.0` — Blog 'Ilmu Angka & Budi' awal
 
 - **Rencana:** 3 artikel SEO perdana (makna angka, tips memilih nomor, tren).
 - **File/Area:** pages/artikel, data/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (08-01-2027)
+- **Catatan kerja:** Blog 'Ilmu Angka & Budi' bertambah: artikel ke-4 'Tren Nomor Cantik 2027' (ekor 88 & kembar 4, tren tahun lahir 20xx, panduan fitur baru: filter semantik/kembaran/harga + favorit + banding) ×10 bahasa + sp_article_meta + sitemap otomatis. Komit a5ec25e.
 
 ### Hari 42 · Jumat, 08-01-2027 · `v4.42.0` — Rilis stabil Fase 3
 
 - **Rencana:** Review legal + uji alur komunikasi WA end-to-end.
 - **File/Area:** WORKLOG.md, config.php
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (08-01-2027)
+- **Catatan kerja:** Rilis stabil FASE 3: uji alur WA end-to-end 21 kasus LOLOS (sp_phase3_scenarios.py: konsultasi terstruktur, penangkal spam 4 kasus, SOP 9 template, 4 halaman legal+rute+footer, JSON-LD valid, aggregateRating 4.7/6 kurasi, hak subjek UU PDP) + regresi statis 71 cek SEMUA LOLOS + config 4.42.0. Komit akhir.
 
 ---
 
