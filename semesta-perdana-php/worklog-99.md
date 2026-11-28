@@ -345,99 +345,99 @@
 
 - **Rencana:** Tersedia/booking/terjual langsung dari data sumber terbaru.
 - **File/Area:** data/, includes/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (22-01-2027)
+- **Catatan kerja:** Status real-time: sp_data_freshness() (umur menit + sha1 8-char sumber) + chip hijau berdenyut di katalog & halaman nomor + /status. Temuan: (1) klaim 'i18n fresh ×10' pada commit pertama salah — edit skrip i18n gagal (File not read), dilengkapi di e8741a8; (2) alarm 'helpers tak seimbang' = komentar /* 1) */ /* 2) */ Hari 16 mengelabui penghitung naif — kode seimbang sempurna. Komit 3896a93 + e8741a8.
 
 ### Hari 44 · Minggu, 10-01-2027 · `v4.44.0` — Sistem booking nomor
 
 - **Rencana:** Hold 24–48 jam via WA + catatan kedaluwarsa di dashboard admin.
 - **File/Area:** pages/, docs/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (22-01-2027)
+- **Catatan kerja:** Sistem booking file-based: sp_booking_* (data/tmp/bookings.json gitignore), hold 24-48 jam (clamp), satu booking per nomor (re-hold mengganti pemilik), kedaluwarsa otomatis; badge ⏳ i18n; form Hold + Konfirmasi WA + Lepas di /admin (PRG); SOP seksi 5. Uji port 8/8 LOLOS (dua asersi awal salah — diperbaiki di skrip tersimpan). Komit 866cd87.
 
 ### Hari 45 · Senin, 11-01-2027 · `v4.45.0` — Keranjang multi-nomor
 
 - **Rencana:** Pilih banyak nomor → 1 pesan WA rapi berisi daftar + total.
 - **File/Area:** assets/js, includes/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (22-01-2027)
+- **Catatan kerja:** Keranjang multi-nomor: tombol + di kartu & halaman nomor (maks 10, sp_cart), bar dgn daftar + TOTAL dari harga numerik data-pn; SP_L10N cart. Temuan: grup 'cart' TIDAK ter-insert — klaim 'cart ×10' commit 822607d salah; akar = cek sub-kunci pendek false-positive; diperbaiki permanen (ada-check level-BLOK) + verify_i18n_groups.py. Komit 822607d + f63f0af.
 
 ### Hari 46 · Selasa, 12-01-2027 · `v4.46.0` — Kalkulator bundling
 
 - **Rencana:** Beli 2+ nomor → hitung diskon bundling otomatis di keranjang.
 - **File/Area:** assets/js
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (22-01-2027)
+- **Catatan kerja:** Kalkulator bundling: 2→5%, 3-4→10%, 5+→15% di bar & pesan WA (baris bundling + Total bayar). Uji port 7/7 LOLOS. (Baris bundling hampir hilang saat refactor Hari 52 — tertangkap review & dipulihkan.) Komit b13bb20.
 
 ### Hari 47 · Rabu, 13-01-2027 · `v4.47.0` — Integrasi QRIS
 
 - **Rencana:** Pembayaran QRIS (statis dulu, dinamis menyusul) + instruksi jelas.
 - **File/Area:** pages/, assets/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (22-01-2027)
+- **Catatan kerja:** Integrasi QRIS: /qris 4 langkah + gambar PLACEHOLDER jujur 'TEMPAT QRIS STATIS' (bukan QR palsu) + peringatan nama penerima resmi + tautan dari /cara-pembelian + sitemap. Temuan: tautan buy tertinggal karena edit gagal (File not read) — diperbaiki 8b32fe8. Komit ba6fcde + 8b32fe8.
 
 ### Hari 48 · Kamis, 14-01-2027 · `v4.48.0` — Invoice otomatis PDF
 
 - **Rencana:** Invoice berbranding: nomor, harga, PT, tanggal — siap kirim WA.
 - **File/Area:** scripts/, pages/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (22-01-2027)
+- **Catatan kerja:** Invoice otomatis siap-PDF: /invoice?n=… data WAJIB dari INDEX (anti-tamper; nomor tak dikenal → 404), berbranding (no INV-ymd-6digit, MENUNGGU PEMBAYARAN, ttd Direktur Utama Rahmadini), @media print; tombol Invoice di booking admin. Uji port 5/5 LOLOS. Komit 07c5c78.
 
 ### Hari 49 · Jumat, 15-01-2027 · `v4.49.0` — Notifikasi booking
 
 - **Rencana:** Telegram admin + konfirmasi WA pembeli saat booking dibuat.
 - **File/Area:** scripts/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (22-01-2027)
+- **Catatan kerja:** Notifikasi booking: sp_telegram_notify() — config telegram_bot_token/chat_id; KOSONG = mati aman; timeout 5 dtk tak pernah menggagalkan booking; dipanggil dari sp_booking_add; SOP seksi 6 setup. Koreksi asersi uji (pesan uji tak memuat '[Booking]') → 5/5 LOLOS. Komit 17406c1.
 
 ### Hari 50 · Sabtu, 16-01-2027 · `v4.50.0` — Dashboard admin
 
 - **Rencana:** Penjualan hari ini, nomor booking aktif, stok per kategori.
 - **File/Area:** pages/admin
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (22-01-2027)
+- **Catatan kerja:** Dashboard admin: ringkasan komersial (booking hari ini/aktif, terjual & tersedia kumulatif sumber — TANPA angka fiktif) + stok per kategori (ADA STOK/HABIS) + klik referral + noindex. Koreksi: run uji inline crash (cek() 3-arg) sebelum commit mengklaim LOLOS — skrip tersimpan sp_dashboard_test.py 4/4 LOLOS. Komit a746907.
 
 ### Hari 51 · Minggu, 17-01-2027 · `v4.51.0` — Harga dinamis berjenjang
 
 - **Rencana:** Markup otomatis per kategori dari harga sumber (aturan terpusat).
 - **File/Area:** config.php, scripts/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (22-01-2027)
+- **Catatan kerja:** Harga dinamis berjenjang: markup terpusat di config (default 5%; ekor88 20%, kembar 12%, pasangan 10%, berurutan 8%, tahun 6%) + TRANSPARAN (harga sumber tampil saat markup aktif). Temuan terpenting: BUG FLOAT NYATA tertangkap uji port SEBELUM commit (100000×1.12 = 112000.00000000001 → ceil 113.000!) → aritmetika integer p×(100+pct)/100000. Uji 8/8 LOLOS. Komit b56bd31.
 
 ### Hari 52 · Senin, 18-01-2027 · `v4.52.0` — Kupon musiman
 
 - **Rencana:** Kode promo via WA (mis. Ramadan, tahun baru) dengan masa aktif.
 - **File/Area:** config.php, includes/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (22-01-2027)
+- **Catatan kerja:** Kupon musiman: TAHUNBARU27 10% min 300rb s/d 31-01; RAMADAN27 7% min 500rb s/d 25-03; /promo terbuka; kolom kupon di keranjang (baris bundling dipulihkan, nilai ketikan dipertahankan). Bug quote Korea di skrip i18n diperbaiki. Uji port 8/8 LOLOS (652.500 → -65.250 → 587.250). Komit aa90f73.
 
 ### Hari 53 · Selasa, 19-01-2027 · `v4.53.0` — Program referral
 
 - **Rencana:** Tautan unik per pelanggan + pelacakan sederhana via parameter.
 - **File/Area:** includes/, assets/js
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (22-01-2027)
+- **Catatan kerja:** Program referral: kode GUGUN/RAHMADINI/RIZKIOPS/BASMALLAH (pimpinan+grup); ?ref= dicatat ANONIM (hitungan saja, rate limit) & tampil di /admin; JS simpan 30 hari di localStorage TANPA cookie (cookie malformed dibuang SEBELUM commit — janji privasi) + tempel 'Ref: KODE' ke semua tautan WA. Uji port 6/6 LOLOS. Komit 8cc8558.
 
 ### Hari 54 · Rabu, 20-01-2027 · `v4.54.0` — Paket korporat
 
 - **Rencana:** Halaman 'Nomor Korporat': bulk untuk perusahaan + form penawaran.
 - **File/Area:** pages/, lang/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (22-01-2027)
+- **Catatan kerja:** Paket korporat: /korporat (bulk 10+, invoice resmi PT, satu titik kontak pimpinan) + struktur pimpinan ditampilkan + form penawaran '[Permintaan Penawaran Korporat]' dengan honeypot. Uji port LOLOS. Komit ba15b5f.
 
 ### Hari 55 · Kamis, 21-01-2027 · `v4.55.0` — Feed reseller
 
 - **Rencana:** JSON/CSV stok-harga untuk mitra grup basmallahperdana.
 - **File/Area:** scripts/, data/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (22-01-2027)
+- **Catatan kerja:** Feed reseller: /feed.json + /feed.csv (meta IDR + 600 item: harga_sumber & harga_jual ganda terbuka) + rate limit 60/menit + docs/feed-reseller.md (5 aturan jujur). Uji port 7/7 LOLOS (schema + konsistensi JSON↔CSV). Komit 242878c.
 
 ### Hari 56 · Jumat, 22-01-2027 · `v4.56.0` — Rilis stabil Fase 4
 
 - **Rencana:** Uji end-to-end: cari → booking → bayar QRIS → invoice → serah nomor.
 - **File/Area:** WORKLOG.md, config.php
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (22-01-2027)
+- **Catatan kerja:** Rilis stabil FASE 4: uji end-to-end 15 kasus LOLOS (cari 152 ekor-88 → booking → QRIS → invoice sumber≠jual → bundling 10% → kupon 10% → total 0.81× → Ref → serah/release → feed konsisten) + regresi statis 71→97 cek SEMUA LOLOS + config 4.56.0. Komit akhir.
 
 ---
 

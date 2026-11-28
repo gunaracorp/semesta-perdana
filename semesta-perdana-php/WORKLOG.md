@@ -58,11 +58,56 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | v4.39.0 | 05-01-2027 | Hari 39 — Anti-spam (honeypot + rate limit) | ✅ Selesai |
 | v4.40.0 | 06-01-2027 | Hari 40 — Badge keamanan footer | ✅ Selesai |
 | v4.41.0 | 07-01-2027 | Hari 41 — Artikel 'Tren Nomor Cantik 2027' | ✅ Selesai |
-| **v4.42.0** | **08-01-2027** | **Hari 42 — Rilis stabil FASE 3 + uji WA end-to-end 21 kasus + regresi 71 cek** | ✅ **Selesai (versi aktif — Fase 3 tuntas)** |
+| v4.42.0 | 08-01-2027 | Hari 42 — Rilis stabil FASE 3 + uji WA end-to-end 21 kasus + regresi 71 cek | ✅ Selesai |
+| v4.42.1 | 28-11-2026* | Data resmi: WA 0858-5858-5809 + pimpinan (Komisaris Gugun Gunara, Dirut Rahmadini, Dir-ops Rizki Nugraha) | ✅ Selesai |
+| v4.43.0 | 09-01-2027 | Hari 43 — Status real-time (chip kesegaran + sha sumber) | ✅ Selesai |
+| v4.44.0 | 10-01-2027 | Hari 44 — Sistem booking (hold 24-48 jam + dashboard) | ✅ Selesai |
+| v4.45.0 | 11-01-2027 | Hari 45 — Keranjang multi-nomor + total | ✅ Selesai |
+| v4.46.0 | 12-01-2027 | Hari 46 — Kalkulator bundling (5/10/15%) | ✅ Selesai |
+| v4.47.0 | 13-01-2027 | Hari 47 — QRIS (placeholder jujur + instruksi) | ✅ Selesai |
+| v4.48.0 | 14-01-2027 | Hari 48 — Invoice otomatis siap-PDF (anti-tamper) | ✅ Selesai |
+| v4.49.0 | 15-01-2027 | Hari 49 — Notifikasi Telegram admin | ✅ Selesai |
+| v4.50.0 | 16-01-2027 | Hari 50 — Dashboard admin komersial | ✅ Selesai |
+| v4.51.0 | 17-01-2027 | Hari 51 — Markup berjenjang + harga sumber transparan | ✅ Selesai |
+| v4.52.0 | 18-01-2027 | Hari 52 — Kupon musiman (/promo) | ✅ Selesai |
+| v4.53.0 | 19-01-2027 | Hari 53 — Program referral (anonim, tanpa cookie) | ✅ Selesai |
+| v4.54.0 | 20-01-2027 | Hari 54 — Paket korporat + form penawaran | ✅ Selesai |
+| v4.55.0 | 21-01-2027 | Hari 55 — Feed reseller JSON/CSV | ✅ Selesai |
+| **v4.56.0** | **22-01-2027** | **Hari 56 — Rilis stabil FASE 4 + E2E 15 kasus + regresi 97 cek** | ✅ **Selesai (versi aktif — Fase 4 tuntas)** |
 
 ---
 
-## v4.42.0 — Rilis Stabil FASE 3 — Trust, Legal & Komunikasi (2027-01-08) 🔥 VERSI AKTIF
+## v4.56.0 — Rilis Stabil FASE 4 — Fitur Komersial (2027-01-22) 🔥 VERSI AKTIF
+
+**Worklog-99 Hari 56.** Fase 4 (Fitur Komersial) **tuntas**: status real-time, sistem booking 24-48 jam, keranjang multi-nomor, kalkulator bundling, QRIS, invoice siap-PDF anti-tamper, notifikasi Telegram, dashboard admin, markup berjenjang transparan, kupon musiman, program referral anonim, paket korporat, feed reseller ganda-harga. **Uji:** alur end-to-end **15 kasus LOLOS** (cari → booking → bayar → invoice → serah) + regresi statis **97 cek SEMUA LOLOS**. `app_version` → **4.56.0**.
+
+**Integritas:** bug float markup tertangkap uji SEBELUM commit (Hari 51 — perbaikan aritmetika integer); cookie malformed dibuang sebelum commit (Hari 53); tiga klaim uji/konten yang meleset di commit awal dikoreksi terbuka (Hari 43/45/47/50).
+
+**File baru:** `pages/qris.php`, `pages/invoice.php`, `pages/promo.php`, `pages/korporat.php`, `pages/feed_json.php`, `pages/feed_csv.php`, `assets/img/qris.png`, `docs/feed-reseller.md`, plus skrip uji `sp_booking_test.py`, `sp_bundling_test.py`, `sp_markup_test.py`, `sp_coupon_test.py`, `sp_telegram_test.py`, `sp_dashboard_test.py`, `sp_ref_test.py`, `sp_feed_test.py`, `sp_phase4_e2e.py`.
+
+---
+
+## v4.43.0 – v4.55.0 — Punggung Fase 4 (2027-01-09 → 2027-01-21)
+
+| Versi | Upgrade | Uji/Catatan |
+|---|---|---|
+| v4.43.0 | Chip kesegaran real-time + sha sumber | i18n lengkap setelah koreksi |
+| v4.44.0 | Booking 24-48 jam + dashboard admin | 8/8 |
+| v4.45.0 | Keranjang multi-nomor + total | bug i18n akar diperbaiki |
+| v4.46.0 | Bundling 5/10/15% | 7/7 |
+| v4.47.0 | QRIS placeholder jujur | tautan buy dilengkapi |
+| v4.48.0 | Invoice PDF anti-tamper | 5/5 |
+| v4.49.0 | Telegram admin (mati-aman) | 5/5 |
+| v4.50.0 | Dashboard komersial | 4/4 setelah koreksi |
+| v4.51.0 | Markup berjenjang | bug float tertangkap; 8/8 |
+| v4.52.0 | Kupon musiman /promo | 8/8 |
+| v4.53.0 | Referral anonim | 6/6; tanpa cookie |
+| v4.54.0 | Paket korporat | port LOLOS |
+| v4.55.0 | Feed reseller | 7/7 |
+
+---
+
+## v4.42.0 — Rilis Stabil FASE 3 — Trust, Legal & Komunikasi (2027-01-08)
 
 **Worklog-99 Hari 42.** Fase 3 (Trust, Legal & Komunikasi) **tuntas**: kebijakan privasi UU PDP (bilingual), syarat & ketentuan dengan kebijakan refund yang jelas, profil PT + halaman perizinan (jujur: nomor dokumen 'menyusul'), testimoni + schema Review, status layanan dari data nyata, FAQ 20 pertanyaan, SOP WhatsApp Business 9 template, pesan WA kontekstual, form konsultasi budget, anti-spam (honeypot + rate limit), badge keamanan, artikel tren 2027. **Uji:** alur WA end-to-end **21 kasus LOLOS** + regresi statis **71 cek SEMUA LOLOS**. `app_version` → **4.42.0**.
 
