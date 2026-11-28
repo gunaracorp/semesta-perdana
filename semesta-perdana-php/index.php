@@ -108,6 +108,7 @@ $ROUTES = [
     ['#^/lencana$#',             'lencana'],
     ['#^/trending$#',            'trending'],
     ['#^/tasikmalaya$#',         'lokal'],
+    ['#^/out/([0-9]+)$#',        'out'],
     ['#^/sw\.js$#',              'sw'],
     ['#^/offline$#',             'offline'],
     ['#^/admin$#',               'admin'],
@@ -123,6 +124,12 @@ foreach ($ROUTES as $r) {
 
 header('Content-Type: text/html; charset=UTF-8');
 header('Vary: Cookie');
+
+/* v4.82.0 (Hari 82): hitung tampilan halaman (path saja, anonim, GET) —
+   /out tidak dihitung sebagai view (itu klik, dicatat di /out) */
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && $pageName !== 'out') {
+    sp_track_view($path);
+}
 
 /* ---------- dispatch ---------- */
 if ($pageName === null) {

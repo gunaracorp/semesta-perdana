@@ -77,6 +77,18 @@ ksort($perOp);
   </div>
 
   <div class="reveal" style="margin-top:22px">
+    <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px"><?= e(t('ana.title')) ?> (<?= e(t('ana.privacy')) ?>)</h4>
+    <?php $vws = sp_views(); arsort($vws); $vws = array_slice($vws, 0, 8, true); $cls = sp_clicks(); arsort($cls); $clsTop = array_slice($cls, 0, 5, true); ?>
+    <div class="cat-quick" style="margin-bottom:10px"><?php foreach ($vws as $p => $n): ?>
+      <span class="h-chip"><?= e($p) ?> · <?= (int)$n ?></span>
+    <?php endforeach; ?></div>
+    <p class="m-note" style="font-size:.75rem"><?= e(t('ana.clicks')) ?>: <b><?= number_format(array_sum($cls), 0, ',', '.') ?></b><?php if ($clsTop): ?> — top: <?php
+      $i = 0;
+      foreach ($clsTop as $cid => $n) { echo '#' . e((string)$cid) . ' ×' . (int)$n; if (++$i < count($clsTop)) echo ', '; }
+    ?><?php endif; ?></p>
+  </div>
+
+  <div class="reveal" style="margin-top:22px">
     <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px"><?= e(t('admin.per_op')) ?></h4>
     <div class="cat-quick"><?php foreach ($perOp as $op => $c): ?>
       <span class="h-chip cur"><?= e($op) ?> · <?= (int)$c ?></span>

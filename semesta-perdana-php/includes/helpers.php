@@ -504,7 +504,7 @@ function card_html($x) {
         . '<div class="price-row"><div><div class="price-lbl">' . e(t('card.price')) . '</div>'
         . '<div class="price">' . $dps . (!empty(sp_price_flags()[$x['n']]) ? ' <span class="drop-chip">▼ ' . e(t('chip_drop')) . '</span>' : '') . '</div></div></div>'
         . '<div class="nc-actions">'
-        . '<a class="btn btn-gold btn-sm" href="' . $wa . '" target="_blank" rel="noopener">' . e(t('card.wa')) . '</a>'
+        . '<a class="btn btn-gold btn-sm" href="' . e(url('/out/' . (int)$x['id'])) . '" target="_blank" rel="noopener">' . e(t('card.wa')) . '</a>'
         . '<a class="btn btn-ghost btn-sm" href="' . e(url($x['path'])) . '">' . e(t('card.detail')) . '</a>'
         . '</div>'
         /* v4.21.0 (Hari 21): tombol banding — daftar di localStorage, halaman /bandingkan merender */
@@ -668,6 +668,35 @@ function sp_cache_save($key, $html) {
     if (!is_dir($dir)) @mkdir($dir, 0775, true);
     @file_put_contents(sp_cache_fname($key), $html, LOCK_EX);
 }
+
+/* ---------- v4.82.0 (Hari 82): analitik privasi-friendly (self-host) ----------
+   Yang dicatat: hitungan tampilan per path + klik WA per nomor — FILE JSON
+   anonim (tanpa IP, tanpa kuki, tanpa fingerprint, tanpa JS pihak ketiga).
+   Yang TIDAK dicatat: identitas siapa pun. Untuk keputusan fitur, bukan
+   pengawasan. Cap 100 path / 300 nomor (terlama dipangkas). */
+function sp_track_file($kind) { return SP_BASE_DIR . '/data/tmp/' . $kind . '.json'; }
+function sp_track_bump($kind, $key, $cap) {
+    $f = sp_track_file($kind);
+    $d = json_decode((string)@file_get_contents($f), true);
+    if (!is_array($d)) $d = [];
+    if (isset($d[$key])) $d[$key]++;
+    else {
+        if (count($d) >= $cap) {
+            asort($d);
+            $d = array_slice($d, $cap - 1, null, true);
+        }
+        $d[$key] = 1;
+    }
+    @file_put_contents($f, json_encode($d), LOCK_EX);
+}
+function sp_track_view($path) {
+    $path = parse_url((string)$path, PHP_URL_PATH) ?: '/';
+    if (strlen($path) > 120) $path = substr($path, 0, 120);
+    sp_track_bump('views', $path, 100);
+}
+function sp_track_click($id) { sp_track_bump('clicks', (string)(int)$id, 300); }
+function sp_views() { $d = json_decode((string)@file_get_contents(sp_track_file('views')), true); return is_array($d) ? $d : []; }
+function sp_clicks() { $d = json_decode((string)@file_get_contents(sp_track_file('clicks')), true); return is_array($d) ? $d : []; }
 
 /* ---------- v4.77.0 (Hari 77): papan peringkat pencarian ----------
    Query digit (≥3) dari katalog dicatat anonim (tanpa IP/kuki) di
