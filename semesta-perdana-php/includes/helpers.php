@@ -274,6 +274,19 @@ function make_matcher($raw) {
     if ($trail) return function ($n) use ($digits) { return strpos($n, $digits) === 0; };
     return function ($n) use ($digits) { return strpos($n, $digits) !== false; };
 }
+/* ---------- v4.29.0 (Hari 29): konten legal bilingual ----------
+   data/legal.php berisi ID + EN penuh; bahasa lain memakai EN + pemberitahuan.
+   Nilai balik: [konten, apakahFallback] */
+function sp_legal_content($doc) {
+    static $data = null;
+    if ($data === null) $data = require SP_BASE_DIR . '/data/legal.php';
+    $l = isset($GLOBALS['LNG']) ? $GLOBALS['LNG'] : 'id';
+    if (isset($data[$doc][$l]) && is_array($data[$doc][$l]) && $data[$doc][$l]) {
+        return [$data[$doc][$l], false];
+    }
+    return [$data[$doc]['en'], true];
+}
+
 /* ---------- v4.16.0 (Hari 16): saran koreksi fuzzy ----------
    Koreksi prefix salah ketik (jarak 1) + koreksi kata kunci (jarak ≤2). */
 function sp_op_prefix_index() {

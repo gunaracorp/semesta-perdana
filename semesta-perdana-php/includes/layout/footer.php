@@ -55,6 +55,8 @@ function layout_footer($page) {
         <li><a href="<?= e(url('/faq')) ?>"><?= e(t('nav.faq')) ?></a></li>
         <li><a href="<?= e(url('/kontak')) ?>"><?= e(t('nav.contact')) ?></a></li>
         <li><a href="<?= e(url('/artikel')) ?>"><?= e(t('nav.articles')) ?></a></li>
+        <li><a href="<?= e(url('/privasi')) ?>"><?= e(t('legal.privasi')) ?></a></li>
+        <li><a href="<?= e(url('/ketentuan')) ?>"><?= e(t('legal.ketentuan')) ?></a></li>
         <li><a href="<?= e(url('/sitemap.xml')) ?>">Sitemap</a></li>
       </ul>
     </div>
