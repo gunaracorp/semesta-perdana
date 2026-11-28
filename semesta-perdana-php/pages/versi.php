@@ -10,6 +10,7 @@ $vt = tr('versi'); /* [kicker, judul, sub] */
 
 /* Data versi — sinkron dengan WORKLOG.md (sumber kebenaran) */
 $riwayat = [
+    ['✨ v5.0.0', '06-03-2027', "AURUM NOVA — redesign futuristik penuh pasca-rilis 99: aurora kosmik hidup, kaca premium, tipografi Sora, hologram emas, fokus foton, bintang violet — 477 selector di-perbarui tanpa mengubah satu class HTML."],
     ['🏆 v4.99.0', '06-03-2027', "RILIS SEMPURNA 'SEMESTA 99' — 99 hari penuh: 40 halaman, 10 bahasa, PWA, pencarian instan, audit keamanan/SEO/performa otomatis (±250 asersi hijau), analitik tanpa IP/kuki, SOP & handover lengkap. Terima kasih mitra & pelanggan!"],
     ['v4.98.0', '05-03-2027', 'Polish visual akhir: audit konsistensi token emas + normalisasi ikon + cache-buster CSS.'],
     ['v4.97.0', '04-03-2027', 'Feature freeze + regresi penuh: 10 suite otomatis hijau (±250 asersi).'],

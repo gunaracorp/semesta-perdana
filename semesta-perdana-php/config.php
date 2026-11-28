@@ -5,8 +5,8 @@
  */
 return [
     // Versi aplikasi (tampil sebagai chip di footer; catat setiap upgrade di WORKLOG.md)
-    /* v4.99.0 (Hari 99): RILIS SEMPURNA 'SEMESTA 99' — freeze dicabut pasca-rilis; roadmap baru dari data nyata */
-    'app_version' => '4.99.0',  // Worklog-99 Hari 84 — rilis stabil Fase 6 (19-02-2027)
+    /* v5.0.0: AURUM NOVA — redesign futuristik pasca-rilis 99 (46 dewan pakar); roadmap data-nyata */
+    'app_version' => '5.0.0',  // Worklog-99 Hari 84 — rilis stabil Fase 6 (19-02-2027)
 
     // Nama situs (dipakai di title, JSON-LD, footer)
     'site_name' => 'SEMESTA PERDANA',

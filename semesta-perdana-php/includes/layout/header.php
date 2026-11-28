@@ -28,7 +28,7 @@ function layout_header($page) {
 <link rel="alternate" hreflang="<?= e($hc) ?>" href="<?= e(canonical_url($path) . '?lang=' . $hc) ?>">
 <?php endforeach; ?>
 <link rel="alternate" hreflang="x-default" href="<?= e(canonical_url($path)) ?>">
-<meta name="theme-color" content="#060a18">
+<meta name="theme-color" content="#04060f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="<?= e($CFG['site_name']) ?>">
 <meta property="og:title" content="<?= e($page['title']) ?>">
@@ -47,13 +47,13 @@ function layout_header($page) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <?php /* v4.10.0 audit: weight 800 tak terpakai dihapus; v4.11.0 (Hari 11): CSS font non-render-blocking + preload CSS utama */ ?>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="preload" as="style" fetchpriority="high" href="<?= e($siteUrl . '/assets/css/style.css?v=8') ?>">
-<link rel="stylesheet" href="<?= e($siteUrl . '/assets/css/style.css?v=8') ?>">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="style" fetchpriority="high" href="<?= e($siteUrl . '/assets/css/style.css?v=9') ?>">
+<link rel="stylesheet" href="<?= e($siteUrl . '/assets/css/style.css?v=9') ?>">
 <?php /* v4.59.0 (Hari 59): PWA dasar — manifest + theme-color; SW diregistrasi di main.js */ ?>
 <link rel="manifest" href="<?= e($siteUrl . '/assets/manifest.webmanifest') ?>">
-<meta name="theme-color" content="#060a18">
+<meta name="theme-color" content="#04060f">
 <?php
 // JSON-LD sitewide
 $sitewide = [

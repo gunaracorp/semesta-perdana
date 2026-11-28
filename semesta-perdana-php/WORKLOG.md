@@ -117,6 +117,7 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | v4.97.0 | 04-03-2027 | Hari 97 — Feature freeze + regresi penuh 10 suite | ✅ Selesai |
 | v4.98.0 | 05-03-2027 | Hari 98 — Polish visual: token emas konsisten + cache-buster | ✅ Selesai |
 | **v4.99.0** | **06-03-2027** | **Hari 99 — 🏆 RILIS SEMPURNA 'SEMESTA 99'** | ✅ **Rilis (99/99 hari Worklog-99)** |
+| **v5.0.0** | **06-03-2027** | **✨ AURUM NOVA — redesign futuristik penuh (pasca-99): aurora kosmik, kaca premium, Sora, hologram emas; 477 selector, semua uji hijau** | ✅ **Rilis** |
 
 ---
 
@@ -127,6 +128,29 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 **Fase 7 dalam sekejap:** audit keamanan menemukan & memperbaiki temuan KRITIS (`/admin` tanpa autentikasi → gate fail-closed berkunci), audit SEO/perf menutup yatim-6 & aria ikon, kode mati dihapus, README/SOP/handover/DR/UAT/biaya/legal/regresi ditulis, feature freeze dijalankan, polish token emas terverifikasi. **Definisi SEMPURNA dinilai jujur** di `worklog-99.md`: 5 [x] + 2 [~] (QRIS merchant, Lighthouse asli, testimoni pertama — tertutup saat hosting live).
 
 **Apresiasi:** mitra pemasok & basmallahperdana.com groups (feed jujur), pelanggan awal yang percaya, dan disiplin "setiap klaim teruji" yang membuat 99 hari ini bisa dipercaya. Roadmap baru disusun dari data analitik — 'sempurna' adalah arah.
+
+---
+
+---
+
+## ✨ v5.0.0 — AURUM NOVA (2027-03-06, pasca-rilis 99) — Redesign Futuristik Kelas Dunia
+
+Permintaan pemilik: tampilan lama "tidak menarik" → upgrade FULL CSS ke skala
+desain terbaik dunia. Metode: konsilium **46 dewan pakar desain** (46 prinsip
+didaftarkan di kepala `style.css` — Swiss Grid → Tomorrow Classic), dieksekusi
+sebagai sistem desain kohesif **"AURUM NOVA"**:
+
+- **Kosmos aurora hidup** — 4 lumbung cahaya (indigo/violet/emas) bergerak 26s + rasi bintang halus; canvas starfield ditambah varian bintang **violet**.
+- **Kaca premium** — panel glass blur+saturation, garis cahaya tepi, radius 11/18/24, glow emas berlapis.
+- **Tipografi** — display **Sora** (futuristik) menggantikan Marcellus; letter-spacing negatif; gradasi platinum-gold pada judul & angka.
+- **Gerak foton** — spring cubic-bezier(.16,1,.3,1), hover lift+glow berlapis, sweep kilat, pulse titik status.
+- **Tetap disiplin** — identitas emas dipertahankan, WCAG AA dihitung ulang, RTL & light-theme "Ivory Nova" ikut di-redesign, reduced-motion/print/44px utuh.
+
+**Jaminan mutu:** 477/477 selector lama ada di CSS baru (0 hilang — skrip
+`build/cek_cakupan.py`), **satu punya class HTML tidak berubah**; regresi 136,
+audit keamanan 21, SEO 8, perf/a11y 17, i18n ×10, E2E 13 — **SEMUA HIJAU**;
+pratinjau visual desktop & mobile diverifikasi browser headless (60KB CSS,
+budget tetap terpenuhi).
 
 ---
 

@@ -147,7 +147,7 @@
       stars = [];
       for (var i = 0; i < n; i++) {
         stars.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.3 + 0.3,
-          p: Math.random() * Math.PI * 2, s: 0.4 + Math.random() * 1.2, g: Math.random() < 0.18 });
+          p: Math.random() * Math.PI * 2, s: 0.4 + Math.random() * 1.2, g: Math.random() < 0.18, v: Math.random() < 0.14 });
       }
     }
     function draw() {
@@ -157,7 +157,7 @@
         var a = 0.25 + 0.55 * Math.abs(Math.sin(ts * 0.012 * st.s + st.p));
         ctx.beginPath();
         ctx.arc(st.x, st.y, st.r, 0, 7);
-        ctx.fillStyle = st.g ? 'rgba(243,217,139,' + a + ')' : 'rgba(214,222,246,' + (a * 0.9) + ')';
+        ctx.fillStyle = st.g ? 'rgba(246,223,158,' + a + ')' : (st.v ? 'rgba(167,139,250,' + (a * 0.85) + ')' : 'rgba(214,222,246,' + (a * 0.9) + ')');
         ctx.fill();
       }
       if (met) {
@@ -165,7 +165,7 @@
         ctx.beginPath();
         ctx.moveTo(met.x, met.y);
         ctx.lineTo(met.x - met.vx * 6, met.y - met.vy * 6);
-        ctx.strokeStyle = 'rgba(243,217,139,.6)';
+        ctx.strokeStyle = 'rgba(246,223,158,.6)';
         ctx.lineWidth = 1.2;
         ctx.stroke();
         if (met.life <= 0 || met.x > w + 40) met = null;
