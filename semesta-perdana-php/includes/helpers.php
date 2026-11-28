@@ -669,6 +669,37 @@ function sp_cache_save($key, $html) {
     @file_put_contents(sp_cache_fname($key), $html, LOCK_EX);
 }
 
+/* ---------- v4.74.0 (Hari 74): tombol bagikan + pelacakan kampanye ----------
+   Tautan bagikan membawa ?ref=share-{kanal}; saat TAUTAN dibuka orang lain,
+   hitungan per kanal naik (anonim, tanpa IP) di data/tmp/shares.json —
+   terpisah dari referral resmi (kode terdaftar config). */
+function sp_share_log($ch) {
+    $ch = preg_replace('/[^a-z]/', '', strtolower((string)$ch));
+    if ($ch === '' || strlen($ch) > 12) return;
+    $dir = SP_BASE_DIR . '/data/tmp';
+    if (!is_dir($dir)) @mkdir($dir, 0775, true);
+    $f = $dir . '/shares.json';
+    $c = json_decode((string)@file_get_contents($f), true) ?: [];
+    $c[$ch] = ($c[$ch] ?? 0) + 1;
+    @file_put_contents($f, json_encode($c), LOCK_EX);
+}
+function sp_share_counts() {
+    $c = json_decode((string)@file_get_contents(SP_BASE_DIR . '/data/tmp/shares.json'), true);
+    return is_array($c) ? $c : [];
+}
+function sp_share_html($url, $text) {
+    $msg = rawurlencode($text . ' — ' . ($GLOBALS['CFG']['site_name'] ?? 'SEMESTA PERDANA'));
+    $row  = '<div class="share-row" role="group" aria-label="' . e(t('share.title')) . '">';
+    $row .= '<span class="share-lbl">' . e(t('share.title')) . ':</span>';
+    $row .= '<a class="share-btn" target="_blank" rel="noopener" aria-label="WhatsApp" href="https://wa.me/?text=' . $msg . '%20' . rawurlencode($url . '?ref=share-wa') . '">WA</a>';
+    $row .= '<a class="share-btn" target="_blank" rel="noopener" aria-label="Facebook" href="https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode($url . '?ref=share-fb') . '">FB</a>';
+    $row .= '<a class="share-btn" target="_blank" rel="noopener" aria-label="X" href="https://twitter.com/intent/tweet?text=' . $msg . '&url=' . rawurlencode($url . '?ref=share-x') . '">X</a>';
+    $row .= '<a class="share-btn" target="_blank" rel="noopener" aria-label="Telegram" href="https://t.me/share/url?url=' . rawurlencode($url . '?ref=share-tg') . '&text=' . $msg . '">TG</a>';
+    $row .= '<button type="button" class="share-btn copy" data-copy="' . e($url) . '">' . e(t('share.copy')) . '</button>';
+    $row .= '</div>';
+    return $row;
+}
+
 /* ---------- v4.53.0 (Hari 53): pelacakan referral sederhana ----------
    Hanya hitungan per kode (anonim, tanpa IP/pemilihan perangkat) di
    data/tmp/referrals.json. Kode harus terdaftar di config.referrals. */

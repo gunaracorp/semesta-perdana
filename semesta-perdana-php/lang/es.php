@@ -297,4 +297,5 @@ Por favor verifiquen disponibilidad. ¡Gracias!'],
     'theme' => ['toggle' => 'Cambiar tema claro/oscuro'],
     'blog' => ['kicker' => 'Artículos basados en datos', 'title' => 'Blog', 'sub' => 'Tendencias de patrones y mapa de precios — calculados automáticamente del catálogo cada semana, sin opiniones.', 'read' => 'Leer artículo', 'empty' => 'Aún no hay artículos — el generador semanal los llenará con datos frescos.'],
     'opl' => ['kicker' => 'Landing por operador', 'title' => 'Números por operador', 'sub' => 'Stock, precios y mejores patrones por operador — páginas dedicadas para campañas.', 'n_num' => 'números disponibles', 'price_from' => 'Desde', 'median' => 'Mediana', 'price_to' => 'Más alto', 'top_pola' => 'Patrones top', 'contoh' => 'Números de ejemplo', 'open' => 'Abrir página', 'all' => 'Ver todos los números de este operador', 'wa_cta' => 'Consultar por WhatsApp'],
+    'share' => ['title' => 'Compartir', 'copy' => 'Copiar enlace', 'text' => 'Número bonito %s — míralo aquí', 'promo' => 'Promoción de cupones activa en SEMESTA PERDANA — mírala antes de que termine'],
 ];

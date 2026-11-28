@@ -632,3 +632,9 @@ html[data-theme="light"] .demo-banner{background:#fff8e0;color:#7a5400}
 @media (pointer:coarse){
   .btn,.btn-sm,.lang-btn,.theme-btn,.burger,.cmp-btn,.cart-btn,.fav-btn,.backtop{min-height:44px;min-width:44px}
 }
+
+/* ===== v4.74.0 — tombol bagikan (Worklog 99 Hari 74) ===== */
+.share-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:14px}
+.share-lbl{font-size:.72rem;color:var(--muted);letter-spacing:.5px}
+.share-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--ink);font-size:.75rem;font-weight:700;cursor:pointer;text-decoration:none;transition:.2s}
+.share-btn:hover{border-color:var(--gold);color:var(--gold2)}

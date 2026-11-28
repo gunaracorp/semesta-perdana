@@ -92,4 +92,5 @@ $il = ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Nom
     'numberOfItems' => $total,
     'itemListElement' => array_map(fn($x) => ['@type' => 'ListItem', 'position' => $x['id'], 'url' => canonical_url($x['path'])], array_slice($shown, 0, 3))];
 echo '<script type="application/ld+json">' . json_encode($il, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>';
+echo sp_share_html(canonical_url($basePath), t('operator_page.title_tpl', ['op' => $op])); /* v4.74.0: kampanye share per operator */
 layout_footer($page);

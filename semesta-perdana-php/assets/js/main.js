@@ -666,3 +666,17 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     try { localStorage.setItem(KEY, next); } catch (e) {}
   });
 })();
+
+/* ===== v4.74.0 (Hari 74): salin + Web Share API utk tombol bagikan ===== */
+document.addEventListener('click', function (ev) {
+  var btn = ev.target.closest('.share-btn.copy');
+  if (!btn) return;
+  var url = btn.getAttribute('data-copy') || location.href;
+  if (navigator.share) {
+    navigator.share({ title: document.title, url: url }).catch(function () {});
+    return;
+  }
+  (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
+    .then(function () { spToast && spToast(btn.getAttribute('data-copied') || '✓'); })
+    .catch(function () { /* tanpa clipboard: biarkan tombol diam */ });
+});

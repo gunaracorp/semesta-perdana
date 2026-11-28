@@ -297,4 +297,5 @@ Please check availability. Thank you!'],
     'theme' => ['toggle' => 'Switch light/dark theme'],
     'blog' => ['kicker' => 'Data-Driven Articles', 'title' => 'Blog', 'sub' => 'Pattern trends and price maps — computed automatically from the catalog each week, no opinions.', 'read' => 'Read article', 'empty' => 'No articles yet — the weekly builder will fill this from fresh data.'],
     'opl' => ['kicker' => 'Operator Landing', 'title' => 'Numbers by Operator', 'sub' => 'Stock, prices, and best patterns per operator — dedicated pages for ad campaigns.', 'n_num' => 'numbers available', 'price_from' => 'From', 'median' => 'Median', 'price_to' => 'Highest', 'top_pola' => 'Top patterns', 'contoh' => 'Sample numbers', 'open' => 'Open page', 'all' => 'See all numbers for this operator', 'wa_cta' => 'Ask via WhatsApp'],
+    'share' => ['title' => 'Share', 'copy' => 'Copy link', 'text' => 'Beautiful number %s — check it here', 'promo' => 'Active coupon promo at SEMESTA PERDANA — check before it\'s gone'],
 ];

@@ -91,6 +91,8 @@ $ld = [
       <button class="btn btn-ghost" type="button" data-copy="<?= e(fnum($x['n'])) ?>"><?= e(t('number_page.copy')) ?></button>
     </div>
     <p class="m-note"><?= e(t('number_page.note')) ?></p>
+    <?= /* v4.74.0 (Hari 74): tombol bagikan dgn pelacakan kampanye ?ref=share-{kanal} */
+        sp_share_html(canonical_url($x['path']), sprintf(t('share.text'), fnum($x['n']))) ?>
   </div>
 </div></section>
 

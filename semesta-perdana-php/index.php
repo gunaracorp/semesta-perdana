@@ -46,7 +46,12 @@ $OPS = sp_op_meta();
 /* ---------- v4.53.0 (Hari 53): pencatatan referral dari ?ref=KODE ----------
    Hanya hitungan anonim per kode terdaftar; dibatasi 30/menit/IP. */
 if (isset($_GET['ref']) && sp_rate_limit('ref', 30, 60)) {
-    sp_ref_log((string)$_GET['ref']);
+    $spRef = (string)$_GET['ref'];
+    if (strpos($spRef, 'share-') === 0) {
+        sp_share_log(substr($spRef, 6)); /* v4.74.0 (Hari 74): hitung kampanye share per kanal */
+    } else {
+        sp_ref_log($spRef);
+    }
 }
 
 /* ---------- v4.6.0 (Hari 6): halaman 500 berbranding saat fatal error ---------- */

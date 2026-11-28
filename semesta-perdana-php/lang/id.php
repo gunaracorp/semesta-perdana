@@ -297,4 +297,5 @@ Mohon dicek ketersediaannya. Terima kasih!'],
     'theme' => ['toggle' => 'Ganti tema terang/gelap'],
     'blog' => ['kicker' => 'Artikel dari Data', 'title' => 'Blog', 'sub' => 'Tren pola dan peta harga — dihitung otomatis dari katalog tiap pekan, tanpa opini.', 'read' => 'Baca artikel', 'empty' => 'Belum ada artikel — pembangun mingguan akan mengisinya dari data terbaru.'],
     'opl' => ['kicker' => 'Landing Operator', 'title' => 'Nomor per Operator', 'sub' => 'Stok, harga, dan pola terbaik per operator — halaman khusus untuk kampanye iklan.', 'n_num' => 'nomor tersedia', 'price_from' => 'Mulai dari', 'median' => 'Median', 'price_to' => 'Termahal', 'top_pola' => 'Pola terpopuler', 'contoh' => 'Contoh nomor', 'open' => 'Buka halaman', 'all' => 'Lihat semua nomor operator ini', 'wa_cta' => 'Tanya via WhatsApp'],
+    'share' => ['title' => 'Bagikan', 'copy' => 'Salin tautan', 'text' => 'Nomor cantik %s — cek di sini', 'promo' => 'Ada promo kupon aktif di SEMESTA PERDANA — cek sebelum hilang'],
 ];

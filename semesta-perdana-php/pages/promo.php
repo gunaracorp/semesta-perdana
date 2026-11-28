@@ -26,5 +26,7 @@ $kupon = sp_coupons_active();
   </div>
   <?php endif; ?>
   <p class="m-note"><?= e($P['how']) ?></p>
+  <?= /* v4.74.0 (Hari 74): bagikan promo dgn kampanye */
+      sp_share_html(canonical_url('/promo'), t('share.promo')) ?>
 </div>
 <?php layout_footer($page); ?>
