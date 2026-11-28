@@ -83,6 +83,12 @@ function layout_footer($page) {
       <?php endif; ?>
       <?php endforeach; ?>
     </div>
+    <?php /* v4.40.0 (Hari 40): badge keamanan — janji yang benar-benar diterapkan situs */ ?>
+    <div class="sec-badges">
+      <span class="sec-badge"><?= e(t('sec.https')) ?></span>
+      <span class="sec-badge"><?= e(t('sec.nodata')) ?></span>
+      <a class="sec-badge" href="<?= e(url('/privasi')) ?>"><?= e(t('sec.policy')) ?></a>
+    </div>
     <div class="f-own">
       <svg class="own-crest" viewBox="0 0 64 64" aria-hidden="true">
         <path d="M32 4l22 8v16c0 15-9.5 25.5-22 32C19.5 53.5 10 43 10 28V12l22-8z" fill="rgba(217,180,91,.08)" stroke="#d9b45b" stroke-width="2"/>
