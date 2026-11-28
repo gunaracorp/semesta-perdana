@@ -572,6 +572,32 @@ function cta_box() {
         . '</div></div></section>';
 }
 
+/* ---------- v4.57.0 (Hari 57): cache layer halaman katalog ----------
+   HTML hasil render disimpan di data/tmp/cache/ (gitignore). Kunci memuat
+   URI (tanpa ref), kode bahasa, dan SIDIK JARI DATA (mtime CSV + bookings +
+   versi) — saat sync mingguan mengubah CSV, kunci berubah → cache lama
+   tak pernah disajikan (invalidasi otomatis). TTL 10 menit, GET saja. */
+function sp_cache_bust() {
+    $csv = @filemtime(SP_BASE_DIR . '/data/numbers.csv') ?: 0;
+    $bk = @filemtime(SP_BASE_DIR . '/data/tmp/bookings.json') ?: 0;
+    return substr(sha1($csv . '|' . $bk . '|' . ($GLOBALS['CFG']['app_version'] ?? '')), 0, 10);
+}
+function sp_cache_fname($key) {
+    return SP_BASE_DIR . '/data/tmp/cache/' . preg_replace('/[^a-z0-9_-]/i', '', $key) . '.html';
+}
+function sp_cache_get($key, $ttl = 600) {
+    $f = sp_cache_fname($key);
+    if (!is_file($f)) return null;
+    if (time() - (int)filemtime($f) > $ttl) return null;
+    $c = @file_get_contents($f);
+    return $c === false ? null : $c;
+}
+function sp_cache_save($key, $html) {
+    $dir = SP_BASE_DIR . '/data/tmp/cache';
+    if (!is_dir($dir)) @mkdir($dir, 0775, true);
+    @file_put_contents(sp_cache_fname($key), $html, LOCK_EX);
+}
+
 /* ---------- v4.53.0 (Hari 53): pelacakan referral sederhana ----------
    Hanya hitungan per kode (anonim, tanpa IP/pemilihan perangkat) di
    data/tmp/referrals.json. Kode harus terdaftar di config.referrals. */

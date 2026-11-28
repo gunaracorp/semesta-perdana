@@ -1,5 +1,19 @@
 <?php
 /* Halaman: Katalog (pencarian + filter + pagination server-side) */
+
+/* v4.57.0 (Hari 57): cache statis — GET saja, tanpa ?ref=, invalidasi otomatis
+   saat data sumber berubah (kunci memuat mtime CSV/bookings + versi). */
+$spCacheOn = (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') && !isset($_GET['ref']);
+$spCacheKey = '';
+if ($spCacheOn) {
+    $spUri = (string)($_SERVER['REQUEST_URI'] ?? '/katalog');
+    $spUri = preg_replace('/([?&])ref=[^&]*/', '$1', $spUri);
+    $spCacheKey = 'cat-' . sha1($spUri . '|' . ($GLOBALS['LNG']['code'] ?? 'id') . '|' . sp_cache_bust());
+    $spHit = sp_cache_get($spCacheKey);
+    if ($spHit !== null) { echo $spHit; return; }
+    ob_start();
+}
+
 global $CFG;
 $q      = isset($_GET['q']) ? (string)$_GET['q'] : '';
 $op     = isset($_GET['op']) ? (string)$_GET['op'] : '';
@@ -170,3 +184,9 @@ $crumbLd = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'it
 ]];
 echo '<script type="application/ld+json">' . json_encode($crumbLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>';
 layout_footer($page);
+
+if ($spCacheOn && $spCacheKey !== '') {
+    $spHtml = ob_get_clean();
+    sp_cache_save($spCacheKey, $spHtml);
+    echo $spHtml;
+}
