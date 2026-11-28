@@ -119,7 +119,10 @@ $selPrice = function ($r) use ($price) {
   </form>
 
   <div class="results-head">
-    <p id="resCount"><?= $total > 0 ? t('results.showing', ['a' => fmt_num(count($shown)), 'b' => fmt_num($total)]) : '' ?></p>
+    <p id="resCount"><?= $total > 0 ? t('results.showing', ['a' => fmt_num(count($shown)), 'b' => fmt_num($total)]) : '' ?>
+      <?php /* v4.43.0 (Hari 43): chip kesegaran data real-time */ $fr = sp_data_freshness(); ?>
+      <span class="fresh-chip" title="sha1 sumber: <?= e($fr['sha']) ?>">● <?= e($fr['age'] !== null && $fr['age'] < 1 ? t('fresh.now') : t('fresh.ago', ['m' => fmt_num($fr['age'] ?? 0)])) ?></span>
+    </p>
     <a class="link-btn" href="<?= e(url('/katalog')) ?>"><?= e(t('actions.reset')) ?></a>
   </div>
   <?php /* v4.15.0 (Hari 15): chip filter pintar semantik yang aktif */

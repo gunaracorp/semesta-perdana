@@ -22,7 +22,8 @@ foreach ($GLOBALS['INDEX'] as $x) { if (isset($cnt[$x['s']])) $cnt[$x['s']]++; }
     <?php foreach ([
         [t('stat.comp_web'), PHP_OS_FAMILY . ' · ' . phpversion()],
         [t('stat.comp_data'), fmt_num(count($GLOBALS['INDEX'])) . ' nomor · ' . $cnt['AVAILABLE'] . ' ' . t('statuses.AVAILABLE')],
-        [t('stat.comp_sync'), $sync],
+        /* v4.43.0 (Hari 43): sinkronisasi kini dengan umur + sidik jari sumber */
+        [t('stat.comp_sync'), $sync . ' · ' . (sp_data_freshness()['age'] < 1 ? t('fresh.now') : t('fresh.ago', ['m' => fmt_num(sp_data_freshness()['age'])])) . ' · sha ' . sp_data_freshness()['sha']],
         [t('stat.comp_wa'), '+' . $GLOBALS['CFG']['wa_admin']],
         [t('stat.comp_lang'), count($GLOBALS['CFG']['langs_enabled']) . ' bahasa'],
         [t('stat.comp_ver'), 'v' . $GLOBALS['CFG']['app_version']],

@@ -565,6 +565,18 @@ function cta_box() {
         . '</div></div></section>';
 }
 
+/* ---------- v4.43.0 (Hari 43): kesegaran data sumber ----------
+   Status real-time berarti jujur soal umur data: umur file CSV (menit)
+   + sidik jari isinya (sha1 8 karakter) — pengunjung tahu kapan sumber
+   terakhir berubah. Dipakai katalog, halaman nomor, dan /status. */
+function sp_data_freshness() {
+    $csv = SP_BASE_DIR . '/data/numbers.csv';
+    if (!is_file($csv)) return ['mtime' => 0, 'age' => null, 'sha' => '—'];
+    $mtime = (int)filemtime($csv);
+    $age = max(0, (int)round((time() - $mtime) / 60));
+    return ['mtime' => $mtime, 'age' => $age, 'sha' => substr(sha1_file($csv) ?: '—', 0, 8)];
+}
+
 /** tanggal terbit artikel (unix ts) — dipakai halaman artikel & indeks */
 function sp_article_meta() {
     return [

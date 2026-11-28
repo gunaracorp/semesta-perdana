@@ -535,3 +535,8 @@ a.sec-badge{color:var(--ok)}
 .cmp-table tbody tr:last-child td{border-bottom:0}
 .cmp-lbl{color:var(--muted);font-size:.76rem;white-space:nowrap}
 .cmp-table td .p-chip{margin:2px 4px 2px 0}
+
+/* ===== v4.43.0 — chip kesegaran data (Worklog 99 Hari 43) ===== */
+.fresh-chip{display:inline-flex;align-items:center;gap:5px;margin-inline-start:10px;font-size:.66rem;font-weight:600;color:var(--ok);background:rgba(57,201,142,.08);border:1px solid rgba(57,201,142,.3);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.fresh-chip::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--ok);animation:sp-pulse 2s infinite}
+@keyframes sp-pulse{0%,100%{opacity:1}50%{opacity:.35}}
