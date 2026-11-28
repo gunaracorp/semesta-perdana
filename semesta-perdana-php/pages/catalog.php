@@ -81,6 +81,13 @@ $selPrice = function ($r) use ($price) {
           <option value=""><?= e(t('price_range.all')) ?></option>
           <?php foreach ($ranges as $i => $r): ?><option value="<?= $i ?>"<?= (string)$i === $price ? ' selected' : '' ?>><?= e($selPrice($r)) ?></option><?php endforeach; ?>
         </select></div>
+      <?php /* v4.17.0 (Hari 17): rentang harga bebas min–max */ ?>
+      <div class="field" style="min-width:200px"><label><?= e(t('fields2.pmin')) ?> — <?= e(t('fields2.pmax')) ?></label>
+        <div class="pminmax">
+          <input id="fPmin" name="pmin" inputmode="numeric" pattern="\d*" placeholder="0" value="<?= e($pmin) ?>" aria-label="<?= e(t('fields2.pmin')) ?>">
+          <input id="fPmax" name="pmax" inputmode="numeric" pattern="\d*" placeholder="∞" value="<?= e($pmax) ?>" aria-label="<?= e(t('fields2.pmax')) ?>">
+        </div>
+      </div>
       <div class="field"><label for="fSort"><?= e(t('fields.sort')) ?></label>
         <select class="select" id="fSort" name="sort">
           <?php foreach (['new', 'asc', 'desc'] as $sk): ?><option value="<?= e($sk) ?>"<?= $sk === $sort ? ' selected' : '' ?>><?= e(t('sorts.' . $sk)) ?></option><?php endforeach; ?>

@@ -244,4 +244,5 @@ return [
     'versi' => ['Version History', 'Every Upgrade, Recorded', 'The app\'s journey to perfection — one version per day per Roadmap 99.'],
     'sem' => ['active' => 'Smart filter active:', 'gajian' => 'Payday luck — 88 tail', 'bos' => 'Boss class — premium price', 'mewah' => 'Luxury class — top price', 'murah' => 'Budget class', 'kembar' => 'Twin numbers', 'urut' => 'Sequential numbers', 'pas' => 'Couple numbers', 'simetris' => 'Symmetric numbers', 'tahun' => 'Birth year'],
     'fuzzy' => ['didyou' => 'Did you mean:'],
+    'fields2' => ['pmin' => 'Min price (Rp)', 'pmax' => 'Max price (Rp)', 'ops' => 'Operators (multi-select)', 'twin' => 'Min twin digits', 'seq' => 'Min sequential digits'],
 ];

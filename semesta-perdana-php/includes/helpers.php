@@ -424,10 +424,11 @@ function filter_numbers($filters) {
     return $list;
 }
 function query_string($overrides = []) {
-    $base = ['q','op','cat','status','price','sort','page'];
+    $base = ['q','op','cat','status','price','sort','pmin','pmax','ops','twin','seq','page']; /* v4.17.0-v4.19.0: +6 kunci */
     $out = [];
     foreach ($base as $k) {
         $v = isset($overrides[$k]) ? $overrides[$k] : (isset($_GET[$k]) ? $_GET[$k] : '');
+        if (is_array($v)) { $v = array_values(array_filter($v, 'strlen')); if (!$v) continue; } /* v4.18.0: dukung ops[] */
         if ($v !== '' && $v !== null) $out[$k] = $v;
     }
     return $out ? '?' . http_build_query($out) : '';

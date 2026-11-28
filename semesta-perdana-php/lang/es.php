@@ -244,4 +244,5 @@ return [
     'versi' => ['Historial de Versiones', 'Cada Mejora, Registrada', 'El camino de la app hacia la perfección — una versión por día según la Hoja de Ruta 99.'],
     'sem' => ['active' => 'Filtro inteligente activo:', 'gajian' => 'Suerte de paga — cola 88', 'bos' => 'Clase jefe — precio premium', 'mewah' => 'Clase lujo — precio máximo', 'murah' => 'Clase económico', 'kembar' => 'Números gemelos', 'urut' => 'Números consecutivos', 'pas' => 'Números de pareja', 'simetris' => 'Números simétricos', 'tahun' => 'Año de nacimiento'],
     'fuzzy' => ['didyou' => '¿Quisiste decir:'],
+    'fields2' => ['pmin' => 'Precio mín (Rp)', 'pmax' => 'Precio máx (Rp)', 'ops' => 'Operadores (multi-selección)', 'twin' => 'Mín dígitos gemelos', 'seq' => 'Mín dígitos consecutivos'],
 ];
