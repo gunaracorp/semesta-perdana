@@ -118,6 +118,7 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | v4.98.0 | 05-03-2027 | Hari 98 — Polish visual: token emas konsisten + cache-buster | ✅ Selesai |
 | **v4.99.0** | **06-03-2027** | **Hari 99 — 🏆 RILIS SEMPURNA 'SEMESTA 99'** | ✅ **Rilis (99/99 hari Worklog-99)** |
 | **v5.0.0** | **06-03-2027** | **✨ AURUM NOVA — redesign futuristik penuh (pasca-99): aurora kosmik, kaca premium, Sora, hologram emas; 477 selector, semua uji hijau** | ✅ **Rilis** |
+| **v5.0.0+1** | **06-03-2027** | **📘 Addendum — Panduan Deploy Shared Hosting (DOCX+PDF, 34 halaman) + skrip generator dokumen** | ✅ **Dokumen baru — kode tak berubah** |
 
 ---
 
@@ -151,6 +152,25 @@ sebagai sistem desain kohesif **"AURUM NOVA"**:
 audit keamanan 21, SEO 8, perf/a11y 17, i18n ×10, E2E 13 — **SEMUA HIJAU**;
 pratinjau visual desktop & mobile diverifikasi browser headless (60KB CSS,
 budget tetap terpenuhi).
+
+---
+
+## 📘 v5.0.0 Addendum — Panduan Deploy Shared Hosting (2027-03-06, pasca-rilis)
+
+Permintaan pemilik: tutorial **super lengkap untuk orang awam IT** agar
+aplikasi bisa dijalankan sendiri di shared hosting cPanel. Dokumen 34 halaman
+(`docs/panduan-deploy-shared-hosting-v5.docx` + versi PDF) memuat: kamus
+istilah IT, pembuatan kunci admin acak, 12 langkah terpandu (cPanel → PHP 8.1+
+→ upload/ekstrak ZIP → izin folder + data/tmp → config.php → SSL/AutoSSL →
+uji pertama), panel admin fail-closed, data resmi `numbers.csv` (format +
+jebakan Excel), ganti QRIS merchant, bot Telegram, uji PWA/offline, **UAT 24
+butir**, keamanan pasca go-live, backup & DR, pemeliharaan + **prosedur
+upgrade aman tanpa menimpa config.php**, troubleshooting 14 gejala, dan kartu
+cek cepat satu halaman. Seluruh fakta disusun dari kode aktual (admin
+fail-closed, markup berjenjang, status CSV, rate limit 240/menit, sw.js
+terikat versi). Generator DOCX (docx-js — cover R1 palet Ink Gold, daftar isi
+field otomatis, postcheck 9/9) disertakan di `_repo/scripts/tutorial-gen/`.
+**Kode aplikasi tidak berubah — tetap v5.0.0.**
 
 ---
 
