@@ -5,6 +5,7 @@ $artsList = tr('articles');
 $page = [
     'title' => t('articles_page.title'), 'desc' => t('articles_page.sub'),
     'path' => '/artikel', 'nav' => 'articles', 'body_class' => 'page-articles',
+    'og_image' => '/assets/og/og-artikel.png', /* v4.73.0 */
 ];
 layout_header($page);
 ?>

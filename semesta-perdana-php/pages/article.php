@@ -14,6 +14,7 @@ $page = [
     'path'  => '/artikel/' . $slug,
     'nav'   => 'articles',
     'body_class' => 'page-article',
+    'og_image' => '/assets/og/og-artikel.png', /* v4.73.0 (Hari 73) */
 ];
 layout_header($page);
 $other = [];
