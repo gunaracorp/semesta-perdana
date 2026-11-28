@@ -12,7 +12,8 @@ layout_header($page);
 <div class="container" style="padding-top:6px">
   <?= crumb_html([[t('nav.home'), '/'], [t('articles_page.crumb'), '']]) ?>
   <div class="art-grid art-grid-page">
-    <?php foreach ($meta as $slug => $ts): $art = isset($artsList[$slug]) ? $artsList[$slug] : null; if (!$art) continue; ?>
+    <?php $autoAll = sp_article_auto(); /* v4.71.0: artikel otomatis ikut terdaftar */
+    foreach ($meta as $slug => $ts): $art = $artsList[$slug] ?? ($autoAll[$slug] ?? null); if (!$art) continue; ?>
     <a class="art-card reveal" href="<?= e(url('/artikel/' . $slug)) ?>">
       <span class="art-tag"><?= e(fdate($ts)) ?></span>
       <h3><?= e($art['title']) ?></h3>

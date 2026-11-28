@@ -819,12 +819,34 @@ function sp_data_freshness() {
 
 /** tanggal terbit artikel (unix ts) — dipakai halaman artikel & indeks */
 function sp_article_meta() {
-    return [
+    $m = [
         'apa-itu-nomor-cantik' => 1767844800,       // 2026-01-08
         'memilih-nomor-untuk-bisnis' => 1771046400, // 2026-02-14
         'rahasia-ekor-88' => 1772688000,            // 2026-03-05
         'tren-nomor-cantik-2027' => 1798516800,     // 2026-12-29 (v4.41.0 Hari 41)
     ];
+    /* v4.71.0 (Hari 71): artikel OTOMATIS dari data/artikel/*.json (builder
+       mingguan, isi bahasa Indonesia dari data katalog nyata) digabung ke
+       SATU blog yang sama — tanpa halaman duplikat. */
+    foreach (sp_article_auto() as $s => $a) $m[$s] = $a['ts'];
+    arsort($m);
+    return $m;
+}
+
+/** baca artikel otomatis; $slug=null → semua; $slug → satu atau null */
+function sp_article_auto($slug = null) {
+    $dir = SP_BASE_DIR . '/data/artikel';
+    $out = [];
+    foreach (is_dir($dir) ? (glob($dir . '/*.json') ?: []) : [] as $f) {
+        $j = json_decode((string)file_get_contents($f), true);
+        if (!is_array($j) || !isset($j['slug'], $j['judul'], $j['paragraf'])) continue;
+        $s = preg_replace('/[^a-z0-9-]/', '', $j['slug']);
+        $item = ['title' => $j['judul'], 'excerpt' => $j['ringkas'] ?? '', 'body' => $j['paragraf'],
+                 'ts' => strtotime($j['tgl'] ?? '') ?: 0, 'auto' => true];
+        if ($slug !== null) { if ($s === $slug) return $item; continue; }
+        $out[$s] = $item;
+    }
+    return $out;
 }
 
 /** pagination server-side */

@@ -4,8 +4,9 @@ global $CFG;
 $slug = $matches[1];
 $meta = sp_article_meta();
 $artsList = tr('articles');
-if (!isset($meta[$slug]) || !isset($artsList[$slug])) { http_response_code(404); require SP_BASE_DIR . '/pages/404.php'; return; }
-$art = $artsList[$slug];
+$autoArt = sp_article_auto($slug); /* v4.71.0: artikel otomatis dari data */
+if (!isset($meta[$slug]) || (!isset($artsList[$slug]) && !$autoArt)) { http_response_code(404); require SP_BASE_DIR . '/pages/404.php'; return; }
+$art = $artsList[$slug] ?? $autoArt;
 $ts = $meta[$slug];
 $page = [
     'title' => $art['title'],
