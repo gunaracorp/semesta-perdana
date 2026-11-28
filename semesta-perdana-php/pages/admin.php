@@ -67,7 +67,16 @@ ksort($perOp);
     <?php /* v4.61.0 (Hari 61): lapisan DB opsional — paritas csv↔sqlite dipantau */ $dbSt = sp_db_stats(); ?>
     <div>Lapisan DB (v4.61.0)<b><?= e($dbSt['sumber'] === 'sqlite' ? 'SQLite aktif · ' . number_format($dbSt['total'], 0, ',', '.') : 'CSV (fallback)') ?></b></div>
   </div>
-  <div class="reveal" style="margin-top:26px">
+  <div class="reveal" style="margin-top:22px">
+    <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px">Kesehatan log (<?= e(date('d-m-Y')) ?>)</h4>
+    <?php $logTail = sp_log_tail(5); ?>
+    <p class="m-note"><?= count(sp_log_tail(200)) === 0 ? 'Log error kosong — tidak ada kejadian.' : count(sp_log_tail(200)) . ' entri terakhir (maks 200, tanpa data pribadi):' ?></p>
+    <?php foreach ($logTail as $ln): ?>
+      <div class="st-row"><span class="st-val" style="font-family:ui-monospace,monospace;font-size:.72rem"><?= e($ln) ?></span></div>
+    <?php endforeach; ?>
+  </div>
+
+  <div class="reveal" style="margin-top:22px">
     <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px"><?= e(t('admin.per_op')) ?></h4>
     <div class="cat-quick"><?php foreach ($perOp as $op => $c): ?>
       <span class="h-chip cur"><?= e($op) ?> · <?= (int)$c ?></span>

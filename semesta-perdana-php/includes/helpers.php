@@ -572,6 +572,31 @@ function cta_box() {
         . '</div></div></section>';
 }
 
+/* ---------- v4.63.0 (Hari 63): observabilitas — log error ringkas ----------
+   data/tmp/logs/errors.log (gitignore): stempel waktu + pesan, TANPA data
+   pribadi/IP. Dibatasi 200 baris terakhir. Admin menampilkan ekor log. */
+function sp_log_error($msg) {
+    $dir = SP_BASE_DIR . '/data/tmp/logs';
+    if (!is_dir($dir)) @mkdir($dir, 0775, true);
+    $f = $dir . '/errors.log';
+    $line = date('d-m H:i:s') . ' ' . preg_replace('/\s+/', ' ', (string)$msg) . "\n";
+    @file_put_contents($f, $line, FILE_APPEND | LOCK_EX);
+    /* pangkas: sisakan 200 baris terakhir (200×~230 byte ≈ 46 KB < ambang 60 KB
+       agar pangkas stabil — tidak mengulang setiap panggilan) */
+    if (is_file($f) && filesize($f) > 60000) {
+        $all = @file($f, FILE_IGNORE_NEW_LINES);
+        if (is_array($all) && count($all) > 200) {
+            @file_put_contents($f, implode("\n", array_slice($all, -200)) . "\n", LOCK_EX);
+        }
+    }
+}
+function sp_log_tail($n = 10) {
+    $f = SP_BASE_DIR . '/data/tmp/logs/errors.log';
+    if (!is_file($f)) return [];
+    $all = @file($f, FILE_IGNORE_NEW_LINES);
+    return is_array($all) ? array_slice($all, -$n) : [];
+}
+
 /* ---------- v4.57.0 (Hari 57): cache layer halaman katalog ----------
    HTML hasil render disimpan di data/tmp/cache/ (gitignore). Kunci memuat
    URI (tanpa ref), kode bahasa, dan SIDIK JARI DATA (mtime CSV + bookings +

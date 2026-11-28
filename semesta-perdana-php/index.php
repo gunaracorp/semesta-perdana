@@ -49,6 +49,8 @@ register_shutdown_function(function () {
     if (!$e || !isset($e['type'])) return;
     if (!in_array($e['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR], true)) return;
     if (headers_sent()) return; /* halaman sudah terlanjur tercetak — biarkan */
+    /* v4.63.0 (Hari 63): catat ke log observabilitas (tanpa IP/data pribadi) */
+    if (function_exists('sp_log_error')) sp_log_error('fatal: ' . ($e['message'] ?? '?') . ' @ ' . basename($e['file'] ?? '-') . ':' . ($e['line'] ?? 0));
     http_response_code(500);
     require __DIR__ . '/pages/500.php';
 });
