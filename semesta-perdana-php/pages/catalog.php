@@ -100,6 +100,17 @@ $selPrice = function ($r) use ($price) {
         <select class="select" id="fSort" name="sort">
           <?php foreach (['new', 'asc', 'desc'] as $sk): ?><option value="<?= e($sk) ?>"<?= $sk === $sort ? ' selected' : '' ?>><?= e(t('sorts.' . $sk)) ?></option><?php endforeach; ?>
         </select></div>
+      <?php /* v4.19.0 (Hari 19): tingkat kembaran & keberurutan minimal */ ?>
+      <div class="field"><label for="fTwin"><?= e(t('fields2.twin')) ?></label>
+        <select class="select" id="fTwin" name="twin">
+          <option value=""><?= e(t('price_range.all')) ?></option>
+          <?php foreach (['2','3','4','5'] as $tv): ?><option value="<?= $tv ?>"<?= $tv === $twin ? ' selected' : '' ?>><?= $tv ?>×</option><?php endforeach; ?>
+        </select></div>
+      <div class="field"><label for="fSeq"><?= e(t('fields2.seq')) ?></label>
+        <select class="select" id="fSeq" name="seq">
+          <option value=""><?= e(t('price_range.all')) ?></option>
+          <?php foreach (['3','4','5','6'] as $sq): ?><option value="<?= $sq ?>"<?= $sq === $seq ? ' selected' : '' ?>><?= $sq ?> berurutan</option><?php endforeach; ?>
+        </select></div>
     </div>
     <div class="filter-submit"><button class="btn btn-gold" type="submit"><?= e(t('actions.search')) ?></button>
       <a class="link-btn" href="<?= e(url('/katalog')) ?>"><?= e(t('actions.reset')) ?></a></div>
