@@ -26,7 +26,7 @@ layout_header($page);
     <p style="margin-top:12px;line-height:1.75"><?= e(t('lok.body2')) ?></p>
     <div class="load-wrap" style="margin-top:18px">
       <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&query=<?= rawurlencode($pt . ' Tasikmalaya') ?>" target="_blank" rel="noopener"><?= e(t('lok.gbp')) ?> ↗</a>
-      <a class="btn btn-ghost" href="<?= e(url('/korporat')) ?>"><?= e(t('nav.corporate')) ?> →</a>
+      <a class="btn btn-ghost" href="<?= e(url('/korporat')) ?>"><?= e(t('kor.title')) ?> →</a>
     </div>
     <div style="margin-top:22px">
       <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold)"><?= e(t('lok.faq_title')) ?></h4>
