@@ -243,4 +243,5 @@ return [
     'attr_line' => 'Datos de números del inventario oficial de los grupos basmallahperdana.com — sincronizados cada semana.',
     'versi' => ['Historial de Versiones', 'Cada Mejora, Registrada', 'El camino de la app hacia la perfección — una versión por día según la Hoja de Ruta 99.'],
     'sem' => ['active' => 'Filtro inteligente activo:', 'gajian' => 'Suerte de paga — cola 88', 'bos' => 'Clase jefe — precio premium', 'mewah' => 'Clase lujo — precio máximo', 'murah' => 'Clase económico', 'kembar' => 'Números gemelos', 'urut' => 'Números consecutivos', 'pas' => 'Números de pareja', 'simetris' => 'Números simétricos', 'tahun' => 'Año de nacimiento'],
+    'fuzzy' => ['didyou' => '¿Quisiste decir:'],
 ];

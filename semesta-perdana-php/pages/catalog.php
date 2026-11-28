@@ -109,7 +109,16 @@ $selPrice = function ($r) use ($price) {
     <h3><?= e(t('results.empty_title')) ?></h3>
     <p><?= e(t('results.empty_sub')) ?></p>
   </div>
-  <?php else: ?>
+  <?php /* v4.16.0 (Hari 16): saran koreksi fuzzy 'Maksud Anda' */
+  $sug = $q !== '' ? sp_suggest($q) : [];
+  if ($sug): ?>
+  <div class="fuzzy-box">
+    <p class="own-label"><?= e(t('fuzzy.didyou')) ?></p>
+    <div class="cat-quick">
+      <?php foreach ($sug as $s): ?><a class="h-chip cur" href="<?= e(url('/katalog') . '?q=' . rawurlencode($s['q'])) ?>"><?= e($s['text']) ?></a><?php endforeach; ?>
+    </div>
+  </div>
+  <?php endif; else: ?>
   <div class="grid"><?php foreach ($shown as $x) echo card_html($x); ?></div>
   <?php endif; ?>
   <?= pagination_html($total, $perPage, $pageno, '/katalog') ?>

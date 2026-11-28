@@ -274,6 +274,45 @@ function make_matcher($raw) {
     if ($trail) return function ($n) use ($digits) { return strpos($n, $digits) === 0; };
     return function ($n) use ($digits) { return strpos($n, $digits) !== false; };
 }
+/* ---------- v4.16.0 (Hari 16): saran koreksi fuzzy ----------
+   Koreksi prefix salah ketik (jarak 1) + koreksi kata kunci (jarak ≤2). */
+function sp_op_prefix_index() {
+    static $idx = null;
+    if ($idx !== null) return $idx;
+    $idx = [];
+    foreach (sp_op_meta() as $op => $m) foreach ($m['prefixes'] as $pf) $idx[$pf] = $op;
+    return $idx;
+}
+function sp_suggest($q) {
+    $q = strtolower(trim((string)$q));
+    if ($q === '' || !function_exists('levenshtein')) return [];
+    $out = [];
+    $digits = preg_replace('/\D/', '', $q);
+    /* 1) prefix 4 digit hampir benar → sarankan prefix resmi */
+    if (strlen($digits) === 4 && !isset(sp_op_prefix_index()[$digits])) {
+        foreach (sp_op_prefix_index() as $pf => $op) {
+            if (levenshtein($digits, $pf) === 1) $out[] = ['q' => $pf, 'text' => $pf . ' — ' . $op];
+        }
+    }
+    /* 2) kata hampir benar → sarankan istilah semantik/kategori/operator */
+    $dict = [];
+    foreach (sp_semantic_map() as $kw => $rule) $dict[$kw] = t($rule['label']);
+    foreach (sp_cat_meta() as $k => $m) $dict[$k] = t('cats.' . $k);
+    foreach (array_keys(sp_op_meta()) as $o) $dict[strtolower($o)] = $o;
+    foreach ($dict as $term => $text) {
+        if ($term === $q || strlen($term) < 4) continue;
+        if (levenshtein($term, $q) <= 2) $out[] = ['q' => $term, 'text' => $text];
+    }
+    /* unik per query, maksimal 3 */
+    $seen = []; $res = [];
+    foreach ($out as $o) {
+        if (isset($seen[$o['q']])) continue;
+        $seen[$o['q']] = 1; $res[] = $o;
+        if (count($res) >= 3) break;
+    }
+    return $res;
+}
+
 /* ---------- v4.15.0 (Hari 15): pencarian semantik ----------
    Kata kunci populer pengunjung → filter pintar otomatis.
    Nomor asli tidak pernah diubah; hanya penyaring lebih cerdas. */

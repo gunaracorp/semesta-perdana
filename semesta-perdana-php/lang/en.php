@@ -243,4 +243,5 @@ return [
     'attr_line' => 'Number data sourced from the official basmallahperdana.com groups inventory — synced automatically every week.',
     'versi' => ['Version History', 'Every Upgrade, Recorded', 'The app\'s journey to perfection — one version per day per Roadmap 99.'],
     'sem' => ['active' => 'Smart filter active:', 'gajian' => 'Payday luck — 88 tail', 'bos' => 'Boss class — premium price', 'mewah' => 'Luxury class — top price', 'murah' => 'Budget class', 'kembar' => 'Twin numbers', 'urut' => 'Sequential numbers', 'pas' => 'Couple numbers', 'simetris' => 'Symmetric numbers', 'tahun' => 'Birth year'],
+    'fuzzy' => ['didyou' => 'Did you mean:'],
 ];
