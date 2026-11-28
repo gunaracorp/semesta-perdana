@@ -95,6 +95,31 @@ jobs:
         env:
           SP_CONFIG: ${{ github.workspace }}/semesta-perdana-php/config.php
 
+  # v4.13.0 (Hari 13): backup mingguan otomatis ke branch `backup`
+  # Salinan data + konfigurasi + worklog — pemulihan cepat tanpa menyentuh main.
+  backup:
+    needs: update-dataset
+    if: success()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Susun & dorong branch backup
+        run: |
+          git config user.name "semesta-backup-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch origin backup --depth=1 2>/dev/null || echo "[backup] branch backup belum ada — dibuat orphan baru"
+          git checkout -B backup origin/backup 2>/dev/null || git checkout --orphan backup
+          git rm -rf --ignore-unmatch '*' 2>/dev/null || true
+          mkdir -p backup/data backup/docs
+          cp semesta-perdana-php/data/*.csv backup/data/ 2>/dev/null || true
+          cp semesta-perdana-php/data/*.json backup/data/ 2>/dev/null || true
+          cp semesta-perdana-php/config.php backup/config.php
+          cp basmallah-scraper/stats.json backup/stats.json 2>/dev/null || true
+          cp semesta-perdana-php/WORKLOG.md semesta-perdana-php/worklog-99.md backup/docs/ 2>/dev/null || true
+          git add -A
+          git commit -m "backup mingguan otomatis $(date -u +%Y-%m-%d-%H%M)" || echo "[backup] tidak ada perubahan"
+          git push origin backup
+
   snake:
     runs-on: ubuntu-latest
     steps:
