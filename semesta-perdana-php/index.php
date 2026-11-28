@@ -30,6 +30,8 @@ require SP_BASE_DIR . '/includes/sp_db.php';
 sp_security_headers();
 sp_clean_input($_GET);
 sp_clean_input($_POST);
+/* v4.65.0 (Hari 65): batas 240 permintaan/menit per pengunjung — bot jauh di atas itu */
+if (!sp_rate_limit('page', 240, 60)) sp_429_page();
 require SP_BASE_DIR . '/includes/i18n.php';
 require SP_BASE_DIR . '/includes/layout/header.php';
 require SP_BASE_DIR . '/includes/layout/footer.php';

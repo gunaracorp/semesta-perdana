@@ -572,6 +572,30 @@ function cta_box() {
         . '</div></div></section>';
 }
 
+/* ---------- v4.65.0 (Hari 65): rate limit halaman + anti-bot ringan ----------
+   Halaman biasa: 240 permintaan/menit per pengunjung (jauh di atas manusia,
+   jauh di bawah bot). Feed/API: wajib User-Agent. Tanpa tantangan berat —
+   honeypot di form (Hari 39/54) tetap lini pertama. */
+function sp_429_page() {
+    http_response_code(429);
+    header('Content-Type: text/html; charset=UTF-8');
+    header('Retry-After: 60');
+    echo '<!doctype html><meta charset="utf-8"><title>429 — Terlalu banyak permintaan</title>'
+        . '<meta name="robots" content="noindex">'
+        . '<body style="font-family:sans-serif;background:#060a18;color:#f3d98b;display:grid;place-items:center;height:100vh;margin:0">'
+        . '<div style="text-align:center"><p style="font-size:2rem">🚦</p>'
+        . '<p>Terlalu banyak permintaan — coba lagi dalam 1 menit.</p>'
+        . '<p><a href="' . e(url('/katalog')) . '" style="color:#f3d98b">' . e(t('nav.catalog')) . '</a></p></div>';
+    exit;
+}
+function sp_bot_guard() {
+    if (trim((string)($_SERVER['HTTP_USER_AGENT'] ?? '')) === '') {
+        http_response_code(403);
+        header('Content-Type: application/json; charset=UTF-8');
+        exit('{"error":"UA required"}');
+    }
+}
+
 /* ---------- v4.64.0 (Hari 64): security headers + sanitasi input ----------
    CSP pragmatis: inline style/script masih diizinkan (SP_L10N, JSON-LD,
    tombol cetak invoice) — dikomentari jujur sebagai tradeoff; yang kuat:
