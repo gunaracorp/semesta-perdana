@@ -89,7 +89,7 @@ $ld = [
     <a class="grp-badge" href="https://basmallahperdana.com" target="_blank" rel="noopener" title="basmallahperdana.com groups">✦ <?= e(t('footer.group')) ?> <b>basmallahperdana.com groups</b></a>
     <div class="m-actions">
       <a class="btn btn-gold" href="<?= e(wa_link($x)) ?>" target="_blank" rel="noopener"><?= e(t('card.wa')) ?></a>
-      <button type="button" class="cart-btn" data-cart="<?= (int)$x['id'] ?>" data-n="<?= e(fnum($x['n'])) ?>" data-p="<?= e(fmt_idr($x['p'])) ?>" data-pn="<?= (int)$x['p'] ?>" data-path="<?= e($x['path']) ?>">+ <?= e(t('cart.add')) ?></button>
+      <button type="button" class="cart-btn" aria-label="<?= e(t('cart.add')) ?>" data-cart="<?= (int)$x['id'] ?>" data-n="<?= e(fnum($x['n'])) ?>" data-p="<?= e(fmt_idr($x['p'])) ?>" data-pn="<?= (int)$x['p'] ?>" data-path="<?= e($x['path']) ?>">+ <?= e(t('cart.add')) ?></button>
       <button class="btn btn-ghost" type="button" data-copy="<?= e(fnum($x['n'])) ?>"><?= e(t('number_page.copy')) ?></button>
     </div>
     <p class="m-note"><?= e(t('number_page.note')) ?></p>

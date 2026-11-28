@@ -511,8 +511,8 @@ function card_html($x) {
         /* v4.23.0 (Hari 23): tombol favorit — wishlist lokal + kirim daftar via WA */
         . '<div class="card-tools">'
         . '<button type="button" class="cmp-btn" data-cmp="' . (int)$x['id'] . '" data-n="' . e(fnum($x['n'])) . '" data-p="' . $dps . '">' . e(t('cmp.add')) . '</button>'
-        . '<button type="button" class="cart-btn" data-cart="' . (int)$x['id'] . '" data-n="' . e(fnum($x['n'])) . '" data-p="' . $dps . '" data-pn="' . (int)$dp . '" data-path="' . e($x['path']) . '">+</button>'
-        . '<button type="button" class="fav-btn" data-fav="' . (int)$x['id'] . '" data-n="' . e(fnum($x['n'])) . '" data-p="' . $dps . '" data-path="' . e($x['path']) . '">♡</button>'
+        . '<button type="button" class="cart-btn" aria-label="' . e(t('cart.add')) . '" data-cart="' . (int)$x['id'] . '" data-n="' . e(fnum($x['n'])) . '" data-p="' . $dps . '" data-pn="' . (int)$dp . '" data-path="' . e($x['path']) . '">+</button>'
+        . '<button type="button" class="fav-btn" aria-label="' . e(t('fav.add')) . '" data-fav="' . (int)$x['id'] . '" data-n="' . e(fnum($x['n'])) . '" data-p="' . $dps . '" data-path="' . e($x['path']) . '">♡</button>'
         . '</div>'
         . '</article>';
 }
