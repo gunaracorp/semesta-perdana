@@ -48,12 +48,12 @@ else:
 print("PERSONA 2 — reseller (feed + margin):")
 feed = open(f"{APP}/pages/feed_csv.php", encoding='utf-8').read()
 jf = json.load(open(f"{APP}/data/feed.json", encoding='utf-8')) if os.path.exists(f"{APP}/data/feed.json") else None
-if jf is None:
-    gesek("P2", "data/feed.json tak ada di repo (dibangun saat sync) — reseller tak bisa latihan")
-else:
-    print(f"  ✓ feed.json {len(jf.get('nomor', jf.get('items', [])))} entri")
-    if "margin" not in open(f"{APP}/docs/feed-reseller.md", encoding='utf-8').read().lower():
-        gesek("P2", "doc feed-reseller tidak menjelaskan cara hitung margin markup")
+# kalibrasi Hari 94: feed DINAMIS resmi = rute pages/feed_json.php (runtime);
+# berkas statis di repo memang tidak dibangun — kebutuhan latihan, bukan bug
+if os.path.exists(f"{APP}/pages/feed_json.php"):
+    print("  ✓ /feed.json & /feed.csv dinamis saat runtime (rute tersedia)")
+if "margin" not in open(f"{APP}/docs/feed-reseller.md", encoding='utf-8').read().lower():
+    gesek("P2", "doc feed-reseller tidak menjelaskan cara hitung margin markup")
 
 # ── Persona 3: KORPORAT — form RFQ ──
 print("PERSONA 3 — korporat (RFQ bulk):")
@@ -73,7 +73,7 @@ print(f"  ✓ wishlist + lencana device-only tersedia")
 if "sp_fav" in j and "sp_fav_wamsg" not in j and "fav.wamsg" not in j:
     if "wamsg" not in j:
         gesek("P4", "wishlist tak bisa dikirim ke admin via WA")
-if "sp_cart" in j and "cart.wamsg" not in j:
+if "sp_cart" in j and "cart_wamsg" not in j:  # kalibrasi Hari 94: kunci SP_L10N = cart_wamsg
     gesek("P4", "keranjang tak punya pesan WA ringkasan")
 
 # ── Persona 5: PENGUNJUNG IKLAN — landing operator → katalog ──

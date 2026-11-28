@@ -40,3 +40,9 @@ Untuk mitra grup **basmallahperdana.com** yang menjual ulang nomor cantik.
 5. **Attribution**: cantumkan sumber "SEMESTA PERDANA" saat menampilkan katalog di kanal mitra.
 
 Pertanyaan/mitra baru: hubungi WhatsApp admin (nomor di halaman Kontak) atau jalankan kode referral mitra dari `config.php` → `referrals`.
+
+
+> Catatan (Hari 94 UAT): feed **dinamis** resmi adalah URL runtime
+> `/feed.json` & `/feed.csv` (pages/feed_json.php) — selalu terkini dari
+> INDEX saat diakses; untuk latihan integrasi reseller, panggil URL tersebut
+> langsung (tidak perlu berkas statis di repo).

@@ -77,8 +77,13 @@ layout_header($page);
   </div>
   <?php else: ?>
   <div class="grid"><?php foreach ($shown as $x) echo card_html($x); ?></div>
-  <?php endif; ?>
   <?= pagination_html($total, $perPage, $pageno, $basePath) ?>
+  <?php endif; ?>
+  <?php /* v4.94.0 (Hari 94): CTA WhatsApp langsung di landing operator — temuan UAT persona 5 (kunci opl.wa_cta ada sejak Hari 72, kini dipakai) */ ?>
+  <div class="load-wrap reveal" style="margin-top:16px">
+    <a class="btn btn-gold" href="https://wa.me/<?= e($CFG['wa_admin']) ?>?text=<?= e(rawurlencode(str_replace(['{n}', '{p}'], ['… ' . $op . ' …', '…'], t('number_page.wa_text')))) ?>" target="_blank" rel="noopener"><?= e(t('opl.wa_cta')) ?> — <?= e($op) ?></a>
+    <a class="btn btn-ghost" href="<?= e(url('/katalog?op=' . rawurlencode($op))) ?>"><?= e(t('home.see_all')) ?></a>
+  </div>
 </div>
 <?php
 $ld = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [
