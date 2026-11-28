@@ -11,7 +11,7 @@ layout_header($page);
   <?= crumb_html([[t('nav.home'), '/'], [t('home.faq_title'), '']]) ?>
   <div class="acc acc-page reveal"><?php foreach (tr('faqs') as $f): ?>
     <div class="acc-item">
-      <button class="acc-btn" type="button" aria-expanded="false"><span><?= e($f['q']) ?></span><span class="acc-x" aria-hidden="true"></span></button>
+      <h3 class="acc-h"><button class="acc-btn" type="button" aria-expanded="false"><span><?= e($f['q']) ?></span><span class="acc-x" aria-hidden="true"></span></button></h3>
       <div class="acc-body"><p><?= e($f['a']) ?></p></div>
     </div>
   <?php endforeach; ?></div>
