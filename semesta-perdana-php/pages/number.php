@@ -9,12 +9,14 @@ if (!$x) { http_response_code(404); require SP_BASE_DIR . '/pages/404.php'; retu
 $wantSlug = number_slug($x['n']);
 if ($slug !== $wantSlug) { header('Location: ' . url($x['path']), true, 301); exit; }
 
+$spinLucky = isset($_GET['spin']) && $_GET['spin'] === '1'; /* v4.20.0 Hari 20 */
+
 $page = [
     'title' => t('number_page.title_tpl', ['n' => fnum($x['n']), 'op' => $x['op']]),
     'desc'  => t('number_page.desc_tpl', ['n' => fnum($x['n']), 'op' => $x['op'], 'p' => fmt_idr($x['p'])]),
     'path'  => $x['path'],
     'nav'   => 'catalog',
-    'body_class' => 'page-number',
+    'body_class' => 'page-number' . ($spinLucky ? ' spin-lucky' : ''),
 ];
 layout_header($page);
 
@@ -60,6 +62,7 @@ $ld = [
     <div class="nh-top">
       <span class="op-chip"><?= e($x['op']) ?></span>
       <span class="status-chip <?= status_class($x['s']) ?>"><?= e(status_label($x['s'])) ?></span>
+      <?php if ($spinLucky): ?><span class="lucky-chip">✦ <?= e(t('spin.lucky')) ?></span><?php endif; ?>
     </div>
     <div class="num nh-num"><?= e(fnum($x['n'])) ?></div>
     <div class="pat m-pat"><?php foreach (chip_labels($x) as $c): ?><span class="p-chip"><?= e($c) ?></span><?php endforeach; ?></div>

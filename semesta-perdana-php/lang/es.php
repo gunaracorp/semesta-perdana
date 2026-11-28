@@ -245,4 +245,5 @@ return [
     'sem' => ['active' => 'Filtro inteligente activo:', 'gajian' => 'Suerte de paga — cola 88', 'bos' => 'Clase jefe — precio premium', 'mewah' => 'Clase lujo — precio máximo', 'murah' => 'Clase económico', 'kembar' => 'Números gemelos', 'urut' => 'Números consecutivos', 'pas' => 'Números de pareja', 'simetris' => 'Números simétricos', 'tahun' => 'Año de nacimiento'],
     'fuzzy' => ['didyou' => '¿Quisiste decir:'],
     'fields2' => ['pmin' => 'Precio mín (Rp)', 'pmax' => 'Precio máx (Rp)', 'ops' => 'Operadores (multi-selección)', 'twin' => 'Mín dígitos gemelos', 'seq' => 'Mín dígitos consecutivos'],
+    'spin' => ['btn' => 'Número de la Suerte', 'lucky' => '¡Tu resultado de la Ruleta SEMESTA!', 'sub' => 'Gira y consigue un número de destino que cabe en tu bolsillo.'],
 ];

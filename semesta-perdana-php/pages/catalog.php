@@ -113,6 +113,8 @@ $selPrice = function ($r) use ($price) {
         </select></div>
     </div>
     <div class="filter-submit"><button class="btn btn-gold" type="submit"><?= e(t('actions.search')) ?></button>
+      <?php /* v4.20.0 (Hari 20): Spin Semesta — ikut anggaran pmax bila diisi */ ?>
+      <a class="btn btn-ghost" href="<?= e(url('/spin') . ($pmax !== '' ? '?max=' . rawurlencode($pmax) : '')) ?>"><?= e(t('spin.btn')) ?></a>
       <a class="link-btn" href="<?= e(url('/katalog')) ?>"><?= e(t('actions.reset')) ?></a></div>
   </form>
 

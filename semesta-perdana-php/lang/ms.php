@@ -245,4 +245,5 @@ return [
     'sem' => ['active' => 'Penapis pintar aktif:', 'gajian' => 'Rezeki gaji — ekor 88', 'bos' => 'Kelas bos — harga premium', 'mewah' => 'Kelas mewah — harga tertinggi', 'murah' => 'Kelas jimat', 'kembar' => 'Nombor kembar', 'urut' => 'Nombor berurutan', 'pas' => 'Nombor pasangan', 'simetris' => 'Nombor simetri', 'tahun' => 'Tahun lahir'],
     'fuzzy' => ['didyou' => 'Adakah maksud anda:'],
     'fields2' => ['pmin' => 'Harga min (Rp)', 'pmax' => 'Harga max (Rp)', 'ops' => 'Operator (pilih banyak)', 'twin' => 'Min digit kembar', 'seq' => 'Min digit berurutan'],
+    'spin' => ['btn' => 'Nombor Bertuah', 'lucky' => 'Keputusan Spin SEMESTA anda!', 'sub' => 'Putar dan dapatkan satu nombor bertuah mengikut sigap anda.'],
 ];
