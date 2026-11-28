@@ -242,4 +242,5 @@ return [
     'ops_top' => 'Tersedia juga untuk {ops}.',
     'attr_line' => 'Data nomor bersumber dari inventaris resmi grup basmallahperdana.com — disinkronkan otomatis setiap minggu.',
     'versi' => ['Riwayat Versi', 'Setiap Upgrade, Tercatat', 'Perjalanan aplikasi menuju sempurna — satu versi per hari sesuai Roadmap 99.'],
+    'sem' => ['active' => 'Filter pintar aktif:', 'gajian' => 'Rejeki gajian — ekor 88', 'bos' => 'Kelas bos — harga premium', 'mewah' => 'Kelas mewah — harga teratas', 'murah' => 'Kelas hemat', 'kembar' => 'Nomor kembar', 'urut' => 'Nomor berurutan', 'pas' => 'Nomor pasangan', 'simetris' => 'Nomor simetris', 'tahun' => 'Tahun lahir'],
 ];

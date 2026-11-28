@@ -7,6 +7,13 @@ $cat    = isset($_GET['cat']) ? (string)$_GET['cat'] : '';
 $status = isset($_GET['status']) ? (string)$_GET['status'] : '';
 $price  = isset($_GET['price']) ? (string)$_GET['price'] : '';
 $sort   = isset($_GET['sort']) ? (string)$_GET['sort'] : 'new';
+/* v4.17.0-v4.19.0: rentang harga bebas, operator multi-pilih, tingkat kembaran */
+$pmin   = isset($_GET['pmin']) && preg_match('/^\d+$/', (string)$_GET['pmin']) ? (string)$_GET['pmin'] : '';
+$pmax   = isset($_GET['pmax']) && preg_match('/^\d+$/', (string)$_GET['pmax']) ? (string)$_GET['pmax'] : '';
+if ($pmin !== '' && $pmax !== '' && (float)$pmin > (float)$pmax) { [$pmin, $pmax] = [$pmax, $pmin]; }
+$opsSel = isset($_GET['ops']) && is_array($_GET['ops']) ? array_values(array_intersect($_GET['ops'], array_keys($ops))) : [];
+$twin   = isset($_GET['twin']) && in_array((string)$_GET['twin'], ['2','3','4','5'], true) ? (string)$_GET['twin'] : '';
+$seq    = isset($_GET['seq']) && in_array((string)$_GET['seq'], ['3','4','5','6'], true) ? (string)$_GET['seq'] : '';
 $pageno = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
 
 $ops = sp_op_meta();
@@ -18,7 +25,8 @@ if (!in_array($sort, ['new', 'asc', 'desc'], true)) $sort = 'new';
 $ranges = price_ranges();
 if ($price !== '' && !isset($ranges[(int)$price])) $price = '';
 
-$filters = ['q' => $q, 'op' => $op, 'cat' => $cat, 'status' => $status, 'price' => $price, 'sort' => $sort];
+$filters = ['q' => $q, 'op' => $op, 'cat' => $cat, 'status' => $status, 'price' => $price, 'sort' => $sort,
+            'pmin' => $pmin, 'pmax' => $pmax, 'ops' => $opsSel, 'twin' => $twin, 'seq' => $seq];
 $list = filter_numbers($filters);
 $perPage = (int)$CFG['per_page'];
 $total = count($list);
@@ -86,6 +94,14 @@ $selPrice = function ($r) use ($price) {
     <p id="resCount"><?= $total > 0 ? t('results.showing', ['a' => fmt_num(count($shown)), 'b' => fmt_num($total)]) : '' ?></p>
     <a class="link-btn" href="<?= e(url('/katalog')) ?>"><?= e(t('actions.reset')) ?></a>
   </div>
+  <?php /* v4.15.0 (Hari 15): chip filter pintar semantik yang aktif */
+  $semFound = sp_semantic_detect($q);
+  if ($semFound): ?>
+  <div class="cat-quick" style="margin-top:8px">
+    <span class="own-label"><?= e(t('sem.active')) ?></span>
+    <?php foreach ($semFound as $rule): ?><span class="h-chip cur"><?= e(t($rule['label'])) ?></span><?php endforeach; ?>
+  </div>
+  <?php endif; ?>
 
   <?php if ($total === 0): ?>
   <div class="empty">

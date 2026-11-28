@@ -166,6 +166,17 @@ function analyze_number($num) {
         $dir = serial_dir($num, $i, 4);
         if ($dir !== null) { $serial = $dir; $cats[] = 'berurutan'; break; }
     }
+    /* v4.19.0 (Hari 19): panjang run berurutan terpanjang dalam jendela 8 digit terakhir */
+    $slen = 1; $curdir = null; $curlen = 1;
+    $w = substr($num, $start);
+    for ($k = 1; $k < strlen($w); $k++) {
+        $d = (int)$w[$k] - (int)$w[$k - 1];
+        $nd = $d === 1 ? 'asc' : ($d === -1 ? 'desc' : null);
+        if ($nd !== null && $nd === $curdir) { $curlen++; }
+        elseif ($nd !== null) { $curdir = $nd; $curlen = 2; }
+        else { $curdir = null; $curlen = 1; }
+        if ($curlen > $slen) $slen = $curlen;
+    }
     $tahun = null;
     $y = (int)substr($num, -4);
     if ($y >= 1950 && $y <= 2035) { $tahun = $y; $cats[] = 'tahun'; }
@@ -180,6 +191,7 @@ function analyze_number($num) {
     return [
         'run' => $run, 'pas' => $pas, 'pat' => $pat, 'serial' => $serial,
         'tahun' => $tahun, 'ekor' => $ekor, 'simetris' => $simetris,
+        'slen' => $slen, /* v4.19.0 */
         'cats' => $cats, 'primary' => $primary,
     ];
 }
@@ -262,6 +274,49 @@ function make_matcher($raw) {
     if ($trail) return function ($n) use ($digits) { return strpos($n, $digits) === 0; };
     return function ($n) use ($digits) { return strpos($n, $digits) !== false; };
 }
+/* ---------- v4.15.0 (Hari 15): pencarian semantik ----------
+   Kata kunci populer pengunjung → filter pintar otomatis.
+   Nomor asli tidak pernah diubah; hanya penyaring lebih cerdas. */
+function sp_semantic_map() {
+    return [
+        /* rejeki/pencaharian: ekor 88 — tradisi populer "nomor gajian" */
+        'gajian'   => ['cats' => ['ekor88'],       'label' => 'sem.gajian'],
+        'gaji'     => ['cats' => ['ekor88'],       'label' => 'sem.gajian'],
+        'payday'   => ['cats' => ['ekor88'],       'label' => 'sem.gajian'],
+        'rejeki'   => ['cats' => ['ekor88'],       'label' => 'sem.gajian'],
+        /* kelas premium: harga atas */
+        'bos'      => ['min' => 1000000,           'label' => 'sem.bos'],
+        'boss'     => ['min' => 1000000,           'label' => 'sem.bos'],
+        'mewah'    => ['min' => 10000000,          'label' => 'sem.mewah'],
+        'luxe'     => ['min' => 10000000,          'label' => 'sem.mewah'],
+        'premium'  => ['min' => 1000000,           'label' => 'sem.bos'],
+        /* kelas hemat */
+        'murah'    => ['max' => 100000,            'label' => 'sem.murah'],
+        'hemat'    => ['max' => 100000,            'label' => 'sem.murah'],
+        'cheap'    => ['max' => 100000,            'label' => 'sem.murah'],
+        /* pola langsung sesuai kategori */
+        'kembar'   => ['cats' => ['kembar'],       'label' => 'sem.kembar'],
+        'twin'     => ['cats' => ['kembar'],       'label' => 'sem.kembar'],
+        'urut'     => ['cats' => ['berurutan'],    'label' => 'sem.urut'],
+        'berurutan' => ['cats' => ['berurutan'],   'label' => 'sem.urut'],
+        'seri'     => ['cats' => ['berurutan'],    'label' => 'sem.urut'],
+        'pasangan' => ['cats' => ['pasangan'],     'label' => 'sem.pas'],
+        'couple'   => ['cats' => ['pasangan'],     'label' => 'sem.pas'],
+        'simetris' => ['cats' => ['simetris'],     'label' => 'sem.simetris'],
+        'lahir'    => ['cats' => ['tahun'],        'label' => 'sem.tahun'],
+        'tahun lahir' => ['cats' => ['tahun'],     'label' => 'sem.tahun'],
+    ];
+}
+/** deteksi kata kunci semantik pada query (batas kata, tak ikut angka) */
+function sp_semantic_detect($q) {
+    $low = strtolower(trim((string)$q));
+    if ($low === '') return [];
+    $found = [];
+    foreach (sp_semantic_map() as $kw => $rule) {
+        if (preg_match('/(^|[^a-z0-9])' . preg_quote($kw, '/') . '([^a-z0-9]|$)/u', $low)) $found[$kw] = $rule;
+    }
+    return $found;
+}
 /** rentang harga (index = nilai select) */
 function price_ranges() {
     return [
@@ -280,12 +335,27 @@ function price_ranges() {
 function filter_numbers($filters) {
     global $INDEX;
     $list = [];
+    /* v4.15.0: aturan semantik dari query (gajian/bos/kembar/...) */
+    $semCats = []; $semMin = null; $semMax = null;
+    if (!empty($filters['q'])) {
+        foreach (sp_semantic_detect($filters['q']) as $rule) {
+            if (!empty($rule['cats'])) $semCats = array_merge($semCats, $rule['cats']);
+            if (isset($rule['min'])) $semMin = max($semMin ?? 0, $rule['min']);
+            if (isset($rule['max'])) $semMax = min($semMax ?? PHP_FLOAT_MAX, $rule['max']);
+        }
+    }
+    /* v4.18.0: daftar operator terpilih (multi-pilih) menang atas op tunggal */
+    $opsList = isset($filters['ops']) && is_array($filters['ops']) ? array_values(array_filter($filters['ops'], 'strlen')) : [];
     foreach ($INDEX as $x) {
         if ($x['s'] === 'HIDDEN') continue;
         if (!empty($filters['q'])) {
             $m = make_matcher($filters['q']);
             if ($m && !$m($x['n'])) continue;
         }
+        if ($semCats && count(array_intersect($semCats, $x['cats'])) === 0) continue;
+        if ($semMin !== null && $x['p'] < $semMin) continue;
+        if ($semMax !== null && $x['p'] > $semMax) continue;
+        if ($opsList && !in_array($x['op'], $opsList, true)) continue;
         if (!empty($filters['op']) && $x['op'] !== $filters['op']) continue;
         if (!empty($filters['cat']) && !in_array($filters['cat'], $x['cats'], true)) continue;
         if (!empty($filters['status']) && $x['s'] !== $filters['status']) continue;
@@ -298,6 +368,14 @@ function filter_numbers($filters) {
                 if (isset($r['max']) && $x['p'] >= $r['max']) continue;
             }
         }
+        /* v4.17.0: rentang harga bebas min–max */
+        if (isset($filters['pmin']) && $filters['pmin'] !== '' && $x['p'] < (float)$filters['pmin']) continue;
+        if (isset($filters['pmax']) && $filters['pmax'] !== '' && $x['p'] > (float)$filters['pmax']) continue;
+        /* v4.19.0: tingkat kembaran & keberurutan minimal */
+        if (isset($filters['twin']) && $filters['twin'] !== '' && (int)$filters['twin'] > 1
+            && (!isset($x['a']['run']) || $x['a']['run']['len'] < (int)$filters['twin'])) continue;
+        if (isset($filters['seq']) && $filters['seq'] !== '' && (int)$filters['seq'] > 2
+            && (!isset($x['a']['slen']) || $x['a']['slen'] < (int)$filters['seq'])) continue;
         $list[] = $x;
     }
     $sort = isset($filters['sort']) ? $filters['sort'] : 'new';

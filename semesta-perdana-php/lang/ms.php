@@ -242,4 +242,5 @@ return [
     'ops_top' => 'Turut tersedia untuk {ops}.',
     'attr_line' => 'Data nombor bersumber daripada inventari rasmi kumpulan basmallahperdana.com — disegerak automatik setiap minggu.',
     'versi' => ['Sejarah Versi', 'Setiap Upgrade, Direkodkan', 'Perjalanan aplikasi menuju kesempurnaan — satu versi sehari mengikut Roadmap 99.'],
+    'sem' => ['active' => 'Penapis pintar aktif:', 'gajian' => 'Rezeki gaji — ekor 88', 'bos' => 'Kelas bos — harga premium', 'mewah' => 'Kelas mewah — harga tertinggi', 'murah' => 'Kelas jimat', 'kembar' => 'Nombor kembar', 'urut' => 'Nombor berurutan', 'pas' => 'Nombor pasangan', 'simetris' => 'Nombor simetri', 'tahun' => 'Tahun lahir'],
 ];
