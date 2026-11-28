@@ -1,102 +1,104 @@
-# SEMESTA PERDANA — Versi PHP Multi-Halaman (Shared Hosting)
+# SEMESTA PERDANA — v4.99 (Worklog-99 Hari 99) 🏆
 
 **Dunia Nomor Cantik dalam Satu Semesta.**
 
-Aplikasi PHP murni tanpa database, tanpa Composer, tanpa build step — dibuat khusus
-agar bisa di-upload langsung ke shared hosting Indonesia (cPanel) dan langsung jalan.
+Aplikasi PHP murni untuk jual-beli nomor cantik: tanpa database wajib, tanpa
+Composer, tanpa build step — upload ke shared hosting Indonesia dan langsung
+jalan. 40 halaman, 10 bahasa, PWA, pencarian instan client-side, admin
+health-panel berkunci, analitik self-host tanpa IP/kuki, dan dokumentasi
+lengkap (`docs/`).
 
-## Struktur
+## Instalasi (cPanel / hosting shared apa pun)
 
-```
-semesta-perdana-php/
-├── index.php            ← front controller + router (semua URL masuk di sini)
-├── config.php           ← SATU-SATUNYA file yang perlu diedit sebelum go-live
-├── .htaccess            ← URL cantik, cache, kompresi, header keamanan
-├── router-dev.php       ← hanya untuk pengujian lokal (php -S), tidak wajib di hosting
-├── includes/
-│   ├── helpers.php      ← mesin pola, pencarian, format Rupiah/tanggal, pagination
-│   ├── i18n.php         ← pemilih bahasa (?lang= / cookie)
-│   └── layout/          ← header & footer global (meta SEO, JSON-LD, nav, footer)
-├── lang/                ← 10 bahasa: id en zh ja ko ms ar hi es th (default: id)
-├── data/
-│   └── numbers.csv      ← inventaris demo (id, nomor, harga, status, umur_hari)
-├── pages/               ← 14 halaman: home, katalog, nomor, kategori, operator,
-│                          buy, about, faq, articles, article, contact, 404,
-│                          sitemap.xml, robots.txt
-├── assets/              ← style.css + main.js (vanilla, tanpa dependensi)
-└── database/schema.sql  ← skema MySQL untuk fase backend berikutnya (opsional)
-```
+1. Upload isi folder ini ke `public_html/` (atau zip → extract).
+2. Pastikan PHP ≥ 7.4 (tanpa ekstensi wajib; `pdo_sqlite` opsional).
+3. `.htaccess` sudah terisi (URL cantik, kompresi, cache).
+4. Akses domain → aplikasi jalan. Tanpa langkah build.
 
-## Halaman yang tersedia (± 85 URL)
-
-| URL | Isi |
-| --- | --- |
-| `/` | Beranda: hero + pencarian, statistik live, 10 kategori, unggulan, terbaru, langkah, keunggulan, FAQ, artikel, CTA |
-| `/katalog` | Mesin pencari penuh: `?q=`, `op`, `cat`, `status`, `price`, `sort`, `page` — semua server-side, SEO-friendly |
-| `/nomor/{id}/{slug}` | Halaman detail per nomor (59 halaman) — pola, harga, status, nomor serupa, JSON-LD Product/Offer |
-| `/kategori/{slug}` | 10 halaman kategori pola (kembar, pasangan, berurutan, ekor-88, ekor-00, pola-ab-ab, pola-aa-bb, pola-ab-ba, tahun, simetris) |
-| `/operator/{slug}` | 6 halaman operator (telkomsel, xl, axis, indosat, tri, smartfren) + prefix chips |
-| `/cara-pembelian` `/tentang` `/faq` `/kontak` | Halaman statis lengkap per bahasa |
-| `/artikel` + `/artikel/{slug}` | 3 artikel penuh (3–4 paragraf per bahasa) + JSON-LD Article |
-| `/sitemap.xml` `/robots.txt` | Dinamis, memuat semua 85 URL |
-| 404 | Halaman ramah + link kembali |
-
-Semua halaman mendapat: canonical, hreflang (10 bahasa + x-default), Open Graph,
-JSON-LD sesuai konten (Organization, WebSite, FAQPage, Product, Article, BreadcrumbList).
-
-## Fitur
-
-- **10 bahasa penuh** — switcher di header, tersimpan di cookie 30 hari; Arab otomatis RTL.
-- **Pencarian server-side** — awalan/akhiran/mengandung, filter, urutan, pagination
-  (tanpa JavaScript, tahan di hosting apa pun).
-- **Deteksi pola otomatis** di PHP — chip label ikut bahasa aktif (PASANGAN ×4, TAHUN 2025, dll.).
-- **Desain & animasi** yang sama dengan versi statis: starfield, orbit, reveal, count-up style.
-- **Tanpa ekstensi PHP khusus** — tidak butuh intl/mbstring (pakai number_format & nama bulan per bahasa).
-- **Keamanan dasar** — output di-escape (`e()`), folder internal diblokir .htaccess,
-  header nosniff/frame-options/referrer-policy, `display_errors` mati.
-- **Mode demo** — banner + label "inventaris demo"; matikan lewat config setelah sumber resmi aktif.
-
-## Deploy ke shared hosting (cPanel)
-
-1. Zip seluruh isi folder ini, upload ke `public_html` (atau subfolder), extract.
-2. Edit `config.php`:
-   - `wa_admin` → nomor WhatsApp admin asli (format 62…),
-   - `canonical_base` → domain final (mis. `https://semestaperdana.web.id`),
-   - `demo` → `false` hanya setelah inventaris resmi terhubung.
-3. Selesai — tidak ada command, migration, atau setup lain. PHP 7.4+ cukup.
-4. Uji cepat setelah upload: buka `/`, `/katalog?q=*8888`, `/sitemap.xml`.
-
-## Mengelola inventaris
-
-Edit `data/numbers.csv` (bisa lewat File Manager cPanel):
-
-```csv
-id,nomor,harga,status,umur_hari
-1,081188888888,125000000,AVAILABLE,30
-```
-
-- `status`: `AVAILABLE` / `RESERVED` / `SOLD` (`HIDDEN` untuk sembunyikan).
-- `umur_hari`: umur data — dipakai untuk tanggal "Diperbarui" dan urutan "Terbaru".
-- Tambah/hapus baris → sitemap, katalog, halaman nomor, dan semua hitungan ikut berubah otomatis.
-
-## Pengujian lokal
+### Pengembangan lokal
 
 ```bash
-php -S 127.0.0.1:8088 router-dev.php   # dari folder ini
+php -S localhost:8080 router-dev.php   # router dev (bukan produksi)
+python3 scripts/sp_regression.py       # uji regresi statis (136 cek)
+python3 scripts/check_i18n.py          # audit i18n ×10
+python3 scripts/sp_audit_keamanan.py   # audit OWASP otomatis
 ```
 
-Buka `http://127.0.0.1:8088/`. Di hosting Apache, `router-dev.php` tidak dibutuhkan —
-`.htaccess` yang mengatur semua rewrite.
+## Konfigurasi (`config.php` — satu-satunya berkas yang diedit)
 
-## Catatan desain (kenapa CSV, bukan MySQL)
+| Kunci | Wajib? | Isi |
+|---|---|---|
+| `site_name`, `canonical_base` | ✅ | Nama brand + domain produksi (canonical/sitemap/hreflang) |
+| `wa_admin` | ✅ | Nomor WhatsApp admin (format `628…`, tanpa `+`) |
+| `admin_key` | ✅ go-live | Kunci akses `/admin?key=…` — **kosong = halaman admin mati (fail-closed)**. Isi acak ≥24 karakter (`openssl rand -hex 16`), jaga rahasia |
+| `telegram_bot_token`, `telegram_chat_id` | opsional | Notifikasi booking; pelanggan butuh token juga (broadcaster) |
+| `markup` | ✅ | `{default: %, cats: {ekor88: %, …}}` — harga jual dari harga sumber |
+| `coupons`, `referrals` | opsional | Kupon aktif (dipakai client-side) + kode referral resmi |
+| `langs_enabled`, `default_lang` | ✅ | Bahasa aktif (10 tersedia) |
+| `demo` | dev | `true` = data demo; `false` = data produksi |
+| `per_page` | opsional | Ukuran halaman katalog (default 24) |
 
-Inventaris demo diputar dari CSV agar aplikasi **langsung jalan** di shared hosting
-tanpa membuat database. Untuk fase backend (dashboard admin, import otomatis, locking
-pemesanan, audit log), skema MySQL lengkap sudah disiapkan di `database/schema.sql` —
-cukup impor lewat phpMyAdmin dan ganti loader di `includes/helpers.php` (`sp_load_numbers`)
-dari CSV ke PDO. Struktur data CSV identik dengan kolom tabel.
+> Rahasia (token/kunci) hanya di `config.php` di hosting — tidak pernah di
+> repositori. Rotasi berkala: `docs/dr-runbook.md`.
 
-## Versi statis
+## Operasional harian/mingguan
 
-Folder `../semesta-perdana/` masih berisi versi satu-file HTML (pratinjau cepat).
-Untuk produksi di shared hosting dengan banyak halaman, gunakan folder PHP ini.
+| Tugas | Cara | Frekuensi |
+|---|---|---|
+| Sinkronisasi stok | workflow GitHub `update-dataset.yml` ATAU `scripts/sp_sync.php` di hosting | mingguan |
+| Cek kesehatan | `/admin?key=…` (statistik, booking, metrik, share) | harian |
+| Baca pesanan | WA admin (semua tombol WA membawa konteks halaman asal) | realtime |
+| Booking manual | `/admin` → form booking (hold 24–48 jam, kedaluwarsa otomatis) | sesuai pesanan |
+| Artikel otomatis | `python3 scripts/sp_build_artikel.py <tgl>` + commit | mingguan |
+| Kartu OG baru | `python3 scripts/sp_build_og.py` (nomor unggulan berubah) | mingguan |
+| Newsletter | `python3 scripts/sp_build_newsletter.py` → kirim manual | bulanan |
+| Broadcast Telegram | `SP_TG_TOKEN=… python3 scripts/sp_broadcast_tg.py` | pasca-sync |
+| Backup & DR | `docs/dr-runbook.md` (backup → restore → rotasi token) | mingguan uji, bulanan penuh |
+| Audit | 4 skrip audit + `docs/regresi.md` | tiap rilis |
+
+## Arsitektur data
+
+```
+numbers.csv (sumber tunggal)            # id,nomor,harga,status,umur_hari
+   ├── sp_build_index()  → INDEX in-memory (pola, kategori, harga jual markup)
+   ├── scripts/sp_build_search.py → assets/search/*.json (pencarian client-side, chunked)
+   ├── scripts/sp_build_sqlite.py → database/numbers.sqlite (opsional, query_only)
+   └── pages/sitemap.php → sitemap chunked (≤20k URL/chunk)
+```
+
+- **Harga jual = harga sumber + markup berjenjang** (`config.markup`);
+  harga sumber SELALU tampil di halaman nomor (transparan, Hari 51).
+- **Status**: `AVAILABLE` → beli; `RESERVED` (booking aktif) → menunggu;
+  `SOLD` → arsip.
+- **Runtime anonim** (`data/tmp/`, gitignore): bookings, views, clicks,
+  searches, shares, referrals, subscribers — tanpa IP/kuki (`docs/analitik.md`).
+- **Fallback**: SQLite opsional → CSV/JSON → halaman 500 ber-branding; PWA
+  offline (`offline.php`).
+
+## Halaman utama
+
+`/` beranda · `/katalog` mesin pencari · `/nomor/{id}/{slug}` detail ·
+`/kategori/{slug}` · `/operator` + `/operator/{slug}` · `/statistik-harga` ·
+`/promo` · `/korporat` · `/bandingkan` · `/spin` · `/lencana` (device-only) ·
+`/trending` · `/langganan` (Telegram) · `/tasikmalaya` (lokal) · `/artikel` ·
+`/qris` · `/invoice` · `/status` · `/admin` (berkunci) · `/sitemap.xml` ·
+`/robots.txt` + PWA (`manifest`, `sw.js`, `/offline`).
+
+## Dokumentasi lengkap (`docs/`)
+
+`arsitektur.md` · `audit-keamanan.md` · `audit-seo.md` ·
+`audit-performa-a11y.md` · `analitik.md` · `ab-test.md` · `benchmark-fase5.md`
+· `load-test.md` · `feed-reseller.md` · `newsletter/` · `SOP-wa.md` ·
+`SOP.md` (operasional) · `handover.md` · `dr-runbook.md` · `uat.md` ·
+`biaya.md` · `legal-konten.md` · `regresi.md` · `strategi-growth.md`
+
+## Keamanan ringkas
+
+CSP + headers, admin fail-closed berkunci, tanpa upload/session, rate limit 6
+titik, honeypot, prepared statements, audit OWASP otomatis 21/21
+(`docs/audit-keamanan.md`).
+
+## Lisensi
+
+Kode & konten: milik PT Solusi Digital Bisnis Manajemen (lihat
+`docs/legal-konten.md` untuk atribusi font/data).
