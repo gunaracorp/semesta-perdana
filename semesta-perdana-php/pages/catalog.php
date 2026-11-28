@@ -68,10 +68,12 @@ $selPrice = function ($r) use ($price) {
 <div class="container" style="padding-top:6px">
   <?= crumb_html([[t('nav.home'), '/'], [t('catalog_page.crumb'), '']]) ?>
 
-  <form class="filters reveal" method="get" action="<?= e(url('/katalog')) ?>">
-    <div class="search-row">
+  <form class="filters reveal" method="get" action="<?= e(url('/katalog')) ?>" id="spSearchForm">
+    <div class="search-row" style="position:relative">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input type="search" name="q" value="<?= e($q) ?>" autocomplete="off" placeholder="<?= e(t('hero.search_ph')) ?>" aria-label="<?= e(t('hero.search_aria')) ?>">
+      <input type="search" name="q" id="sp-q" value="<?= e($q) ?>" autocomplete="off" placeholder="<?= e(t('hero.search_ph')) ?>" aria-label="<?= e(t('hero.search_aria')) ?>" aria-controls="spInstant" role="combobox" aria-expanded="false">
+      <?php /* v4.60.0 (Hari 60): hasil pencarian instan client-side */ ?>
+      <div id="spInstant" class="inst-panel" role="listbox" aria-label="<?= e(t('inst.title')) ?>" hidden></div>
       <?php if ($q !== ''): ?><a class="clear-q show" href="<?= e(url('/katalog')) ?>" aria-label="<?= e(t('results.empty_title')) ?>">&times;</a><?php endif; ?>
     </div>
     <div class="select-row">

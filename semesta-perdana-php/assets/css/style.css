@@ -578,3 +578,14 @@ a.sec-badge{color:var(--ok)}
 /* ===== v4.52.0 — input kupon keranjang (Worklog 99 Hari 52) ===== */
 .coupon-in{background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:999px;color:var(--ink);font-size:.72rem;padding:4px 12px;max-width:150px;font-family:inherit}
 .coupon-in:focus{border-color:var(--gold);outline:none}
+
+/* ===== v4.60.0 — panel pencarian instan (Worklog 99 Hari 60) ===== */
+.inst-panel{position:absolute;top:calc(100% + 6px);inset-inline:0;z-index:60;background:rgba(11,17,38,.97);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.45);overflow:hidden;backdrop-filter:blur(8px)}
+.inst-item{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:9px 14px;color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.05)}
+.inst-item:last-of-type{border-bottom:0}
+.inst-item b{font-family:ui-monospace,monospace;letter-spacing:.5px;color:var(--gold2)}
+.inst-item span{font-size:.72rem;color:var(--muted)}
+.inst-item:hover{background:rgba(217,180,91,.08)}
+.inst-item.sold b{color:var(--muted);text-decoration:line-through}
+.inst-more,.inst-none{display:block;padding:10px 14px;font-size:.75rem;color:var(--gold2);text-decoration:none}
+.inst-none{color:var(--muted)}

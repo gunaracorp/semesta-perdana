@@ -563,3 +563,82 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     navigator.serviceWorker.register('/sw.js').catch(function () { /* tanpa SW pun situs jalan normal */ });
   });
 }
+
+/* ===== v4.60.0 (Hari 60): pencarian instan client-side — index chunked ===== */
+(function () {
+  var L = window.SP_L10N || {};
+  var input = document.getElementById('sp-q');
+  var panel = document.getElementById('spInstant');
+  if (!input || !panel) return;
+  var idx = null, chunksLoaded = 0, loading = false;
+  var rows = [];           /* semua baris yang sudah termuat */
+  var timer = null;
+
+  function ensureIdx() {
+    if (idx || loading) return;
+    loading = true;
+    fetch('/assets/search/index.json', { credentials: 'omit' })
+      .then(function (r) { return r.json(); })
+      .then(function (m) {
+        idx = m;
+        loadNext();
+      }).catch(function () { loading = false; });
+  }
+  function loadNext() {
+    if (!idx || chunksLoaded >= idx.chunks.length) { loading = false; run(); return; }
+    fetch('/assets/search/' + idx.chunks[chunksLoaded], { credentials: 'omit' })
+      .then(function (r) { return r.json(); })
+      .then(function (c) {
+        rows = rows.concat(c);
+        chunksLoaded++;
+        if (chunksLoaded < idx.chunks.length && rows.filter(matchFilter(curQ)).length < 12) {
+          loadNext();                       /* muat chunk berikut bila hasil belum cukup */
+        } else { loading = false; run(); }
+      }).catch(function () { loading = false; });
+  }
+  function norm(q) {
+    q = q.replace(/\D/g, '');
+    if (q.indexOf('62') === 0) q = q.slice(2);
+    else if (q.indexOf('0') === 0) q = q.slice(1);
+    return q;
+  }
+  var curQ = '';
+  function matchFilter(q) {
+    var n = norm(q);
+    return function (row) { return n !== '' && row[1].indexOf(n) !== -1; };
+  }
+  function fmtRp(x) { return 'Rp ' + String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function fmtNum(n) {
+    if (n.length === 12) return n.slice(0, 4) + '-' + n.slice(4, 8) + '-' + n.slice(8);
+    if (n.length === 11) return n.slice(0, 4) + '-' + n.slice(4, 7) + '-' + n.slice(7);
+    return n;
+  }
+  function run() {
+    var q = input.value.trim();
+    if (q.length < 2) { close(); return; }
+    var m = rows.filter(matchFilter(q));
+    var html = '';
+    if (m.length === 0) {
+      html = '<div class="inst-none">' + (loading ? (L.inst_loading || '…') : (L.inst_none || 'Tidak ada')) + '</div>';
+    } else {
+      html = m.slice(0, 12).map(function (r) {
+        var sold = r[5] !== 'AVAILABLE';
+        return '<a class="inst-item' + (sold ? ' sold' : '') + '" role="option" href="' + r[6] + '">'
+          + '<b>' + fmtNum(r[1]) + '</b><span>' + r[2] + ' · ' + fmtRp(r[4]) + (sold ? ' · ' + (L.inst_none || '') : '') + '</span></a>';
+      }).join('');
+      if (m.length > 12) html += '<a class="inst-more" href="/katalog?q=' + encodeURIComponent(q) + '">' + (L.inst_more || '').replace('{n}', String(m.length)) + '</a>';
+    }
+    panel.innerHTML = html;
+    panel.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+  }
+  function close() { panel.hidden = true; input.setAttribute('aria-expanded', 'false'); }
+  input.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () { ensureIdx(); if (!loading && idx) run(); }, 120);
+  });
+  input.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') close(); });
+  document.addEventListener('click', function (ev) {
+    if (!panel.hidden && !ev.target.closest('#spInstant') && ev.target !== input) close();
+  });
+})();
