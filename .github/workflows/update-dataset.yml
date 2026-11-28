@@ -88,6 +88,13 @@ jobs:
           commit_message: 'chore(data): refresh dataset mingguan otomatis [skip ci]'
           file_pattern: 'basmallah-scraper/*.csv basmallah-scraper/*.sql basmallah-scraper/stats.json semesta-perdana-php/data/* semesta-perdana-php/database/* .github/assets/*'
 
+      - name: Ping search engine (sitemap regenerasi) # v4.7.0 Hari 7 — non-fatal
+        if: steps.gate.outputs.ok == 'true' && steps.finalize.outcome == 'success'
+        continue-on-error: true
+        run: python scripts/sp_ping.py
+        env:
+          SP_CONFIG: ${{ github.workspace }}/semesta-perdana-php/config.php
+
   snake:
     runs-on: ubuntu-latest
     steps:

@@ -1,29 +1,78 @@
 <?php
-/* Sitemap XML dinamis — semua route canonical */
+/* Sitemap XML dinamis — v4.7.0 (Hari 7): terpisah per segmen + chunking nomor.
+   /sitemap.xml            → sitemap index (daftar sub-sitemap)
+   /sitemap-pages.xml      → halaman statis
+   /sitemap-kategori.xml   → kategori pola
+   /sitemap-operator.xml   → operator
+   /sitemap-artikel.xml    → artikel
+   /sitemap-nomor.xml      → index chunk nomor
+   /sitemap-nomor-1.xml …  → maks 20.000 URL per chunk (batas aman sitemap) */
 header('X-Robots-Tag: noindex');
+$seg = isset($matches[1]) ? $matches[1] : 'index';
+$chunk = isset($matches[2]) && $matches[2] !== '' ? max(1, (int)$matches[2]) : 0;
 $today = date('Y-m-d');
-$urls = [
-    ['/', '1.0', $today],
-    ['/katalog', '0.9', $today],
-    ['/cara-pembelian', '0.7', $today],
-    ['/tentang', '0.6', $today],
-    ['/faq', '0.6', $today],
-    ['/artikel', '0.7', $today],
-    ['/kontak', '0.6', $today],
-];
-foreach (sp_cat_meta() as $meta) $urls[] = ['/kategori/' . $meta['slug'], '0.8', $today];
-foreach (sp_op_meta() as $meta) $urls[] = ['/operator/' . $meta['slug'], '0.7', $today];
-foreach (sp_article_meta() as $slug => $ts) $urls[] = ['/artikel/' . $slug, '0.6', date('Y-m-d', $ts)];
-foreach ($INDEX as $x) $urls[] = [$x['path'], '0.8', date('Y-m-d', $x['added'])];
+$CHUNK_SIZE = 20000;
 
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
-?>
+
+/* ---------- helper keluaran ---------- */
+$sp_emit_urls = function (array $urls) {
+    ?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <?php foreach ($urls as $u): ?>
-  <url>
-    <loc><?= e(canonical_url($u[0])) ?></loc>
-    <lastmod><?= e($u[2]) ?></lastmod>
-    <priority><?= e($u[1]) ?></priority>
-  </url>
+  <url><loc><?= e(canonical_url($u[0])) ?></loc><lastmod><?= e($u[2]) ?></lastmod><priority><?= e($u[1]) ?></priority></url>
 <?php endforeach; ?>
 </urlset>
+<?php
+};
+
+/* ---------- sitemap-nomor: kumpulkan sekali untuk chunking ---------- */
+if ($seg === 'nomor') {
+    $all = [];
+    foreach ($INDEX as $x) $all[] = [$x['path'], '0.8', date('Y-m-d', $x['added'])];
+    $nchunk = max(1, (int)ceil(count($all) / $CHUNK_SIZE));
+    if ($chunk === 0) { /* mode index chunk */
+        ?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<?php for ($i = 1; $i <= $nchunk; $i++): ?>
+  <sitemap><loc><?= e(canonical_url('/sitemap-nomor-' . $i . '.xml')) ?></loc><lastmod><?= e($today) ?></lastmod></sitemap>
+<?php endfor; ?>
+</sitemapindex>
+<?php
+        exit;
+    }
+    if ($chunk > $nchunk) { http_response_code(404); header('Content-Type: text/plain'); echo 'chunk tidak ada'; exit; }
+    $sp_emit_urls(array_slice($all, ($chunk - 1) * $CHUNK_SIZE, $CHUNK_SIZE));
+    exit;
+}
+
+/* ---------- mode sitemap index ---------- */
+if ($seg === 'index' || $seg === '') {
+    $subs = ['pages', 'kategori', 'operator', 'artikel'];
+    ?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<?php foreach ($subs as $s): ?>
+  <sitemap><loc><?= e(canonical_url('/sitemap-' . $s . '.xml')) ?></loc><lastmod><?= e($today) ?></lastmod></sitemap>
+<?php endforeach; ?>
+  <sitemap><loc><?= e(canonical_url('/sitemap-nomor.xml')) ?></loc><lastmod><?= e($today) ?></lastmod></sitemap>
+</sitemapindex>
+<?php
+    exit;
+}
+
+/* ---------- mode segmen ---------- */
+$urls = [];
+if ($seg === 'pages') {
+    $urls = [['/', '1.0', $today], ['/katalog', '0.9', $today], ['/riwayat-versi', '0.5', $today],
+             ['/cara-pembelian', '0.7', $today], ['/tentang', '0.6', $today],
+             ['/faq', '0.6', $today], ['/artikel', '0.7', $today], ['/kontak', '0.6', $today]];
+} elseif ($seg === 'kategori') {
+    foreach (sp_cat_meta() as $meta) $urls[] = ['/kategori/' . $meta['slug'], '0.8', $today];
+} elseif ($seg === 'operator') {
+    foreach (sp_op_meta() as $meta) $urls[] = ['/operator/' . $meta['slug'], '0.7', $today];
+} elseif ($seg === 'artikel') {
+    foreach (sp_article_meta() as $slug => $ts) $urls[] = ['/artikel/' . $slug, '0.6', date('Y-m-d', $ts)];
+} else {
+    http_response_code(404); header('Content-Type: text/plain; charset=UTF-8'); echo 'sitemap tidak dikenal'; exit;
+}
+$sp_emit_urls($urls);
