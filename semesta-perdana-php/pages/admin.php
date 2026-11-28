@@ -95,6 +95,7 @@ ksort($perOp);
         <span class="st-val"><?= e('+' . $r['wa']) ?> · sisa <?= e(floor($sisa / 3600) . 'j ' . floor(($sisa % 3600) / 60) . 'm') ?></span>
         <span style="display:flex;gap:6px;align-items:center">
           <a class="btn btn-gold btn-sm" href="https://wa.me/<?= e($r['wa']) ?>?text=<?= e(rawurlencode($pesan)) ?>" target="_blank" rel="noopener">Konfirmasi WA</a>
+          <a class="btn btn-ghost btn-sm" href="<?= e(url('/invoice?n=' . $r['n'] . '&wa=' . $r['wa'])) ?>" target="_blank" rel="noopener">Invoice</a>
           <form method="post" action="<?= e(url('/admin')) ?>" style="display:inline">
             <input type="hidden" name="bk_action" value="release"><input type="hidden" name="bk_rel" value="<?= e($r['n']) ?>">
             <button class="btn btn-ghost btn-sm" type="submit">Lepas</button>

@@ -553,3 +553,24 @@ a.sec-badge{color:var(--ok)}
 /* ===== v4.47.0 — halaman QRIS (Worklog 99 Hari 47) ===== */
 .qris-wrap{max-width:560px;margin:18px auto 0;border:1px solid var(--line);border-radius:var(--r);background:rgba(11,17,38,.6);padding:24px;text-align:center}
 .qris-wrap img{display:block;margin:0 auto}
+
+/* ===== v4.48.0 — invoice siap PDF (Worklog 99 Hari 48) ===== */
+.inv-sheet{max-width:720px;margin:0 auto;border:1px solid var(--line);border-radius:var(--r);background:#fff;color:#141a2e;padding:28px}
+.inv-head{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-bottom:2px solid #d9b45b;padding-bottom:14px}
+.inv-brand{font-family:Georgia,serif;font-size:1.5rem;font-weight:700;color:#141a2e}
+.inv-pt{font-size:.78rem;color:#5a6488}
+.inv-meta{font-size:.8rem;color:#3a4468;text-align:end;display:grid;gap:4px}
+.inv-table{width:100%;border-collapse:collapse;margin-top:18px;font-size:.85rem}
+.inv-table th,.inv-table td{border:1px solid #dfe4f0;padding:9px 12px;text-align:start}
+.inv-table th{background:#f4f0e4;color:#141a2e}
+.inv-table tfoot td{font-weight:700;background:#faf7ee}
+.inv-num{font-family:ui-monospace,monospace;font-size:1.05rem;letter-spacing:1px}
+.inv-pay{margin-top:16px;font-size:.8rem;color:#3a4468;background:#f4f0e4;border-radius:10px;padding:12px 14px}
+.inv-sign{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;gap:18px;flex-wrap:wrap}
+.inv-sign b{color:#141a2e}
+.inv-foot{font-size:.7rem;color:#8a93b5;max-width:300px;text-align:end}
+@media print{
+  body{background:#fff!important}
+  .site-header,.site-footer,.demo-banner,.sp-bar,.breadcrumb,.no-print,#backTop{display:none!important}
+  .inv-sheet{border:0;padding:0}
+}

@@ -289,4 +289,5 @@ Por favor indíquenme la disponibilidad. ¡Gracias!'],
 Por favor verifiquen disponibilidad. ¡Gracias!'],
     'bundle' => ['line' => 'Paquete de {q} números — {d}% de descuento: {amt}', 'pay' => 'Total a pagar'],
     'qris' => ['kicker' => 'Pago', 'title' => 'Pagar vía QRIS', 'sub' => 'Un código para todas las apps de pago — rápido, con registro, sin transferencias manuales.', 'steps' => '[\'Abre cualquier app de pago compatible con QRIS (GoPay, OVO, DANA, ShopeePay, banca móvil).\', \'Escanea el código QRIS de esta página, o solicita la imagen del QR por WhatsApp al reservar.\', \'Ingresa el monto confirmado por el equipo y completa el pago.\', \'Envía el comprobante por WhatsApp — el equipo verifica en 15 minutos y el número se procesa de inmediato.\']', 'note' => 'El QRIS estático vale para todos los bancos/e-wallets. Receptor oficial: PT Solusi Digital Bisnis Manajemen — si el nombre del comercio difiere, no pagues y repórtalo al equipo.', 'confirm' => 'Confirmar Pago por WhatsApp'],
+    'invoice' => ['print' => 'Imprimir / Guardar PDF'],
 ];

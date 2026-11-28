@@ -289,4 +289,5 @@ Mohon info ketersediaannya. Terima kasih!'],
 Mohon dicek ketersediaannya. Terima kasih!'],
     'bundle' => ['line' => 'Bundling {q} nomor — diskon {d}%: {amt}', 'pay' => 'Total bayar'],
     'qris' => ['kicker' => 'Pembayaran', 'title' => 'Bayar via QRIS', 'sub' => 'Satu kode untuk semua aplikasi pembayaran — cepat, tercatat, tanpa transfer manual antar rekening.', 'steps' => '[\'Buka aplikasi pembayaran apa pun yang mendukung QRIS (GoPay, OVO, DANA, ShopeePay, m-banking).\', \'Scan kode QRIS di halaman ini, atau minta gambar QRIS melalui WhatsApp saat booking.\', \'Masukkan jumlah sesuai total yang dikonfirmasi tim, lalu selesaikan pembayaran.\', \'Kirim bukti pembayaran ke WhatsApp — tim memverifikasi maksimal 15 menit dan nomor langsung diproses.\']', 'note' => 'QRIS statis berlaku untuk semua bank/e-wallet. Nama penerima resmi: PT Solusi Digital Bisnis Manajemen — bila nama merchant berbeda, jangan bayar dan laporkan ke tim.', 'confirm' => 'Konfirmasi Pembayaran via WhatsApp'],
+    'invoice' => ['print' => 'Cetak / Simpan PDF'],
 ];
