@@ -87,11 +87,55 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | v4.67.0 | 02-02-2027 | Hari 67 — Aksesibilitas AA (kontras dihitung) | ✅ Selesai |
 | v4.68.0 | 03-02-2027 | Hari 68 — Light mode + toggle (9 warna AA) | ✅ Selesai |
 | v4.69.0 | 04-02-2027 | Hari 69 — Mobile: bottom-nav + tap ≥44px | ✅ Selesai |
-| **v4.70.0** | **05-02-2027** | **Hari 70 — Rilis stabil FASE 5 + benchmark + regresi 116 cek** | ✅ **Selesai (versi aktif — Fase 5 tuntas)** |
+| v4.70.0 | 05-02-2027 | Hari 70 — Rilis stabil FASE 5 + benchmark + regresi 116 cek | ✅ Selesai |
+| v4.71.0 | 06-02-2027 | Hari 71 — Blog SEO otomatis (integrasi blog lama) | ✅ Selesai |
+| v4.72.0 | 07-02-2027 | Hari 72 — Landing per operator (stats + OG + ItemList) | ✅ Selesai |
+| v4.73.0 | 08-02-2027 | Hari 73 — OG image dinamis (34 kartu 1200×630) | ✅ Selesai |
+| v4.74.0 | 09-02-2027 | Hari 74 — Tombol bagikan + pelacakan kampanye | ✅ Selesai |
+| v4.75.0 | 10-02-2027 | Hari 75 — Langganan Telegram kata kunci | ✅ Selesai |
+| v4.76.0 | 11-02-2027 | Hari 76 — Lencana kolektor (device-only) | ✅ Selesai |
+| v4.77.0 | 12-02-2027 | Hari 77 — Papan trending pencarian nyata | ✅ Selesai |
+| v4.78.0 | 13-02-2027 | Hari 78 — Cek i18n otomatis (3 bug meta live ditemukan) | ✅ Selesai |
+| v4.79.0 | 14-02-2027 | Hari 79 — Badge grup resmi | ✅ Selesai |
+| v4.80.0 | 15-02-2027 | Hari 80 — SEO lokal Tasikmalaya + LocalBusiness | ✅ Selesai |
+| v4.81.0 | 16-02-2027 | Hari 81 — Newsletter bulanan statis | ✅ Selesai |
+| v4.82.0 | 17-02-2027 | Hari 82 — Analitik self-host tanpa IP/kuki | ✅ Selesai |
+| v4.83.0 | 18-02-2027 | Hari 83 — A/B test hero (aturan pemenang jujur) | ✅ Selesai |
+| **v4.84.0** | **19-02-2027** | **Hari 84 — Rilis stabil FASE 6 + strategi 30 hari + regresi 136 cek** | ✅ **Selesai (versi aktif — Fase 6 tuntas)** |
 
 ---
 
-## v4.70.0 — Rilis Stabil FASE 5 — Teknologi & Performa (2027-02-05) 🔥 VERSI AKTIF
+## v4.84.0 — Rilis Stabil FASE 6 — Growth & Brand (2027-02-19) 🔥 VERSI AKTIF
+
+**Worklog-99 Hari 84.** Fase 6 (Growth & Brand) **tuntas**: blog SEO otomatis dari data nyata (terintegrasi ke blog lama — duplikat rute/halaman ditemukan & dihapus), landing per operator dengan statistik harga jual, 34 kartu OG image 1200×630, tombol bagikan 4 kanal dengan pelacakan kampanye anonim, langganan kata kunci Telegram (broadcaster jujur tanpa token = tidak mengirim), lencana kolektor device-only, papan trending pencarian nyata, cek i18n otomatis (menemukan 3 kunci hilang yang membuat meta menampilkan string kunci mentah sejak fase awal), badge grup resmi, SEO lokal Tasikmalaya, newsletter statis tanpa penyimpanan email, analitik self-host tanpa IP/kuki, dan A/B test hero dengan aturan pemenang yang jujur. **Uji:** E2E Fase 6 **13 kasus LOLOS** + regresi statis **116 → 136 cek SEMUA LOLOS** + uji port Fase 6 **120+ asersi**. `app_version` → **4.84.0**.
+
+**Integritas:** dua duplikasi ditemukan & dihapus terbuka (rute/halaman artikel & operator — pelajaran: cek yang sudah ada sebelum membuat); klaim i18n yang meleset dua kali dilengkapi dengan commit koreksi; kebijakan pangkas log & median n-genap diperjelas lewat uji; broadcaster Telegram & A/B tidak mengklaim hasil yang belum terjadi.
+
+**File baru:** `pages/{operator_index,langganan,lencana,trending,lokal,out}.php`, `assets/og/*` (34 kartu), `data/artikel/*`, `docs/{newsletter,analitik,ab-test,strategi-growth}/*`, builder `sp_build_artikel.py` + `sp_build_og.py` + `sp_build_newsletter.py` + `sp_broadcast_tg.py` + `check_i18n.py` (repo scripts).
+
+---
+
+## v4.71.0 – v4.83.0 — Punggung Fase 6 (2027-02-06 → 2027-02-18)
+
+| Versi | Upgrade | Uji/Catatan |
+|---|---|---|
+| v4.71.0 | Blog SEO otomatis | duplikat dihapus, integrasi bersih |
+| v4.72.0 | Landing operator iklan | median n-genap diperjelas |
+| v4.73.0 | OG image 34 kartu | og artikel dilengkapi |
+| v4.74.0 | Share + kampanye | asersi branding dikoreksi |
+| v4.75.0 | Langganan Telegram | jujur tanpa token |
+| v4.76.0 | Lencana device-only | privasi: server nol |
+| v4.77.0 | Trending | hitung pada cache HIT |
+| v4.78.0 | Cek i18n otomatis | 3 bug meta live ditemukan |
+| v4.79.0 | Badge grup resmi | kunci lama dipakai ulang |
+| v4.80.0 | SEO lokal | Maps search, bukan GBP palsu |
+| v4.81.0 | Newsletter | tanpa simpan email |
+| v4.82.0 | Analitik self-host | /out mengukur klik WA |
+| v4.83.0 | A/B hero | hasil kosong sampai data nyata |
+
+---
+
+## v4.70.0 — Rilis Stabil FASE 5 — Teknologi & Performa (2027-02-05)
 
 **Worklog-99 Hari 70.** Fase 5 (Teknologi & Performa) **tuntas**: cache layer katalog dengan invalidasi otomatis via sidik jari data, API publik read-only, PWA (manifest + service worker + offline), pencarian instan client-side (<100 ms, siap 177 ribu nomor), SQLite opsional dengan fallback jangan-patah, auto-deploy workflow yang jujur (secrets kosong = lewati), observabilitas log error, security headers + sanitasi, rate limit halaman + anti-bot, uji beban ringan, aksesibilitas WCAG AA yang dihitung (bukan dikira), light mode berbranding emas, dan bottom-nav mobile. **Uji:** E2E Fase 5 **14 kasus LOLOS** + regresi statis **97 → 116 cek SEMUA LOLOS** + uji port Fase 5 **112 asersi**. `app_version` → **4.70.0**.
 

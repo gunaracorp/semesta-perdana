@@ -550,99 +550,99 @@
 
 - **Rencana:** 1 artikel/pekan dari data: tren nomor populer, statistik kategori.
 - **File/Area:** scripts/, pages/artikel
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (19-02-2027)
+- **Catatan kerja:** Blog SEO otomatis: builder sp_build_artikel.py (1 artikel/pekan dari DATA NYATA: tren pola top-5 + peta harga operator; tanpa fakta karangan; tanggal via argumen utk timeline). TEMUAN: blog manual sudah ada (pages/articles.php+article.php rute 82-83) → rute & halaman tambahan di commit 346d81d adalah DUPLIKAT mati → dihapus; auto kini digabung ke SATU blog via sp_article_auto() (meta terurut terbaru, JSON-LD tetap). Klaim i18n blog ×10 di 346d81d juga meleset → dilengkapi ae2b61b. Uji 9/9 LOLOS. Komit 346d81d + ae2b61b + 5ac95fc.
 
 ### Hari 72 · Minggu, 07-02-2027 · `v4.72.0` — Landing per operator
 
 - **Rencana:** Halaman pendaran khusus (Telkomsel/Indosat/XL/…) untuk iklan.
 - **File/Area:** pages/operator
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (19-02-2027)
+- **Catatan kerja:** Landing per operator utk iklan: /operator (indeks) + landing lama (Hari 8) diperkaya: blok statistik mulai/median/termahal (harga jual markup — hitungan min awal salah arah sort, diperbaiki saat uji), chips pola top-4, OG per operator, JSON-LD ItemList; rute duplikat dihapus. TEMUAN uji: median landing (AVAILABLE) ≠ median artikel (semua status) — populasi beda, keduanya nyata; median n-genap = rata 2 tengah. 10/10 LOLOS. Komit b9bbc1a + 11f4a79.
 
 ### Hari 73 · Senin, 08-02-2027 · `v4.73.0` — OG image dinamis
 
 - **Rencana:** Kartu share cantik (nomor + harga + logo) untuk WA/sosmed.
 - **File/Area:** scripts/, includes/layout/header.php
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (19-02-2027)
+- **Catatan kerja:** OG image dinamis: builder sp_build_og.py (34 kartu PNG 1200×630 PIL: home/katalog/artikel/promo + 6 operator + 24 nomor unggulan; tervalidasi non-blank) + header og:image/width/height + twitter summary_large_image + og per nomor/artikel/operator. TEMUAN: og article/articles tertinggal padahal commit mengklaim → dilengkapi fc10ad3. Komit a148e39 + fc10ad3.
 
 ### Hari 74 · Selasa, 09-02-2027 · `v4.74.0` — Tombol bagikan
 
 - **Rencana:** WA/FB/X dengan pesan branding + pelacakan kampanye.
 - **File/Area:** includes/, assets/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (19-02-2027)
+- **Catatan kerja:** Tombol bagikan: sp_share_html (WA/FB/X/TG + salin; ?ref=share-{kanal}; pesan berbranding) + pelacakan kampanye server (shares.json anonim; hook index: share-* → sp_share_log, referral resmi tetap) + Web Share API & clipboard (main.js v17) + baris share di nomor/promo/operator. Koreksi asersi branding (string awalan). 14/14 LOLOS. Komit 26e09d2.
 
 ### Hari 75 · Rabu, 10-02-2027 · `v4.75.0` — Notifikasi Telegram pelanggan
 
 - **Rencana:** Langganan kata kunci ('ekor 88, 812') → kabar nomor baru.
 - **File/Area:** scripts/, pages/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (19-02-2027)
+- **Catatan kerja:** Langganan Telegram pelanggan: /langganan (kata kunci maks 3 + chat_id, honeypot, PRG, rate limit 10/menit) + sp_tg_send/sp_tg_subscribe (validasi, sanitasi, dedupe) + broadcaster sp_broadcast_tg.py (digit-substring/kategori, seen-ids; TANPA SP_TG_TOKEN → keluar tanpa aksi palsu). Konfirmasi langsung hanya bila token aktif — dijelaskan jujur di halaman. 15/15 LOLOS. Komit 2310a55.
 
 ### Hari 76 · Kamis, 11-02-2027 · `v4.76.0` — Gamifikasi kolektor
 
 - **Rencana:** Lencana koleksi favorit (opsional publik) — bikin betah.
 - **File/Area:** pages/, assets/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (19-02-2027)
+- **Catatan kerja:** Gamifikasi kolektor: /lencana 9 badge dari wishlist (pembuka/kolektor 5-10-20/kembar/pasangan/berurutan/ekor88/penjelajah) — DIHITUNG DI PERANGKAT (localStorage sp_fav + pemetaan id→kategori via indeks pencarian); share opsional hanya jumlah badge; server menyimpan NOL. i18n bd ×10 termasuk badges bersarang via SP_L10N.bd_badges. 13/13 LOLOS. Komit e1e1ac8.
 
 ### Hari 77 · Jumat, 12-02-2027 · `v4.77.0` — Papan peringkat pencarian
 
 - **Rencana:** 'Nomor paling dicari minggu ini' dari data pencarian nyata.
 - **File/Area:** pages/, scripts/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (19-02-2027)
+- **Catatan kerja:** Papan peringkat pencarian: sp_search_hit (digit ≥3 anonim, cap 300) di katalog MISS dan CACHE HIT (temuan desain: hit melewati hitung) + /trending (top 10 / 7 hari, best-match AVAILABLE, keadaan kosong jujur TANPA demo palsu). Kebijakan pangkas diperjelas: ts ter-update saat dicari ulang → query populer bertahan. 8/8 LOLOS. Komit 435cafe.
 
 ### Hari 78 · Sabtu, 13-02-2027 · `v4.78.0` — Rutin i18n
 
 - **Rencana:** Semua istilah fitur baru dilengkapi ke 10 bahasa (cek otomatis).
 - **File/Area:** lang/*.py check
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (19-02-2027)
+- **Catatan kerja:** Rutin i18n: scripts/check_i18n.py (pindai SEMUA pemakaian t()/tr() → 62 grup + 311 pemakaian wajib ×10; id=patokan; dukung array list; lewati konkatenasi dinamis). TEMUAN NYATA: 'catalog_page.sub' + 'hero.sub' + 'number_page.note' hilang di 10 bahasa sejak fase awal — t() mengembalikan string kunci mentah sehingga meta desc menampilkan kunci (bug live) → dilengkapi ×10. Scanner LOLOS 0 temuan. Komit 78140ed.
 
 ### Hari 79 · Minggu, 14-02-2027 · `v4.79.0` — Badge grup resmi
 
 - **Rencana:** Penanda kemitraan basmallahperdana.com groups di katalog & detail.
 - **File/Area:** includes/layout/footer.php
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (19-02-2027)
+- **Catatan kerja:** Badge grup resmi: chip kemitraan 'basmallahperdana.com groups' (t('footer.group') kunci lama, tanpa kunci baru) di bawah results-head katalog & detail nomor + CSS emas halus. 6/6 LOLOS. Komit fa57d88.
 
 ### Hari 80 · Senin, 15-02-2027 · `v4.80.0` — SEO lokal Tasikmalaya
 
 - **Rencana:** Landing lokal + tautan Google Business Profile PT.
 - **File/Area:** pages/, lang/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (19-02-2027)
+- **Catatan kerja:** SEO lokal Tasikmalaya: /tasikmalaya (NAP konsisten /tentang: PT Solusi Digital Bisnis Manajemen · Tasikmalaya Jawa Barat ID; area 5 kota; FAQ lokal ×2) + JSON-LD LocalBusiness (areaServed, sameAs) + tautan Google Maps SEARCH (jujur: bukan tautan GBP palsu). TEMUAN: kunci buatan 'nav.corporate' tak ada di 10 bahasa (tail -1 memotong 9 temuan lain) → ganti 'kor.title' terverifikasi. Komit 2affd66 + 6013da8.
 
 ### Hari 81 · Selasa, 16-02-2027 · `v4.81.0` — Newsletter bulanan
 
 - **Rencana:** Template email ringkas: nomor baru unggulan + artikel terbaru.
 - **File/Area:** scripts/, docs/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (19-02-2027)
+- **Catatan kerja:** Newsletter bulanan: builder sp_build_newsletter.py (HTML email tabel inline-CSS; 5 unggulan = termurah AVAILABLE per kategori top, harga markup nyata; slug fnum konsisten number_slug — ditemukan saat uji; 2 artikel; catatan BERHENTI) + docs/newsletter/. JUJUR: aplikasi tak menyimpan email pembaca (privasi) — kirim manual via tool eksternal. 8/8 LOLOS. Komit 3e434ae.
 
 ### Hari 82 · Rabu, 17-02-2027 · `v4.82.0` — Analitik privasi-friendly
 
 - **Rencana:** Metrik tanpa cookie (self-host) untuk keputusan fitur.
 - **File/Area:** includes/, docs/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (19-02-2027)
+- **Catatan kerja:** Analitik privasi-friendly self-host: sp_track_view (path saja via parse_url, cap 100, GET non-/out) + sp_track_click + /out/{id} (302 wa_link; tombol WA kartu kini lewat /out agar terhitung) + seksi Metrik di /admin + docs/analitik.md (DICATAT vs TIDAK: tanpa IP/kuki/fingerprint/JS pihak ketiga; cara reset). 10/10 LOLOS. Komit f8a714f.
 
 ### Hari 83 · Kamis, 18-02-2027 · `v4.83.0` — A/B test hero & CTA
 
 - **Rencana:** 2 varian judul hero; ukur klik WA; pemenang dijadikan tetap.
 - **File/Area:** assets/js, includes/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (19-02-2027)
+- **Catatan kerja:** A/B test hero: penugasan deterministik 50/50 (uid lokal+hari, localStorage, tanpa kuki) + varian B ganti judul (hero.vb ×10 via SP_L10N) + metrik server ?ref=ab-b → abref.json (hook regex ab-[ab], cap 2) + docs/ab-test.md (aturan pemenang: ≥14 hari, ≥100 kirim, selisih ≥30%; tabel hasil mulai kosong — tanpa klaim data). 10/10 LOLOS. Komit 5dfecce.
 
 ### Hari 84 · Jumat, 19-02-2027 · `v4.84.0` — Rilis stabil Fase 6
 
 - **Rencana:** Review metrik growth + susun strategi 30 hari berikutnya.
 - **File/Area:** WORKLOG.md, docs/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (19-02-2027)
+- **Catatan kerja:** Rilis stabil FASE 6: docs/strategi-growth.md (review 14 fitur saling terhubung + 6 metrik sasaran + rencana 4 pekan) + config 4.84.0 + regresi statis 116→136 SEMUA LOLOS (2 cek versi lama diperbarui; NameError variabel file diperbaiki) + E2E Fase 6 13 kasus LOLOS. Komit 984a3af.
 
 ---
 
