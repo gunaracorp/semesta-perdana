@@ -281,4 +281,5 @@ Sila maklumkan ketersediaannya. Terima kasih!'],
     'cst' => ['title' => 'Perundingan Bajet', 'sub' => 'Nyatakan bajet & kehendak anda — admin mengesyorkan nombor yang sesuai, percuma.', 'name' => 'Nama', 'wa' => 'Nombor WhatsApp anda', 'budget' => 'Julat bajet', 'wish' => 'Kehendak (corak/nombor)', 'ph' => 'Contoh: ekor 88, kembar 4, atau nombor tertentu', 'send' => 'Minta Cadangan', 'note' => 'Borang ini membuka WhatsApp dengan mesej telah diisi — tiada data disimpan di pelayan.', 'b1' => 'Bawah Rp 100 ribu', 'b2' => 'Rp 100 rb – 500 rb', 'b3' => 'Rp 500 rb – 1 juta', 'b4' => 'Rp 1 jt – 5 juta', 'b5' => 'Atas Rp 5 juta'],
     'ratelim' => ['msg' => 'Spin sedang sibuk — tunggu sebentar (maksimum 30 putaran per minit) kemudian cuba lagi.'],
     'sec' => ['https' => '🔒 Sambungan disulitkan HTTPS/TLS', 'nodata' => '🛡️ Tiada data peribadi disimpan di pelayan', 'policy' => 'Amalan data → lihat Dasar Privasi'],
+    'fresh' => ['ago' => 'dikemas kini {m} min lalu', 'now' => 'baru sahaja dikemas kini', 'title' => 'Kesegaran data'],
 ];

@@ -281,4 +281,5 @@ Por favor indíquenme la disponibilidad. ¡Gracias!'],
     'cst' => ['title' => 'Consulta de Presupuesto', 'sub' => 'Díganos su presupuesto y deseos — el admin recomienda números que encajan, gratis.', 'name' => 'Nombre', 'wa' => 'Su número de WhatsApp', 'budget' => 'Rango de presupuesto', 'wish' => 'Deseos (patrón/número)', 'ph' => 'Ej.: cola 88, cuatro gemelos o un número específico', 'send' => 'Pedir Recomendaciones', 'note' => 'Este formulario abre WhatsApp con el mensaje prellenado — nada se guarda en servidores.', 'b1' => 'Menos de Rp 100 mil', 'b2' => 'Rp 100 mil – 500 mil', 'b3' => 'Rp 500 mil – 1 millón', 'b4' => 'Rp 1M – 5 millones', 'b5' => 'Más de Rp 5 millones'],
     'ratelim' => ['msg' => 'La ruleta está ocupada — espera un momento (máx. 30 giros por minuto) e inténtalo de nuevo.'],
     'sec' => ['https' => '🔒 Conexión cifrada HTTPS/TLS', 'nodata' => '🛡️ Sin datos personales almacenados en servidores', 'policy' => 'Prácticas de datos → ver Política de Privacidad'],
+    'fresh' => ['ago' => 'actualizado hace {m} min', 'now' => 'recién actualizado', 'title' => 'Frescura de datos'],
 ];

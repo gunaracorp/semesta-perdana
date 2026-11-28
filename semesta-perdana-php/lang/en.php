@@ -281,4 +281,5 @@ Please share availability. Thank you!'],
     'cst' => ['title' => 'Budget Consultation', 'sub' => 'Tell us your budget & wishes — the admin recommends matching numbers, free of charge.', 'name' => 'Name', 'wa' => 'Your WhatsApp number', 'budget' => 'Budget range', 'wish' => 'Wishes (pattern/number)', 'ph' => 'e.g. 88 tail, 4 twins, or a specific number', 'send' => 'Ask for Recommendations', 'note' => 'This form opens WhatsApp with the message prefilled — nothing is stored on servers.', 'b1' => 'Under Rp 100 thousand', 'b2' => 'Rp 100k – 500k', 'b3' => 'Rp 500k – 1 million', 'b4' => 'Rp 1M – 5 million', 'b5' => 'Above Rp 5 million'],
     'ratelim' => ['msg' => 'The spin is busy right now — wait a moment (max 30 spins per minute) and try again.'],
     'sec' => ['https' => '🔒 Encrypted HTTPS/TLS connection', 'nodata' => '🛡️ No personal data stored on servers', 'policy' => 'Data practices → see Privacy Policy'],
+    'fresh' => ['ago' => 'updated {m} min ago', 'now' => 'just updated', 'title' => 'Data freshness'],
 ];

@@ -281,4 +281,5 @@ Mohon info ketersediaannya. Terima kasih!'],
     'cst' => ['title' => 'Konsultasi Budget', 'sub' => 'Isi anggaran & keinginan Anda — admin merekomendasikan nomor yang cocok, tanpa biaya.', 'name' => 'Nama', 'wa' => 'Nomor WhatsApp Anda', 'budget' => 'Kisaran budget', 'wish' => 'Keinginan (pola/nomor)', 'ph' => 'Contoh: ekor 88, kembar 4, atau nomor spesifik', 'send' => 'Minta Rekomendasi', 'note' => 'Form ini membuka WhatsApp dengan pesan sudah terisi — tidak ada data yang disimpan di server.', 'b1' => 'Di bawah Rp 100 ribu', 'b2' => 'Rp 100 rb – 500 rb', 'b3' => 'Rp 500 rb – 1 juta', 'b4' => 'Rp 1 jt – 5 juta', 'b5' => 'Di atas Rp 5 juta'],
     'ratelim' => ['msg' => 'Spin sedang ramai — tunggu sebentar (maksimal 30 putaran per menit) lalu coba lagi ya.'],
     'sec' => ['https' => '🔒 Koneksi terenkripsi HTTPS/TLS', 'nodata' => '🛡️ Tanpa penyimpanan data pribadi di server', 'policy' => 'Kebijakan data → lihat Kebijakan Privasi'],
+    'fresh' => ['ago' => 'diperbarui {m} mnt lalu', 'now' => 'diperbarui baru saja', 'title' => 'Kesegaran data'],
 ];
