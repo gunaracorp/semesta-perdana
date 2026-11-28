@@ -744,3 +744,33 @@ document.addEventListener('click', function (ev) {
     });
   }
 })();
+
+/* ===== v4.83.0 (Hari 83): A/B test judul hero — 2 varian, ukur klik CTA =====
+   Penugasan deterministik 50/50 (uid lokal + hari); metrik = hitungan server
+   dari ?ref=ab-a / ab-b saat form pencarian dikirim. Tanpa kuki pihak ketiga. */
+(function () {
+  var L = window.SP_L10N || {};
+  if (!document.body.classList.contains('page-home')) return;
+  var uid = null;
+  try {
+    uid = localStorage.getItem('sp_ab_uid');
+    if (!uid) { uid = Math.random().toString(36).slice(2); localStorage.setItem('sp_ab_uid', uid); }
+  } catch (e) { uid = String(Date.now()); }
+  var day = Math.floor(Date.now() / 86400000);
+  var h = 0, s = uid + ':' + day;
+  for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  var variant = (h % 2 === 0) ? 'a' : 'b';
+  try { localStorage.setItem('sp_ab', variant); } catch (e) {}
+  if (variant !== 'b') return;
+  var h1 = document.querySelector('.hero .hero-copy h1');
+  if (h1 && L.hero_vb) {
+    var acc = h1.querySelector('.accent');
+    if (acc) h1.firstChild.textContent = L.hero_vb + ' ';
+  }
+  var form = document.querySelector('.hero .search-box');
+  if (form) {
+    var hid = document.createElement('input');
+    hid.type = 'hidden'; hid.name = 'ref'; hid.value = 'ab-b';
+    form.appendChild(hid);
+  }
+})();

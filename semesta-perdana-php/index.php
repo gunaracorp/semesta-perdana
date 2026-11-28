@@ -49,6 +49,8 @@ if (isset($_GET['ref']) && sp_rate_limit('ref', 30, 60)) {
     $spRef = (string)$_GET['ref'];
     if (strpos($spRef, 'share-') === 0) {
         sp_share_log(substr($spRef, 6)); /* v4.74.0 (Hari 74): hitung kampanye share per kanal */
+    } elseif (preg_match('/^ab-[ab]$/', $spRef)) {
+        sp_track_bump('abref', substr($spRef, 3), 2); /* v4.83.0 (Hari 83): A/B hero */
     } else {
         sp_ref_log($spRef);
     }

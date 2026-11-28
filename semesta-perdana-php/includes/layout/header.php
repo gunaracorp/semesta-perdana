@@ -92,6 +92,8 @@ foreach ($allLd as $ld): ?>
     /* v4.76.0 (Hari 76): lencana kolektor (badges = dict bersarang) */
     'bd_badges' => <?= json_encode(tr('bd')['badges'] ?? [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>,
     'bd_share' => t('bd.share'),
+    /* v4.83.0 (Hari 83): A/B hero varian B */
+    'hero_vb' => t('hero.vb'),
     /* v4.52.0 (Hari 52): kupon aktif (publik di /promo juga) + label */
     'coupons' => <?= json_encode(array_map(function ($c) {
         return ['code' => $c['code'], 'pct' => (int)$c['pct'], 'until' => $c['until'], 'min' => (int)$c['min']];
