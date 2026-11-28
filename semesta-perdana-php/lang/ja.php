@@ -290,4 +290,5 @@ return [
     'bundle' => ['line' => '{q}番号セット — {d}%割引：{amt}', 'pay' => 'お支払い合計'],
     'qris' => ['kicker' => 'お支払い', 'title' => 'QRIS で支払う', 'sub' => '一つのコードで全決済アプリに対応 — 迅速、記録付き、手動振込不要。', 'steps' => '[\'QRIS 対応の決済アプリ（GoPay、OVO、DANA、ShopeePay、モバイルバンキング）を開きます。\', \'このページの QRIS コードをスキャン、または予約時に WhatsApp で QR 画像を請求してください。\', \'チームが確認した金額を入力し、支払いを完了します。\', \'支払い証明を WhatsApp に送信 — チームが 15 分以内に確認し、すぐに番号を処理します。\']', 'note' => '静的 QRIS は全銀行/電子マネーに対応。正式な受取人：PT Solusi Digital Bisnis Manajemen — 加盟店名が異なる場合は支払わずチームへ報告してください。', 'confirm' => 'WhatsApp で支払いを確認'],
     'invoice' => ['print' => '印刷 / PDF 保存'],
+    'price' => ['src' => 'ソース価格'],
 ];

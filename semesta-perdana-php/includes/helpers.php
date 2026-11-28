@@ -484,6 +484,9 @@ function status_class($s) { return 'st-' . strtolower($s); }
 function status_label($s) { return t('statuses.' . $s); }
 
 function card_html($x) {
+    /* v4.51.0 (Hari 51): harga jual = sumber + markup berjenjang (terpusat di config) */
+    $dp = sp_display_price($x);
+    $dps = e(fmt_idr($dp));
     $chips = '';
     foreach (array_slice(chip_labels($x), 0, 3) as $c) {
         $chips .= '<span class="p-chip">' . e($c) . '</span>';
@@ -499,7 +502,7 @@ function card_html($x) {
         . '<div class="num">' . e(fnum($x['n'])) . '</div>'
         . '<div class="pat">' . $chips . '</div>'
         . '<div class="price-row"><div><div class="price-lbl">' . e(t('card.price')) . '</div>'
-        . '<div class="price">' . e(fmt_idr($x['p'])) . (!empty(sp_price_flags()[$x['n']]) ? ' <span class="drop-chip">▼ ' . e(t('chip_drop')) . '</span>' : '') . '</div></div></div>'
+        . '<div class="price">' . $dps . (!empty(sp_price_flags()[$x['n']]) ? ' <span class="drop-chip">▼ ' . e(t('chip_drop')) . '</span>' : '') . '</div></div></div>'
         . '<div class="nc-actions">'
         . '<a class="btn btn-gold btn-sm" href="' . $wa . '" target="_blank" rel="noopener">' . e(t('card.wa')) . '</a>'
         . '<a class="btn btn-ghost btn-sm" href="' . e(url($x['path'])) . '">' . e(t('card.detail')) . '</a>'
@@ -507,15 +510,15 @@ function card_html($x) {
         /* v4.21.0 (Hari 21): tombol banding — daftar di localStorage, halaman /bandingkan merender */
         /* v4.23.0 (Hari 23): tombol favorit — wishlist lokal + kirim daftar via WA */
         . '<div class="card-tools">'
-        . '<button type="button" class="cmp-btn" data-cmp="' . (int)$x['id'] . '" data-n="' . e(fnum($x['n'])) . '" data-p="' . e(fmt_idr($x['p'])) . '">' . e(t('cmp.add')) . '</button>'
-        . '<button type="button" class="cart-btn" data-cart="' . (int)$x['id'] . '" data-n="' . e(fnum($x['n'])) . '" data-p="' . e(fmt_idr($x['p'])) . '" data-pn="' . (int)$x['p'] . '" data-path="' . e($x['path']) . '">+</button>'
-        . '<button type="button" class="fav-btn" data-fav="' . (int)$x['id'] . '" data-n="' . e(fnum($x['n'])) . '" data-p="' . e(fmt_idr($x['p'])) . '" data-path="' . e($x['path']) . '">♡</button>'
+        . '<button type="button" class="cmp-btn" data-cmp="' . (int)$x['id'] . '" data-n="' . e(fnum($x['n'])) . '" data-p="' . $dps . '">' . e(t('cmp.add')) . '</button>'
+        . '<button type="button" class="cart-btn" data-cart="' . (int)$x['id'] . '" data-n="' . e(fnum($x['n'])) . '" data-p="' . $dps . '" data-pn="' . (int)$dp . '" data-path="' . e($x['path']) . '">+</button>'
+        . '<button type="button" class="fav-btn" data-fav="' . (int)$x['id'] . '" data-n="' . e(fnum($x['n'])) . '" data-p="' . $dps . '" data-path="' . e($x['path']) . '">♡</button>'
         . '</div>'
         . '</article>';
 }
 
 function wa_link($x, $src = null) {
-    $msg = t('number_page.wa_text', ['n' => fnum($x['n']), 'p' => fmt_idr($x['p'])]);
+    $msg = t('number_page.wa_text', ['n' => fnum($x['n']), 'p' => fmt_idr(sp_display_price($x))]);
     /* v4.37.0 (Hari 37): konteks halaman asal → admin tahu nomor ditemukan di mana */
     $u = canonical_url($src !== null ? $src : $x['path']);
     $msg .= "\n" . t('wa3.src_line', ['u' => $u]);
@@ -567,6 +570,24 @@ function cta_box() {
         . '<p class="sec-sub">' . e(t('buy.cta_sub')) . '</p>'
         . '<div class="contact-actions"><a class="btn btn-gold" href="https://wa.me/' . e($CFG['wa_admin']) . '?text=' . e($msg) . '" target="_blank" rel="noopener">' . e(t('contact_wa')) . '</a></div>'
         . '</div></div></section>';
+}
+
+/* ---------- v4.51.0 (Hari 51): harga dinamis berjenjang ----------
+   Aturan markup terpusat dari config. Harga sumber SELALU ditampilkan
+   di halaman nomor (transparan) — markup hanya memengaruhi harga jual. */
+function sp_markup_pct($x) {
+    $cfg = $GLOBALS['CFG']['markup'] ?? ['default' => 0, 'cats' => []];
+    foreach (($cfg['cats'] ?? []) as $cat => $pct) {
+        if (in_array($cat, $x['cats'] ?? [], true)) return (int)$pct;
+    }
+    return (int)($cfg['default'] ?? 0);
+}
+function sp_display_price($x) {
+    $pct = sp_markup_pct($x);
+    if ($pct <= 0) return (int)$x['p'];
+    /* aritmetika integer: (p × (100+pct) / 100) dibulatkan KE ATAS ke ribuan
+       — hindari jebakan float PHP (100000×1.12 = 112000.00000000001 → ceil 113) */
+    return (int)(ceil($x['p'] * (100 + $pct) / 100000) * 1000);
 }
 
 /* ---------- v4.49.0 (Hari 49): notifikasi Telegram admin ----------

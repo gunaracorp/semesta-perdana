@@ -24,6 +24,15 @@ return [
     'telegram_bot_token' => '',
     'telegram_chat_id' => '',
 
+    // Markup harga berjenjang (v4.51.0 Hari 51) — aturan terpusat, persen.
+    // Harga tampil = harga sumber × (1 + markup), dibulatkan KE ATAS ke ribuan.
+    // Kategori yang cocok: pakai persen kategori (prio daftar di bawah); sisanya default.
+    // Markup tampil transparan: halaman nomor selalu menampilkan harga sumber.
+    'markup' => [
+        'default' => 5,
+        'cats' => ['ekor88' => 20, 'kembar' => 12, 'pasangan' => 10, 'berurutan' => 8, 'tahun' => 6],
+    ],
+
     // Jumlah nomor per halaman pada katalog / kategori / operator
     'per_page' => 12,
 

@@ -68,10 +68,13 @@ $ld = [
     </div>
     <div class="num nh-num"><?= e(fnum($x['n'])) ?></div>
     <div class="pat m-pat"><?php foreach (chip_labels($x) as $c): ?><span class="p-chip"><?= e($c) ?></span><?php endforeach; ?></div>
-    <div class="m-price"><?= e(fmt_idr($x['p'])) ?></div>
+    <?php /* v4.51.0 (Hari 51): harga jual (markup) + harga sumber selalu transparan */
+    $dp = sp_display_price($x); $pct = sp_markup_pct($x); ?>
+    <div class="m-price"><?= e(fmt_idr($dp)) ?></div>
     <div class="m-meta">
       <div><?= e(t('number_page.m_operator')) ?><b><?= e($x['op']) ?></b></div>
       <div><?= e(t('number_page.m_cat')) ?><b><?= e($x['primary'] ? t('cats.' . $x['primary']) : '—') ?></b></div>
+      <?php if ($dp !== (int)$x['p']): ?><div><?= e(t('price.src')) ?><b><?= e(fmt_idr($x['p'])) ?> +<?= (int)$pct ?>%</b></div><?php endif; ?>
       <div><?= e(t('number_page.m_updated')) ?><b><?= e(fdate($x['added'])) ?></b></div>
       <?php /* v4.43.0 (Hari 43): kesegaran data saat halaman dibuka */ $fr = sp_data_freshness(); ?>
       <div><?= e(t('fresh.title')) ?><b><?= e($fr['age'] !== null && $fr['age'] < 1 ? t('fresh.now') : t('fresh.ago', ['m' => fmt_num($fr['age'] ?? 0)])) ?></b></div>

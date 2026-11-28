@@ -290,4 +290,5 @@ Sila semak ketersediaan. Terima kasih!'],
     'bundle' => ['line' => 'Pakej {q} nombor — diskaun {d}%: {amt}', 'pay' => 'Jumlah bayaran'],
     'qris' => ['kicker' => 'Pembayaran', 'title' => 'Bayar melalui QRIS', 'sub' => 'Satu kod untuk semua aplikasi pembayaran — pantas, tercatat, tanpa pemindahan manual.', 'steps' => '[\'Buka mana-mana aplikasi pembayaran yang menyokong QRIS (GoPay, OVO, DANA, ShopeePay, m-banking).\', \'Imbas kod QRIS di halaman ini, atau minta imej QR melalui WhatsApp semasa tempahan.\', \'Masukkan jumlah yang disahkan oleh pasukan, kemudian selesaikan pembayaran.\', \'Hantar bukti pembayaran ke WhatsApp — pasukan mengesahkan dalam 15 minit dan nombor terus diproses.\']', 'note' => 'QRIS statis sah untuk semua bank/e-wallet. Penerima rasmi: PT Solusi Digital Bisnis Manajemen — jika nama peniaga berbeza, jangan bayar dan laporkan kepada pasukan.', 'confirm' => 'Sahkan Pembayaran melalui WhatsApp'],
     'invoice' => ['print' => 'Cetak / Simpan PDF'],
+    'price' => ['src' => 'Harga sumber'],
 ];

@@ -32,17 +32,23 @@ layout_header($page);
         <?php if ($waBuyer): ?><div><b>Untuk:</b> WA +<?= e($waBuyer) ?></div><?php endif; ?>
       </div>
     </div>
+    <?php /* v4.51.0 (Hari 51): harga jual di invoice + harga sumber transparan */
+    $dp = sp_display_price($x); ?>
     <table class="inv-table">
       <thead><tr><th>Nomor</th><th>Operator</th><th>Pola Utama</th><th style="text-align:right">Harga</th></tr></thead>
       <tbody><tr>
         <td class="inv-num"><?= e(fnum($x['n'])) ?></td>
         <td><?= e($x['op']) ?></td>
         <td><?= e($x['primary'] ? t('cats.' . $x['primary']) : '—') ?></td>
-        <td style="text-align:right"><?= e(fmt_idr($x['p'])) ?></td>
+        <td style="text-align:right"><?= e(fmt_idr($dp)) ?></td>
       </tr></tbody>
+      <?php if ($dp !== (int)$x['p']): ?><tfoot><tr>
+        <td colspan="3">Harga sumber katalog</td>
+        <td style="text-align:right"><?= e(fmt_idr($x['p'])) ?></td>
+      </tr></tfoot><?php endif; ?>
       <tfoot><tr>
         <td colspan="3">Total (sudah termasuk diskon bundling bila ada — sesuai penawaran di WhatsApp)</td>
-        <td style="text-align:right"><?= e(fmt_idr($x['p'])) ?></td>
+        <td style="text-align:right"><?= e(fmt_idr($dp)) ?></td>
       </tr></tfoot>
     </table>
     <div class="inv-pay">
