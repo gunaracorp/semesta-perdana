@@ -106,6 +106,8 @@ return [
     ],
 ],
 
+],
+
 /* ================= Hari 30 (v4.30.0) — Syarat & Ketentuan ================= */
 'ketentuan' => [
 
