@@ -65,7 +65,12 @@ foreach ($INDEX as $x) {
   [$pt, $ptFallback] = sp_company_content();
   if ($ptFallback): ?><p class="m-note"><?= e(t('legal.note')) ?></p><?php endif; ?>
   <div class="article-section" id="pt-legal">
-    <h2><?= e($pt['legal_title']) ?></h2>
+    <h2><?= e($pt['leaders_title']) ?></h2>
+    <?php /* v4.42.1: struktur pimpinan resmi (Komisaris / Dirut / Dir-ops) */ ?>
+    <dl class="pt-rows"><?php foreach ($pt['leaders'] as [$jab, $nm]): ?>
+      <div class="pt-row"><dt><?= e($jab) ?></dt><dd><b><?= e($nm) ?></b></dd></div>
+    <?php endforeach; ?></dl>
+    <h2 style="margin-top:22px"><?= e($pt['legal_title']) ?></h2>
     <dl class="pt-rows"><?php foreach ($pt['rows'] as [$k, $v]): ?>
       <div class="pt-row"><dt><?= e($k) ?></dt><dd><?= e($v) ?></dd></div>
     <?php endforeach; ?></dl>

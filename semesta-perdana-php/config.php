@@ -15,8 +15,9 @@ return [
     // Jika masih tahap dev, biarkan kosong ('') — canonical memakai URL saat itu.
     'canonical_base' => 'https://semestaperdana.web.id',
 
-    // GANTI dengan nomor WhatsApp admin asli sebelum go-live (format 62…)
-    'wa_admin' => '6281234567890',
+    // Nomor WhatsApp resmi perusahaan (0858-5858-5809 — Telkomsel, pola 58×4 + 09).
+    // Nomor ini milik PT, BUKAN produk katalog — tidak dijual.
+    'wa_admin' => '6285858585809',
 
     // Jumlah nomor per halaman pada katalog / kategori / operator
     'per_page' => 12,

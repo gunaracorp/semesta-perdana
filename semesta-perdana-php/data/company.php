@@ -9,6 +9,12 @@ return [
 
 'id' => [
     'legal_title' => 'Legalitas Perusahaan',
+    'leaders_title' => 'Struktur Pimpinan',
+    'leaders' => [
+        ['Komisaris', 'Gugun Gunara'],
+        ['Direktur Utama', 'Rahmadini'],
+        ['Direktur Operasional', 'Rizki Nugraha'],
+    ],
     'rows' => [
         ['Bentuk badan usaha', 'Perseroan Terbatas (PT)'],
         ['Nama PT', 'PT Solusi Digital Bisnis Manajemen'],
@@ -40,6 +46,12 @@ return [
 
 'en' => [
     'legal_title' => 'Company Legality',
+    'leaders_title' => 'Leadership Structure',
+    'leaders' => [
+        ['Commissioner', 'Gugun Gunara'],
+        ['President Director', 'Rahmadini'],
+        ['Operations Director', 'Rizki Nugraha'],
+    ],
     'rows' => [
         ['Legal form', 'Limited liability company (PT)'],
         ['Company name', 'PT Solusi Digital Bisnis Manajemen'],
