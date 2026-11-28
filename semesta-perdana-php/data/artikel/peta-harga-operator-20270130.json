@@ -1,0 +1,65 @@
+{
+ "slug": "peta-harga-operator-20270130",
+ "judul": "Peta Harga Nomor Cantik per Operator (2027-01-30)",
+ "tgl": "2027-01-30",
+ "ringkas": "Median, termurah, dan termahal per operator — dihitung otomatis dari data katalog minggu ini.",
+ "paragraf": [
+  "Setiap pekan kami merangkum peta harga per operator langsung dari katalog — angka di bawah dihitung otomatis dari 600 nomor per 2027-01-30, tanpa penyuntingan manual.",
+  "- **TELKOMSEL**: 117 nomor · median Rp 11.200.000 · termurah Rp 6.722.000 · termahal Rp 12.000.000",
+  "- **AXIS**: 105 nomor · median Rp 1.680.000 · termurah Rp 224.000 · termahal Rp 9.600.000",
+  "- **XL**: 100 nomor · median Rp 7.017.000 · termurah Rp 560.000 · termahal Rp 11.200.000",
+  "- **SMARTFREN**: 97 nomor · median Rp 3.480.000 · termurah Rp 191.000 · termahal Rp 9.600.000",
+  "- **INDOSAT**: 91 nomor · median Rp 4.480.000 · termurah Rp 224.000 · termahal Rp 11.200.000",
+  "- **TRI**: 90 nomor · median Rp 2.128.000 · termurah Rp 168.000 · termahal Rp 10.667.000",
+  "Median lebih jujur daripada rata-rata: satu nomor premium mahal tidak mengangkat kesan harga pasar. Pola ekor khusus (ekor88) memakai markup berbeda — lihat halaman Promo untuk rinciannya.",
+  "Semua harga katalog adalah harga jual final; tidak ada biaya tersembunyi. Transaksi resmi hanya lewat WhatsApp admin yang tertera di setiap kartu nomor."
+ ],
+ "kata_kunci": [
+  "harga nomor",
+  "operator",
+  "AXIS",
+  "INDOSAT",
+  "SMARTFREN",
+  "TELKOMSEL",
+  "TRI",
+  "XL"
+ ],
+ "data": {
+  "XL": {
+   "n": 100,
+   "median": 7017000,
+   "min": 560000,
+   "max": 11200000
+  },
+  "AXIS": {
+   "n": 105,
+   "median": 1680000,
+   "min": 224000,
+   "max": 9600000
+  },
+  "SMARTFREN": {
+   "n": 97,
+   "median": 3480000,
+   "min": 191000,
+   "max": 9600000
+  },
+  "INDOSAT": {
+   "n": 91,
+   "median": 4480000,
+   "min": 224000,
+   "max": 11200000
+  },
+  "TELKOMSEL": {
+   "n": 117,
+   "median": 11200000,
+   "min": 6722000,
+   "max": 12000000
+  },
+  "TRI": {
+   "n": 90,
+   "median": 2128000,
+   "min": 168000,
+   "max": 10667000
+  }
+ }
+}
