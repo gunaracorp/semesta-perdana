@@ -453,10 +453,36 @@ function sp_consult_submit(ev) {
     wa.className = 'btn btn-gold'; wa.target = '_blank'; wa.rel = 'noopener';
     var lines = list.map(function (i, k) { return (k + 1) + '. ' + i.n + ' — ' + i.p; });
     var msg = (L.cart_wamsg || '{list}').replace('{list}', lines.join('\n')).replace('{total}', fmtRp(total));
-    if (disc > 0) msg += '\n' + (L.bundle_line || '').replace('{q}', list.length).replace('{d}', disc).replace('{amt}', '-' + fmtRp(pot))
-        + '\n' + (L.bundle_pay || '') + ': ' + fmtRp(bayar);
+    /* v4.46.0: baris bundling tetap tampil di pesan */
+    if (disc > 0) msg += '\n' + (L.bundle_line || '').replace('{q}', list.length).replace('{d}', disc).replace('{amt}', '-' + fmtRp(pot));
+    /* v4.52.0 (Hari 52): kupon musiman — validasi sisi klien dari daftar publik */
+    var cp = document.getElementById('spCouponIn');
+    var code = cp ? cp.value.trim().toUpperCase() : '';
+    var kupon = null;
+    var coupons = L.coupons || [];
+    for (var ci = 0; ci < coupons.length; ci++) {
+        if (String(coupons[ci].code).toUpperCase() === code) kupon = coupons[ci];
+    }
+    var cpErr = code !== '' && !kupon;
+    if (kupon && bayar >= (parseInt(kupon.min, 10) || 0)) {
+        var potKupon = Math.round(bayar * (parseInt(kupon.pct, 10) || 0) / 100);
+        msg += '\nKupon ' + kupon.code + ' — diskon ' + kupon.pct + '%: -' + fmtRp(potKupon);
+        bayar -= potKupon;
+    }
+    msg += '\n' + (L.bundle_pay || '') + ': ' + fmtRp(bayar);
     wa.href = 'https://wa.me/' + (document.body.getAttribute('data-wa-admin') || '') + '?text=' + encodeURIComponent(msg);
     wa.textContent = L.cart_send || 'Order via WA';
+    /* input kupon di bar (sekali buat per render; nilai ketikan dipertahankan) */
+    if (!document.getElementById('spCouponIn')) {
+        var cin = document.createElement('input');
+        cin.type = 'text'; cin.id = 'spCouponIn'; cin.className = 'coupon-in';
+        cin.placeholder = 'KUPON'; cin.maxLength = 24; cin.value = code;
+        cin.addEventListener('input', function () { render(); });
+        if (cpErr) { cin.style.borderColor = '#e07a5f'; cin.title = code + ' tidak valid/berlaku'; }
+        else if (kupon && potKupon > 0) { cin.style.borderColor = 'var(--ok)'; cin.title = kupon.code + ' diterapkan'; }
+        else { cin.style.borderColor = ''; cin.title = ''; }
+        bar.insertBefore(cin, clearB);
+    }
     bar.appendChild(txt); bar.appendChild(clearB); bar.appendChild(wa);
     document.body.appendChild(bar);
   }

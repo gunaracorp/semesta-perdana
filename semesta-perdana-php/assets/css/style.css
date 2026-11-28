@@ -574,3 +574,7 @@ a.sec-badge{color:var(--ok)}
   .site-header,.site-footer,.demo-banner,.sp-bar,.breadcrumb,.no-print,#backTop{display:none!important}
   .inv-sheet{border:0;padding:0}
 }
+
+/* ===== v4.52.0 — input kupon keranjang (Worklog 99 Hari 52) ===== */
+.coupon-in{background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:999px;color:var(--ink);font-size:.72rem;padding:4px 12px;max-width:150px;font-family:inherit}
+.coupon-in:focus{border-color:var(--gold);outline:none}

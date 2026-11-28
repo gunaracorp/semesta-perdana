@@ -33,6 +33,13 @@ return [
         'cats' => ['ekor88' => 20, 'kembar' => 12, 'pasangan' => 10, 'berurutan' => 8, 'tahun' => 6],
     ],
 
+    // Kupon musiman (v4.52.0 Hari 52) — kode via WA/promo; masa aktif tegas.
+    // Diskon % dihitung DARI total setelah diskon bundling. until = tanggal terakhir berlaku.
+    'coupons' => [
+        ['code' => 'TAHUNBARU27', 'pct' => 10, 'until' => '2027-01-31', 'min' => 300000, 'note' => 'Promo tahun baru 2027'],
+        ['code' => 'RAMADAN27', 'pct' => 7, 'until' => '2027-03-25', 'min' => 500000, 'note' => 'Promo Ramadan 1448'],
+    ],
+
     // Jumlah nomor per halaman pada katalog / kategori / operator
     'per_page' => 12,
 

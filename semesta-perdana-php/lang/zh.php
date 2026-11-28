@@ -291,4 +291,5 @@ return [
     'qris' => ['kicker' => '付款', 'title' => '通过 QRIS 支付', 'sub' => '一个二维码通用于所有支付应用 — 快速、有记录、无需手动转账。', 'steps' => '[\'打开任何支持 QRIS 的支付应用（GoPay、OVO、DANA、ShopeePay、手机银行）。\', \'扫描本页的 QRIS 码，或预订时通过 WhatsApp 索取二维码图片。\', \'输入团队确认的金额，然后完成支付。\', \'将付款凭证发送到 WhatsApp — 团队 15 分钟内核实并立即处理号码。\']', 'note' => '静态 QRIS 适用于所有银行/电子钱包。官方收款方：PT Solusi Digital Bisnis Manajemen — 若商户名称不同，请勿付款并向团队举报。', 'confirm' => '通过 WhatsApp 确认付款'],
     'invoice' => ['print' => '打印 / 保存为 PDF'],
     'price' => ['src' => '来源价格'],
+    'promo' => ['kicker' => '季节性', 'title' => '优惠券与促销', 'sub' => '所有有效优惠券公开显示 — 通过 WhatsApp 订购时在购物车中输入代码。', 'empty' => '暂无有效优惠券 — 下一季促销再来！', 'until' => '有效期至', 'how' => '使用方法：按下通过 WhatsApp 订购前，在购物车的优惠券栏输入代码。优惠券折扣按组合折扣后的总额计算，需满足显示的最低消费。每笔交易限一张优惠券。'],
 ];

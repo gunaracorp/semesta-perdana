@@ -572,6 +572,25 @@ function cta_box() {
         . '</div></div></section>';
 }
 
+/* ---------- v4.52.0 (Hari 52): kupon musiman ----------
+   Validasi terpusat: kode tak peka huruf besar-kecil, berlaku s/d 'until',
+   minimum belanja 'min' (dihitung dari total SETELAH diskon bundling). */
+function sp_coupons_active() {
+    $today = date('Y-m-d');
+    $out = [];
+    foreach (($GLOBALS['CFG']['coupons'] ?? []) as $c) {
+        if (($c['until'] ?? '') >= $today) $out[] = $c;
+    }
+    return $out;
+}
+function sp_coupon_find($code) {
+    $code = strtoupper(trim((string)$code));
+    foreach (sp_coupons_active() as $c) {
+        if (strtoupper((string)($c['code'] ?? '')) === $code) return $c;
+    }
+    return null;
+}
+
 /* ---------- v4.51.0 (Hari 51): harga dinamis berjenjang ----------
    Aturan markup terpusat dari config. Harga sumber SELALU ditampilkan
    di halaman nomor (transparan) — markup hanya memengaruhi harga jual. */
