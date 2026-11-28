@@ -235,6 +235,7 @@ function sp_wa_submit(ev) {
     list.push({ id: b.getAttribute('data-cmp'), n: b.getAttribute('data-n'), p: b.getAttribute('data-p') });
     set(list); render(); mark();
   });
+  document.addEventListener('sp:cards', mark);
   mark(); render();
 })();
 
@@ -331,5 +332,44 @@ function sp_wa_submit(ev) {
     }
     set(list); render(); mark();
   });
+  document.addEventListener('sp:cards', mark);
   mark(); render();
+})();
+
+/* ===== v4.27.0 (Hari 27): hybrid scroll — infinite scroll untuk manusia,
+   paginasi server-side tetap utuh untuk robot SEO (link & rel=next tak hilang) ===== */
+(function () {
+  var grid = document.querySelector('.page-catalog .grid');
+  var pagin = document.querySelector('.page-catalog .pagination');
+  if (!grid || !pagin || !('IntersectionObserver' in window) || !window.fetch) return;
+  function nextUrl() {
+    var a = pagin.querySelector('.pg-next a');
+    return a ? a.getAttribute('href') : null;
+  }
+  var busy = false, done = false;
+  var sentinel = document.createElement('div');
+  sentinel.style.height = '1px';
+  pagin.parentNode.insertBefore(sentinel, pagin);
+  var io = new IntersectionObserver(function (obs) {
+    if (!obs[0].isIntersecting || busy || done) return;
+    var url = nextUrl();
+    if (!url) { done = true; return; }
+    busy = true;
+    sentinel.setAttribute('aria-busy', 'true');
+    fetch(url, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var newGrid = doc.querySelector('.page-catalog .grid');
+      if (newGrid && newGrid.children.length) {
+        grid.insertAdjacentHTML('beforeend', newGrid.innerHTML);
+        document.dispatchEvent(new CustomEvent('sp:cards'));
+      }
+      var newPagin = doc.querySelector('.page-catalog .pagination');
+      if (newPagin) pagin.innerHTML = newPagin.innerHTML;
+      try { history.replaceState(null, '', url); } catch (e) {}
+      if (!nextUrl()) done = true;
+      sentinel.removeAttribute('aria-busy');
+      busy = false;
+    }).catch(function () { busy = false; });
+  }, { rootMargin: '600px 0px' });
+  io.observe(sentinel);
 })();
