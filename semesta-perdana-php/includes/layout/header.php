@@ -75,6 +75,10 @@ foreach ($allLd as $ld): ?>
     'fav_title' => t('fav.title'), 'fav_add' => t('fav.add'), 'fav_on' => t('fav.on'),
     'fav_bar' => t('fav.bar'), 'fav_wa' => t('fav.wa'), 'fav_clear' => t('fav.clear'),
     'fav_none' => t('fav.none'), 'fav_wamsg' => t('fav.wamsg'),
+    /* v4.45.0 (Hari 45): keranjang multi-nomor */
+    'cart_title' => t('cart.title'), 'cart_add' => t('cart.add'), 'cart_on' => t('cart.on'),
+    'cart_bar' => t('cart.bar'), 'cart_send' => t('cart.send'), 'cart_clear' => t('cart.clear'),
+    'cart_none' => t('cart.none'), 'cart_total' => t('cart.total'), 'cart_wamsg' => t('cart.wamsg'),
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;</script>
 </head>
 <body class="<?= e(isset($page['body_class']) ? $page['body_class'] : 'page') ?>" data-wa-admin="<?= e($CFG['wa_admin']) ?>" data-toast-copied="<?= e(t('number_page.copied')) ?>">

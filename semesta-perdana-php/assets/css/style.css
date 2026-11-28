@@ -543,3 +543,9 @@ a.sec-badge{color:var(--ok)}
 
 /* ===== v4.44.0 — badge booking (Worklog 99 Hari 44) ===== */
 .bk-chip{display:inline-flex;align-items:center;gap:5px;font-size:.62rem;font-weight:700;color:#f3d98b;background:rgba(217,180,91,.12);border:1px solid rgba(217,180,91,.4);border-radius:999px;padding:3px 9px;white-space:nowrap}
+
+/* ===== v4.45.0 — keranjang (Worklog 99 Hari 45) ===== */
+.cart-btn{background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:999px;color:var(--muted);font-size:.7rem;font-weight:700;padding:4px 11px;cursor:pointer;transition:.25s;font-family:inherit}
+.cart-btn:hover{border-color:var(--gold);color:var(--gold2)}
+.cart-btn.on{border-color:var(--gold);color:var(--gold2);background:rgba(217,180,91,.14)}
+.m-actions .cart-btn{padding:9px 18px;font-size:.8rem}

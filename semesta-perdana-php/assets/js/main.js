@@ -410,3 +410,60 @@ function sp_consult_submit(ev) {
   }, { rootMargin: '600px 0px' });
   io.observe(sentinel);
 })();
+
+/* ===== v4.45.0 (Hari 45): keranjang multi-nomor — localStorage, maks 10 ===== */
+(function () {
+  var L = window.SP_L10N || {};
+  var KEY = 'sp_cart';
+  function get() { try { return JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { return []; } }
+  function set(v) { try { localStorage.setItem(KEY, JSON.stringify(v.slice(0, 10))); } catch (e) {} }
+  function fmtRp(x) { return 'Rp ' + String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function mark() {
+    var ids = get().map(function (i) { return String(i.id); });
+    document.querySelectorAll('.cart-btn').forEach(function (b) {
+      var on = ids.indexOf(b.getAttribute('data-cart')) !== -1;
+      b.classList.toggle('on', on);
+      b.textContent = on ? '✓' : '+';
+      b.title = on ? (L.cart_on || '') : (L.cart_add || '');
+      b.setAttribute('aria-label', b.title);
+    });
+  }
+  function render() {
+    var old = document.getElementById('spCartBar');
+    if (old) old.remove();
+    var list = get();
+    if (list.length === 0) return;
+    var total = list.reduce(function (s, i) { return s + (parseInt(i.pn, 10) || 0); }, 0);
+    var bar = document.createElement('div');
+    bar.id = 'spCartBar'; bar.className = 'sp-bar';
+    var txt = document.createElement('span'); txt.className = 'sp-bar-txt';
+    txt.textContent = (L.cart_bar || 'Cart') + ' (' + list.length + '): ' + list.map(function (i) { return i.n; }).join(' · ');
+    var clearB = document.createElement('button');
+    clearB.className = 'btn btn-ghost btn-sm'; clearB.type = 'button';
+    clearB.textContent = L.cart_clear || 'Clear';
+    clearB.onclick = function () { set([]); render(); mark(); };
+    var wa = document.createElement('a');
+    wa.className = 'btn btn-gold'; wa.target = '_blank'; wa.rel = 'noopener';
+    var lines = list.map(function (i, k) { return (k + 1) + '. ' + i.n + ' — ' + i.p; });
+    var msg = (L.cart_wamsg || '{list}').replace('{list}', lines.join('\n')).replace('{total}', fmtRp(total));
+    wa.href = 'https://wa.me/' + (document.body.getAttribute('data-wa-admin') || '') + '?text=' + encodeURIComponent(msg);
+    wa.textContent = L.cart_send || 'Order via WA';
+    bar.appendChild(txt); bar.appendChild(clearB); bar.appendChild(wa);
+    document.body.appendChild(bar);
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.cart-btn');
+    if (!b) return;
+    var id = b.getAttribute('data-cart');
+    var list = get();
+    var idx = -1;
+    for (var k = 0; k < list.length; k++) if (String(list[k].id) === id) idx = k;
+    if (idx !== -1) { list.splice(idx, 1); }
+    else {
+      if (list.length >= 10) return;
+      list.push({ id: parseInt(id, 10) || id, n: b.getAttribute('data-n'), p: b.getAttribute('data-p'), pn: b.getAttribute('data-pn'), path: b.getAttribute('data-path') });
+    }
+    set(list); render(); mark();
+  });
+  document.addEventListener('DOMContentLoaded', function () { render(); mark(); });
+})();
