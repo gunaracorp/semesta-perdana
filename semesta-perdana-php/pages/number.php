@@ -14,6 +14,9 @@ $spinLucky = isset($_GET['spin']) && $_GET['spin'] === '1'; /* v4.20.0 Hari 20 *
 $page = [
     'title' => t('number_page.title_tpl', ['n' => fnum($x['n']), 'op' => $x['op']]),
     'desc'  => t('number_page.desc_tpl', ['n' => fnum($x['n']), 'op' => $x['op'], 'p' => fmt_idr($x['p'])]),
+    /* v4.73.0 (Hari 73): OG khusus nomor unggulan bila dibangun builder; fallback og-katalog */
+    'og_image' => is_file(SP_BASE_DIR . '/assets/og/og-num-' . (int)$x['id'] . '.png')
+        ? '/assets/og/og-num-' . (int)$x['id'] . '.png' : '/assets/og/og-katalog.png',
     'path'  => $x['path'],
     'nav'   => 'catalog',
     'body_class' => 'page-number' . ($spinLucky ? ' spin-lucky' : ''),

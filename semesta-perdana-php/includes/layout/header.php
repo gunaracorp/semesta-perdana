@@ -35,7 +35,12 @@ function layout_header($page) {
 <meta property="og:description" content="<?= e($desc) ?>">
 <meta property="og:url" content="<?= e($canonical) ?>">
 <meta property="og:locale" content="<?= e($langCode) ?>">
-<meta name="twitter:card" content="summary">
+<?php /* v4.73.0 (Hari 73): og:image per halaman — kartu share 1200×630 dibangun builder (assets/og/); default og-home */ ?>
+<meta property="og:image" content="<?= e($siteUrl . ($page['og_image'] ?? '/assets/og/og-home.png')) ?>">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="<?= e($siteUrl . ($page['og_image'] ?? '/assets/og/og-home.png')) ?>">
 <meta name="twitter:title" content="<?= e($page['title']) ?>">
 <meta name="twitter:description" content="<?= e($desc) ?>">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23060a18'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%23d9b45b' stroke-width='2.5'/%3E%3Ccircle cx='53' cy='14' r='3.5' fill='%23f3d98b'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23d9b45b' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
