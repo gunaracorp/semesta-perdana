@@ -489,6 +489,40 @@ a.credit-card:hover .c-label{color:var(--gold)}
 .heat-bar i.med{background:var(--gold2);width:3px}
 .heat-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:.68rem;color:var(--dim);font-family:ui-monospace,monospace}
 
+/* ===== v4.31.0 — profil PT (Worklog 99 Hari 31) ===== */
+.pt-rows{margin:0;display:grid;gap:0}
+.pt-row{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid rgba(217,180,91,.1);flex-wrap:wrap}
+.pt-row:last-child{border-bottom:0}
+.pt-row dt{min-width:210px;color:var(--muted);font-size:.8rem;font-weight:600}
+.pt-row dd{margin:0;flex:1;min-width:200px;font-size:.88rem;color:var(--ink)}
+.pt-list{margin:14px 0 0;padding-inline-start:20px;display:grid;gap:8px}
+.pt-list li{font-size:.9rem;color:var(--ink);line-height:1.6}
+
+/* ===== v4.33.0 — testimoni pembeli (Worklog 99 Hari 33) ===== */
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.testi-card{border:1px solid var(--line);border-radius:var(--r);background:rgba(11,17,38,.6);padding:16px;display:grid;gap:8px}
+.testi-stars{color:var(--gold2);letter-spacing:2px;font-size:.85rem}
+.testi-txt{font-size:.86rem;color:var(--ink);line-height:1.6}
+.testi-who{font-size:.72rem;color:var(--dim)}
+
+/* ===== v4.40.0 — badge keamanan footer (Worklog 99 Hari 40) ===== */
+.sec-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sec-badge{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(57,201,142,.35);border-radius:999px;padding:4px 12px;font-size:.68rem;font-weight:600;color:var(--ok);background:rgba(57,201,142,.07);text-decoration:none}
+.sec-badge:hover{border-color:var(--ok)}
+a.sec-badge{color:var(--ok)}
+
+/* ===== v4.34.0 — halaman status (Worklog 99 Hari 34) ===== */
+.st-rows{border:1px solid var(--line);border-radius:var(--r);background:rgba(11,17,38,.6);overflow:hidden;margin-top:16px}
+.st-row{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid rgba(217,180,91,.1);font-size:.85rem}
+.st-row:last-child{border-bottom:0}
+.st-comp{flex:1;color:var(--ink);font-weight:600}
+.st-val{color:var(--muted);font-family:ui-monospace,monospace;font-size:.78rem}
+.st-ok{display:inline-flex;align-items:center;gap:6px;color:var(--ok);font-size:.72rem;font-weight:700;white-space:nowrap}
+.st-ok::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px rgba(57,201,142,.6)}
+
+/* ===== v4.32.0 — halaman perizinan (Worklog 99 Hari 32) ===== */
+.izin-warn{border:1px solid rgba(217,180,91,.3);border-radius:var(--r);background:rgba(217,180,91,.07);padding:12px 16px;font-size:.82rem;color:var(--ink);margin-top:14px}
+
 /* ===== v4.21.0 — tabel perbandingan (Worklog 99 Hari 21) ===== */
 .cmp-table-wrap{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:var(--r);background:rgba(11,17,38,.6)}
 .cmp-table{width:100%;border-collapse:collapse;min-width:480px}

@@ -274,6 +274,16 @@ function make_matcher($raw) {
     if ($trail) return function ($n) use ($digits) { return strpos($n, $digits) === 0; };
     return function ($n) use ($digits) { return strpos($n, $digits) !== false; };
 }
+/* ---------- v4.31.0 (Hari 31): profil PT bilingual ----------
+   data/company.php berisi ID + EN; bahasa lain fallback EN. */
+function sp_company_content() {
+    static $data = null;
+    if ($data === null) $data = require SP_BASE_DIR . '/data/company.php';
+    $l = isset($GLOBALS['LNG']) ? $GLOBALS['LNG'] : 'id';
+    if (isset($data[$l]) && is_array($data[$l]) && $data[$l]) return [$data[$l], false];
+    return [$data['en'], true];
+}
+
 /* ---------- v4.29.0 (Hari 29): konten legal bilingual ----------
    data/legal.php berisi ID + EN penuh; bahasa lain memakai EN + pemberitahuan.
    Nilai balik: [konten, apakahFallback] */

@@ -42,6 +42,28 @@ foreach ($INDEX as $x) {
       <div class="adv reveal"><div class="adv-ic"><?= sp_icons()[$i % 6] ?></div><h3><?= e($v['t']) ?></h3><p><?= e($v['d']) ?></p></div>
     <?php endforeach; ?></div>
   </div>
+
+  <?php /* v4.31.0 (Hari 31): profil PT lengkap — legalitas, visi-misi, alamat & kontak */
+  [$pt, $ptFallback] = sp_company_content();
+  if ($ptFallback): ?><p class="m-note"><?= e(t('legal.note')) ?></p><?php endif; ?>
+  <div class="article-section" id="pt-legal">
+    <h2><?= e($pt['legal_title']) ?></h2>
+    <dl class="pt-rows"><?php foreach ($pt['rows'] as [$k, $v]): ?>
+      <div class="pt-row"><dt><?= e($k) ?></dt><dd><?= e($v) ?></dd></div>
+    <?php endforeach; ?></dl>
+  </div>
+  <div class="article-section">
+    <h2><?= e($pt['vision_title']) ?></h2>
+    <div class="article-body"><p><?= e($pt['vision']) ?></p></div>
+    <h2 style="margin-top:22px"><?= e($pt['mission_title']) ?></h2>
+    <ul class="pt-list"><?php foreach ($pt['missions'] as $m): ?><li><?= e($m) ?></li><?php endforeach; ?></ul>
+  </div>
+  <div class="article-section" id="pt-contact">
+    <h2><?= e($pt['contact_title']) ?></h2>
+    <dl class="pt-rows"><?php foreach ($pt['contact_rows'] as [$k, $v]): ?>
+      <div class="pt-row"><dt><?= e($k) ?></dt><dd><?= e($v) ?></dd></div>
+    <?php endforeach; ?></dl>
+  </div>
 </div>
 <?= cta_box() ?>
 <?php
@@ -49,5 +71,16 @@ $ld = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemLis
     ['@type' => 'ListItem', 'position' => 1, 'name' => t('nav.home'), 'item' => canonical_url('/')],
     ['@type' => 'ListItem', 'position' => 2, 'name' => $about['crumb'], 'item' => canonical_url('/tentang')],
 ]];
+/* v4.31.0: profil Organization untuk pengetahuan mesin pencari */
+$ldOrg = ['@context' => 'https://schema.org', '@type' => 'Organization',
+    'name' => $CFG['site_name'],
+    'legalName' => 'PT Solusi Digital Bisnis Manajemen',
+    'foundingDate' => '2015',
+    'url' => canonical_url('/'),
+    'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Tasikmalaya', 'addressRegion' => 'Jawa Barat', 'addressCountry' => 'ID'],
+    'areaServed' => 'ID',
+    'contactPoint' => ['@type' => 'ContactPoint', 'contactType' => 'customer service', 'availableLanguage' => ['id', 'en']],
+];
 echo '<script type="application/ld+json">' . json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>';
+echo '<script type="application/ld+json">' . json_encode($ldOrg, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>';
 layout_footer($page);
