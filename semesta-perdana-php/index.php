@@ -106,6 +106,7 @@ $ROUTES = [
     ['#^/operator$#',            'operator_index'],
     ['#^/langganan$#',           'langganan'],
     ['#^/lencana$#',             'lencana'],
+    ['#^/trending$#',            'trending'],
     ['#^/sw\.js$#',              'sw'],
     ['#^/offline$#',             'offline'],
     ['#^/admin$#',               'admin'],

@@ -669,6 +669,37 @@ function sp_cache_save($key, $html) {
     @file_put_contents(sp_cache_fname($key), $html, LOCK_EX);
 }
 
+/* ---------- v4.77.0 (Hari 77): papan peringkat pencarian ----------
+   Query digit (≥3) dari katalog dicatat anonim (tanpa IP/kuki) di
+   data/tmp/searches.json: {q: {n: jumlah, ts: terakhir}} — maks 300 kunci
+   (terlama dipangkas). /trending menampilkan top 10 dalam 7 hari terakhir. */
+function sp_search_file() { return SP_BASE_DIR . '/data/tmp/searches.json'; }
+function sp_search_hit($q) {
+    $q = preg_replace('/[^0-9]/', '', (string)$q);
+    if (strlen($q) < 3) return;
+    $f = sp_search_file();
+    $d = json_decode((string)@file_get_contents($f), true);
+    if (!is_array($d)) $d = [];
+    if (isset($d[$q])) { $d[$q]['n']++; $d[$q]['ts'] = time(); }
+    else {
+        if (count($d) >= 300) { /* pangkas: buang yang terlama dicari */
+            uasort($d, fn($a, $b) => $a['ts'] <=> $b['ts']);
+            $d = array_slice($d, -299, null, true);
+        }
+        $d[$q] = ['n' => 1, 'ts' => time()];
+    }
+    @file_put_contents($f, json_encode($d), LOCK_EX);
+}
+function sp_search_top($hari = 7, $top = 10) {
+    $d = json_decode((string)@file_get_contents(sp_search_file()), true);
+    if (!is_array($d)) return [];
+    $batas = time() - $hari * 86400;
+    $out = [];
+    foreach ($d as $q => $r) if (($r['ts'] ?? 0) >= $batas) $out[$q] = $r['n'];
+    arsort($out);
+    return array_slice($out, 0, $top, true);
+}
+
 /* ---------- v4.75.0 (Hari 75): langganan Telegram pelanggan ----------
    Pelanggan memasang kata kunci (maks 3) + chat_id; saat sync menemukan
    nomor baru yang cocok, broadcaster (scripts/sp_broadcast_tg.py) mengabari.

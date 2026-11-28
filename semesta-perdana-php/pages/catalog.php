@@ -8,6 +8,8 @@ $spCacheKey = '';
 if ($spCacheOn) {
     $spUri = (string)($_SERVER['REQUEST_URI'] ?? '/katalog');
     $spUri = preg_replace('/([?&])ref=[^&]*/', '$1', $spUri);
+    /* v4.77.0 (Hari 77): cache HIT juga harus tercatat di trending */
+    if (preg_match('/[?&]q=([0-9]{3,})/', $spUri, $spQm)) sp_search_hit($spQm[1]);
     $spCacheKey = 'cat-' . sha1($spUri . '|' . ($GLOBALS['LNG']['code'] ?? 'id') . '|' . sp_cache_bust());
     $spHit = sp_cache_get($spCacheKey);
     if ($spHit !== null) { echo $spHit; return; }
@@ -29,6 +31,9 @@ $opsSel = isset($_GET['ops']) && is_array($_GET['ops']) ? array_values(array_int
 $twin   = isset($_GET['twin']) && in_array((string)$_GET['twin'], ['2','3','4','5'], true) ? (string)$_GET['twin'] : '';
 $seq    = isset($_GET['seq']) && in_array((string)$_GET['seq'], ['3','4','5','6'], true) ? (string)$_GET['seq'] : '';
 $pageno = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
+
+/* v4.77.0 (Hari 77): catat pencarian nyata (digit ≥3, anonim) — dasar /trending */
+if ($q !== '') sp_search_hit($q);
 
 $ops = sp_op_meta();
 if ($op !== '' && !isset($ops[$op])) $op = '';
