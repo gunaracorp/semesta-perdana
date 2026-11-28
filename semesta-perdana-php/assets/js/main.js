@@ -535,3 +535,24 @@ function sp_consult_submit(ev) {
     obs.observe(document.body, { childList: true, subtree: false });
   });
 })();
+
+/* ===== v4.54.0 (Hari 54): form penawaran korporat → pesan terstruktur ===== */
+function sp_rfq_submit(ev) {
+  ev.preventDefault();
+  var form = document.getElementById('rfqForm');
+  if (!window.sp_form_ok || !window.sp_form_ok(form)) return false;
+  var g = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+  var lbl = function (id) {
+    var l = document.querySelector('label[for=' + id + ']');
+    return l ? l.textContent.trim() : id;
+  };
+  var nama = g('rfName'), waNo = g('rfWa'), qty = g('rfQty'), need = g('rfNeed');
+  if (!nama || !waNo) return false;
+  var lines = ['[Permintaan Penawaran Korporat]', lbl('rfName') + ': ' + nama, lbl('rfWa') + ': ' + waNo];
+  if (qty) lines.push(lbl('rfQty') + ': ' + qty);
+  if (need) lines.push(lbl('rfNeed') + ': ' + need);
+  var waAdmin = document.body.getAttribute('data-wa-admin') || '';
+  if (!waAdmin) return false;
+  window.open('https://wa.me/' + waAdmin + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+  return false;
+}

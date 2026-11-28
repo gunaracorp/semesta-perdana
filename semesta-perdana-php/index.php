@@ -85,6 +85,7 @@ $ROUTES = [
     ['#^/qris$#',                'qris'],
     ['#^/invoice$#',             'invoice'],
     ['#^/promo$#',               'promo'],
+    ['#^/korporat$#',            'korporat'],
     ['#^/admin$#',               'admin'],
     ['#^/sitemap(?:-([a-z]+)(?:-(\d+))?)?\.xml$#', 'sitemap'],
     ['#^/robots\.txt$#',         'robots'],
