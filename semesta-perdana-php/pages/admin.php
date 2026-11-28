@@ -64,6 +64,8 @@ ksort($perOp);
     <div>Median<b><?= $total ? e(fmt_idr($med)) : '—' ?></b></div>
     <div><?= e(t('admin.files')) ?> · numbers.csv<b><?= e(t('admin.ok')) ?></b></div>
     <div><?= e(t('admin.files')) ?> · price-history.json<b><?= $histOk ? e(t('admin.ok')) : e(t('admin.no')) ?></b></div>
+    <?php /* v4.61.0 (Hari 61): lapisan DB opsional — paritas csv↔sqlite dipantau */ $dbSt = sp_db_stats(); ?>
+    <div>Lapisan DB (v4.61.0)<b><?= e($dbSt['sumber'] === 'sqlite' ? 'SQLite aktif · ' . number_format($dbSt['total'], 0, ',', '.') : 'CSV (fallback)') ?></b></div>
   </div>
   <div class="reveal" style="margin-top:26px">
     <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px"><?= e(t('admin.per_op')) ?></h4>
