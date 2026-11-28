@@ -73,7 +73,7 @@ $selPrice = function ($r) use ($price) {
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <input type="search" name="q" id="sp-q" value="<?= e($q) ?>" autocomplete="off" placeholder="<?= e(t('hero.search_ph')) ?>" aria-label="<?= e(t('hero.search_aria')) ?>" aria-controls="spInstant" role="combobox" aria-expanded="false">
       <?php /* v4.60.0 (Hari 60): hasil pencarian instan client-side */ ?>
-      <div id="spInstant" class="inst-panel" role="listbox" aria-label="<?= e(t('inst.title')) ?>" hidden></div>
+      <div id="spInstant" class="inst-panel" role="listbox" aria-label="<?= e(t('inst.title')) ?>" aria-live="polite" hidden></div>
       <?php if ($q !== ''): ?><a class="clear-q show" href="<?= e(url('/katalog')) ?>" aria-label="<?= e(t('results.empty_title')) ?>">&times;</a><?php endif; ?>
     </div>
     <div class="select-row">
