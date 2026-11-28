@@ -262,4 +262,5 @@ return [
     'note' => '文件编号与日期将在正式签发后立即更新于本页 — 签发前不显示任何数字。',
     'izin' => ['kicker' => '信任与合规', 'sub' => 'PT Solusi Digital Bisnis Manajemen（SEMESTA PERDANA 品牌所有者）的许可档案。', 'val_row' => '状态', 'verif' => '许可文件的交叉核验见 pusatperizinan.com →', 'note' => '文件编号与日期将在正式签发后立即更新于本页 — 签发前不显示任何数字。', 'pending' => '正在办理签发 — 官方文件签发后自动显示'],
     'testi' => ['title' => '买家评价', 'sub' => '精选的购买体验 — 为保护隐私，姓名仅显示首字母。', 'rating' => '精选平均分'],
+    'stat' => ['kicker' => '透明度', 'title' => '服务状态', 'sub' => '网站组件的真实状态，页面打开时直接从应用读取。', 'ok' => '运行中', 'comp_web' => '网页服务器与 PHP', 'comp_data' => '目录数据', 'comp_sync' => '上次数据同步', 'comp_wa' => '管理员 WhatsApp 频道', 'comp_lang' => '可用语言', 'comp_ver' => '应用版本', 'note' => '接入外部监控（如公开的正常运行时间监测）后将显示 30 天历史 — 本页不虚构历史数据。'],
 ];
