@@ -5,7 +5,7 @@
  */
 return [
     // Versi aplikasi (tampil sebagai chip di footer; catat setiap upgrade di WORKLOG.md)
-    'app_version' => '4.56.0',  // Worklog-99 Hari 56 — rilis stabil Fase 4 (22-01-2027)
+    'app_version' => '4.70.0',  // Worklog-99 Hari 70 — rilis stabil Fase 5 (05-02-2027)
 
     // Nama situs (dipakai di title, JSON-LD, footer)
     'site_name' => 'SEMESTA PERDANA',
