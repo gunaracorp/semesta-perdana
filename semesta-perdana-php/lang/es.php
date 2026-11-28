@@ -252,4 +252,5 @@ return [
 {list}
 Por favor indíquenme la disponibilidad. ¡Gracias!'],
     'imp' => ['title' => 'Detector de Número Soñado', 'sub' => 'Escribe tu propio número — leemos su patrón y buscamos similares en el catálogo oficial.', 'ph' => 'Ejemplo: 081288997766', 'btn' => 'Comprobar Mi Número', 'found' => 'Patrones detectados en tu número:', 'none' => 'Sin patrón especial — tu número es sencillo y raro a su manera.', 'similar' => 'Patrones similares disponibles:', 'note' => 'Tu número nunca se guarda — el análisis es momentáneo, sin rastro.'],
+    'heat' => ['title' => 'Mapa de Calor de Precios', 'sub' => 'Rangos reales de precio por categoría y operador — de económico a celeste, de un vistazo.', 'kmin' => 'Mínimo', 'kmed' => 'Mediana', 'kmax' => 'Máximo', 'kavg' => 'Promedio', 'knum' => 'Cantidad', 'cat_title' => 'Por Categoría de Patrón', 'op_title' => 'Por Operador', 'note' => 'Basado en números AVAILABLE del catálogo actual. Barras con escala raíz para rangos amplios.'],
 ];
