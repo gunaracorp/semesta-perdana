@@ -55,7 +55,8 @@ return [
     'search_aria' => 'Buscar números dorados',
     'search_hint' => 'Consejo: 0812* = comienza por · *8888 = termina en · *1212* = contiene · los espacios se ignoran',
     'updated' => 'Inventario actualizado:', 'sample_note' => 'Vista previa de la tarjeta de número',
-],
+    'sub' => 'Números bonitos con patrones, precios y estado honestos — actualizados de la fuente más reciente, sin recargos ocultos.',
+,
 'stats' => ['total' => 'Números registrados', 'avail' => 'Listos para tener', 'ops' => 'Operadoras', 'cats' => 'Categorías de patrones'],
 
 'home' => [
@@ -121,7 +122,8 @@ return [
     'm_source' => 'Fuente', 'm_source_val' => 'Inventario de demostración',
     'similar' => 'Números similares', 'copy' => 'Copiar número',
     'copied' => '¡Número copiado!',
-],
+    'note' => 'Precio de origen y recargo mostrados con honestidad. Transacciones oficiales solo por el admin de WhatsApp de esta página.',
+,
 'category_page' => [
     'crumb' => 'Categoría',
     'title_tpl' => '{cat}',
@@ -137,7 +139,8 @@ return [
 'catalog_page' => [
     'kicker' => 'Buscador de números', 'title' => 'Catálogo de números dorados',
     'crumb' => 'Catálogo',
-],
+    'sub' => 'Catálogo completo: filtra por operador, patrón, precio y estado honesto — búsqueda instantánea.',
+,
 'buy' => [
     'kicker' => 'Guía', 'title' => 'Cómo comprar', 'sub' => 'Cuatro pasos sencillos desde la búsqueda hasta tener el número activo.',
     'crumb' => 'Cómo comprar',

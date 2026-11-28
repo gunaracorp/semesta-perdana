@@ -55,7 +55,8 @@ return [
     'search_aria' => 'Cari nomor cantik',
     'search_hint' => 'Tips: 0812* = awalan · *8888 = akhiran · *1212* = mengandung · spasi diabaikan',
     'updated' => 'Inventaris diperbarui:', 'sample_note' => 'Pratinjau tampilan kartu nomor',
-],
+    'sub' => 'Nomor cantik dengan pola, harga, dan status yang jujur — diperbarui dari sumber terbaru, tanpa markup gelap.',
+,
 'stats' => ['total' => 'Nomor Terdaftar', 'avail' => 'Siap Dimiliki', 'ops' => 'Operator', 'cats' => 'Kategori Pola'],
 
 'home' => [
@@ -121,7 +122,8 @@ return [
     'm_source' => 'Sumber', 'm_source_val' => 'Inventaris demo',
     'similar' => 'Nomor Serupa', 'copy' => 'Salin Nomor',
     'copied' => 'Nomor disalin!',
-],
+    'note' => 'Harga sumber dan markup tampil jujur. Transaksi resmi hanya lewat WhatsApp admin di halaman ini.',
+,
 'category_page' => [
     'crumb' => 'Kategori',
     'title_tpl' => '{cat}',
@@ -137,7 +139,8 @@ return [
 'catalog_page' => [
     'kicker' => 'Mesin Pencarian Nomor', 'title' => 'Katalog Nomor Cantik',
     'crumb' => 'Katalog',
-],
+    'sub' => 'Katalog lengkap: filter operator, pola, harga, dan status jujur — cari instan tanpa server.',
+,
 'buy' => [
     'kicker' => 'Panduan', 'title' => 'Cara Pembelian', 'sub' => 'Empat langkah mudah dari pencarian hingga nomor aktif di tangan Anda.',
     'crumb' => 'Cara Pembelian',

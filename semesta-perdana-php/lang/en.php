@@ -55,7 +55,8 @@ return [
     'search_aria' => 'Search golden numbers',
     'search_hint' => 'Tips: 0812* = starts with · *8888 = ends with · *1212* = contains · spaces ignored',
     'updated' => 'Inventory updated:', 'sample_note' => 'Number card display preview',
-],
+    'sub' => 'Beautiful numbers with honest patterns, prices, and status — refreshed from the latest source, no hidden markup.',
+,
 'stats' => ['total' => 'Registered Numbers', 'avail' => 'Ready to Own', 'ops' => 'Operators', 'cats' => 'Pattern Categories'],
 
 'home' => [
@@ -121,7 +122,8 @@ return [
     'm_source' => 'Source', 'm_source_val' => 'Demo inventory',
     'similar' => 'Similar Numbers', 'copy' => 'Copy Number',
     'copied' => 'Number copied!',
-],
+    'note' => 'Source price and markup shown honestly. Official transactions only via the WhatsApp admin on this page.',
+,
 'category_page' => [
     'crumb' => 'Category',
     'title_tpl' => '{cat}',
@@ -137,7 +139,8 @@ return [
 'catalog_page' => [
     'kicker' => 'Number Search Engine', 'title' => 'Golden Number Catalog',
     'crumb' => 'Catalog',
-],
+    'sub' => 'Full catalog: filter by operator, pattern, price, and honest status — instant client-side search.',
+,
 'buy' => [
     'kicker' => 'Guide', 'title' => 'How to Buy', 'sub' => 'Four easy steps from search to an active number in your hands.',
     'crumb' => 'How to Buy',
