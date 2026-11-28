@@ -186,9 +186,25 @@
   }
 })();
 
+/* ===== v4.39.0 (Hari 39): penangkal spam form — honeypot + perangkap waktu ===== */
+(function () {
+  var forms = document.querySelectorAll('form.contact-form');
+  forms.forEach(function (f) { f.setAttribute('data-ts', String(Date.now())); });
+  window.sp_form_ok = function (form) {
+    if (!form) return false;
+    var hp = form.querySelector('input[name=hp]');
+    if (hp && hp.value && hp.value.trim() !== '') return false;  /* honeypot terisi = bot */
+    var ts = parseInt(form.getAttribute('data-ts') || '0', 10);
+    if (ts && Date.now() - ts < 3000) return false;              /* <3 detik = bot */
+    return true;
+  };
+})();
+
 /* form kontak → WhatsApp (tanpa penyimpanan data) */
 function sp_wa_submit(ev) {
   ev.preventDefault();
+  var form = document.getElementById('waForm');
+  if (!window.sp_form_ok || !window.sp_form_ok(form)) return false; /* v4.39.0 */
   var name = (document.getElementById('cfName') || {}).value || '';
   var msg = (document.getElementById('cfMsg') || {}).value || '';
   var body = name ? name + ' — ' + msg : msg;
@@ -201,6 +217,8 @@ function sp_wa_submit(ev) {
 /* ===== v4.38.0 (Hari 38): form konsultasi budget → pesan terstruktur ke WA ===== */
 function sp_consult_submit(ev) {
   ev.preventDefault();
+  var form = document.getElementById('cstForm');
+  if (!window.sp_form_ok || !window.sp_form_ok(form)) return false; /* v4.39.0 */
   var g = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
   var lbl = function (id) {
     var l = document.querySelector('label[for=' + id + ']');

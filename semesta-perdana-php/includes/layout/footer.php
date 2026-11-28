@@ -102,7 +102,7 @@ function layout_footer($page) {
 </footer>
 <button class="backtop" id="backTop" type="button" aria-label="<?= e(t('actions.back_top')) ?>"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="<?= e(SP_BASE_URL . '/assets/js/main.js?v=8') ?>" defer></script>
+<script src="<?= e(SP_BASE_URL . '/assets/js/main.js?v=9') ?>" defer></script>
 </body>
 </html>
     <?php

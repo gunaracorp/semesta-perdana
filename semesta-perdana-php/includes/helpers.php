@@ -274,6 +274,28 @@ function make_matcher($raw) {
     if ($trail) return function ($n) use ($digits) { return strpos($n, $digits) === 0; };
     return function ($n) use ($digits) { return strpos($n, $digits) !== false; };
 }
+/* ---------- v4.39.0 (Hari 39): pembatas laju sederhana (file-based) ----------
+   Jendela geser: maks $max kejadian per $window detik per kunci+IP.
+   Penyimpanan: data/tmp/ratelimit/*.json (tidak di-commit, bukan data pribadi —
+   hanya stempel waktu anonim). Nilai balik: true = boleh lewat. */
+function sp_rate_limit($key, $max = 30, $window = 60) {
+    $dir = SP_BASE_DIR . '/data/tmp/ratelimit';
+    if (!is_dir($dir)) { @mkdir($dir, 0775, true); }
+    $ip = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : 'cli';
+    $file = $dir . '/' . hash('sha256', $key . '|' . $ip) . '.json';
+    $now = time();
+    $hits = [];
+    if (is_file($file)) {
+        $hits = json_decode((string)file_get_contents($file), true);
+        if (!is_array($hits)) $hits = [];
+    }
+    $hits = array_values(array_filter($hits, function ($t) use ($now, $window) { return $t >= $now - $window; }));
+    if (count($hits) >= $max) return false;
+    $hits[] = $now;
+    @file_put_contents($file, json_encode($hits), LOCK_EX);
+    return true;
+}
+
 /* ---------- v4.31.0 (Hari 31): profil PT bilingual ----------
    data/company.php berisi ID + EN; bahasa lain fallback EN. */
 function sp_company_content() {

@@ -37,6 +37,8 @@ layout_header($page);
 
   <form class="contact-form reveal" id="waForm" onsubmit="return sp_wa_submit(event)">
     <h2><?= e($contact['form_title']) ?></h2>
+    <?php /* v4.39.0 (Hari 39): honeypot anti-bot — tersembunyi dari manusia */ ?>
+    <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Jangan diisi<input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>
     <div class="cf-row">
       <div class="field"><label for="cfName"><?= e($contact['f_name']) ?></label>
         <input class="select" type="text" id="cfName" maxlength="60" autocomplete="name"></div>
@@ -51,6 +53,8 @@ layout_header($page);
   <form class="contact-form reveal" id="cstForm" onsubmit="return sp_consult_submit(event)" style="margin-top:26px">
     <h2><?= e(t('cst.title')) ?></h2>
     <p class="sec-sub"><?= e(t('cst.sub')) ?></p>
+    <?php /* v4.39.0 (Hari 39): honeypot anti-bot */ ?>
+    <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Jangan diisi<input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>
     <div class="cf-row">
       <div class="field"><label for="csName"><?= e(t('cst.name')) ?></label>
         <input class="select" type="text" id="csName" maxlength="60" autocomplete="name"></div>
