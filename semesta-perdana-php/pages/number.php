@@ -20,20 +20,22 @@ $page = [
 ];
 layout_header($page);
 
-/* nomor serupa: kategori utama sama, fallback operator sama */
+/* nomor serupa (v4.26.0 Hari 26): 4 kandidat — kategori utama sama,
+   diurutkan kedekatan harga (upsell natural), fallback operator sama */
 $sim = [];
 foreach ($GLOBALS['INDEX'] as $v) {
     if ($v['id'] === $x['id'] || $v['s'] !== 'AVAILABLE') continue;
     if ($x['primary'] && $v['primary'] === $x['primary']) $sim[] = $v;
 }
-if (count($sim) < 3) {
+usort($sim, function ($a, $b) use ($x) { return abs($a['p'] - $x['p']) <=> abs($b['p'] - $x['p']); });
+if (count($sim) < 4) {
     foreach ($GLOBALS['INDEX'] as $v) {
         if ($v['id'] === $x['id'] || $v['s'] !== 'AVAILABLE' || in_array($v, $sim, true)) continue;
         if ($v['op'] === $x['op']) $sim[] = $v;
-        if (count($sim) >= 3) break;
+        if (count($sim) >= 4) break;
     }
 }
-$sim = array_slice($sim, 0, 3);
+$sim = array_slice($sim, 0, 4);
 
 $ld = [
     ['@context' => 'https://schema.org', '@type' => 'Product',
