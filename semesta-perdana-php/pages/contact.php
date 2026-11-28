@@ -46,6 +46,29 @@ layout_header($page);
     <button class="btn btn-gold" type="submit"><?= e($contact['f_send']) ?></button>
     <p class="m-note" style="text-align:start"><?= e($contact['f_note']) ?></p>
   </form>
+
+  <?php /* v4.38.0 (Hari 38): form konsultasi budget — pesan terstruktur ke WA admin */ ?>
+  <form class="contact-form reveal" id="cstForm" onsubmit="return sp_consult_submit(event)" style="margin-top:26px">
+    <h2><?= e(t('cst.title')) ?></h2>
+    <p class="sec-sub"><?= e(t('cst.sub')) ?></p>
+    <div class="cf-row">
+      <div class="field"><label for="csName"><?= e(t('cst.name')) ?></label>
+        <input class="select" type="text" id="csName" maxlength="60" autocomplete="name"></div>
+      <div class="field"><label for="csWa"><?= e(t('cst.wa')) ?></label>
+        <input class="select" type="text" id="csWa" maxlength="25" inputmode="tel" autocomplete="tel"></div>
+    </div>
+    <div class="cf-row">
+      <div class="field"><label for="csBudget"><?= e(t('cst.budget')) ?></label>
+        <select class="select" id="csBudget">
+          <option value="">—</option>
+          <?php foreach (['b1', 'b2', 'b3', 'b4', 'b5'] as $bk): ?><option value="<?= e(t('cst.' . $bk)) ?>"><?= e(t('cst.' . $bk)) ?></option><?php endforeach; ?>
+        </select></div>
+      <div class="field cf-wide"><label for="csWish"><?= e(t('cst.wish')) ?></label>
+        <input class="select" type="text" id="csWish" maxlength="200" placeholder="<?= e(t('cst.ph')) ?>"></div>
+    </div>
+    <button class="btn btn-gold" type="submit"><?= e(t('cst.send')) ?></button>
+    <p class="m-note" style="text-align:start"><?= e(t('cst.note')) ?></p>
+  </form>
 </div>
 <?php
 $ld = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [

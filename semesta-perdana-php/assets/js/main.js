@@ -198,6 +198,25 @@ function sp_wa_submit(ev) {
   return false;
 }
 
+/* ===== v4.38.0 (Hari 38): form konsultasi budget → pesan terstruktur ke WA ===== */
+function sp_consult_submit(ev) {
+  ev.preventDefault();
+  var g = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+  var lbl = function (id) {
+    var l = document.querySelector('label[for=' + id + ']');
+    return l ? l.textContent.trim() : id;
+  };
+  var nama = g('csName'), waNo = g('csWa'), budget = g('csBudget'), wish = g('csWish');
+  if (!nama || !waNo) return false;
+  var lines = ['[Konsultasi Budget]', lbl('csName') + ': ' + nama, lbl('csWa') + ': ' + waNo];
+  if (budget) lines.push(lbl('csBudget') + ': ' + budget);
+  if (wish) lines.push(lbl('csWish') + ': ' + wish);
+  var waAdmin = document.body.getAttribute('data-wa-admin') || '';
+  if (!waAdmin) return false;
+  window.open('https://wa.me/' + waAdmin + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+  return false;
+}
+
 /* ===== v4.21.0 (Hari 21): perbandingan nomor — localStorage, maks 3 ===== */
 (function () {
   var L = window.SP_L10N || {};
