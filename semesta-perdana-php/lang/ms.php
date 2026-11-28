@@ -296,4 +296,5 @@ Sila semak ketersediaan. Terima kasih!'],
     'inst' => ['title' => 'Hasil segera', 'none' => 'Tiada nombor sepadan', 'more' => 'Lihat semua {n} hasil dalam katalog →', 'loading' => 'Memuatkan indeks…'],
     'theme' => ['toggle' => 'Tukar tema cerah/gelap'],
     'blog' => ['kicker' => 'Artikel Berasaskan Data', 'title' => 'Blog', 'sub' => 'Trend corak dan peta harga — dikira automatik daripada katalog setiap minggu, tiada pendapat.', 'read' => 'Baca artikel', 'empty' => 'Belum ada artikel — pembina mingguan akan mengisinya daripada data terkini.'],
+    'opl' => ['kicker' => 'Landing Operator', 'title' => 'Nombor Mengikut Operator', 'sub' => 'Stok, harga, dan corak terbaik setiap operator — halaman khas untuk kempen iklan.', 'n_num' => 'nombor tersedia', 'price_from' => 'Bermula', 'median' => 'Median', 'price_to' => 'Tertinggi', 'top_pola' => 'Corak popular', 'contoh' => 'Contoh nombor', 'open' => 'Buka halaman', 'all' => 'Lihat semua nombor operator ini', 'wa_cta' => 'Tanya via WhatsApp'],
 ];

@@ -100,6 +100,7 @@ $ROUTES = [
     ['#^/api/nomor$#',           'api_nomor'],
     ['#^/artikel$#',             'artikel'],
     ['#^/artikel/([a-z0-9-]+)$#', 'artikel_detail'],
+    ['#^/operator$#',            'operator_index'],
     ['#^/sw\.js$#',              'sw'],
     ['#^/offline$#',             'offline'],
     ['#^/admin$#',               'admin'],

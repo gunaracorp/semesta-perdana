@@ -31,7 +31,20 @@ $page = [
     'path'  => $basePath . ($pageno > 1 ? '?page=' . $pageno : ''),
     'nav'   => 'catalog',
     'body_class' => 'page-operator',
+    /* v4.72.0 (Hari 72): OG image khusus operator utk iklan (fallback og-katalog) */
+    'og_image' => '/assets/og/og-operator-' . strtolower($op) . '.png',
 ];
+
+/* v4.72.0 (Hari 72): statistik utk iklan — harga jual (markup), median & pola terpopuler */
+$dispAll = array_map(fn($x) => (int)sp_display_price($x), $avail);
+sort($dispAll);
+$stMin = $dispAll ? min($dispAll) : 0;
+$stMed = $dispAll ? $dispAll[intdiv(count($dispAll), 2)] : 0;
+$stMax = $dispAll ? max($dispAll) : 0;
+$catCnt = [];
+foreach ($avail as $x) foreach ($x['cats'] as $c) $catCnt[$c] = ($catCnt[$c] ?? 0) + 1;
+arsort($catCnt);
+$stCats = array_slice($catCnt, 0, 4, true);
 layout_header($page);
 ?>
 <?= page_hero(t('nav.catalog'), t('operator_page.title_tpl', ['op' => $op]), t('operator_page.desc_tpl', ['op' => $op, 'n' => fmt_num($total)]), false) ?>
@@ -41,6 +54,18 @@ layout_header($page);
     <span class="chip"><?= e($op) ?></span>
     <?php foreach ($prefixes as $pf): ?><span class="h-chip"><?= e($pf) ?>*</span><?php endforeach; ?>
   </div>
+  <?php /* v4.72.0 (Hari 72): blok statistik iklan + pola terpopuler */ ?>
+  <div class="m-meta reveal" style="margin-top:16px">
+    <div><?= e(t('opl.n_num')) ?><b><?= number_format($total, 0, ',', '.') ?></b></div>
+    <div><?= e(t('opl.price_from')) ?><b><?= $stMin ? e(fmt_idr($stMin)) : '—' ?></b></div>
+    <div><?= e(t('opl.median')) ?><b><?= $stMed ? e(fmt_idr($stMed)) : '—' ?></b></div>
+    <div><?= e(t('opl.price_to')) ?><b><?= $stMax ? e(fmt_idr($stMax)) : '—' ?></b></div>
+  </div>
+  <?php if ($stCats): ?>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px" class="reveal">
+    <?php foreach ($stCats as $c => $n): ?><span class="p-chip"><?= e(sp_cat_meta()[$c]['label'] ?? $c) ?> · <?= number_format($n, 0, ',', '.') ?></span><?php endforeach; ?>
+  </div>
+  <?php endif; ?>
   <p class="sec-sub" style="margin-top:14px"><?= e(t('operator_page.about_tpl', ['op' => $op])) ?></p>
   <div class="results-head" style="margin-top:18px"><p><?= e(t('category_page.count_tpl', ['n' => fmt_num($total)])) ?></p>
     <a class="link-btn" href="<?= e(url('/katalog?op=' . rawurlencode($op))) ?>"><?= e(t('home.see_all')) ?></a></div>
@@ -62,4 +87,9 @@ $ld = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemLis
     ['@type' => 'ListItem', 'position' => 3, 'name' => $op, 'item' => canonical_url($basePath)],
 ]];
 echo '<script type="application/ld+json">' . json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>';
+/* v4.72.0 (Hari 72): JSON-LD ItemList — tiga contoh nomor unggulan utk mesin pencari */
+$il = ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Nomor Cantik ' . $op,
+    'numberOfItems' => $total,
+    'itemListElement' => array_map(fn($x) => ['@type' => 'ListItem', 'position' => $x['id'], 'url' => canonical_url($x['path'])], array_slice($shown, 0, 3))];
+echo '<script type="application/ld+json">' . json_encode($il, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>';
 layout_footer($page);
