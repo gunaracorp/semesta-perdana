@@ -63,7 +63,7 @@ if ($seg === 'index' || $seg === '') {
 /* ---------- mode segmen ---------- */
 $urls = [];
 if ($seg === 'pages') {
-    $urls = [['/', '1.0', $today], ['/katalog', '0.9', $today], ['/statistik-harga', '0.5', $today], ['/privasi', '0.5', $today], ['/riwayat-versi', '0.5', $today],
+    $urls = [['/', '1.0', $today], ['/katalog', '0.9', $today], ['/statistik-harga', '0.5', $today], ['/privasi', '0.5', $today], ['/ketentuan', '0.5', $today], ['/riwayat-versi', '0.5', $today],
              ['/cara-pembelian', '0.7', $today], ['/tentang', '0.6', $today],
              ['/faq', '0.6', $today], ['/artikel', '0.7', $today], ['/kontak', '0.6', $today]];
 } elseif ($seg === 'kategori') {

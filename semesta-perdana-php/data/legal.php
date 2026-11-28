@@ -106,5 +106,90 @@ return [
     ],
 ],
 
+/* ================= Hari 30 (v4.30.0) — Syarat & Ketentuan ================= */
+'ketentuan' => [
+
+'id' => [
+    'title' => 'Syarat & Ketentuan',
+    'updated' => '27-12-2026',
+    'intro' => 'Dengan menggunakan situs SEMESTA PERDANA Anda menyetujui ketentuan layanan berikut. Ketentuan ini mengatur cara kami menjual nomor cantik, cara pembayaran berlangsung, serta kebijakan pembatalan dan pengembalian.',
+    'sections' => [
+        ['Layanan yang kami sediakan', [
+            'SEMESTA PERDANA menyajikan katalog nomor cantik beserta pola, harga, dan status ketersediaannya, lalu memandu pembelian melalui WhatsApp.',
+            'Status stok diperbarui dari inventaris dan waktu pembaruan terakhir ditampilkan di halaman katalog. Selama mode demo aktif, inventaris bersifat contoh untuk demonstrasi dan bukan penawaran mengikat.',
+            'Katalog adalah undangan untuk bertransaksi; terbentuknya pesanan mengikuti konfirmasi ketersediaan oleh tim kami di WhatsApp.',
+        ]],
+        ['Harga & pembayaran', [
+            'Semua harga dalam Rupiah (IDR) dan dapat berubah sewaktu-waktu mengikuti sumber inventaris; harga yang mengikat adalah yang dikonfirmasi tim kami saat pembelian.',
+            'Pembayaran saat ini dipandu langsung oleh tim melalui WhatsApp. Integrasi payment gateway resmi akan diaktifkan setelah kredensial tersedia dan diumumkan di situs ini.',
+            'Kami tidak pernah meminta pembayaran melalui rekening pribadi yang berbeda dari yang dikonfirmasi oleh tim resmi kami di WhatsApp.',
+        ]],
+        ['Pembatalan sebelum pembayaran', [
+            'Anda dapat membatalkan permintaan nomor kapan saja SEBELUM pembayaran dilakukan, tanpa biaya apa pun, cukup dengan memberi tahu tim kami di WhatsApp.',
+            'Reservasi nomor yang belum dibayar akan otomatis dilepas apabila melewati tenggat yang disepakati tim saat reservasi.',
+        ]],
+        ['Pengembalian & pengembalian dana', [
+            'Nomor yang telah dibayar namun GAGAL diregistrasikan ke nama Anda karena kendala operator/sumber akan dikembalikan dana penuhnya ke rekening pengirim, dengan batas waktu pemrosesan 7 hari kerja.',
+            'Nomor yang SUDAH berhasil diregistrasikan atau dipindahkan ke nama Anda tidak dapat dikembalikan, karena nomor tersebut sudah menjadi hak Anda dan tidak dapat "dipakai ulang" oleh kami.',
+            'Bila nomor ternyata tidak sesuai deskripsi pola/harga di katalog (kelalaian kami), tukar nomor setara atau pengembalian dana penuh ditawarkan — pilih yang Anda kehendaki.',
+            'Klaim ketidaksesuaian diajukan maksimal 3 hari setelah penyerahan nomor, disertai bukti pembayaran.',
+        ]],
+        ['Kewajiban pengguna', [
+            'Menggunakan nomor sesuai peraturan operator dan hukum Indonesia; kami tidak bertanggung jawab atas penyalahgunaan nomor setelah serah terima.',
+            'Memberikan data pemilik yang benar saat registrasi; kesalahan data dari pengguna dapat menunda proses.',
+            'Tidak melakukan scraping/otomasi terhadap situs yang membebani layanan; akses data massal dapat dibatasi.',
+        ]],
+        ['Batasan tanggung jawab', [
+            'Sumber nomor berasal dari mitra resmi; kegagalan pasokan di luar kendali kami (operator, regulasi, mitra) dapat mengembalikan dana tanpa kompensasi tambahan.',
+            'Kami tidak menjamin keberuntungan, rezeki, atau hasil tertentu dari penggunaan nomor cantik — makna angka adalah budaya, bukan janji hasil.',
+        ]],
+        ['Hukum yang berlaku & perubahan', [
+            'Ketentuan ini tunduk pada hukum Republik Indonesia; sengketa diselesaikan secara musyawarah terlebih dahulu.',
+            'Ketentuan dapat diperbarui; tanggal di atas adalah versi terkini dan perubahan penting diumumkan di halaman ini.',
+        ]],
+    ],
+],
+
+'en' => [
+    'title' => 'Terms & Conditions',
+    'updated' => '2026-12-27',
+    'intro' => 'By using the SEMESTA PERDANA site you agree to the following terms. They govern how we sell beautiful numbers, how payment takes place, and our cancellation and refund policy.',
+    'sections' => [
+        ['The service we provide', [
+            'SEMESTA PERDANA presents a catalog of beautiful numbers with their patterns, prices, and availability, then guides the purchase through WhatsApp.',
+            'Stock status is refreshed from inventory and the last update time is shown on the catalog page. While demo mode is active, the inventory is sample data for demonstration, not a binding offer.',
+            'The catalog is an invitation to transact; an order is formed when our team confirms availability with you on WhatsApp.',
+        ]],
+        ['Prices & payment', [
+            'All prices are in Rupiah (IDR) and may change at any time following the inventory source; the binding price is the one our team confirms at purchase time.',
+            'Payment is currently guided directly by our team over WhatsApp. Official payment-gateway integration will be enabled once credentials are available and announced on this site.',
+            'We never ask for payment to a personal account different from the one confirmed by our official team on WhatsApp.',
+        ]],
+        ['Cancellation before payment', [
+            'You may cancel a number request at any time BEFORE payment is made, free of charge, simply by telling our team on WhatsApp.',
+            'Unpaid reservations are automatically released if they pass the deadline agreed with our team at reservation time.',
+        ]],
+        ['Returns & refunds', [
+            'A number that has been paid for but FAILS to be registered under your name due to operator/source issues is refunded in full to the sending account, processed within 7 working days.',
+            'A number that HAS been successfully registered or transferred to your name cannot be returned, because it is already yours and cannot be "reused" by us.',
+            'If a number does not match the pattern/price description in the catalog (our mistake), we offer an equal-value swap or a full refund — your choice.',
+            'Mismatch claims must be filed within 3 days of handover, with proof of payment attached.',
+        ]],
+        ['User obligations', [
+            'Use the number in line with operator rules and Indonesian law; we are not responsible for misuse after handover.',
+            'Provide truthful owner data during registration; user-side data errors can delay the process.',
+            'Do not scrape or automate requests against the site in ways that strain the service; bulk data access may be limited.',
+        ]],
+        ['Limitation of liability', [
+            'Numbers come from official partners; supply failures beyond our control (operators, regulation, partners) result in refunds without extra compensation.',
+            'We do not guarantee luck, fortune, or any specific outcome from using a beautiful number — number meanings are culture, not promises of results.',
+        ]],
+        ['Governing law & changes', [
+            'These terms are governed by the laws of the Republic of Indonesia; disputes are first resolved by deliberation.',
+            'These terms may be updated; the date above marks the current version and significant changes are announced on this page.',
+        ]],
+    ],
+],
+
 ],
 ];
