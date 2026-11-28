@@ -288,4 +288,5 @@ Please share availability. Thank you!'],
 {total}
 Please check availability. Thank you!'],
     'bundle' => ['line' => 'Bundle of {q} numbers — {d}% off: {amt}', 'pay' => 'Amount due'],
+    'qris' => ['kicker' => 'Payment', 'title' => 'Pay via QRIS', 'sub' => 'One code for every payment app — fast, recorded, no manual bank transfers.', 'steps' => '[\'Open any QRIS-capable payment app (GoPay, OVO, DANA, ShopeePay, mobile banking).\', \'Scan the QRIS code on this page, or request the QR image via WhatsApp while booking.\', \'Enter the amount confirmed by our team, then complete the payment.\', \'Send the payment proof to WhatsApp — the team verifies within 15 minutes and the number is processed immediately.\']', 'note' => 'Static QRIS works with all banks/e-wallets. Official recipient: PT Solusi Digital Bisnis Manajemen — if the merchant name differs, do not pay and report to our team.', 'confirm' => 'Confirm Payment via WhatsApp'],
 ];

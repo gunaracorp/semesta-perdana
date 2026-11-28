@@ -549,3 +549,7 @@ a.sec-badge{color:var(--ok)}
 .cart-btn:hover{border-color:var(--gold);color:var(--gold2)}
 .cart-btn.on{border-color:var(--gold);color:var(--gold2);background:rgba(217,180,91,.14)}
 .m-actions .cart-btn{padding:9px 18px;font-size:.8rem}
+
+/* ===== v4.47.0 — halaman QRIS (Worklog 99 Hari 47) ===== */
+.qris-wrap{max-width:560px;margin:18px auto 0;border:1px solid var(--line);border-radius:var(--r);background:rgba(11,17,38,.6);padding:24px;text-align:center}
+.qris-wrap img{display:block;margin:0 auto}

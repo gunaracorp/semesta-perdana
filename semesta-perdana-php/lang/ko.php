@@ -288,4 +288,5 @@ return [
 {total}
 재정 여부를 확인 부탁드립니다. 감사합니다!'],
     'bundle' => ['line' => '{q}개 번호 묶음 — {d}% 할인: {amt}', 'pay' => '결제 합계'],
+    'qris' => ['kicker' => '결제', 'title' => 'QRIS로 결제', 'sub' => '모든 결제 앱에서 작동하는 하나의 코드 — 빠르고 기록이 남으며 수동 이체가 없습니다.', 'steps' => '[\'QRIS 지원 결제 앱(GoPay, OVO, DANA, ShopeePay, 모바일 뱅킹)을 엽니다.\', \'이 페이지의 QRIS 코드를 스캔하거나, 예약 시 WhatsApp으로 QR 이미지를 요청하세요.\', \'팀이 확인한 금액을 입력하고 결제를 완료합니다.\', \'결제 증빙을 WhatsApp으로 보내세요 — 팀이 15분 내 확인하고 번호를 즉시 처리합니다.\']', 'note' => '정적 QRIS는 모든 은행/전자지갑에 유효합니다. 공식 수취인: PT Solusi Digital Bisnis Manajemen — 가맹점 이름이 다르면 결제하지 말고 팀에 신고하세요.', 'confirm' => 'WhatsApp으로 결제 확인'],
 ];
