@@ -241,4 +241,5 @@ return [
     'desc_min' => 'Prices start from {min}.',
     'ops_top' => 'Also available for {ops}.',
     'attr_line' => 'Number data sourced from the official basmallahperdana.com groups inventory — synced automatically every week.',
+    'versi' => ['Version History', 'Every Upgrade, Recorded', 'The app\'s journey to perfection — one version per day per Roadmap 99.'],
 ];

@@ -241,4 +241,5 @@ return [
     'desc_min' => 'Harga mulai {min}.',
     'ops_top' => 'Tersedia juga untuk {ops}.',
     'attr_line' => 'Data nomor bersumber dari inventaris resmi grup basmallahperdana.com — disinkronkan otomatis setiap minggu.',
+    'versi' => ['Riwayat Versi', 'Setiap Upgrade, Tercatat', 'Perjalanan aplikasi menuju sempurna — satu versi per hari sesuai Roadmap 99.'],
 ];

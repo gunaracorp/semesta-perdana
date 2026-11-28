@@ -44,8 +44,8 @@ function layout_header($page) {
 <?php /* v4.10.0 audit: weight 800 tak terpakai dihapus; v4.11.0 (Hari 11): CSS font non-render-blocking + preload CSS utama */ ?>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="preload" as="style" fetchpriority="high" href="<?= e($siteUrl . '/assets/css/style.css?v=5') ?>">
-<link rel="stylesheet" href="<?= e($siteUrl . '/assets/css/style.css?v=5') ?>">
+<link rel="preload" as="style" fetchpriority="high" href="<?= e($siteUrl . '/assets/css/style.css?v=6') ?>">
+<link rel="stylesheet" href="<?= e($siteUrl . '/assets/css/style.css?v=6') ?>">
 <?php
 // JSON-LD sitewide
 $sitewide = [

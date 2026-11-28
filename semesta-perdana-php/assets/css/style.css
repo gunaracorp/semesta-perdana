@@ -435,3 +435,11 @@ a.credit-card:hover .c-label{color:var(--gold)}
 
 /* ===== v4.4.0 — badge harga turun (Worklog 99 Hari 4) ===== */
 .drop-chip{display:inline-block;padding:1px 8px;margin-inline-start:8px;border:1px solid rgba(57,201,142,.35);border-radius:999px;font-size:.62rem;font-weight:700;letter-spacing:.5px;color:var(--ok);background:rgba(57,201,142,.08);vertical-align:middle;white-space:nowrap}
+
+/* ===== v4.14.0 — halaman riwayat versi (Worklog 99 Hari 14) ===== */
+.versi-list{margin-top:14px;border:1px solid var(--line);border-radius:var(--r);background:rgba(11,17,38,.6);overflow:hidden}
+.versi-row{display:flex;align-items:baseline;gap:14px;padding:11px 16px;border-bottom:1px solid rgba(217,180,91,.1);flex-wrap:wrap}
+.versi-row:last-child{border-bottom:0}
+.versi-row:hover{background:rgba(217,180,91,.05)}
+.versi-tgl{font-size:.7rem;color:var(--dim);min-width:74px;font-family:ui-monospace,monospace}
+.versi-judul{flex:1;min-width:200px;font-size:.86rem;color:var(--ink)}

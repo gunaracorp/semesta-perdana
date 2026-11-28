@@ -241,4 +241,5 @@ return [
     'desc_min' => '価格は {min} から。',
     'ops_top' => '{ops} でも提供中。',
     'attr_line' => '番号データは basmallahperdana.com グループ公式在庫より — 毎週自動同期。',
+    'versi' => ['バージョン履歴', 'すべての更新を記録', '完璧を目指すアプリの歩み — Roadmap 99 に基づき1日1バージョン。'],
 ];

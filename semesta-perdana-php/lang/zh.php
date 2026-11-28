@@ -241,4 +241,5 @@ return [
     'desc_min' => '价格起价 {min}。',
     'ops_top' => '{ops} 也有提供。',
     'attr_line' => '号码数据来自 basmallahperdana.com 集团官方库存 — 每周自动同步。',
+    'versi' => ['版本历史', '每次升级都有记录', '应用走向完美的旅程 — 遵循99路线图，每天一个版本。'],
 ];

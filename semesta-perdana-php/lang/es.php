@@ -241,4 +241,5 @@ return [
     'desc_min' => 'Precios desde {min}.',
     'ops_top' => 'También disponible para {ops}.',
     'attr_line' => 'Datos de números del inventario oficial de los grupos basmallahperdana.com — sincronizados cada semana.',
+    'versi' => ['Historial de Versiones', 'Cada Mejora, Registrada', 'El camino de la app hacia la perfección — una versión por día según la Hoja de Ruta 99.'],
 ];
