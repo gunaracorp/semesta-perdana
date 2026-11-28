@@ -298,4 +298,5 @@ return [
     'blog' => ['kicker' => '数据驱动的文章', 'title' => '博客', 'sub' => '模式趋势与价格地图 — 每周自动从目录计算，绝无主观意见。', 'read' => '阅读文章', 'empty' => '暂无文章 — 每周构建器将根据最新数据自动填充。'],
     'opl' => ['kicker' => '运营商落地页', 'title' => '按运营商浏览', 'sub' => '每个运营商的库存、价格与热门组合 — 广告投放专用页面。', 'n_num' => '个号码可售', 'price_from' => '起价', 'median' => '中位数', 'price_to' => '最高', 'top_pola' => '热门组合', 'contoh' => '号码示例', 'open' => '打开页面', 'all' => '查看该运营商全部号码', 'wa_cta' => 'WhatsApp 咨询'],
     'share' => ['title' => '分享', 'copy' => '复制链接', 'text' => '靓号 %s — 在这里查看', 'promo' => 'SEMESTA PERDANA 有优惠券活动 — 过期不候'],
+    'tg' => ['kicker' => '新号通知', 'title' => 'Telegram 订阅', 'sub' => '设置最多 3 个关键词 — 有匹配新号上架时通过 Telegram 通知你。', 'f_chat' => '你的 Telegram chat ID', 'f_keys' => '关键词（逗号分隔）', 'ph' => '例如：889、kembar、0812', 'how' => '向我们的机器人发送 /start 即可获得 chat ID（链接见页脚）。', 'note' => '最多 3 个关键词。数字关键词匹配号码；其他词匹配组合类别。', 'send' => '订阅', 'saved' => '订阅已保存！', 'sent' => '确认消息已发送到你的 Telegram。', 'not_sent' => '已保存！机器人激活后自动发送确认 — 新号通知照常处理。', 'err_chat' => 'Chat ID 无效 — 仅数字（见机器人 /start）。', 'err_keys' => '至少 1 个关键词（2–12 个字符）。', 'privacy' => '仅保存：chat ID + 关键词。无姓名、无 IP、无 cookie。回复 /stop 即可退订。'],
 ];

@@ -104,6 +104,7 @@ $ROUTES = [
     ['#^/feed\.csv$#',           'feed_csv'],
     ['#^/api/nomor$#',           'api_nomor'],
     ['#^/operator$#',            'operator_index'],
+    ['#^/langganan$#',           'langganan'],
     ['#^/sw\.js$#',              'sw'],
     ['#^/offline$#',             'offline'],
     ['#^/admin$#',               'admin'],

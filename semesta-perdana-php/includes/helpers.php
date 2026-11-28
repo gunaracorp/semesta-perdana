@@ -669,6 +669,48 @@ function sp_cache_save($key, $html) {
     @file_put_contents(sp_cache_fname($key), $html, LOCK_EX);
 }
 
+/* ---------- v4.75.0 (Hari 75): langganan Telegram pelanggan ----------
+   Pelanggan memasang kata kunci (maks 3) + chat_id; saat sync menemukan
+   nomor baru yang cocok, broadcaster (scripts/sp_broadcast_tg.py) mengabari.
+   Penyimpanan: data/tmp/tg_subscribers.json (gitignore; chat_id + kata
+   kunci saja — tanpa nama/IP). Konfirmasi langsung hanya bila token bot
+   aktif; tanpa token, pendaftaran tetap tersimpan (jujur). */
+function sp_tg_send($chat, $msg) {
+    $cfg = $GLOBALS['CFG'] ?? [];
+    $token = $cfg['telegram_bot_token'] ?? '';
+    if ($token === '' || trim((string)$chat) === '') return false;
+    $url = 'https://api.telegram.org/bot' . rawurlencode($token) . '/sendMessage'
+        . '?chat_id=' . rawurlencode((string)$chat) . '&text=' . rawurlencode($msg);
+    $ctx = stream_context_create(['http' => ['timeout' => 5]]);
+    $res = @file_get_contents($url, false, $ctx);
+    return $res !== false;
+}
+function sp_tg_subs_file() { return SP_BASE_DIR . '/data/tmp/tg_subscribers.json'; }
+function sp_tg_subs() {
+    $c = json_decode((string)@file_get_contents(sp_tg_subs_file()), true);
+    return is_array($c) ? $c : [];
+}
+function sp_tg_subscribe($chat, $keys) {
+    $chat = preg_replace('/[^0-9-]/', '', trim((string)$chat));
+    if ($chat === '' || strlen($chat) > 16) return 'chat';
+    if (!is_array($keys)) $keys = explode(',', (string)$keys);
+    $clean = [];
+    foreach ($keys as $k) {
+        $k = trim(preg_replace('/[^0-9a-zA-Z ]/', '', (string)$k));
+        if ($k !== '' && mb_strlen($k) >= 2) $clean[] = mb_substr($k, 0, 12);
+        if (count($clean) >= 3) break;
+    }
+    if (!$clean) return 'keys';
+    $subs = sp_tg_subs();
+    foreach ($subs as $s) if ($s['chat'] === $chat) { $s['keys'] = $clean; $s['t'] = time(); }
+    else $subs[] = ['chat' => $chat, 'keys' => $clean, 't' => time()];
+    /* hapus duplikat chat lama */
+    $seen = []; $uniq = [];
+    foreach ($subs as $s) { if (!isset($seen[$s['chat']])) { $seen[$s['chat']] = 1; $uniq[] = $s; } }
+    @file_put_contents(sp_tg_subs_file(), json_encode($uniq), LOCK_EX);
+    return true;
+}
+
 /* ---------- v4.74.0 (Hari 74): tombol bagikan + pelacakan kampanye ----------
    Tautan bagikan membawa ?ref=share-{kanal}; saat TAUTAN dibuka orang lain,
    hitungan per kanal naik (anonim, tanpa IP) di data/tmp/shares.json —
