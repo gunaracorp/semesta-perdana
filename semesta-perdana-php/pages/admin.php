@@ -19,7 +19,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['bk_action'
 
 $page = [
     'title' => t('admin.title'), 'desc' => t('admin.sub'), 'path' => '/admin',
-    'nav' => '', 'body_class' => 'page-admin',
+    'nav' => '', 'body_class' => 'page-admin', 'noindex' => true,
 ];
 layout_header($page);
 $CFGg = $GLOBALS['CFG'];
@@ -28,12 +28,20 @@ $total = count($nums);
 $prices = [];
 $perOp = [];
 $perSt = [];
+$perCat = [];   /* v4.50.0 (Hari 50): stok per kategori */
 foreach ($nums as $x) {
     $prices[] = $x['p'];
     $op = detect_operator($x['n']);
     $perOp[$op] = ($perOp[$op] ?? 0) + 1;
     $perSt[$x['s']] = ($perSt[$x['s']] ?? 0) + 1;
+    foreach ($x['cats'] as $cc) {
+        if (!isset($perCat[$cc])) $perCat[$cc] = ['total' => 0, 'avail' => 0, 'sold' => 0];
+        $perCat[$cc]['total']++;
+        if ($x['s'] === 'AVAILABLE') $perCat[$cc]['avail']++;
+        if ($x['s'] === 'SOLD') $perCat[$cc]['sold']++;
+    }
 }
+uksort($perCat, function ($a, $b) { return t('cats.' . $a) <=> t('cats.' . $b); });
 sort($prices);
 $min = $total ? $prices[0] : 0;
 $max = $total ? $prices[$total - 1] : 0;
@@ -68,6 +76,35 @@ ksort($perOp);
     <div class="cat-quick"><?php foreach ($perSt as $st => $c): ?>
       <span class="p-chip"><?= e($st) ?> · <?= (int)$c ?></span>
     <?php endforeach; ?></div>
+  </div>
+
+  <?php /* v4.50.0 (Hari 50): ringkasan komersial — hanya angka yang benar-benar bisa dihitung dari berkas */
+  $bkSemua = sp_bookings_all();
+  $bkHariIni = count(array_filter($bkSemua, function ($r) { return isset($r['created']) && date('Ymd', $r['created']) === date('Ymd'); }));
+  $bkAktifN = count(sp_bookings_active());
+  ?>
+  <div class="reveal" style="margin-top:22px">
+    <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px">Ringkasan komersial hari ini (<?= e(date('d-m-Y')) ?>)</h4>
+    <div class="m-meta">
+      <div>Booking dibuat hari ini<b><?= (int)$bkHariIni ?></b></div>
+      <div>Booking aktif (hold berjalan)<b><?= (int)$bkAktifN ?></b></div>
+      <div>Nomor terjual (kumulatif sumber)<b><?= (int)($perSt['SOLD'] ?? 0) ?></b></div>
+      <div>Nomor tersedia (kumulatif sumber)<b><?= (int)($perSt['AVAILABLE'] ?? 0) ?></b></div>
+      <div>Kanal pembayaran<b>QRIS + WhatsApp</b></div>
+    </div>
+  </div>
+
+  <div class="reveal" style="margin-top:22px">
+    <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px">Stok per kategori</h4>
+    <div class="st-rows">
+    <?php foreach ($perCat as $cc => $row): ?>
+      <div class="st-row">
+        <span class="st-comp"><?= e(t('cats.' . $cc)) ?></span>
+        <span class="st-val">total <?= (int)$row['total'] ?> · tersedia <?= (int)$row['avail'] ?> · terjual <?= (int)$row['sold'] ?></span>
+        <span class="st-ok" style="<?= $row['avail'] === 0 ? 'color:var(--warn,#e0b34c)' : '' ?>"><?= $row['avail'] > 0 ? 'ADA STOK' : 'HABIS' ?></span>
+      </div>
+    <?php endforeach; ?>
+    </div>
   </div>
   <?php /* v4.44.0 (Hari 44): booking aktif + kedaluwarsa + form hold */
   $bkAktif = sp_bookings_active();
