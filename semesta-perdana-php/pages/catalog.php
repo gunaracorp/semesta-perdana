@@ -97,6 +97,8 @@ $selPrice = function ($r) use ($price) {
   <div class="grid"><?php foreach ($shown as $x) echo card_html($x); ?></div>
   <?php endif; ?>
   <?= pagination_html($total, $perPage, $pageno, '/katalog') ?>
+  <?php /* v4.12.0 (Hari 12): atribusi sumber resmi */ ?>
+  <p class="m-note" style="text-align:center;margin-top:18px"><?= e(t('attr_line')) ?></p>
 </div>
 <?php
 /* JSON-LD BreadcrumbList */

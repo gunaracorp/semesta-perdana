@@ -240,4 +240,5 @@ return [
     'err500' => ['title' => 'Interrupción Breve', 'head' => 'Nuestro Servidor Está Descansando', 'sub' => 'Ocurrió un fallo técnico momentáneo. Ya avisamos al equipo — inténtalo de nuevo en unos minutos.', 'cta' => 'Reintentar'],
     'desc_min' => 'Precios desde {min}.',
     'ops_top' => 'También disponible para {ops}.',
+    'attr_line' => 'Datos de números del inventario oficial de los grupos basmallahperdana.com — sincronizados cada semana.',
 ];

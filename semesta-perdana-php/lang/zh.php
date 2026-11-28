@@ -240,4 +240,5 @@ return [
     'err500' => ['title' => '短暂中断', 'head' => '服务器正在稍作休息', 'sub' => '发生了短暂的技术故障。我们已收到通知 — 请稍后再试。', 'cta' => '重试'],
     'desc_min' => '价格起价 {min}。',
     'ops_top' => '{ops} 也有提供。',
+    'attr_line' => '号码数据来自 basmallahperdana.com 集团官方库存 — 每周自动同步。',
 ];

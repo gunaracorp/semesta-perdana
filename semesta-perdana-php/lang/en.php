@@ -240,4 +240,5 @@ return [
     'err500' => ['title' => 'Brief Interruption', 'head' => 'Our Server Is Taking a Short Break', 'sub' => 'A technical hiccup just happened. Our team has been notified — please try again shortly.', 'cta' => 'Try Again'],
     'desc_min' => 'Prices start from {min}.',
     'ops_top' => 'Also available for {ops}.',
+    'attr_line' => 'Number data sourced from the official basmallahperdana.com groups inventory — synced automatically every week.',
 ];

@@ -240,4 +240,5 @@ return [
     'err500' => ['title' => 'Gangguan Singkat', 'head' => 'Pelayan Kami Sedang Mengistirahatkan Diri', 'sub' => 'Terjadi gangguan teknis sesaat. Tim kami sudah diberi tahu — silakan coba lagi beberapa saat.', 'cta' => 'Coba Lagi'],
     'desc_min' => 'Harga mulai {min}.',
     'ops_top' => 'Tersedia juga untuk {ops}.',
+    'attr_line' => 'Data nomor bersumber dari inventaris resmi grup basmallahperdana.com — disinkronkan otomatis setiap minggu.',
 ];
