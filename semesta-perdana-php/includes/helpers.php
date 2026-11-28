@@ -455,7 +455,10 @@ function card_html($x) {
         . '<div class="nc-actions">'
         . '<a class="btn btn-gold btn-sm" href="' . $wa . '" target="_blank" rel="noopener">' . e(t('card.wa')) . '</a>'
         . '<a class="btn btn-ghost btn-sm" href="' . e(url($x['path'])) . '">' . e(t('card.detail')) . '</a>'
-        . '</div></article>';
+        . '</div>'
+        /* v4.21.0 (Hari 21): tombol banding — daftar di localStorage, halaman /bandingkan merender */
+        . '<div class="card-tools"><button type="button" class="cmp-btn" data-cmp="' . (int)$x['id'] . '" data-n="' . e(fnum($x['n'])) . '" data-p="' . e(fmt_idr($x['p'])) . '">' . e(t('cmp.add')) . '</button></div>'
+        . '</article>';
 }
 
 function wa_link($x) {

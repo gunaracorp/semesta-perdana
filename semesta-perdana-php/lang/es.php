@@ -246,4 +246,9 @@ return [
     'fuzzy' => ['didyou' => '¿Quisiste decir:'],
     'fields2' => ['pmin' => 'Precio mín (Rp)', 'pmax' => 'Precio máx (Rp)', 'ops' => 'Operadores (multi-selección)', 'twin' => 'Mín dígitos gemelos', 'seq' => 'Mín dígitos consecutivos'],
     'spin' => ['btn' => 'Número de la Suerte', 'lucky' => '¡Tu resultado de la Ruleta SEMESTA!', 'sub' => 'Gira y consigue un número de destino que cabe en tu bolsillo.'],
+    'cmp' => ['title' => 'Comparación de Números', 'empty' => 'Elige 2–3 números en las tarjetas para comparar patrones, precios y estados aquí.', 'best' => 'El más barato', 'add' => '+ Comparar', 'bar' => 'Comparar selección', 'go' => 'Comparar ahora', 'clear' => 'Borrar'],
+    'hx' => ['title' => 'Búsquedas recientes', 'clear' => 'Borrar historial'],
+    'fav' => ['title' => 'Tus Favoritos', 'add' => '♡ Favorito', 'on' => '★ Guardado', 'bar' => 'Favoritos seleccionados', 'wa' => 'Enviar por WhatsApp', 'clear' => 'Borrar favoritos', 'none' => 'Aún no hay — toca ♡ en las tarjetas.', 'wamsg' => 'Hola SEMESTA PERDANA, me interesan los siguientes números:
+{list}
+Por favor indíquenme la disponibilidad. ¡Gracias!'],
 ];

@@ -197,3 +197,43 @@ function sp_wa_submit(ev) {
   window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(body || 'Halo SEMESTA PERDANA'), '_blank', 'noopener');
   return false;
 }
+
+/* ===== v4.21.0 (Hari 21): perbandingan nomor — localStorage, maks 3 ===== */
+(function () {
+  var L = window.SP_L10N || {};
+  var KEY = 'sp_cmp';
+  function get() { try { return JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { return []; } }
+  function set(v) { try { localStorage.setItem(KEY, JSON.stringify(v.slice(0, 3))); } catch (e) {} }
+  function mark() {
+    var ids = get().map(function (i) { return String(i.id); });
+    document.querySelectorAll('.cmp-btn').forEach(function (b) {
+      b.classList.toggle('on', ids.indexOf(b.getAttribute('data-cmp')) !== -1);
+    });
+  }
+  function render() {
+    var old = document.getElementById('spCmpBar');
+    if (old) old.remove();
+    var list = get();
+    if (list.length === 0) return;
+    var bar = document.createElement('div');
+    bar.id = 'spCmpBar'; bar.className = 'sp-bar';
+    var txt = document.createElement('span'); txt.className = 'sp-bar-txt';
+    txt.textContent = (L.cmp_bar || 'Compare') + ': ' + list.map(function (i) { return i.n; }).join(' · ');
+    var go = document.createElement('a'); go.className = 'btn btn-gold'; go.href = (L.base || '') + '/bandingkan?ids=' + list.map(function (i) { return i.id; }).join('-');
+    go.textContent = L.cmp_go || 'Compare now';
+    var clr = document.createElement('button'); clr.type = 'button'; clr.className = 'sp-bar-clear';
+    clr.textContent = L.cmp_clear || 'Clear';
+    clr.addEventListener('click', function () { set([]); render(); mark(); });
+    bar.append(txt, go, clr);
+    document.body.appendChild(bar);
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.cmp-btn');
+    if (!b) return;
+    var list = get().filter(function (i) { return String(i.id) !== b.getAttribute('data-cmp'); });
+    if (list.length >= 3) list = list.slice(1); /* penuh: buang tertua, masukkan yang baru */
+    list.push({ id: b.getAttribute('data-cmp'), n: b.getAttribute('data-n'), p: b.getAttribute('data-p') });
+    set(list); render(); mark();
+  });
+  mark(); render();
+})();

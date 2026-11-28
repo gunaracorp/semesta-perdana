@@ -246,4 +246,9 @@ return [
     'fuzzy' => ['didyou' => 'Maksud Anda:'],
     'fields2' => ['pmin' => 'Harga min (Rp)', 'pmax' => 'Harga max (Rp)', 'ops' => 'Operator (pilih banyak)', 'twin' => 'Min angka kembar', 'seq' => 'Min angka berurutan'],
     'spin' => ['btn' => 'Nomor Keberuntungan', 'lucky' => 'Hasil Spin Semestamu!', 'sub' => 'Putar dan dapatkan satu nomor yang ditakdirkan sesuai kantongmu.'],
+    'cmp' => ['title' => 'Perbandingan Nomor', 'empty' => 'Pilih 2–3 nomor pada kartu untuk membandingkan pola, harga, dan statusnya di sini.', 'best' => 'Termurah', 'add' => '+ Banding', 'bar' => 'Bandingkan terpilih', 'go' => 'Bandingkan Sekarang', 'clear' => 'Hapus'],
+    'hx' => ['title' => 'Pencarian terakhir', 'clear' => 'Bersihkan riwayat'],
+    'fav' => ['title' => 'Favoritmu', 'add' => '♡ Favorit', 'on' => '★ Favorit', 'bar' => 'Favorit terpilih', 'wa' => 'Kirim via WhatsApp', 'clear' => 'Hapus favorit', 'none' => 'Belum ada favorit — tandai ikut ♡ pada kartu.', 'wamsg' => 'Halo SEMESTA PERDANA, saya tertarik dengan nomor berikut:
+{list}
+Mohon info ketersediaannya. Terima kasih!'],
 ];

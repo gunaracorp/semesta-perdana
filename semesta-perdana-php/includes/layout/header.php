@@ -67,6 +67,15 @@ $allLd = array_merge($sitewide, isset($page['ld']) && is_array($page['ld']) ? $p
 foreach ($allLd as $ld): ?>
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
 <?php endforeach; ?>
+<?php /* v4.21.0 (Hari 21): terjemahan & dasar URL untuk skrip klien (banding/riwayat/favorit) */ ?>
+<script>window.SP_L10N = <?= json_encode([
+    'base' => SP_CANONICAL,
+    'cmp_bar' => t('cmp.bar'), 'cmp_go' => t('cmp.go'), 'cmp_clear' => t('cmp.clear'),
+    'hx_title' => t('hx.title'), 'hx_clear' => t('hx.clear'),
+    'fav_title' => t('fav.title'), 'fav_add' => t('fav.add'), 'fav_on' => t('fav.on'),
+    'fav_bar' => t('fav.bar'), 'fav_wa' => t('fav.wa'), 'fav_clear' => t('fav.clear'),
+    'fav_none' => t('fav.none'), 'fav_wamsg' => t('fav.wamsg'),
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;</script>
 </head>
 <body class="<?= e(isset($page['body_class']) ? $page['body_class'] : 'page') ?>" data-wa-admin="<?= e($CFG['wa_admin']) ?>" data-toast-copied="<?= e(t('number_page.copied')) ?>">
 <a class="skip" href="#main"><?= e(t('skip')) ?></a>

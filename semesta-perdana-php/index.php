@@ -69,6 +69,7 @@ $ROUTES = [
     ['#^/kontak$#',              'contact'],
     ['#^/riwayat-versi$#',       'versi'],
     ['#^/spin$#',                'spin'],
+    ['#^/bandingkan$#',          'bandingkan'],
     ['#^/admin$#',               'admin'],
     ['#^/sitemap(?:-([a-z]+)(?:-(\d+))?)?\.xml$#', 'sitemap'],
     ['#^/robots\.txt$#',         'robots'],

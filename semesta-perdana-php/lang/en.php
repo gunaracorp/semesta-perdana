@@ -246,4 +246,9 @@ return [
     'fuzzy' => ['didyou' => 'Did you mean:'],
     'fields2' => ['pmin' => 'Min price (Rp)', 'pmax' => 'Max price (Rp)', 'ops' => 'Operators (multi-select)', 'twin' => 'Min twin digits', 'seq' => 'Min sequential digits'],
     'spin' => ['btn' => 'Lucky Number', 'lucky' => 'Your SEMESTA Spin Result!', 'sub' => 'Spin and get one destiny number that fits your pocket.'],
+    'cmp' => ['title' => 'Number Comparison', 'empty' => 'Pick 2–3 numbers on the cards to compare patterns, prices, and statuses here.', 'best' => 'Cheapest', 'add' => '+ Compare', 'bar' => 'Compare selected', 'go' => 'Compare Now', 'clear' => 'Clear'],
+    'hx' => ['title' => 'Recent searches', 'clear' => 'Clear history'],
+    'fav' => ['title' => 'Your Favorites', 'add' => '♡ Favorite', 'on' => '★ Favorite', 'bar' => 'Selected favorites', 'wa' => 'Send via WhatsApp', 'clear' => 'Clear favorites', 'none' => 'No favorites yet — tap ♡ on the cards.', 'wamsg' => 'Hello SEMESTA PERDANA, I am interested in the following numbers:
+{list}
+Please share availability. Thank you!'],
 ];
