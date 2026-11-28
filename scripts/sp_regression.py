@@ -106,5 +106,34 @@ cek("CSS Fase2 (fuzzy/ops/heat/cmp/lucky)", all(x in css for x in ["fuzzy-box", 
 sm = open(os.path.join(APP, "pages", "sitemap.php"), encoding="utf-8").read()
 cek("statistik-harga di sitemap pages", "/statistik-harga" in sm)
 
+# ---------- 8. Fase 3 (Hari 29-42) ----------
+for w in ["privasi", "ketentuan", "izin", "status"]:
+    cek(f"halaman Fase3 {w}.php ada", os.path.exists(os.path.join(APP, "pages", w + ".php")))
+idx_txt = open(os.path.join(APP, "index.php"), encoding="utf-8").read()
+for rute in ["/privasi", "/ketentuan", "/izin", "/status"]:
+    cek(f"rute Fase3 {rute}", f"'#^{rute}$#'" in idx_txt)
+fkeys = ["'legal'", "'izin'", "'testi'", "'stat'", "'wa3'", "'cst'", "'ratelim'", "'sec'"]
+for f in langs:
+    t = open(f, encoding="utf-8").read()
+    hilang = [k for k in fkeys if k not in t]
+    cek(f"kunci Fase3 di {os.path.basename(f)}", not hilang, f"hilang: {hilang or 'tidak ada'}")
+cek("data legal/company/testimoni ada", all(os.path.exists(os.path.join(APP, "data", x)) for x in ["legal.php", "company.php", "testimoni.php"]))
+hlp = open(os.path.join(APP, "includes", "helpers.php"), encoding="utf-8").read()
+cek("helper Fase3 (legal/company/ratelimit)", all(x in hlp for x in ["sp_legal_content", "sp_company_content", "sp_rate_limit"]))
+cek("artikel ke-4 di meta", "'tren-nomor-cantik-2027'" in hlp)
+cek("wa kontekstual (baris sumber)", "'wa3.src_line'" in hlp and "$src = null" in hlp)
+js = open(os.path.join(APP, "assets", "js", "main.js"), encoding="utf-8").read()
+cek("JS Fase3 (konsultasi/anti-spam)", all(x in js for x in ["sp_consult_submit", "sp_form_ok", "data-ts"]))
+ct = open(os.path.join(APP, "pages", "contact.php"), encoding="utf-8").read()
+cek("form konsultasi + honeypot", "cstForm" in ct and ct.count('name="hp"') == 2)
+ft = open(os.path.join(APP, "includes", "layout", "footer.php"), encoding="utf-8").read()
+cek("badge keamanan + 4 tautan legal di footer", all(x in ft for x in ["sec-badges", "/privasi", "/ketentuan", "/izin", "/status"]))
+cek("SOP WA ada + 9 template", os.path.exists(os.path.join(APP, "docs", "SOP-wa.md")) and "/PENUTUP" in open(os.path.join(APP, "docs", "SOP-wa.md"), encoding="utf-8").read())
+faq_id = open(os.path.join(APP, "lang", "id.php"), encoding="utf-8").read()
+mfaq = re.search(r"'faqs' => \[(.*?)\n    \],", faq_id, re.S)
+cek("FAQ >= 20 pertanyaan", bool(mfaq) and mfaq.group(1).count("'q' =>") >= 20, str(mfaq.group(1).count("'q' =>") if mfaq else 0))
+sp = open(os.path.join(APP, "pages", "spin.php"), encoding="utf-8").read()
+cek("rate limit di /spin", "sp_rate_limit('spin', 30, 60)" in sp)
+
 print("\nHASIL:", "SEMUA LOLOS ✓" if not gagal else f"GAGAL: {gagal}")
 sys.exit(1 if gagal else 0)
