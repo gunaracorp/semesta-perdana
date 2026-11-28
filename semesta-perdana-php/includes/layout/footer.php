@@ -106,6 +106,13 @@ function layout_footer($page) {
     <p class="disclaimer"><?= e(t('footer.disclaimer')) ?></p>
   </div>
 </footer>
+<?php /* v4.69.0 (Hari 69): bottom-nav mobile — tap target ≥44px, aria-current halaman aktif */ ?>
+<nav class="bottom-nav" aria-label="<?= e(t('nav.aria')) ?>">
+  <a href="<?= e(url('/')) ?>"<?= ($page['path'] ?? '') === '/' ? ' aria-current="page"' : '' ?>><span>🏠</span><?= e(t('nav.home')) ?></a>
+  <a href="<?= e(url('/katalog')) ?>"<?= ($page['path'] ?? '') === '/katalog' ? ' aria-current="page"' : '' ?>><span>🔍</span><?= e(t('nav.catalog')) ?></a>
+  <a href="<?= e(url('/kontak')) ?>"<?= ($page['path'] ?? '') === '/kontak' ? ' aria-current="page"' : '' ?>><span>💬</span><?= e(t('nav.contact')) ?></a>
+  <a class="bn-wa" href="https://wa.me/<?= e($CFG['wa_admin']) ?>" target="_blank" rel="noopener"><span>📱</span><?= e(t('card.wa')) ?></a>
+</nav>
 <button class="backtop" id="backTop" type="button" aria-label="<?= e(t('actions.back_top')) ?>"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="<?= e(SP_BASE_URL . '/assets/js/main.js?v=16') ?>" defer></script>
