@@ -261,4 +261,5 @@ return [
     'verif' => '許認可書類のクロスチェックは pusatperizinan.com で →',
     'note' => '書類番号と日付は正式発行が完了次第このページで更新されます — 発行前の番号は表示しません。',
     'izin' => ['kicker' => '信頼と許認可', 'sub' => 'SEMESTA PERDANA ブランドの所有者 PT Solusi Digital Bisnis Manajemen の許認可プロフィール。', 'val_row' => '状況', 'verif' => '許認可書類のクロスチェックは pusatperizinan.com で →', 'note' => '書類番号と日付は正式発行が完了次第このページで更新されます — 発行前の番号は表示しません。', 'pending' => '発行手続き中 — 正式書類の発行後に自動表示'],
+    'testi' => ['title' => '購入者の声', 'sub' => '厳選した購入体験 — プライバシーのため名前はイニシャル表示。', 'rating' => '厳選平均'],
 ];

@@ -261,4 +261,5 @@ return [
     'verif' => '许可文件的交叉核验见 pusatperizinan.com →',
     'note' => '文件编号与日期将在正式签发后立即更新于本页 — 签发前不显示任何数字。',
     'izin' => ['kicker' => '信任与合规', 'sub' => 'PT Solusi Digital Bisnis Manajemen（SEMESTA PERDANA 品牌所有者）的许可档案。', 'val_row' => '状态', 'verif' => '许可文件的交叉核验见 pusatperizinan.com →', 'note' => '文件编号与日期将在正式签发后立即更新于本页 — 签发前不显示任何数字。', 'pending' => '正在办理签发 — 官方文件签发后自动显示'],
+    'testi' => ['title' => '买家评价', 'sub' => '精选的购买体验 — 为保护隐私，姓名仅显示首字母。', 'rating' => '精选平均分'],
 ];

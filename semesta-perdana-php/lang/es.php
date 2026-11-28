@@ -261,4 +261,5 @@ Por favor indíquenme la disponibilidad. ¡Gracias!'],
     'verif' => 'La verificación cruzada de permisos está disponible en pusatperizinan.com →',
     'note' => 'Los números y fechas de documentos se actualizan en esta página apenas se completa la emisión — no se muestran cifras antes de la emisión oficial.',
     'izin' => ['kicker' => 'Confianza y Licencias', 'sub' => 'Perfil de licencias de PT Solusi Digital Bisnis Manajemen — propietaria de la marca SEMESTA PERDANA.', 'val_row' => 'Estado', 'verif' => 'La verificación cruzada de permisos está disponible en pusatperizinan.com →', 'note' => 'Los números y fechas de documentos se actualizan en esta página apenas se completa la emisión — no se muestran cifras antes de la emisión oficial.', 'pending' => 'Emisión en curso — aparece automáticamente cuando el documento oficial se emite'],
+    'testi' => ['title' => 'Testimonios de Compradores', 'sub' => 'Experiencias de compra seleccionadas — nombres en iniciales por privacidad.', 'rating' => 'promedio seleccionado'],
 ];

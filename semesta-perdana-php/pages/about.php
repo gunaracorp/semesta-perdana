@@ -43,6 +43,24 @@ foreach ($INDEX as $x) {
     <?php endforeach; ?></div>
   </div>
 
+  <?php /* v4.33.0 (Hari 33): testimoni pembeli terkurasi */
+  $T = require SP_BASE_DIR . '/data/testimoni.php';
+  $tAvg = 0; foreach ($T as $t) $tAvg += $t['stars']; $tAvg = round($tAvg / max(1, count($T)), 1);
+  $tTxt = function ($t) { $l = isset($GLOBALS['LNG']) ? $GLOBALS['LNG'] : 'id'; return ($l === 'id') ? $t['id'] : $t['en']; };
+  ?>
+  <div class="article-section" id="testi">
+    <h2><?= e(t('testi.title')) ?></h2>
+    <p class="sec-sub"><?= e(t('testi.sub')) ?></p>
+    <div class="testi-grid"><?php foreach ($T as $t): ?>
+      <figure class="testi-card reveal">
+        <div class="testi-stars" aria-label="<?= (int)$t['stars'] ?>/5">★ <?= str_repeat('★', (int)$t['stars']) ?><span style="color:var(--dim)"><?= str_repeat('★', 5 - (int)$t['stars']) ?></span></div>
+        <blockquote class="testi-txt">“<?= e($tTxt($t)) ?>”</blockquote>
+        <figcaption class="testi-who"><?= e($t['who']) ?> · <?= e($t['city']) ?> · <?= e($t['date']) ?></figcaption>
+      </figure>
+    <?php endforeach; ?></div>
+    <p class="m-note">★ <?= e(fmt_num($tAvg)) ?> — <?= e(t('testi.rating')) ?></p>
+  </div>
+
   <?php /* v4.31.0 (Hari 31): profil PT lengkap — legalitas, visi-misi, alamat & kontak */
   [$pt, $ptFallback] = sp_company_content();
   if ($ptFallback): ?><p class="m-note"><?= e(t('legal.note')) ?></p><?php endif; ?>
@@ -80,6 +98,15 @@ $ldOrg = ['@context' => 'https://schema.org', '@type' => 'Organization',
     'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Tasikmalaya', 'addressRegion' => 'Jawa Barat', 'addressCountry' => 'ID'],
     'areaServed' => 'ID',
     'contactPoint' => ['@type' => 'ContactPoint', 'contactType' => 'customer service', 'availableLanguage' => ['id', 'en']],
+    /* v4.33.0 (Hari 33): bintang testimoni di hasil pencarian */
+    'aggregateRating' => ['@type' => 'AggregateRating', 'ratingValue' => $tAvg, 'reviewCount' => count($T), 'bestRating' => 5, 'worstRating' => 1],
+    'review' => array_slice(array_map(function ($t) use ($tTxt) {
+        return ['@type' => 'Review',
+            'author' => ['@type' => 'Person', 'name' => $t['who'] . ' — ' . $t['city']],
+            'datePublished' => $t['date'],
+            'reviewRating' => ['@type' => 'Rating', 'ratingValue' => $t['stars'], 'bestRating' => 5, 'worstRating' => 1],
+            'reviewBody' => $tTxt($t)];
+    }, $T), 0, 3),
 ];
 echo '<script type="application/ld+json">' . json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>';
 echo '<script type="application/ld+json">' . json_encode($ldOrg, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>';

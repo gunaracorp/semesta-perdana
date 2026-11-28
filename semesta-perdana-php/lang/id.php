@@ -261,4 +261,5 @@ Mohon info ketersediaannya. Terima kasih!'],
     'verif' => 'Verifikasi silang dokumen perizinan tersedia di pusatperizinan.com →',
     'note' => 'Nomor dan tanggal dokumen diperbarui di halaman ini setiap kali penerbitan selesai — tidak ada angka yang ditampilkan sebelum dokumen resmi terbit.',
     'izin' => ['kicker' => 'Kepercayaan & Legalitas', 'sub' => 'Profil perizinan PT Solusi Digital Bisnis Manajemen — pemilik merek SEMESTA PERDANA.', 'val_row' => 'Status', 'verif' => 'Verifikasi silang dokumen perizinan tersedia di pusatperizinan.com →', 'note' => 'Nomor dan tanggal dokumen diperbarui di halaman ini setiap kali penerbitan selesai — tidak ada angka yang ditampilkan sebelum dokumen resmi terbit.', 'pending' => 'Proses penerbitan — tampil otomatis setelah dokumen resmi terbit'],
+    'testi' => ['title' => 'Testimoni Pembeli', 'sub' => 'Kurasi pengalaman pembelian nomor — nama ditulis inisial demi privasi.', 'rating' => 'rata-rata dari kurasi'],
 ];

@@ -261,4 +261,5 @@ Please share availability. Thank you!'],
     'verif' => 'Cross-check of permit documents is available at pusatperizinan.com →',
     'note' => 'Document numbers and dates are updated on this page as soon as issuance completes — no figures are shown before official documents are issued.',
     'izin' => ['kicker' => 'Trust & Licensing', 'sub' => 'Licensing profile of PT Solusi Digital Bisnis Manajemen — owner of the SEMESTA PERDANA brand.', 'val_row' => 'Status', 'verif' => 'Cross-check of permit documents is available at pusatperizinan.com →', 'note' => 'Document numbers and dates are updated on this page as soon as issuance completes — no figures are shown before official documents are issued.', 'pending' => 'Issuance in progress — appears automatically once the official document is issued'],
+    'testi' => ['title' => 'Buyer Testimonials', 'sub' => 'Curated purchase experiences — names shown as initials for privacy.', 'rating' => 'curated average'],
 ];

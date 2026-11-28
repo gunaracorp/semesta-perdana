@@ -261,4 +261,5 @@ Sila maklumkan ketersediaannya. Terima kasih!'],
     'verif' => 'Semakan silang dokumen lesen tersedia di pusatperizinan.com →',
     'note' => 'Nombor dan tarikh dokumen dikemas kini di halaman ini sebaik sahaja penerbitan selesai — tiada angka dipaparkan sebelum dokumen rasmi terbit.',
     'izin' => ['kicker' => 'Kepercayaan & Perlesenan', 'sub' => 'Profil lesen PT Solusi Digital Bisnis Manajemen — pemilik jenama SEMESTA PERDANA.', 'val_row' => 'Status', 'verif' => 'Semakan silang dokumen lesen tersedia di pusatperizinan.com →', 'note' => 'Nombor dan tarikh dokumen dikemas kini di halaman ini sebaik sahaja penerbitan selesai — tiada angka dipaparkan sebelum dokumen rasmi terbit.', 'pending' => 'Proses penerbitan — dipaparkan automatik selepas dokumen rasmi terbit'],
+    'testi' => ['title' => 'Testimoni Pembeli', 'sub' => 'Kurasi pengalaman pembelian — nama ditulis sebagai inisial demi privasi.', 'rating' => 'purata kurasi'],
 ];
