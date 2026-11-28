@@ -283,4 +283,8 @@ Por favor indíquenme la disponibilidad. ¡Gracias!'],
     'sec' => ['https' => '🔒 Conexión cifrada HTTPS/TLS', 'nodata' => '🛡️ Sin datos personales almacenados en servidores', 'policy' => 'Prácticas de datos → ver Política de Privacidad'],
     'fresh' => ['ago' => 'actualizado hace {m} min', 'now' => 'recién actualizado', 'title' => 'Frescura de datos'],
     'book' => ['until' => 'Reservado hasta {d}'],
+    'cart' => ['title' => 'Carrito', 'add' => '+ Carrito', 'on' => '✓ En el carrito', 'bar' => 'Tu carrito', 'send' => 'Pedir por WhatsApp', 'clear' => 'Vaciar', 'none' => 'El carrito está vacío', 'total' => 'Total', 'wamsg' => 'Hola SEMESTA PERDANA, quiero pedir estos números:
+{list}
+{total}
+Por favor verifiquen disponibilidad. ¡Gracias!'],
 ];

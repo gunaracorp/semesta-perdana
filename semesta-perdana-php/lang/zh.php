@@ -283,4 +283,8 @@ return [
     'sec' => ['https' => '🔒 HTTPS/TLS 加密连接', 'nodata' => '🛡️ 服务器不存储个人数据', 'policy' => '数据实践 → 见隐私政策'],
     'fresh' => ['ago' => '{m} 分钟前更新', 'now' => '刚刚更新', 'title' => '数据新鲜度'],
     'book' => ['until' => '预订至 {d}'],
+    'cart' => ['title' => '购物车', 'add' => '+ 购物车', 'on' => '✓ 已在购物车', 'bar' => '你的购物车', 'send' => '通过 WhatsApp 订购', 'clear' => '清空', 'none' => '购物车为空', 'total' => '合计', 'wamsg' => '你好 SEMESTA PERDANA，我想订购以下号码：
+{list}
+{total}
+请帮忙确认可用性，谢谢！'],
 ];

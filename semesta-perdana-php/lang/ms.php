@@ -283,4 +283,8 @@ Sila maklumkan ketersediaannya. Terima kasih!'],
     'sec' => ['https' => '🔒 Sambungan disulitkan HTTPS/TLS', 'nodata' => '🛡️ Tiada data peribadi disimpan di pelayan', 'policy' => 'Amalan data → lihat Dasar Privasi'],
     'fresh' => ['ago' => 'dikemas kini {m} min lalu', 'now' => 'baru sahaja dikemas kini', 'title' => 'Kesegaran data'],
     'book' => ['until' => 'Tempahan s/d {d}'],
+    'cart' => ['title' => 'Troli', 'add' => '+ Troli', 'on' => '✓ Dalam troli', 'bar' => 'Troli anda', 'send' => 'Pesan melalui WhatsApp', 'clear' => 'Kosongkan', 'none' => 'Troli kosong', 'total' => 'Jumlah', 'wamsg' => 'Halo SEMESTA PERDANA, saya ingin memesan nombor berikut:
+{list}
+{total}
+Sila semak ketersediaan. Terima kasih!'],
 ];

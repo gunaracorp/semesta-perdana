@@ -283,4 +283,8 @@ Please share availability. Thank you!'],
     'sec' => ['https' => '🔒 Encrypted HTTPS/TLS connection', 'nodata' => '🛡️ No personal data stored on servers', 'policy' => 'Data practices → see Privacy Policy'],
     'fresh' => ['ago' => 'updated {m} min ago', 'now' => 'just updated', 'title' => 'Data freshness'],
     'book' => ['until' => 'Booked until {d}'],
+    'cart' => ['title' => 'Cart', 'add' => '+ Cart', 'on' => '✓ In cart', 'bar' => 'Your cart', 'send' => 'Order via WhatsApp', 'clear' => 'Clear', 'none' => 'Cart is empty', 'total' => 'Total', 'wamsg' => 'Hello SEMESTA PERDANA, I would like to order these numbers:
+{list}
+{total}
+Please check availability. Thank you!'],
 ];

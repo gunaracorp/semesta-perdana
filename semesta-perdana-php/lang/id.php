@@ -283,4 +283,8 @@ Mohon info ketersediaannya. Terima kasih!'],
     'sec' => ['https' => '🔒 Koneksi terenkripsi HTTPS/TLS', 'nodata' => '🛡️ Tanpa penyimpanan data pribadi di server', 'policy' => 'Kebijakan data → lihat Kebijakan Privasi'],
     'fresh' => ['ago' => 'diperbarui {m} mnt lalu', 'now' => 'diperbarui baru saja', 'title' => 'Kesegaran data'],
     'book' => ['until' => 'Booking s/d {d}'],
+    'cart' => ['title' => 'Keranjang', 'add' => '+ Keranjang', 'on' => '✓ Di keranjang', 'bar' => 'Keranjangmu', 'send' => 'Pesan via WhatsApp', 'clear' => 'Kosongkan', 'none' => 'Keranjang kosong', 'total' => 'Total', 'wamsg' => 'Halo SEMESTA PERDANA, saya mau pesan nomor berikut:
+{list}
+{total}
+Mohon dicek ketersediaannya. Terima kasih!'],
 ];
