@@ -26,6 +26,10 @@ $GLOBALS['BASE_COOKIE'] = ($BASE === '' || $BASE === '/') ? '/' : $BASE;
 /* ---------- helper & i18n ---------- */
 require SP_BASE_DIR . '/includes/helpers.php';
 require SP_BASE_DIR . '/includes/sp_db.php';
+/* v4.64.0 (Hari 64): security headers sebelum output apa pun + sanitasi kontrol karakter */
+sp_security_headers();
+sp_clean_input($_GET);
+sp_clean_input($_POST);
 require SP_BASE_DIR . '/includes/i18n.php';
 require SP_BASE_DIR . '/includes/layout/header.php';
 require SP_BASE_DIR . '/includes/layout/footer.php';

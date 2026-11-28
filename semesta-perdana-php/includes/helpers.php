@@ -572,6 +572,28 @@ function cta_box() {
         . '</div></div></section>';
 }
 
+/* ---------- v4.64.0 (Hari 64): security headers + sanitasi input ----------
+   CSP pragmatis: inline style/script masih diizinkan (SP_L10N, JSON-LD,
+   tombol cetak invoice) — dikomentari jujur sebagai tradeoff; yang kuat:
+   frame-ancestors none (X-Frame-Options DENY), nosniff, referrer-policy,
+   permissions-policy. Sanitasi: kontrol karakter dibuang dari GET/POST. */
+function sp_security_headers() {
+    header('X-Content-Type-Options: nosniff');
+    header('X-Frame-Options: DENY');
+    header('Referrer-Policy: strict-origin-when-cross-origin');
+    header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
+    header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
+}
+function sp_clean_input(&$arr) {
+    foreach ($arr as $k => $v) {
+        if (is_string($v)) {
+            $arr[$k] = trim(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/', '', $v));
+        } elseif (is_array($v)) {
+            sp_clean_input($arr[$k]);
+        }
+    }
+}
+
 /* ---------- v4.63.0 (Hari 63): observabilitas — log error ringkas ----------
    data/tmp/logs/errors.log (gitignore): stempel waktu + pesan, TANPA data
    pribadi/IP. Dibatasi 200 baris terakhir. Admin menampilkan ekor log. */
