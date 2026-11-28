@@ -598,3 +598,20 @@ a.sec-badge{color:var(--ok)}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .fresh-chip::before{animation:none}
 }
+
+/* ===== v4.68.0 — tema terang opsional (Worklog 99 Hari 68) =====
+   Kontras dihitung WCAG vs bg #f4f1ea: ink 14.0 · muted 5.6 · dim 5.3 ·
+   gold 5.4 · gold2 6.2 · ok/bad 5.8 · warn 6.0 · hide 4.9 — semua AA ✓.
+   Emas tetap jadi identitas: aksen emas lebih gelap utk latar terang. */
+html[data-theme="light"]{
+  --bg:#f4f1ea; --panel:rgba(255,255,255,.78); --panel2:rgba(255,255,255,.92);
+  --line:rgba(122,95,18,.25); --line2:rgba(26,34,55,.12);
+  --gold:#7a5f12; --gold2:#6d5610;
+  --ink:#1a2237; --muted:#565f7a; --dim:#5c6478;
+  --ok:#146a4b; --warn:#7a5400; --bad:#a8323e; --hide:#61687a;
+  --shadow:0 14px 40px rgba(26,34,55,.12);
+}
+html[data-theme="light"] body{background:radial-gradient(1200px 700px at 80% -10%,rgba(122,95,18,.07),transparent),var(--bg)}
+html[data-theme="light"] .demo-banner{background:#fff8e0;color:#7a5400}
+.theme-btn{background:rgba(255,255,255,.06);border:1px solid var(--line2);border-radius:999px;color:var(--gold2);width:38px;height:38px;display:inline-grid;place-items:center;cursor:pointer;font-size:1.05rem;transition:.25s;flex:0 0 auto}
+.theme-btn:hover{border-color:var(--gold);transform:rotate(15deg)}

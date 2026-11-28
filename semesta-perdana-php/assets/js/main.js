@@ -642,3 +642,27 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     if (!panel.hidden && !ev.target.closest('#spInstant') && ev.target !== input) close();
   });
 })();
+
+/* ===== v4.68.0 (Hari 68): tema terang/gelap — localStorage + preferensi OS ===== */
+(function () {
+  var btn = document.getElementById('themeBtn');
+  var root = document.documentElement;
+  var KEY = 'sp_theme';
+  function apply(mode) {
+    root.setAttribute('data-theme', mode);
+    if (btn) btn.textContent = mode === 'light' ? '☀️' : '🌙';
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', mode === 'light' ? '#f4f1ea' : '#060a18');
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (!saved) {
+    saved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  }
+  apply(saved);
+  if (btn) btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    apply(next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+  });
+})();

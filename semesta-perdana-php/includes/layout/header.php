@@ -128,6 +128,8 @@ foreach ($allLd as $ld): ?>
           <?php endforeach; ?>
         </ul>
       </div>
+      <?php /* v4.68.0 (Hari 68): toggle tema terang/gelap — localStorage + prefers-color-scheme */ ?>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="<?= e(t('theme.toggle')) ?>" title="<?= e(t('theme.toggle')) ?>">🌙</button>
       <button class="burger" id="burger" type="button" aria-label="<?= e(t('actions.menu')) ?>" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
