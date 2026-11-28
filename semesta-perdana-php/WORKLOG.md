@@ -21,11 +21,43 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | v4.2.0 | 2026-11-28 | Worklog-99 Hari 2 — Validasi format nomor otomatis | ✅ Selesai |
 | v4.3.0 | 2026-11-28 | Worklog-99 Hari 3 — Dedup nomor_bersih antar batch | ✅ Selesai |
 | v4.4.0 | 2026-11-28 | Worklog-99 Hari 4 — Histori harga + badge harga turun | ✅ Selesai |
-| **v4.5.0** | **2026-11-28** | **Worklog-99 Hari 5 — Monitoring sumber + alert Telegram** | ✅ **Selesai (versi aktif)** |
+| v4.5.0 | 2026-11-28 | Worklog-99 Hari 5 — Monitoring sumber + alert Telegram | ✅ Selesai |
+| v4.6.0 | 2026-11-28 | Hari 6 — Halaman 500 berbranding + saran populer di 404 | ✅ Selesai |
+| v4.7.0 | 2026-11-28 | Hari 7 — Sitemap tersegmen + chunking + ping mesin pencari | ✅ Selesai |
+| v4.8.0 | 2026-11-28 | Hari 8 — Meta description unik kategori/operator | ✅ Selesai |
+| v4.9.0 | 2026-11-28 | Hari 9 — JSON-LD Product/Offer diperkaya | ✅ Selesai |
+| v4.10.0 | 2026-11-28 | Hari 10 — Audit Core Web Vitals statis | ✅ Selesai |
+| v4.11.0 | 2026-11-28 | Hari 11 — Optimasi aset (font async, preload CSS) | ✅ Selesai |
+| v4.12.0 | 2026-11-28 | Hari 12 — Atribusi sumber resmi di katalog | ✅ Selesai |
+| v4.13.0 | 2026-11-28 | Hari 13 — Backup mingguan ke branch backup | ✅ Selesai |
+| **v4.14.0** | **2026-11-28** | **Hari 14 — Rilis stabil FASE 1 + halaman riwayat versi + regresi 19 cek** | ✅ **Selesai (versi aktif — Fase 1 tuntas)** |
 
 ---
 
-## v4.5.0 — Monitoring Sumber + Alert Telegram (2026-11-28) 🔥 VERSI AKTIF
+## v4.14.0 — Rilis Stabil FASE 1 (2026-11-28) 🔥 VERSI AKTIF
+
+**Worklog-99 Hari 14.** Fase 1 (Fondasi & Kualitas Data) **tuntas**: halaman changelog publik **`/riwayat-versi`** (18 versi) + skrip **uji regresi statis** `scripts/sp_regression.py` — **19 cek SEMUA LOLOS**: rute↔file halaman (15 rute), halaman baru (admin/versi/500/404), paritas kunci i18n (99 kunci × 10 bahasa), 8 kunci grup baru, `numbers.csv` (600 nomor valid), JSON data, keseimbangan kurung 19 file PHP, `app_version` → **4.14.0**. Cache-bust `?v=6`.
+
+**File:** `pages/versi.php` (baru), `index.php`, `assets/css/style.css`, `includes/layout/header.php`, `scripts/sp_regression.py` (baru), `config.php`, `worklog-99.md`, `WORKLOG.md`.
+
+---
+
+## v4.6.0 – v4.13.0 — Punggung Fase 1 (2026-11-28)
+
+| Versi | Upgrade | Uji |
+|---|---|---|
+| v4.6.0 | Halaman 500 berbranding + shutdown handler fatal error + saran populer di 404 | guard terpasang |
+| v4.7.0 | Sitemap index + tersegmen + chunking 20rb URL + ping Bing/Google | 9 kasus pola rute lolos (bug `-2` tertangkap & diperbaiki) |
+| v4.8.0 | Meta description unik (harga terendah + operator dominan/prefix) | i18n ×10 |
+| v4.9.0 | JSON-LD Product/Offer: sku, brand, seller, priceValidUntil, itemCondition | struktur tervalidasi |
+| v4.10.0 | Audit CWV statis + dokumen temuan (LCP/CLS/INP) | 3 temuan → v4.11.0 |
+| v4.11.0 | Font CSS async + trim weight 800 tak terpakai + preload CSS | cache-bust v5 |
+| v4.12.0 | Atribusi sumber resmi di katalog | i18n ×10 |
+| v4.13.0 | Backup mingguan otomatis → branch `backup` | YAML tervalidasi |
+
+---
+
+## v4.5.0 — Monitoring Sumber + Alert Telegram (2026-11-28)
 
 **Worklog-99 Hari 5.** Gerbang data baru di pipeline mingguan: `scripts/bp_monitor.py` membandingkan `total_unik` run ini vs `stats-snapshot.json` run sebelumnya. Anjlok **>10%** → alert **Telegram** (secrets `TELEGRAM_BOT_TOKEN`/`TELEGRAM_CHAT_ID` opsional; tanpa secrets cukup log CI) + **exit 1** — job berhenti sebelum commit, dataset lama di repo tetap utuh. Snapshot + riwayat 30 run terakhir disimpan di `semesta-perdana-php/data/` dan terbawa commit mingguan. Langkah baru di workflow `update-dataset.yml` (setelah Finalisasi, sebelum CSV situs).
 

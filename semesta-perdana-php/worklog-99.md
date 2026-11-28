@@ -74,64 +74,64 @@
 
 - **Rencana:** Halaman error tema semesta + kotak saran pencarian populer.
 - **File/Area:** includes/, router, assets/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (28-11-2026)
+- **Catatan kerja:** Halaman 500 berbranding (err500 i18n 10 bahasa) + register_shutdown_function untuk fatal error + guard halaman hilang di router + blok saran populer (5 kategori + 6 operator) di 404. Komit ed8b138.
 
 ### Hari 7 · Jumat, 04-12-2026 · `v4.7.0` — Sitemap per kategori + ping
 
 - **Rencana:** Sitemap terpisah kategori/operator + ping search engine saat regenerasi.
 - **File/Area:** includes/, sitemap.xml
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (28-11-2026)
+- **Catatan kerja:** Sitemap index → sub-sitemap pages/kategori/operator/artikel + nomor di-chunk 20.000 URL/file (siap 177 ribu nomor). Pola rute awal gagal uji kasus '-2' (bug tertangkap!) → diperbaiki jadi ([a-z]+)(?:-(\d+))? → 9 kasus uji lolos. sp_ping.py: Bing aktif + Google (410 diabaikan, non-fatal). Komit 0c3f284.
 
 ### Hari 8 · Sabtu, 05-12-2026 · `v4.8.0` — Meta description unik per halaman
 
 - **Rencana:** Deskripsi SEO khas per kategori/operator (bukan template sama).
 - **File/Area:** includes/layout/header.php
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (28-11-2026)
+- **Catatan kerja:** Meta description unik: kategori = +harga terendah +operator dominan; operator = +harga terendah +daftar prefix. Kunci desc_min/ops_top ×10. Komit 7da040f.
 
 ### Hari 9 · Minggu, 06-12-2026 · `v4.9.0` — JSON-LD Product + Offer
 
 - **Rencana:** Structured data di halaman detail nomor: nama, harga, ketersediaan.
 - **File/Area:** pages/, includes/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (28-11-2026)
+- **Catatan kerja:** Ternyata Product/Offer sudah ada — upgrade menjadi pengayaan: sku (digit bersih), brand, itemCondition NewCondition, priceValidUntil (+30 hari), seller Organization, url di level Product. Komit 11304e3.
 
 ### Hari 10 · Senin, 07-12-2026 · `v4.10.0` — Audit Core Web Vitals
 
 - **Rencana:** Lighthouse: perbaiki LCP/CLS/INP halaman berat (katalog, detail).
 - **File/Area:** assets/css, assets/js
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (28-11-2026)
+- **Catatan kerja:** Audit CWV statis (docs/audit-cwv-2026-11-28.md): LCP teks-hero sehat; CLS mitigasi swap + animasi transform-only; INP ringan. 3 temuan → Hari 11. Lighthouse penuh menyusul saat live. Komit 0b1f6b6.
 
 ### Hari 11 · Selasa, 08-12-2026 · `v4.11.0` — Optimasi aset
 
 - **Rencana:** Kompresi gambar, preload font kritis, font-display swap.
 - **File/Area:** assets/, includes/layout/header.php
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (28-11-2026)
+- **Catatan kerja:** Font CSS non-render-blocking (media=print+onload+noscript), buang Plus Jakarta Sans 800 (0 pemakaian di CSS!), preload style.css fetchpriority=high, cache-bust v5. Komit 922168c.
 
 ### Hari 12 · Rabu, 09-12-2026 · `v4.12.0` — Atribusi sumber resmi di katalog
 
 - **Rencana:** Badge + tautan basmallahperdana.com groups di halaman katalog (kepercayaan).
 - **File/Area:** includes/layout/footer.php, pages/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (28-11-2026)
+- **Catatan kerja:** Atribusi sumber resmi basmallahperdana.com groups di bawah grid katalog + i18n attr_line ×10. Komit a7f20af.
 
 ### Hari 13 · Kamis, 10-12-2026 · `v4.13.0` — Backup mingguan otomatis
 
 - **Rencana:** Data JSON + konfigurasi di-backup ke branch backup tiap minggu (action).
 - **File/Area:** .github/workflows/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (28-11-2026)
+- **Catatan kerja:** Job baru `backup` di workflow (needs: update-dataset): salin data CSV/JSON + config.php + stats.json + kedua worklog → branch `backup` (orphan pertama kali). YAML tervalidasi. Komit 6d70295.
 
 ### Hari 14 · Jumat, 11-12-2026 · `v4.14.0` — Rilis stabil Fase 1
 
 - **Rencana:** Changelog publik v4.14.0 + uji regresi manual seluruh halaman utama.
 - **File/Area:** WORKLOG.md, config.php
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (28-11-2026)
+- **Catatan kerja:** Halaman publik /riwayat-versi (18 versi, CSS timeline, cache-bust v6) + skrip regresi sp_regression.py: 19 cek SEMUA LOLOS (rute→halaman, paritas i18n 99 kunci × 10 bahasa, 8 kunci baru, CSV 600 nomor, JSON, kurung 19 file PHP, versi). app_version → 4.14.0. FASE 1 TUNTAS. Komit 280fd8f.
 
 ---
 
