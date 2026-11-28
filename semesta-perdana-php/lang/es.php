@@ -221,7 +221,16 @@ return [
             'Si la terminación 88 es tu elección, fíjate también en los dígitos restantes. Un buen número suele tener un patrón secundario al principio, de modo que el número entero se siente completo al pronunciarse. Explora la categoría Terminación 88 en nuestro catálogo para ver las opciones de hoy, y usa la búsqueda *88 para filtrar directamente los números con esa terminación de la suerte.',
         ],
     ],
-],
+,
+    'tren-nomor-cantik-2027' => [
+        'title' => 'Tendencias de Números Bonitos 2027',
+        'excerpt' => 'Qué patrones se buscan más a inicios de 2027, cómo se mueven los precios y cómo usar las funciones nuevas del catálogo para elegir más rápido.',
+        'body' => [
+            'Entrando en 2027, dos patrones muestran la demanda más estable: la cola 88, siempre ligada a la fortuna, y las series de cuatro dígitos gemelos, cada vez más raras por la oferta menguante. Los números de año de nacimiento se disparan cada enero — la gente busca patrones 20xx para regalos de recién nacidos y celebraciones.',
+            'En precios, las estadísticas del catálogo muestran a los TELKOMSEL premium moviéndose en el nivel más alto, mientras la clase económica sigue amplia por debajo de Rp 100 mil. Consulta la página de estadísticas antes de negociar: conocer la mediana por categoría hace que tu oferta suene razonable al vendedor.',
+            'Las funciones nuevas del catálogo existen para acelerar tu elección: escribe palabras como "número de paga" para el filtro inteligente, usa los filtros de gemelos y de rango de precio para acotar, guarda favoritos y compara dos o tres candidatos antes de contactar al admin. Una elección tranquila y con datos casi siempre termina más satisfactoria que una compra impulsiva.'
+        ],
+    ]],
 'notfound' => [
     'title' => 'Página no encontrada', 'sub' => 'La dirección a la que ibas no existe o se ha movido. Vuelve al catálogo o usa la búsqueda.', 'cta' => 'Volver al inicio',
 ],

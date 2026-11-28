@@ -221,7 +221,16 @@ return [
             'If the 88 ending is your choice, pay attention to the remaining digits too. A good number usually has a secondary pattern at the front, so the whole number feels complete when spoken. Browse the 88 Ending category in our catalog to see today’s options, and use the *88 search to filter straight to numbers with that lucky ending.',
         ],
     ],
-],
+,
+    'tren-nomor-cantik-2027' => [
+        'title' => 'Beautiful-Number Trends for 2027',
+        'excerpt' => 'Which patterns are most wanted in early 2027, how prices are moving, and how to use the newest catalog features to choose faster.',
+        'body' => [
+            'Entering 2027, two patterns show the steadiest demand: the 88 tail, forever tied to fortune, and four-digit twin runs, growing rarer as supply thins. Birth-year numbers spike every January — people hunt 20xx patterns for newborn gifts and celebrations.',
+            'On pricing, catalog statistics show premium TELKOMSEL numbers moving at the top level, while the budget class stays broad under Rp 100 thousand. Check the price statistics page before negotiating: knowing the median per category makes your offer sound reasonable to the seller.',
+            'The newest catalog features exist to speed up your choice: type keywords like "payday number" for the smart filter, use the twin and price-range filters to narrow down, save favorites, then compare two or three candidates before contacting the admin. A calm, data-backed choice almost always ends more satisfying than a spontaneous buy.'
+        ],
+    ]],
 'notfound' => [
     'title' => 'Page Not Found', 'sub' => 'The address you headed to does not exist or has moved. Return to the catalog or use the search.', 'cta' => 'Back to Home',
 ],

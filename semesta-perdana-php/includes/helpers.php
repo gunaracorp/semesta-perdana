@@ -571,6 +571,7 @@ function sp_article_meta() {
         'apa-itu-nomor-cantik' => 1767844800,       // 2026-01-08
         'memilih-nomor-untuk-bisnis' => 1771046400, // 2026-02-14
         'rahasia-ekor-88' => 1772688000,            // 2026-03-05
+        'tren-nomor-cantik-2027' => 1798516800,     // 2026-12-29 (v4.41.0 Hari 41)
     ];
 }
 

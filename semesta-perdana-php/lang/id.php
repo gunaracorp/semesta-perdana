@@ -221,7 +221,16 @@ return [
             'Jika ekor 88 menjadi pilihan Anda, perhatikan juga sisa digitnya. Nomor yang baik biasanya memiliki pola sekunder di bagian depan, sehingga keseluruhan nomor terasa utuh saat diucapkan. Jelajahi kategori Ekor 88 di katalog kami untuk melihat pilihan yang tersedia hari ini, dan gunakan pencarian *88 untuk menyaring langsung nomor berakhiran keberuntungan tersebut.',
         ],
     ],
-],
+,
+    'tren-nomor-cantik-2027' => [
+        'title' => 'Tren Nomor Cantik 2027',
+        'excerpt' => 'Pola apa yang paling dicari di awal 2027, bagaimana harga bergerak, dan cara memakai fitur katalog terbaru untuk memilih lebih cepat.',
+        'body' => [
+            'Memasuki 2027, dua pola tampak paling stabil permintaannya: ekor 88 yang selalu identik dengan rejeki, dan kembar empat digit yang makin langka karena persediaan terbatas. Nomor dengan angka tahun lahir juga naik daun setiap Januari — orang mencari 20xx untuk hadiah kelahiran maupun perayaan.',
+            'Dari sisi harga, statistik katalog menunjukkan kelas TELKOMSEL premium bergerak di level tertinggi, sementara kelas hemat tetap lebar di bawah Rp 100 ribu. Gunakan halaman statistik harga sebelum menawar: mengetahui median per kategori membuat tawaran Anda masuk akal di mata penjual.',
+            'Fitur katalog terbaru dibuat untuk mempercepat pilihan Anda: ketik kata kunci seperti "nomor gajian" untuk filter pintar, gunakan filter kembaran dan rentang harga untuk menyempitkan pilihan, simpan favorit, lalu bandingkan dua sampai tiga kandidat sebelum menghubungi admin. Pemilihan yang tenang dan terdata hampir selalu berakhir lebih puas daripada pembelian spontan.'
+        ],
+    ]],
 'notfound' => [
     'title' => 'Halaman Tidak Ditemukan', 'sub' => 'Alamat yang Anda tuju tidak ada atau sudah dipindahkan. Silakan kembali ke katalog atau gunakan pencarian.', 'cta' => 'Kembali ke Beranda',
 ],
