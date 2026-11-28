@@ -281,3 +281,55 @@ function sp_wa_submit(ev) {
   });
   render();
 })();
+
+/* ===== v4.23.0 (Hari 23): wishlist favorit — localStorage + kirim daftar via WhatsApp ===== */
+(function () {
+  var L = window.SP_L10N || {};
+  var KEY = 'sp_fav';
+  function get() { try { return JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { return []; } }
+  function set(v) { try { localStorage.setItem(KEY, JSON.stringify(v.slice(0, 50))); } catch (e) {} }
+  function mark() {
+    var ids = get().map(function (i) { return String(i.id); });
+    document.querySelectorAll('.fav-btn').forEach(function (b) {
+      var on = ids.indexOf(b.getAttribute('data-fav')) !== -1;
+      b.classList.toggle('on', on);
+      b.textContent = on ? '★' : '♡';
+      b.title = on ? (L.fav_on || '') : (L.fav_add || '');
+      b.setAttribute('aria-label', b.title);
+    });
+  }
+  function render() {
+    var old = document.getElementById('spFavBar');
+    if (old) old.remove();
+    var list = get();
+    if (list.length === 0) return;
+    var bar = document.createElement('div');
+    bar.id = 'spFavBar'; bar.className = 'sp-bar';
+    var txt = document.createElement('span'); txt.className = 'sp-bar-txt';
+    txt.textContent = (L.fav_title || 'Favorites') + ': ' + list.map(function (i) { return i.n; }).join(' · ');
+    var wa = document.createElement('a');
+    wa.className = 'btn btn-gold'; wa.target = '_blank'; wa.rel = 'noopener';
+    var lines = list.map(function (i, k) { return (k + 1) + '. ' + i.n + ' — ' + i.p + ' — ' + (L.base || '') + i.path; });
+    var msg = (L.fav_wamsg || '').replace('{list}', lines.join('\n'));
+    var waAdmin = document.body.getAttribute('data-wa-admin') || '';
+    wa.href = 'https://wa.me/' + waAdmin + '?text=' + encodeURIComponent(msg);
+    wa.textContent = L.fav_wa || 'Send via WhatsApp';
+    var clr = document.createElement('button');
+    clr.type = 'button'; clr.className = 'sp-bar-clear';
+    clr.textContent = L.fav_clear || 'Clear';
+    clr.addEventListener('click', function () { set([]); render(); mark(); });
+    bar.append(txt, wa, clr);
+    document.body.appendChild(bar);
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.fav-btn');
+    if (!b) return;
+    var before = get();
+    var list = before.filter(function (i) { return String(i.id) !== b.getAttribute('data-fav'); });
+    if (list.length === before.length) { /* belum ada → tandai */
+      list.push({ id: b.getAttribute('data-fav'), n: b.getAttribute('data-n'), p: b.getAttribute('data-p'), path: b.getAttribute('data-path') });
+    }
+    set(list); render(); mark();
+  });
+  mark(); render();
+})();

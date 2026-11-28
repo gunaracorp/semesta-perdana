@@ -474,6 +474,8 @@ a.credit-card:hover .c-label{color:var(--gold)}
 .sp-bar .sp-bar-txt{font-size:.78rem;color:var(--ink);font-weight:600}
 .sp-bar a.btn-gold{padding:5px 14px;font-size:.76rem;border-radius:999px}
 .sp-bar button.sp-bar-clear{background:none;border:none;color:var(--dim);font-size:.72rem;cursor:pointer;text-decoration:underline}
+/* dua bar sekaligus (banding + favorit): favorit di atasnya */
+#spFavBar{bottom:64px}
 
 /* ===== v4.22.0 — riwayat pencarian lokal (Worklog 99 Hari 22) ===== */
 .q-hx{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
