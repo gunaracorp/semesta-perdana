@@ -30,11 +30,53 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | v4.11.0 | 2026-11-28 | Hari 11 — Optimasi aset (font async, preload CSS) | ✅ Selesai |
 | v4.12.0 | 2026-11-28 | Hari 12 — Atribusi sumber resmi di katalog | ✅ Selesai |
 | v4.13.0 | 2026-11-28 | Hari 13 — Backup mingguan ke branch backup | ✅ Selesai |
-| **v4.14.0** | **2026-11-28** | **Hari 14 — Rilis stabil FASE 1 + halaman riwayat versi + regresi 19 cek** | ✅ **Selesai (versi aktif — Fase 1 tuntas)** |
+| v4.14.0 | 2026-11-28 | Hari 14 — Rilis stabil FASE 1 + halaman riwayat versi + regresi 19 cek | ✅ Selesai |
+| v4.15.0 | 25-12-2026 | Hari 15 — Pencarian semantik (22 kata kunci → filter pintar) | ✅ Selesai |
+| v4.16.0 | 25-12-2026 | Hari 16 — Pencarian fuzzy + saran 'Maksud Anda' | ✅ Selesai |
+| v4.17.0 | 25-12-2026 | Hari 17 — Filter rentang harga min–max | ✅ Selesai |
+| v4.18.0 | 25-12-2026 | Hari 18 — Filter operator multi-pilih | ✅ Selesai |
+| v4.19.0 | 25-12-2026 | Hari 19 — Filter tingkat kembaran & berurutan | ✅ Selesai |
+| v4.20.0 | 25-12-2026 | Hari 20 — Spin Semesta (nomor keberuntungan) | ✅ Selesai |
+| v4.21.0 | 25-12-2026 | Hari 21 — Perbandingan 2–3 nomor | ✅ Selesai |
+| v4.22.0 | 25-12-2026 | Hari 22 — Riwayat pencarian lokal (localStorage) | ✅ Selesai |
+| v4.23.0 | 25-12-2026 | Hari 23 — Wishlist favorit + kirim via WhatsApp | ✅ Selesai |
+| v4.24.0 | 25-12-2026 | Hari 24 — Deteksi nomor impan | ✅ Selesai |
+| v4.25.0 | 25-12-2026 | Hari 25 — Peta panas harga | ✅ Selesai |
+| v4.26.0 | 25-12-2026 | Hari 26 — Rekomendasi 4 nomor sejenis | ✅ Selesai |
+| v4.27.0 | 25-12-2026 | Hari 27 — Hybrid scroll (SEO tetap aman) | ✅ Selesai |
+| **v4.28.0** | **25-12-2026** | **Hari 28 — Rilis stabil FASE 2 + 8 skenario UX + regresi 44 cek** | ✅ **Selesai (versi aktif — Fase 2 tuntas)** |
 
 ---
 
-## v4.14.0 — Rilis Stabil FASE 1 (2026-11-28) 🔥 VERSI AKTIF
+## v4.28.0 — Rilis Stabil FASE 2 — Pencarian & Discovery (2026-12-25) 🔥 VERSI AKTIF
+
+**Worklog-99 Hari 28.** Fase 2 (Pencarian & Discovery) **tuntas**: pencarian semantik 22 kata kunci, fuzzy 'Maksud Anda' (prefix & kata), rentang harga min–max, operator multi-pilih, tingkat kembaran/berurutan, Spin Semesta, perbandingan nomor, riwayat pencarian lokal, wishlist + kirim WA, deteksi nomor impan, peta panas harga, rekomendasi sejenis, hybrid scroll. **Uji:** 8 skenario UX nyata + regresi statis **44 cek SEMUA LOLOS**. `app_version` → **4.28.0**, cache-bust `?v=7`.
+
+**File baru:** `pages/spin.php`, `pages/bandingkan.php`, `pages/impan.php`, `pages/heat.php`, `scripts/sp_engine_port.py` (uji mesin), `scripts/sp_fuzzy_test.py`, `scripts/sp_phase2_scenarios.py`.
+
+---
+
+## v4.15.0 – v4.27.0 — Punggung Fase 2 (2026-12-25)
+
+| Versi | Upgrade | Uji |
+|---|---|---|
+| v4.15.0 | Semantik 22 kata kunci + chip aktif | 21 uji port LOLOS |
+| v4.16.0 | Fuzzy prefix & kata, 'Maksud Anda' | 6 uji port LOLOS |
+| v4.17.0 | Rentang harga pmin/pmax + swap otomatis | port rentang |
+| v4.18.0 | Checkbox operator multi-pilih | port XL+TRI 190 |
+| v4.19.0 | 'slen' + filter twin/seq | twin4→161, seq4→86 |
+| v4.20.0 | Spin Semesta + anggaran | redirect & pool |
+| v4.21.0 | /bandingkan + tombol kartu + SP_L10N | struktur tervalidasi |
+| v4.22.0 | Riwayat pencarian localStorage | JS tervalidasi |
+| v4.23.0 | Favorit ♡/★ + kirim WA i18n | JS tervalidasi |
+| v4.24.0 | /impan skor kemiripan → 4 serupa | skor 6→5→5→5 |
+| v4.25.0 | /statistik-harga bar skala akar | statistik port cocok |
+| v4.26.0 | 4 rekomendasi kedekatan harga | 4/4 primary sama |
+| v4.27.0 | Hybrid scroll + event sp:cards | JS seimbang, paginasi utuh |
+
+---
+
+## v4.14.0 — Rilis Stabil FASE 1 (2026-11-28)
 
 **Worklog-99 Hari 14.** Fase 1 (Fondasi & Kualitas Data) **tuntas**: halaman changelog publik **`/riwayat-versi`** (18 versi) + skrip **uji regresi statis** `scripts/sp_regression.py` — **19 cek SEMUA LOLOS**: rute↔file halaman (15 rute), halaman baru (admin/versi/500/404), paritas kunci i18n (99 kunci × 10 bahasa), 8 kunci grup baru, `numbers.csv` (600 nomor valid), JSON data, keseimbangan kurung 19 file PHP, `app_version` → **4.14.0**. Cache-bust `?v=6`.
 

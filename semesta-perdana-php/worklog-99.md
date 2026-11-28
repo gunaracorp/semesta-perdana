@@ -141,99 +141,99 @@
 
 - **Rencana:** 'nomor gajian', 'nomor bos', 'nomor kembar' → filter pintar otomatis.
 - **File/Area:** includes/helpers.php, pages/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (25-12-2026)
+- **Catatan kerja:** 22 kata kunci semantik (gajian/rejeki→ekor88, bos/premium→1jt+, mewah→10jt+, murah/hemat→maks 100rb, kembar/twin, urut/seri, pasangan/couple, simetris, lahir/tahun lahir) + chip 'Filter pintar aktif' + fondasi filter Hari 17-19 di filter_numbers. Port Python 21 uji LOLOS di 600 nomor nyata. Komit d6f4974.
 
 ### Hari 16 · Minggu, 13-12-2026 · `v4.16.0` — Pencarian fuzzy
 
 - **Rencana:** Toleransi salah ketik + saran koreksi ('maksud Anda: 0812…').
 - **File/Area:** includes/, assets/js
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (25-12-2026)
+- **Catatan kerja:** Saran fuzzy 'Maksud Anda': koreksi prefix salah ketik (levenshtein 1 → '0812 — TELKOMSEL') + koreksi kata semantik/kategori/operator (jarak ≤2). 6 uji port LOLOS (sp_fuzzy_test.py). Komit d1d99a3.
 
 ### Hari 17 · Senin, 14-12-2026 · `v4.17.0` — Filter rentang harga
 
 - **Rencana:** Slider min–max + urutan harga naik/turun.
 - **File/Area:** pages/katalog, assets/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (25-12-2026)
+- **Catatan kerja:** Rentang harga bebas: input pmin/pmax (digit-only, swap otomatis bila terbalik) + query_string 6 kunci baru. Logika rentang teruji di port (67 nomor 500rb-1jt). Komit 1f2c516.
 
 ### Hari 18 · Selasa, 15-12-2026 · `v4.18.0` — Filter prefiks operator multi-pilih
 
 - **Rencana:** Centang 811/812/813/851… sekaligus dalam satu query.
 - **File/Area:** pages/, includes/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (25-12-2026)
+- **Catatan kerja:** Operator multi-pilih: checkbox ops[] (chip, styling :has, menang atas op tunggal) + query_string dukung array. Port: XL+TRI → 190 nomor semua cocok. Komit 068f685.
 
 ### Hari 19 · Rabu, 16-12-2026 · `v4.19.0` — Filter tingkat kembaran
 
 - **Rencana:** Mis. minimal 4 angka kembar / 3 angka berurutan.
 - **File/Area:** includes/helpers.php
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (25-12-2026)
+- **Catatan kerja:** Mesin pola tambah 'slen' (run berurutan terpanjang, jendela 8 digit) + select twin 2-5× dan seq 3-6. Port: twin4→161, seq4→86. Komit e513f07.
 
 ### Hari 20 · Kamis, 17-12-2026 · `v4.20.0` — Spin Semesta (nomor keberuntungan)
 
 - **Rencana:** Tombol acak sesuai budget → 1 nomor disorot dengan animasi emas.
 - **File/Area:** pages/, assets/js
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (25-12-2026)
+- **Catatan kerja:** Spin Semesta: /spin pilih AVAILABLE acak sesuai anggaran (?max, longgarkan bila kosong) → redirect detail?spin=1 + chip 'Hasil Spin' + animasi pulse emas (prefers-reduced-motion aman) + tombol katalog ikut pmax. Komit 4813a87.
 
 ### Hari 21 · Jumat, 18-12-2026 · `v4.21.0` — Perbandingan nomor
 
 - **Rencana:** Pilih 2–3 nomor → tabel perbandingan pola/harga/kategori.
 - **File/Area:** pages/, assets/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (25-12-2026)
+- **Catatan kerja:** Perbandingan nomor: tombol '+ Banding' di kartu (localStorage maks 3, bar melayang) + halaman /bandingkan (tabel operator/kategori/chip/harga/status/WA + badge termurah) + window.SP_L10N di header + i18n cmp/hx/fav siap Hari 22-23 + main.js v4. Komit e104d53.
 
 ### Hari 22 · Sabtu, 19-12-2026 · `v4.22.0` — Riwayat pencarian lokal
 
 - **Rencana:** Simpan 10 pencarian terakhir di localStorage (privasi aman).
 - **File/Area:** assets/js
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (25-12-2026)
+- **Catatan kerja:** Riwayat pencarian lokal: 10 query terakhir di localStorage (privasi penuh, tanpa server), chip di bawah form + tombol bersihkan; main.js v5. Komit 197d4a3.
 
 ### Hari 23 · Minggu, 20-12-2026 · `v4.23.0` — Wishlist / favorit
 
 - **Rencana:** Tandai nomor favorit (localStorage) + kirim daftar via WA.
 - **File/Area:** assets/js, pages/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (25-12-2026)
+- **Catatan kerja:** Wishlist favorit: tombol ♡/★ (localStorage maks 50) + bar melayang + 'Kirim via WhatsApp' berisi daftar nomor/harga/link dengan pesan i18n sesuai bahasa pengunjung; main.js v6. Komit 23e741c.
 
 ### Hari 24 · Senin, 21-12-2026 · `v4.24.0` — Deteksi nomor impan
 
 - **Rencana:** Pengunjung ketik nomor sendiri → sistem cari pola mirip yang dijual.
 - **File/Area:** includes/, pages/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (25-12-2026)
+- **Catatan kerja:** Deteksi nomor impan: /impan baca pola nomor pengunjung (mesin pola katalog yang sama) + skor kemiripan (kategori ×2, digit kembar, ekor, operator) → 4 nomor serupa tersedia. Privasi: GET sesaat tanpa penyimpanan, noindex. Port uji skor 6→5→5→5 LOLOS. Komit 429530e.
 
 ### Hari 25 · Selasa, 22-12-2026 · `v4.25.0` — Peta panas harga
 
 - **Rencana:** Statistik harga min/median/max per kategori dalam grafik ringkas.
 - **File/Area:** pages/, charts
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (25-12-2026)
+- **Catatan kerja:** Peta panas harga: /statistik-harga bar CSS murni (skala akar) min/median/avg/max/jumlah per kategori pola & per operator (AVAILABLE saja), masuk sitemap. Statistik terverifikasi port Python (TELKOMSEL premium median 10jt; ekor88 121 nomor). Komit 613ae2c.
 
 ### Hari 26 · Rabu, 23-12-2026 · `v4.26.0` — Rekomendasi nomor sejenis
 
 - **Rencana:** Di halaman detail: 4 nomor serupa (pola/kategori) sebagai upsell.
 - **File/Area:** pages/nomor
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (25-12-2026)
+- **Catatan kerja:** Rekomendasi sejenis: 4 nomor (dulu 3), kategori utama sama diurutkan kedekatan harga (upsell natural), fallback operator sama. Port: 4/4 primary sama, urut benar. Komit 51cf223.
 
 ### Hari 27 · Kamis, 24-12-2026 · `v4.27.0` — Hybrid scroll
 
 - **Rencana:** Infinite scroll untuk manusia, paginasi tetap ada untuk robot SEO.
 - **File/Area:** pages/, assets/js
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (25-12-2026)
+- **Catatan kerja:** Hybrid scroll: infinite scroll (IntersectionObserver rootMargin 600px, guard busy) menambah kartu via fetch; paginasi & rel=next utuh untuk SEO; replaceState; tombol banding/favorit re-mark via event sp:cards; main.js v7. Komit e9da7e5.
 
 ### Hari 28 · Jumat, 25-12-2026 · `v4.28.0` — Rilis stabil Fase 2
 
 - **Rencana:** Uji UX pencarian dengan skenario nyata + perbaikan masukan.
 - **File/Area:** WORKLOG.md, config.php
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (25-12-2026)
+- **Catatan kerja:** Rilis stabil FASE 2: skenario UX nyata 8 kasus SEMUA LOLOS (sp_phase2_scenarios.py); regresi diperluas 44 cek SEMUA LOLOS (4 halaman + 4 rute baru, 9 grup kunci F2 ×10 bahasa, SP_L10N, mesin, JS/CSS, sitemap). Temuan & perbaikan: (a) kotak fuzzy dipindah keluar cabang hasil-kosong + trigger teks-tanpa-digit-tanpa-semantik (S2 'kembat'→'kembar'→568); (b) bug sed '$today)' di sitemap tertangkap & diperbaiki; (c) import modul uji ber-sys.exit — dipisah ke sp_suggest_core.py. config 4.28.0, cache-bust v7, /statistik-harga masuk sitemap. Komit e9da7e5..fb1c699.
 
 ---
 
