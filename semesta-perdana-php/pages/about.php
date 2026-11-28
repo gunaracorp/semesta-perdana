@@ -86,6 +86,12 @@ foreach ($INDEX as $x) {
     <dl class="pt-rows"><?php foreach ($pt['contact_rows'] as [$k, $v]): ?>
       <div class="pt-row"><dt><?= e($k) ?></dt><dd><?= e($v) ?></dd></div>
     <?php endforeach; ?></dl>
+  <?php /* v4.99.0 (Hari 99): apresiasi rilis sempurna — mitra & pelanggan */ ?>
+  <div class="reveal" style="max-width:760px;margin:26px auto 0">
+    <h2 class="sec-title" style="font-size:clamp(1.4rem,3vw,1.9rem)">🏆 <?= e(t('rel.title')) ?></h2>
+    <p style="margin-top:10px;line-height:1.75"><?= e(t('rel.apresiasi')) ?></p>
+    <p style="margin-top:8px;line-height:1.75"><?= e(t('rel.mitra')) ?></p>
+    <p class="m-note" style="margin-top:8px"><?= e(t('rel.closing')) ?></p>
   </div>
 </div>
 <?= cta_box() ?>

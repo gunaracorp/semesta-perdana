@@ -10,6 +10,22 @@ $vt = tr('versi'); /* [kicker, judul, sub] */
 
 /* Data versi — sinkron dengan WORKLOG.md (sumber kebenaran) */
 $riwayat = [
+    ['🏆 v4.99.0', '06-03-2027', "RILIS SEMPURNA 'SEMESTA 99' — 99 hari penuh: 40 halaman, 10 bahasa, PWA, pencarian instan, audit keamanan/SEO/performa otomatis (±250 asersi hijau), analitik tanpa IP/kuki, SOP & handover lengkap. Terima kasih mitra & pelanggan!"],
+    ['v4.98.0', '05-03-2027', 'Polish visual akhir: audit konsistensi token emas + normalisasi ikon + cache-buster CSS.'],
+    ['v4.97.0', '04-03-2027', 'Feature freeze + regresi penuh: 10 suite otomatis hijau (±250 asersi).'],
+    ['v4.96.0', '03-03-2027', 'Legal konten: inventaris lisensi + LICENSE PT + pengingat QRIS merchant wajib.'],
+    ['v4.95.0', '02-03-2027', 'Optimasi biaya: struktur tahunan + matriks CDN + 5 hemat nyata.'],
+    ['v4.94.0', '01-03-2027', 'Bug bash: CTA WhatsApp di landing operator (temuan UAT) + kalibrasi uji.'],
+    ['v4.93.0', '28-02-2027', 'UAT 5 persona di alur kode nyata — 3 gesekan diklasifikasikan jujur.'],
+    ['v4.92.0', '27-02-2027', 'Simulasi pemulihan bencana: backup → korupsi → restore → verifikasi hash LOLOS + runbook.'],
+    ['v4.91.0', '26-02-2027', 'Handover: checklist serah terima + kurikulum 3 sesi pelatihan + naskah video.'],
+    ['v4.90.0', '25-02-2027', 'SOP operasional end-to-end (booking, serah terima, refund, eskalasi).'],
+    ['v4.89.0', '24-02-2027', 'README final: instalasi, konfigurasi, operasional, arsitektur data.'],
+    ['v4.88.0', '23-02-2027', 'Rapikan arsitektur: 93 fungsi 0 kode mati + konvensi terdokumentasi.'],
+    ['v4.87.0', '22-02-2027', 'Audit performa & aksesibilitas 17 butir + focus-visible + aria-label tombol ikon.'],
+    ['v4.86.0', '21-02-2027', 'Audit SEO 8 butir: sitemap Fase 6, robots /admin, 6 halaman yatim bertaut.'],
+    ['v4.85.0', '20-02-2027', 'Audit keamanan OWASP: TEMUAN KRITIS /admin tanpa kunci DIPERBAIKI (fail-closed) + security headers.'],
+    ['v4.84.0', '19-02-2027', 'Rilis stabil Fase 6 — Growth & Brand tuntas (14 fitur, E2E 13 kasus).'],
     ['v4.14.0', '28-11-2026', 'Rilis stabil Fase 1 — sitemap tersegmentasi, atribusi sumber, backup mingguan, halaman versi publik ini.'],
     ['v4.13.0', '28-11-2026', 'Backup mingguan otomatis ke branch backup (data, konfigurasi, worklog).'],
     ['v4.12.0', '28-11-2026', 'Atribusi sumber resmi basmallahperdana.com groups di katalog.'],

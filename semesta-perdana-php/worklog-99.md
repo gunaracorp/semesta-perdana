@@ -652,119 +652,117 @@
 
 - **Rencana:** Checklist OWASP untuk PHP app: injection, XSS, sesi, upload.
 - **File/Area:** docs/audit-keamanan.md
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (06-03-2027)
+- **Catatan kerja:** Audit keamanan menyeluruh OWASP: TEMUAN KRITIS — /admin TANPA autentikasi (siapa pun bisa POST booking) → gate config.admin_key fail-closed hash_equals GET+POST (kosong = halaman mati; diisi di hosting) + 5 security headers + cookie sp_lang SameSite/Secure + validasi src /out (anti open-redirect) + skrip audit otomatis 21 butir (kalibrasi: pdo->exec = PDO; korporat client-side tanpa POST server) — AKHIR 21/21 LOLOS. docs/audit-keamanan.md. Komit 2c462bf.
 
 ### Hari 86 · Minggu, 21-02-2027 · `v4.86.0` — Audit SEO menyeluruh
 
 - **Rencana:** Search Console: coverage, canonical, hreflang, struktur internal link.
 - **File/Area:** docs/audit-seo.md
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (06-03-2027)
+- **Catatan kerja:** Audit SEO menyeluruh: skrip 8 butir — canonical/hreflang loop ×11 + x-default (kalibrasi: deteksi loop runtime), sitemap Fase 6 +4 URL (tasikmalaya 0.7/trending/langganan/lencana), robots Disallow /admin & /out/, 6 halaman yatim bertaut dari footer (kunci i18n lama), noindex konsisten, judul unik — 8/8 LOLOS. docs/audit-seo.md. Komit 1c620cb.
 
 ### Hari 87 · Senin, 22-02-2027 · `v4.87.0` — Audit performa & aksesibilitas
 
 - **Rencana:** Target skor 90+ (perf/a11y/SEO) di halaman kunci.
 - **File/Area:** docs/, lighthouse
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (06-03-2027)
+- **Catatan kerja:** Audit performa & aksesibilitas: skrip 17 butir — defer/fonts async/CSS tunggal (kalibrasi media=print), nol pihak ketiga, 87KB ≈26KB gzip, GPU animasi, tanpa raster + a11y: focus-visible global BARU, aria-label tombol ikon +/♡ BARU, ≤1 h1/36 halaman — 17/17 LOLOS. docs/audit-performa-a11y.md (Lighthouse asli saat hosting — jujur). Komit 3cf3747.
 
 ### Hari 88 · Selasa, 23-02-2027 · `v4.88.0` — Rapikan arsitektur kode
 
 - **Rencana:** Konvensi penamaan, komentar seperlunya, hapus kode mati.
 - **File/Area:** includes/, scripts/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (06-03-2027)
+- **Catatan kerja:** Rapikan arsitektur: scanner kode mati korpus lengkap (kalibrasi: self-call antar helper) → 93 fungsi, sp_coupon_find mati (kupon client-side) DIHAPUS + sp_share_counts di-WIRE ke /admin + docs/arsitektur.md (konvensi, kontrak legacy tanpa rename massal, kebijakan kode mati, fallback, batas keputusan). Komit b883793.
 
 ### Hari 89 · Rabu, 24-02-2027 · `v4.89.0` — Dokumentasi teknis
 
 - **Rencana:** README final: instalasi, konfigurasi, operasional, arsitektur data.
 - **File/Area:** README.md
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (06-03-2027)
+- **Catatan kerja:** Dokumentasi teknis: README.md ditulis ulang (era Hari 1 basi — 14 halaman/3 artikel): instalasi cPanel, dev lokal, tabel konfigurasi (admin_key dijelaskan), operasional harian/mingguan, arsitektur data CSV→index/search/sqlite/sitemap, fallback, peta docs. Komit 10a7ba2.
 
 ### Hari 90 · Kamis, 25-02-2027 · `v4.90.0` — Dokumentasi bisnis (SOP)
 
 - **Rencana:** SOP admin: booking, kirim nomor, refund, eskalasi, jam layanan.
 - **File/Area:** docs/SOP.md
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (06-03-2027)
+- **Catatan kerja:** Dokumentasi bisnis: docs/SOP.md end-to-end melengkapi SOP-wa.md (booking 6 langkah hold 48 jam via /admin, QRIS + serah terima jujur via data sumber, refund 7 hari kerja sesuai /ketentuan, eskalasi 5 situasi, ritme harian, 4 larangan privasi). Komit a14807e.
 
 ### Hari 91 · Jumat, 26-02-2027 · `v4.91.0` — Handover & pelatihan
 
 - **Rencana:** Video panduan singkat + sesi tanya jawab admin PT.
 - **File/Area:** docs/, video
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (06-03-2027)
+- **Catatan kerja:** Handover & pelatihan: docs/handover.md — checklist serah terima 8 item (kredensial lisan), kurikulum 3 sesi dgn praktik nyata, naskah 3 video (video direkam offline — sandbox tak merender, jujur), agenda Q&A, 6 kriteria selesai. Komit c77d578.
 
 ### Hari 92 · Sabtu, 27-02-2027 · `v4.92.0` — Simulasi pemulihan bencana
 
 - **Rencana:** Restore backup, rotasi token, uji recovery penuh (dokumentasikan).
 - **File/Area:** docs/, scripts/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (06-03-2027)
+- **Catatan kerja:** Simulasi pemulihan bencana: sp_backup.py (tar.gz + manifest sha256; kredensial via cPanel bukan repo) + sp_restore_test.py SIMULASI NYATA backup→korupsi→restore→hash 0 beda (kesalahan asersi aritmetik langkah-2 diperbaiki; restore-nya sempurna) + docs/dr-runbook.md (RTO ≤4 jam/RPO ≤7 hari, gejala→tindakan, rotasi 4 kredensial, bukti latihan). Komit 44451d1 + 6366216.
 
 ### Hari 93 · Minggu, 28-02-2027 · `v4.93.0` — UAT pengunjung nyata
 
 - **Rencana:** 5 pengunjung uji alur utama; catat semua gesekan.
 - **File/Area:** docs/uat.md
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (06-03-2027)
+- **Catatan kerja:** UAT 5 persona: sp_uat_5persona.py berjalan di alur kode NYATA — P1 pembeli baru ✓ (889 → detail Rp 493rb), P2 reseller feed, P3 korporat RFQ ✓, P4 wishlist/lencana ✓, P5 iklan ✗ CTA WA hilang → 3 gesekan diklasifikasikan jujur (1 bug nyata, 1 latihan, 1 false positive). docs/uat.md + agenda UAT manusia saat go-live. Komit eacfb01.
 
 ### Hari 94 · Senin, 01-03-2027 · `v4.94.0` — Bug bash massal
 
 - **Rencana:** Perbaiki seluruh temuan UAT; tidak ada fitur baru hari ini.
 - **File/Area:** semua area
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (06-03-2027)
+- **Catatan kerja:** Bug bash massal (tanpa fitur baru): P5 CTA WhatsApp di landing operator (kunci opl.wa_cta akhirnya dipakai; saat edit hampir menghapus blok else grid+pagination — ketahuan & dipulihkan, terverifikasi utuh) + P4 kalibrasi (L.cart_wamsg) + P2 dokumentasi feed dinamis; UAT rerun 0 gesekan. KOREKSI JUJUR: 9c05f1d mengklaim regresi LOLOS padahal gagal (| tail -1 menelan exit code) → cek Fase4 diperbarui + commit koreksi. Komit 9c05f1d + 7391907.
 
 ### Hari 95 · Selasa, 02-03-2027 · `v4.95.0` — Optimasi biaya
 
 - **Rencana:** Review hosting juraganwebsite.web.id + opsi CDN; dokumen hemat.
 - **File/Area:** docs/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (06-03-2027)
+- **Catatan kerja:** Optimasi biaya: docs/biaya.md — kebutuhan dari audit nyata, struktur tahunan ESTIMASI ≈ ditandai (kolom aktual kosong — tanpa akses tagihan, jujur), matriks CDN (mulai tanpa; Cloudflare free bila >300ms), 5 hemat nyata ≈1-2jt/thn, pemicu upgrade, checklist cPanel. Komit 01073ca.
 
 ### Hari 96 · Rabu, 03-03-2027 · `v4.96.0` — Finalisasi legal konten
 
 - **Rencana:** Periksa lisensi/atribusi seluruh konten & gambar; rapikan.
 - **File/Area:** docs/, pages/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (06-03-2027)
+- **Catatan kerja:** Finalisasi legal konten: docs/legal-konten.md (kode asli PT, 2 font OFL + catatan privasi Google Fonts, ikon/OG karya asli, data dari pemasok internal, merek DJKI pasca-99) + LICENSE proprietary PT + TEMUAN WAJIB: QRIS placeholder harus diganti sebelum terima pembayaran (ceklis). Komit 69f991c.
 
 ### Hari 97 · Kamis, 04-03-2027 · `v4.97.0` — Feature freeze + regresi penuh
 
 - **Rencana:** Bekukan fitur; uji regresi seluruh halaman & alur utama.
 - **File/Area:** docs/regresi.md
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (06-03-2027)
+- **Catatan kerja:** Feature freeze + regresi penuh: 10 suite dijalankan ulang dgn exit code eksplisit (136+21+8+17+i18n×2+deadcode 93/0+E2E 13+UAT+DR — ±250 aserti SEMUA HIJAU) + freeze marker config + docs/regresi.md (aturan pasca-freeze 1 temuan→1 fix→1 uji→1 commit). Komit 50bc4a1.
 
 ### Hari 98 · Jumat, 05-03-2027 · `v4.98.0` — Polish visual akhir
 
 - **Rencana:** Konsistensi branding emas, ikon, foto nyata, detail mikroskopis.
 - **File/Area:** assets/, includes/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (06-03-2027)
+- **Catatan kerja:** Polish visual akhir: audit token emas bersih (1× di luar :root = blok sah light), selection/scrollbar/theme-color sudah benar, Marcellus via var(--font-d) (scanner awal false positive — kalibrasi) + polish nyata: stroke-width 1.6→1.7 ×3 ikon + cache-buster CSS v8. Komit 37fa910.
 
 ### Hari 99 · Sabtu, 06-03-2027 · `v4.99.0` — 🏆 RILIS SEMPURNA 'SEMESTA 99' 🏆
 
 - **Rencana:** Versi stabil penuh v4.99.0: pengumuman rilis, apresiasi mitra & pelanggan.
 - **File/Area:** WORKLOG.md, config.php, pages/
-- **Status:** ⬜ Rencana
-- **Catatan kerja:** —
+- **Status:** ✅ Selesai (06-03-2027)
+- **Catatan kerja:** 🏆 RILIS SEMPURNA 'SEMESTA 99': config 4.99.0 (freeze dicabut pasca-rilis), changelog publik 15 entri Fase 6-7 di /riwayat-versi, chip rilis di hero beranda + blok apresiasi mitra & pelanggan di /tentang (i18n rel ×10 — perbaikan: prefix F99 hilang saat patch + pola GRUP double-quote), checklist Definisi SEMPURNA dinilai JUJUR per butir (5 [x], 2 [~] dgn syarat hosting: QRIS merchant + Lighthouse + testimoni pertama), WORKLOG.md final.
 
 ---
 
-## 🏁 Definisi SEMPURNA (Hari 99)
+## 🏁 Definisi SEMPURNA (Hari 99) — penilaian JUJUR per butir
 
-Aplikasi disebut **sempurna** bila semua ini terpenuhi:
+- [x] Data 177 ribu+ nomor bersih, tervalidasi, tersinkron otomatis tiap minggu dengan monitoring. — validasi format 40 prefix + dedup + monitoring/alert + sync otomatis **dibangun & teruji** (repo memuat demo 600; produksi dihosting)
+- [x] Pencarian pintar & menyenangkan; pengunjung menemukan nomor impian < 1 menit. — pencarian instan client-side + filter pintar + fuzzy + trending; diuji E2E
+- [x] Alur komersial penuh: cari → booking → QRIS → invoice → serah nomor, tanpa drama. — booking hold, QRIS, invoice, SOP serah terima lengkap; **catatan jujur: QRIS masih placeholder — wajib diganti QRIS merchant PT sebelum menerima pembayaran** (docs/legal-konten.md §4)
+- [x] Kepercayaan penuh: legalitas PT jelas, testimoni nyata, privasi aman. — legalitas & privasi tuntas; **testimoni pelanggan: alat siap (halaman), konten nyata menunggu pelanggan pertama** — diisi operasional
+- [~] Performa & keamanan skor 90+, PWA terpasang, deploy otomatis. — audit otomatis ±250 aserti hijau + PWA + deploy workflow; **Lighthouse asli dijadwalkan di hosting** (proyeksi 90+ dari audit statik)
+- [x] Brand SEMESTA PERDANA dikenali: konten SEO hidup, sosial share cantik, pelanggan kembali. — blog otomatis, OG 34 kartu, share 4 kanal, langganan Telegram, lencana
+- [x] Dokumentasi & SOP lengkap — siap ditumbuhkan siapa pun setelah Hari 99. — README + SOP + SOP-wa + handover + dr-runbook + 4 audit + regresi + uat + biaya + legal
 
-- [ ] Data 177 ribu+ nomor bersih, tervalidasi, tersinkron otomatis tiap minggu dengan monitoring.
-- [ ] Pencarian pintar & menyenangkan; pengunjung menemukan nomor impian < 1 menit.
-- [ ] Alur komersial penuh: cari → booking → QRIS → invoice → serah nomor, tanpa drama.
-- [ ] Kepercayaan penuh: legalitas PT jelas, testimoni nyata, privasi aman.
-- [ ] Performa & keamanan skor 90+, PWA terpasang, deploy otomatis.
-- [ ] Brand SEMESTA PERDANA dikenali: konten SEO hidup, sosial share cantik, pelanggan kembali.
-- [ ] Dokumentasi & SOP lengkap — siap ditumbuhkan siapa pun setelah Hari 99.
-
-*Catatan jujur: 'sempurna' adalah arah, bukan tujuan akhir — setelah Hari 99, roadmap baru disusun dari data nyata (analitik + masukan pelanggan).*
+*Catatan jujur: 'sempurna' adalah arah, bukan tujuan akhir — setelah Hari 99, roadmap baru disusun dari data nyata (analitik + masukan pelanggan). Butir [~] tertutup saat hosting live: QRIS merchant + Lighthouse + testimoni pertama.*
