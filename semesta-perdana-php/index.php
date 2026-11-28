@@ -25,6 +25,7 @@ $GLOBALS['BASE_COOKIE'] = ($BASE === '' || $BASE === '/') ? '/' : $BASE;
 
 /* ---------- helper & i18n ---------- */
 require SP_BASE_DIR . '/includes/helpers.php';
+require SP_BASE_DIR . '/includes/sp_db.php';
 require SP_BASE_DIR . '/includes/i18n.php';
 require SP_BASE_DIR . '/includes/layout/header.php';
 require SP_BASE_DIR . '/includes/layout/footer.php';
