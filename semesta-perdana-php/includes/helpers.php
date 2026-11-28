@@ -572,6 +572,33 @@ function cta_box() {
         . '</div></div></section>';
 }
 
+/* ---------- v4.53.0 (Hari 53): pelacakan referral sederhana ----------
+   Hanya hitungan per kode (anonim, tanpa IP/pemilihan perangkat) di
+   data/tmp/referrals.json. Kode harus terdaftar di config.referrals. */
+function sp_ref_log($code) {
+    $code = strtoupper(trim((string)$code));
+    $valid = [];
+    foreach (($GLOBALS['CFG']['referrals'] ?? []) as $r) $valid[] = strtoupper((string)$r['code']);
+    if (!in_array($code, $valid, true)) return null;
+    $dir = SP_BASE_DIR . '/data/tmp';
+    if (!is_dir($dir)) @mkdir($dir, 0775, true);
+    $f = $dir . '/referrals.json';
+    $d = is_file($f) ? json_decode((string)file_get_contents($f), true) : [];
+    if (!is_array($d)) $d = [];
+    $d[$code] = ((int)($d[$code] ?? 0)) + 1;
+    $d['_updated'] = time();
+    @file_put_contents($f, json_encode($d), LOCK_EX);
+    return (int)$d[$code];
+}
+function sp_ref_counts() {
+    $f = SP_BASE_DIR . '/data/tmp/referrals.json';
+    $d = is_file($f) ? json_decode((string)file_get_contents($f), true) : [];
+    if (!is_array($d)) $d = [];
+    unset($d['_updated']);
+    arsort($d);
+    return $d;
+}
+
 /* ---------- v4.52.0 (Hari 52): kupon musiman ----------
    Validasi terpusat: kode tak peka huruf besar-kecil, berlaku s/d 'until',
    minimum belanja 'min' (dihitung dari total SETELAH diskon bundling). */

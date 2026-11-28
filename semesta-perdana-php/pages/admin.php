@@ -106,6 +106,16 @@ ksort($perOp);
     <?php endforeach; ?>
     </div>
   </div>
+  <div class="reveal" style="margin-top:22px">
+    <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px">Klik per kode referral (<?= e(date('d-m-Y')) ?>)</h4>
+    <?php $refC = sp_ref_counts(); if (!$refC): ?><p class="m-note">Belum ada klik referral.</p><?php endif; ?>
+    <div class="cat-quick">
+      <?php foreach ($refC as $code => $n): ?>
+        <span class="h-chip"><?= e($code) ?> · <?= (int)$n ?></span>
+      <?php endforeach; ?>
+    </div>
+  </div>
+
   <?php /* v4.44.0 (Hari 44): booking aktif + kedaluwarsa + form hold */
   $bkAktif = sp_bookings_active();
   $bkBekas = max(0, count(sp_bookings_all()) - count($bkAktif));

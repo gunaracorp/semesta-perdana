@@ -502,3 +502,36 @@ function sp_consult_submit(ev) {
   });
   document.addEventListener('DOMContentLoaded', function () { render(); mark(); });
 })();
+
+/* ===== v4.53.0 (Hari 53): referral — simpan ?ref= 30 hari, tempel ke pesan WA ===== */
+(function () {
+  var KEY = 'sp_ref';
+  var ref = '';
+  try {
+    var p = new URLSearchParams(window.location.search);
+    var q = (p.get('ref') || '').trim().toUpperCase();
+    if (q) {
+      /* tanpa cookie (janji privasi situs) — localStorage saja, perangkat pengunjung */
+      try { localStorage.setItem(KEY, JSON.stringify({ code: q, until: Date.now() + 30 * 86400000 })); } catch (e) {}
+    }
+    var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (raw && raw.until > Date.now()) ref = String(raw.code || '').toUpperCase();
+  } catch (e) {}
+  function stamp() {
+    if (!ref) return;
+    var extra = '\nRef: ' + ref;
+    document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (a) {
+      if (a.getAttribute('data-ref-done')) return;
+      var href = a.getAttribute('href');
+      if (href.indexOf('text=') === -1) return;
+      a.setAttribute('href', href + encodeURIComponent(extra));
+      a.setAttribute('data-ref-done', '1');
+    });
+  }
+  document.addEventListener('DOMContentLoaded', stamp);
+  /* keranjang dibangun dinamis → tempel juga setelah render */
+  var obs = new MutationObserver(function () { stamp(); });
+  document.addEventListener('DOMContentLoaded', function () {
+    obs.observe(document.body, { childList: true, subtree: false });
+  });
+})();

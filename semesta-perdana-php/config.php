@@ -40,6 +40,16 @@ return [
         ['code' => 'RAMADAN27', 'pct' => 7, 'until' => '2027-03-25', 'min' => 500000, 'note' => 'Promo Ramadan 1448'],
     ],
 
+    // Kode referral (v4.53.0 Hari 53) — tautan unik per mitra/pelanggan:
+    // https://semestaperdana.web.id/?ref=KODE → dicatat anonim (hitungan saja,
+    // tanpa data pribadi) & ditambahkan "Ref: KODE" ke pesan WhatsApp pembeli.
+    'referrals' => [
+        ['code' => 'GUGUN', 'label' => 'Mitra — Gugun Gunara (Komisaris)'],
+        ['code' => 'RAHMADINI', 'label' => 'Rahmadini (Direktur Utama)'],
+        ['code' => 'RIZKIOPS', 'label' => 'Rizki Nugraha (Direktur Operasional)'],
+        ['code' => 'BASMALLAH', 'label' => 'Grup basmallahperdana'],
+    ],
+
     // Jumlah nomor per halaman pada katalog / kategori / operator
     'per_page' => 12,
 

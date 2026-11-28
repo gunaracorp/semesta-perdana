@@ -36,6 +36,12 @@ $INDEX = sp_build_index();
 $CATS = sp_cat_meta();
 $OPS = sp_op_meta();
 
+/* ---------- v4.53.0 (Hari 53): pencatatan referral dari ?ref=KODE ----------
+   Hanya hitungan anonim per kode terdaftar; dibatasi 30/menit/IP. */
+if (isset($_GET['ref']) && sp_rate_limit('ref', 30, 60)) {
+    sp_ref_log((string)$_GET['ref']);
+}
+
 /* ---------- v4.6.0 (Hari 6): halaman 500 berbranding saat fatal error ---------- */
 register_shutdown_function(function () {
     $e = error_get_last();
