@@ -89,6 +89,9 @@ foreach ($allLd as $ld): ?>
     'cart_none' => t('cart.none'), 'cart_total' => t('cart.total'), 'cart_wamsg' => t('cart.wamsg'),
     /* v4.46.0 (Hari 46): kalkulator bundling */
     'bundle_line' => t('bundle.line'), 'bundle_pay' => t('bundle.pay'),
+    /* v4.76.0 (Hari 76): lencana kolektor (badges = dict bersarang) */
+    'bd_badges' => <?= json_encode(tr('bd')['badges'] ?? [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>,
+    'bd_share' => t('bd.share'),
     /* v4.52.0 (Hari 52): kupon aktif (publik di /promo juga) + label */
     'coupons' => <?= json_encode(array_map(function ($c) {
         return ['code' => $c['code'], 'pct' => (int)$c['pct'], 'until' => $c['until'], 'min' => (int)$c['min']];

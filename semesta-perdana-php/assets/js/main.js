@@ -680,3 +680,67 @@ document.addEventListener('click', function (ev) {
     .then(function () { spToast && spToast(btn.getAttribute('data-copied') || '✓'); })
     .catch(function () { /* tanpa clipboard: biarkan tombol diam */ });
 });
+
+/* ===== v4.76.0 (Hari 76): lencana kolektor — dihitung di perangkat ===== */
+(function () {
+  var L = window.SP_L10N || {};
+  var grid = document.getElementById('bdGrid');
+  if (!grid) return;
+  var BD = L.bd_badges || {};
+  function favs() {
+    try { return JSON.parse(localStorage.getItem('sp_fav') || '[]') || []; } catch (e) { return []; }
+  }
+  function toast(msg) { var t = document.getElementById('toast'); if (t) { t.textContent = msg; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 2600); } }
+  var COUNTERS = {};
+  fetch('/assets/search/index.json').then(function (r) { return r.json(); }).then(function (m) {
+    var need = {};
+    favs().forEach(function (f) { need[String(f.id)] = 1; });
+    var chain = Promise.resolve();
+    var rows = [];
+    m.chunks.forEach(function (fn) {
+      chain = chain.then(function () {
+        return fetch('/assets/search/' + fn).then(function (r) { return r.json(); }).then(function (c) {
+          c.forEach(function (row) { if (need[String(row[0])]) rows.push(row); });
+        });
+      });
+    });
+    return chain.then(function () { render(rows); });
+  }).catch(function () { render([]); });
+
+  function render(rows) {
+    var n = favs().length;
+    var cats = {}, ops = {};
+    rows.forEach(function (r) { (r[3] || []).forEach(function (c) { cats[c] = 1; }); ops[r[2]] = 1; });
+    var defs = [
+      ['opener',  n >= 1,          n >= 1 ? n + ' ★' : '0/1'],
+      ['c5',      n >= 5,          Math.min(n, 5) + '/5'],
+      ['c10',     n >= 10,         Math.min(n, 10) + '/10'],
+      ['c20',     n >= 20,         Math.min(n, 20) + '/20'],
+      ['kembar',  !!cats.kembar,   cats.kembar ? '★' : '—'],
+      ['pasangan',!!cats.pasangan, cats.pasangan ? '★' : '—'],
+      ['berurutan',!!cats.berurutan, cats.berurutan ? '★' : '—'],
+      ['ekor88',  !!cats.ekor88,   cats.ekor88 ? '★' : '—'],
+      ['explorer',Object.keys(ops).length >= 3, Math.min(Object.keys(ops).length, 3) + '/3']
+    ];
+    var got = 0;
+    grid.innerHTML = defs.map(function (d) {
+      if (d[1]) got++;
+      return '<article class="num-card bd' + (d[1] ? ' on' : '') + '">'
+        + '<div style="font-size:2rem;line-height:1">' + (d[1] ? '🏅' : '🔒') + '</div>'
+        + '<h3 style="font-size:.95rem;margin:8px 0 4px">' + ((BD[d[0]] || {}).n || d[0]) + '</h3>'
+        + '<p class="m-note" style="font-size:.72rem">' + ((BD[d[0]] || {}).d || '') + '</p>'
+        + '<div class="price-row"><b style="color:var(--gold2)">' + d[2] + '</b></div></article>';
+    }).join('');
+    document.getElementById('bdCount').textContent = String(n);
+    document.getElementById('bdUnlocked').textContent = got + '/' + defs.length;
+    COUNTERS.count = got;
+    var sh = document.getElementById('bdShare');
+    if (sh) sh.addEventListener('click', function () {
+      var txt = (L.bd_share || '').replace('{n}', String(got));
+      var url = location.origin + '/lencana';
+      if (navigator.share) { navigator.share({ title: document.title, text: txt, url: url }).catch(function () {}); return; }
+      window.open('https://wa.me/?text=' + encodeURIComponent(txt + ' ' + url), '_blank', 'noopener');
+      toast('✓');
+    });
+  }
+})();
