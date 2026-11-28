@@ -19,6 +19,11 @@ return [
     // Nomor ini milik PT, BUKAN produk katalog — tidak dijual.
     'wa_admin' => '6285858585809',
 
+    // Notifikasi booking via Telegram (v4.49.0 Hari 49).
+    // Isi token bot (@BotFather) + chat id admin; KOSONG = notifikasi mati (aman).
+    'telegram_bot_token' => '',
+    'telegram_chat_id' => '',
+
     // Jumlah nomor per halaman pada katalog / kategori / operator
     'per_page' => 12,
 

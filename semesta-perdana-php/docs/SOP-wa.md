@@ -124,3 +124,14 @@ Simpan sebagai *quick replies* WhatsApp Business (label pendek, huruf kapital).
 4. **Kedaluwarsa:** otomatis dipangkas dari berkas saat panel dibaca; tidak ada tindakan manual. Bila pembeli minta perpanjangan, buat booking baru.
 5. **Selesai bayar:** tekan **Lepas** setelah nomor terjual (status di sumber data diubah ke SOLD oleh alur sinkronisasi).
 6. **Jangan** meng-hold nomor tanpa kesepakatan pembeli — badge mengubah persepsi ketersediaan.
+
+---
+
+## 6. Notifikasi Telegram (v4.49.0 — Hari 49)
+
+**Setup sekali (5 menit):**
+1. Buat bot via @BotFather di Telegram → salin **token**.
+2. Kirim pesan apa pun ke bot Anda, buka `https://api.telegram.org/bot<TOKEN>/getUpdates` → salin **chat id**.
+3. Isi keduanya di `config.php` (`telegram_bot_token`, `telegram_chat_id`). **Kosong = notifikasi mati** — situs tetap berjalan normal.
+
+**Perilaku:** setiap booking baru di `/admin` otomatis mengirim pesan Telegram ke admin: nomor, WA pembeli, tenggat hold. Konfirmasi ke pembeli tetap lewat tombol **Konfirmasi WA**. Timeout 5 detik — kegagalan jaringan tidak pernah menggagalkan booking.

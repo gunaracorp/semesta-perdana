@@ -569,6 +569,21 @@ function cta_box() {
         . '</div></div></section>';
 }
 
+/* ---------- v4.49.0 (Hari 49): notifikasi Telegram admin ----------
+   Token/chat id dari config; kosong = fitur mati (tidak crash, return false).
+   Tanpa menyimpan data pribadi — hanya membaca config. */
+function sp_telegram_notify($msg) {
+    $cfg = $GLOBALS['CFG'] ?? [];
+    $token = $cfg['telegram_bot_token'] ?? '';
+    $chat = $cfg['telegram_chat_id'] ?? '';
+    if ($token === '' || $chat === '') return false;
+    $url = 'https://api.telegram.org/bot' . rawurlencode($token) . '/sendMessage'
+        . '?chat_id=' . rawurlencode($chat) . '&text=' . rawurlencode($msg);
+    $ctx = stream_context_create(['http' => ['timeout' => 5]]);
+    $res = @file_get_contents($url, false, $ctx);
+    return $res !== false;
+}
+
 /* ---------- v4.44.0 (Hari 44): sistem booking nomor (file-based) ----------
    Hold 24–48 jam via WA, dicatat di data/tmp/bookings.json (runtime,
    gitignore, bukan data pribadi permanen). Kedaluwarsa dipangkas otomatis
@@ -595,6 +610,9 @@ function sp_booking_add($n, $wa, $hours = 48) {
     }));
     $b[] = ['n' => (string)$n, 'wa' => (string)$wa, 'created' => $now, 'until' => $now + 3600 * max(24, min(48, (int)$hours))];
     sp_bookings_save($b);
+    /* v4.49.0 (Hari 49): kirim notifikasi Telegram ke admin (diam bila belum diset) */
+    sp_telegram_notify('[Booking] Nomor ' . fnum($n) . ' di-hold untuk WA +' . $wa
+        . ' sampai ' . date('d-m-Y H:i', $now + 3600 * max(24, min(48, (int)$hours))) . ' WIB (48 jam).');
     return true;
 }
 function sp_booking_release($n) {
