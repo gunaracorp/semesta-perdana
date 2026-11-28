@@ -36,6 +36,8 @@ $buy = tr('buy');
   </div>
 
   <div class="load-wrap" style="margin-top:10px"><a class="btn btn-gold" href="<?= e(url('/katalog')) ?>"><?= e(t('nav.catalog')) ?> →</a></div>
+  <?php /* v4.47.0 (Hari 47): kanal pembayaran QRIS resmi */ ?>
+  <div class="load-wrap" style="margin-top:8px"><a class="link-btn" href="<?= e(url('/qris')) ?>">→ <?= e(t('qris.title')) ?></a></div>
 </div>
 <?= cta_box() ?>
 <?php
