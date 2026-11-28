@@ -5,6 +5,7 @@
  */
 return [
     // Versi aplikasi (tampil sebagai chip di footer; catat setiap upgrade di WORKLOG.md)
+    /* v4.97.0 (Hari 97): FEATURE FREEZE — tidak ada fitur baru sampai rilis v4.99; hanya perbaikan bug dengan uji */
     'app_version' => '4.84.0',  // Worklog-99 Hari 84 — rilis stabil Fase 6 (19-02-2027)
 
     // Nama situs (dipakai di title, JSON-LD, footer)
