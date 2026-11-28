@@ -46,6 +46,9 @@ function layout_header($page) {
 <noscript><link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <link rel="preload" as="style" fetchpriority="high" href="<?= e($siteUrl . '/assets/css/style.css?v=7') ?>">
 <link rel="stylesheet" href="<?= e($siteUrl . '/assets/css/style.css?v=7') ?>">
+<?php /* v4.59.0 (Hari 59): PWA dasar — manifest + theme-color; SW diregistrasi di main.js */ ?>
+<link rel="manifest" href="<?= e($siteUrl . '/assets/manifest.webmanifest') ?>">
+<meta name="theme-color" content="#060a18">
 <?php
 // JSON-LD sitewide
 $sitewide = [

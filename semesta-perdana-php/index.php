@@ -89,6 +89,8 @@ $ROUTES = [
     ['#^/feed\.json$#',          'feed_json'],
     ['#^/feed\.csv$#',           'feed_csv'],
     ['#^/api/nomor$#',           'api_nomor'],
+    ['#^/sw\.js$#',              'sw'],
+    ['#^/offline$#',             'offline'],
     ['#^/admin$#',               'admin'],
     ['#^/sitemap(?:-([a-z]+)(?:-(\d+))?)?\.xml$#', 'sitemap'],
     ['#^/robots\.txt$#',         'robots'],

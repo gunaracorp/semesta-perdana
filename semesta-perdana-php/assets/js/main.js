@@ -556,3 +556,10 @@ function sp_rfq_submit(ev) {
   window.open('https://wa.me/' + waAdmin + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
   return false;
 }
+
+/* ===== v4.59.0 (Hari 59): registrasi service worker (PWA dasar) ===== */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () { /* tanpa SW pun situs jalan normal */ });
+  });
+}
