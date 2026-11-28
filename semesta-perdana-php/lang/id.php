@@ -236,4 +236,6 @@ return [
             'no' => 'Tidak Ada',
     ],
     'chip_drop' => 'Harga turun',
+    'saran_404' => 'Atau jelajahi yang populer:',
+    'err500' => ['title' => 'Gangguan Singkat', 'head' => 'Pelayan Kami Sedang Mengistirahatkan Diri', 'sub' => 'Terjadi gangguan teknis sesaat. Tim kami sudah diberi tahu — silakan coba lagi beberapa saat.', 'cta' => 'Coba Lagi'],
 ];

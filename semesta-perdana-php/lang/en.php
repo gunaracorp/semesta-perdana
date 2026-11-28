@@ -236,4 +236,6 @@ return [
             'no' => 'Missing',
     ],
     'chip_drop' => 'Price drop',
+    'saran_404' => 'Or explore popular picks:',
+    'err500' => ['title' => 'Brief Interruption', 'head' => 'Our Server Is Taking a Short Break', 'sub' => 'A technical hiccup just happened. Our team has been notified — please try again shortly.', 'cta' => 'Try Again'],
 ];

@@ -236,4 +236,6 @@ return [
             'no' => 'Ausente',
     ],
     'chip_drop' => 'Bajada de precio',
+    'saran_404' => 'O explora lo popular:',
+    'err500' => ['title' => 'Interrupción Breve', 'head' => 'Nuestro Servidor Está Descansando', 'sub' => 'Ocurrió un fallo técnico momentáneo. Ya avisamos al equipo — inténtalo de nuevo en unos minutos.', 'cta' => 'Reintentar'],
 ];

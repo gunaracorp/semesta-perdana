@@ -36,6 +36,16 @@ $INDEX = sp_build_index();
 $CATS = sp_cat_meta();
 $OPS = sp_op_meta();
 
+/* ---------- v4.6.0 (Hari 6): halaman 500 berbranding saat fatal error ---------- */
+register_shutdown_function(function () {
+    $e = error_get_last();
+    if (!$e || !isset($e['type'])) return;
+    if (!in_array($e['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR], true)) return;
+    if (headers_sent()) return; /* halaman sudah terlanjur tercetak — biarkan */
+    http_response_code(500);
+    require __DIR__ . '/pages/500.php';
+});
+
 /* ---------- tentukan path ---------- */
 $route = isset($_GET['route']) ? (string)$_GET['route'] : (isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '/');
 $path = parse_url($route, PHP_URL_PATH);
@@ -80,4 +90,10 @@ if ($pageName === null) {
 if ($pageName === 'robots') { header('Content-Type: text/plain; charset=UTF-8'); require SP_BASE_DIR . '/pages/robots.php'; exit; }
 if ($pageName === 'sitemap') { header('Content-Type: application/xml; charset=UTF-8'); require SP_BASE_DIR . '/pages/sitemap.php'; exit; }
 
+/* v4.6.0: halaman berkas tidak ditemukan → 500 berbranding, bukan warning PHP */
+if (!is_file(SP_BASE_DIR . '/pages/' . $pageName . '.php')) {
+    http_response_code(500);
+    require SP_BASE_DIR . '/pages/500.php';
+    exit;
+}
 require SP_BASE_DIR . '/pages/' . $pageName . '.php';
