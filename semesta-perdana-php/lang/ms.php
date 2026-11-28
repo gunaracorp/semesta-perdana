@@ -238,4 +238,6 @@ return [
     'chip_drop' => 'Harga turun',
     'saran_404' => 'Atau terokai yang popular:',
     'err500' => ['title' => 'Gangguan Singkat', 'head' => 'Pelayan Kami Sedang Berehat', 'sub' => 'Berlaku gangguan teknikal sebentar. Pasukan kami telah dimaklumkan — sila cuba lagi sebentar lagi.', 'cta' => 'Cuba Lagi'],
+    'desc_min' => 'Harga bermula {min}.',
+    'ops_top' => 'Turut tersedia untuk {ops}.',
 ];

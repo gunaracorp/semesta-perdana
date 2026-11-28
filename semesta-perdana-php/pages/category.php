@@ -19,9 +19,19 @@ $pageno = min($pageno, $pages);
 $shown = array_slice($avail, ($pageno - 1) * $perPage, $perPage);
 $basePath = '/kategori/' . $catMeta[$catKey]['slug'];
 
+/* v4.8.0 (Hari 8): deskripsi unik per halaman — harga terendah + operator dominan */
+$minPrice = $total ? min(array_map(function ($x) { return $x['p']; }, $avail)) : 0;
+$opCount = [];
+foreach ($avail as $x) { $opCount[$x['op']] = ($opCount[$x['op']] ?? 0) + 1; }
+arsort($opCount);
+$topOp = $opCount ? (string)array_key_first($opCount) : '';
+$desc = t('category_page.desc_tpl', ['cat' => $catLabel, 'n' => fmt_num($total)])
+      . ' ' . t('desc_min', ['min' => fmt_idr($minPrice)])
+      . ' ' . t('ops_top', ['ops' => $topOp !== '' ? $topOp : 'WhatsApp']);
+
 $page = [
     'title' => ($pageno > 1 ? t('pager.page', ['n' => fmt_num($pageno)]) . ' — ' : '') . t('category_page.title_tpl', ['cat' => $catLabel]),
-    'desc'  => t('category_page.desc_tpl', ['cat' => $catLabel, 'n' => fmt_num($total)]),
+    'desc'  => $desc,
     'path'  => $basePath . ($pageno > 1 ? '?page=' . $pageno : ''),
     'nav'   => 'categories',
     'body_class' => 'page-category',

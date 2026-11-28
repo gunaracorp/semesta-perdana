@@ -19,9 +19,15 @@ $pageno = min($pageno, $pages);
 $shown = array_slice($avail, ($pageno - 1) * $perPage, $perPage);
 $basePath = '/operator/' . $slug;
 
+/* v4.8.0 (Hari 8): deskripsi unik per halaman — harga terendah + daftar prefix */
+$minPrice = $total ? min(array_map(function ($x) { return $x['p']; }, $avail)) : 0;
+$desc = t('operator_page.desc_tpl', ['op' => $op, 'n' => fmt_num($total)])
+      . ' ' . t('desc_min', ['min' => fmt_idr($minPrice)])
+      . ' Prefix: ' . implode(', ', array_slice($prefixes, 0, 5)) . '*';
+
 $page = [
     'title' => ($pageno > 1 ? t('pager.page', ['n' => fmt_num($pageno)]) . ' — ' : '') . t('operator_page.title_tpl', ['op' => $op]),
-    'desc'  => t('operator_page.desc_tpl', ['op' => $op, 'n' => fmt_num($total)]),
+    'desc'  => $desc,
     'path'  => $basePath . ($pageno > 1 ? '?page=' . $pageno : ''),
     'nav'   => 'catalog',
     'body_class' => 'page-operator',
