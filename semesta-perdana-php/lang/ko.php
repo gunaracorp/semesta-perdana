@@ -268,4 +268,5 @@ return [
     'izin' => ['kicker' => '신뢰와 인허가', 'sub' => 'SEMESTA PERDANA 브랜드 소유사 PT Solusi Digital Bisnis Manajemen의 인허가 프로필.', 'val_row' => '상태', 'verif' => '인허가 문서 교차 확인은 pusatperizinan.com에서 →', 'note' => '문서 번호와 날짜는 공식 발급이 완료되는 대로 이 페이지에서 업데이트됩니다 — 발급 전에는 번호를 표시하지 않습니다.', 'pending' => '발급 진행 중 — 공식 문서 발급 후 자동 표시'],
     'testi' => ['title' => '구매자 후기', 'sub' => '선별된 구매 경험 — 개인정보 보호를 위해 이니셜로 표기.', 'rating' => '선별 평균'],
     'stat' => ['kicker' => '투명성', 'title' => '서비스 상태', 'sub' => '페이지를 열 때 애플리케이션에서 직접 읽은 실제 구성 요소 상태입니다.', 'ok' => '정상', 'comp_web' => '웹 서버 및 PHP', 'comp_data' => '카탈로그 데이터', 'comp_sync' => '마지막 데이터 동기화', 'comp_wa' => '관리자 WhatsApp 채널', 'comp_lang' => '지원 언어', 'comp_ver' => '앱 버전', 'note' => '외부 모니터링(공개 업타임 점검 등) 연결 후 30일 기록이 표시됩니다 — 이 페이지에서 기록 수치를 조작하지 않습니다.'],
+    'wa3' => ['src_line' => '보낸 페이지: {u}'],
 ];

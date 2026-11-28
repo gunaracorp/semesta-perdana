@@ -488,8 +488,11 @@ function card_html($x) {
         . '</article>';
 }
 
-function wa_link($x) {
+function wa_link($x, $src = null) {
     $msg = t('number_page.wa_text', ['n' => fnum($x['n']), 'p' => fmt_idr($x['p'])]);
+    /* v4.37.0 (Hari 37): konteks halaman asal → admin tahu nomor ditemukan di mana */
+    $u = canonical_url($src !== null ? $src : $x['path']);
+    $msg .= "\n" . t('wa3.src_line', ['u' => $u]);
     global $CFG;
     return 'https://wa.me/' . $CFG['wa_admin'] . '?text=' . rawurlencode($msg);
 }
