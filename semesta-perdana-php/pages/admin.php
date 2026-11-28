@@ -90,10 +90,14 @@ ksort($perOp);
     <div class="cat-quick" style="margin-bottom:10px"><?php foreach ($vws as $p => $n): ?>
       <span class="h-chip"><?= e($p) ?> · <?= (int)$n ?></span>
     <?php endforeach; ?></div>
+    <?php $shs = sp_share_counts(); ?>
     <p class="m-note" style="font-size:.75rem"><?= e(t('ana.clicks')) ?>: <b><?= number_format(array_sum($cls), 0, ',', '.') ?></b><?php if ($clsTop): ?> — top: <?php
       $i = 0;
       foreach ($clsTop as $cid => $n) { echo '#' . e((string)$cid) . ' ×' . (int)$n; if (++$i < count($clsTop)) echo ', '; }
     ?><?php endif; ?></p>
+    <p class="m-note" style="font-size:.75rem">Share dibuka: <?php
+      if ($shs) { $i2 = 0; foreach ($shs as $ch => $n2) { echo e($ch) . ' ×' . (int)$n2; if (++$i2 < count($shs)) echo ', '; } } else echo '0';
+    ?></p>
   </div>
 
   <div class="reveal" style="margin-top:22px">

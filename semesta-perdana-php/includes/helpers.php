@@ -840,13 +840,6 @@ function sp_coupons_active() {
     }
     return $out;
 }
-function sp_coupon_find($code) {
-    $code = strtoupper(trim((string)$code));
-    foreach (sp_coupons_active() as $c) {
-        if (strtoupper((string)($c['code'] ?? '')) === $code) return $c;
-    }
-    return null;
-}
 
 /* ---------- v4.51.0 (Hari 51): harga dinamis berjenjang ----------
    Aturan markup terpusat dari config. Harga sumber SELALU ditampilkan
