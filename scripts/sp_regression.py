@@ -81,5 +81,30 @@ cfg = open(os.path.join(APP, "config.php"), encoding="utf-8").read()
 m = re.search(r"'app_version'\s*=>\s*'([\d.]+)'", cfg)
 cek("app_version ada", bool(m), m.group(1) if m else "-")
 
+# ---------- 7. Fase 2 (Hari 15-28) ----------
+for w in ["spin", "bandingkan", "impan", "heat"]:
+    cek(f"halaman Fase2 {w}.php ada", os.path.exists(os.path.join(APP, "pages", w + ".php")))
+idx_txt = open(os.path.join(APP, "index.php"), encoding="utf-8").read()
+for rute in ["/spin", "/bandingkan", "/impan", "/statistik-harga"]:
+    cek(f"rute Fase2 {rute}", f"'#^{rute}$#'" in idx_txt)
+fkeys = ["'sem'", "'fuzzy'", "'fields2'", "'spin'", "'cmp'", "'hx'", "'fav'", "'imp'", "'heat'"]
+for f in langs:
+    t = open(f, encoding="utf-8").read()
+    hilang = [k for k in fkeys if k not in t]
+    cek(f"kunci Fase2 di {os.path.basename(f)}", not hilang, f"hilang: {hilang or 'tidak ada'}")
+hdr = open(os.path.join(APP, "includes", "layout", "header.php"), encoding="utf-8").read()
+cek("SP_L10N untuk skrip klien", "window.SP_L10N" in hdr and "cmp_bar" in hdr and "fav_wamsg" in hdr)
+hlp = open(os.path.join(APP, "includes", "helpers.php"), encoding="utf-8").read()
+cek("mesin semantik + fuzzy + slen", all(x in hlp for x in ["sp_semantic_map", "sp_semantic_detect", "sp_suggest", "'slen' => $slen"]))
+cek("query_string dukung pmin/pmax/ops/twin/seq", "'pmin','pmax','ops','twin','seq'" in hlp)
+card = "card_html" in hlp and "cmp-btn" in hlp and "fav-btn" in hlp
+cek("tombol banding & favorit di kartu", card)
+js = open(os.path.join(APP, "assets", "js", "main.js"), encoding="utf-8").read()
+cek("JS Fase2 (cmp/hx/fav/scroll)", all(x in js for x in ["sp_cmp", "sp_qhx", "sp_fav", "sp:cards", "IntersectionObserver"]))
+css = open(os.path.join(APP, "assets", "css", "style.css"), encoding="utf-8").read()
+cek("CSS Fase2 (fuzzy/ops/heat/cmp/lucky)", all(x in css for x in ["fuzzy-box", "op-check", "heat-row", "cmp-table", "lucky-chip"]))
+sm = open(os.path.join(APP, "pages", "sitemap.php"), encoding="utf-8").read()
+cek("statistik-harga di sitemap pages", "/statistik-harga" in sm)
+
 print("\nHASIL:", "SEMUA LOLOS ✓" if not gagal else f"GAGAL: {gagal}")
 sys.exit(1 if gagal else 0)

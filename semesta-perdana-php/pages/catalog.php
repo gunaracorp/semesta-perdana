@@ -127,7 +127,22 @@ $selPrice = function ($r) use ($price) {
   if ($semFound): ?>
   <div class="cat-quick" style="margin-top:8px">
     <span class="own-label"><?= e(t('sem.active')) ?></span>
-    <?php foreach ($semFound as $rule): ?><span class="h-chip cur"><?= e(t($rule['label'])) ?></span><?php endforeach; ?>
+    <?php $seenLbl = [];
+    foreach ($semFound as $rule): if (isset($seenLbl[$rule['label']])) continue; $seenLbl[$rule['label']] = 1; ?>
+    <span class="h-chip cur"><?= e(t($rule['label'])) ?></span>
+    <?php endforeach; ?>
+  </div>
+  <?php endif; ?>
+  <?php /* v4.16.0 (Hari 16) + v4.28.0: saran fuzzy — saat 0 hasil, ATAU query teks
+     tanpa digit yang tidak mengandung makna semantik (mis. salah ketik 'kembat') */
+  $qDigits = preg_replace('/\D/', '', $q);
+  $sug = ($q !== '' && ($total === 0 || ($qDigits === '' && !$semFound))) ? sp_suggest($q) : [];
+  if ($sug): ?>
+  <div class="fuzzy-box">
+    <p class="own-label"><?= e(t('fuzzy.didyou')) ?></p>
+    <div class="cat-quick">
+      <?php foreach ($sug as $s): ?><a class="h-chip cur" href="<?= e(url('/katalog') . '?q=' . rawurlencode($s['q'])) ?>"><?= e($s['text']) ?></a><?php endforeach; ?>
+    </div>
   </div>
   <?php endif; ?>
 
@@ -137,16 +152,7 @@ $selPrice = function ($r) use ($price) {
     <h3><?= e(t('results.empty_title')) ?></h3>
     <p><?= e(t('results.empty_sub')) ?></p>
   </div>
-  <?php /* v4.16.0 (Hari 16): saran koreksi fuzzy 'Maksud Anda' */
-  $sug = $q !== '' ? sp_suggest($q) : [];
-  if ($sug): ?>
-  <div class="fuzzy-box">
-    <p class="own-label"><?= e(t('fuzzy.didyou')) ?></p>
-    <div class="cat-quick">
-      <?php foreach ($sug as $s): ?><a class="h-chip cur" href="<?= e(url('/katalog') . '?q=' . rawurlencode($s['q'])) ?>"><?= e($s['text']) ?></a><?php endforeach; ?>
-    </div>
-  </div>
-  <?php endif; else: ?>
+  <?php else: ?>
   <div class="grid"><?php foreach ($shown as $x) echo card_html($x); ?></div>
   <?php endif; ?>
   <?= pagination_html($total, $perPage, $pageno, '/katalog') ?>
