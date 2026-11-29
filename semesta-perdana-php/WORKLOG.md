@@ -121,6 +121,21 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | **v5.0.0+1** | **06-03-2027** | **📘 Addendum — Panduan Deploy Shared Hosting (DOCX+PDF, 34 halaman) + skrip generator dokumen** | ✅ **Dokumen baru — kode tak berubah** |
 | **v5.1.0** | **07-03-2027** | **🗄️ MODE MYSQL PENUH — seluruh 177.855 nomor live dari database (fallback CSV tak pernah patah) + bug bash besar (parse error header & 10 file bahasa, admin cats, hero.vb, sitemap streaming, suite portabel)** | ✅ **Rilis** |
 | **v5.1.1** | **29-11-2026** | **🎨 HOTFIX LIVE — situs hosting cPanel tampil tanpa warna: deteksi HTTPS terbalik di index.php (port 443 dianggap http → mixed content diblokir browser) + aset statis kini relatif-root (kebal skema/proxy); cache-buster CSS v10 & JS v21** | ✅ **Hotfix terverifikasi** |
+| **v5.1.2** | **29-11-2026** | **⚙️ CONFIG PRODUKSI IKUT REPO — kredensial MySQL (mode mysql, 177.855 nomor), admin_key, demo=false dimuat oleh pemilik; deploy cPanel kini benar-benar tanpa edit manual; audit A01 diselaraskan (kunci ≥24) + butir baru A02b (kredensial lengkap)** | ✅ **Rilis** |
+
+---
+
+## ⚙️ v5.1.2 — Config Produksi Ikut Repo (2026-11-29) — Deploy Tanpa Edit Manual
+
+Permintaan pemilik: **"aku males edit2 lagi"** — seluruh konfigurasi produksi (storage `mysql` + kredensial database cPanel, `admin_key`, `demo=false`) dimuat langsung ke `config.php` di repo, sehingga alur deployment menjadi: edit/push di GitHub → klik **Update from Remote** → live. Tidak ada lagi langkah edit berkas di server.
+
+**Konsekuensi yang ditangani:**
+1. `.cpanel.yml` disederhanakan — langkah cadangkan/pulihkan config server dihapus; config di `public_html` kini **selalu mengikuti repo** (sumber kebenaran tunggal). Logika diuji ulang dry-run.
+2. `scripts/sp_audit_keamanan.py` — butir A01 diselaraskan dengan kebijakan baru: gate `hash_equals` wajib ada + `admin_key` terisi **≥24 karakter** (aturan v4.85.0 tetap); nilai kunci tidak pernah dicetak di laporan. Butir baru **A02b**: saat `storage=mysql`, kredensial `name/user/pass` wajib lengkap (mencegah situs diam-diam jatuh ke CSV 600 nomor karena kredensial setengah terisi).
+3. Pin versi di `sp_regression.py` mengikuti (5.1.2).
+4. **Risiko diterima pemilik (dicatat jujur):** repo GitHub bersifat publik → kredensial terbaca siapa pun. Mitigasi faktual: user MySQL cPanel umumnya hanya bisa diakses dari `localhost` hosting itu sendiri (bukan dari luar), dan `/admin` tanpa operasi merusak. Rekomendasi: rotasi kunci berkala; bila ingin repo privat, siapkan Deploy Key di cPanel terlebih dulu.
+
+**Verifikasi:** lint PHP 8.4 bersih; suite regresi penuh + audit keamanan 21 butir LOLOS; smoke render mode mysql (fallback CSV lokal bekerja — situs tak pernah patah); upload zip dibangun ulang penuh.
 
 ---
 

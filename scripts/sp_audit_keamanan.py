@@ -15,9 +15,12 @@ def cek(butir, ok, bukti):
 ix = open(f"{APP}/index.php", encoding='utf-8').read()
 ad = open(f"{APP}/pages/admin.php", encoding='utf-8').read()
 cfg = open(f"{APP}/config.php", encoding='utf-8').read()
-cek("A01: /admin fail-closed (admin_key kosong → 404)",
-    "admin_key" in ad and "hash_equals" in ad and "'admin_key' => ''" in cfg,
-    "gate hash_equals di admin.php:1-13; default kosong = mati")
+# v5.1.2: keputusan pemilik — config produksi ikut repo, admin_key terisi.
+# Butir tetap nyata: gate hash_equals WAJIB ada & kunci >= 24 karakter (aturan v4.85.0).
+mkunci = re.search(r"'admin_key' => '([^']*)'", cfg)
+cek("A01: /admin terkunci hash_equals + kunci >= 24 karakter",
+    "admin_key" in ad and "hash_equals" in ad and mkunci is not None and len(mkunci.group(1)) >= 24,
+    "gate hash_equals di admin.php; kunci terisi >=24 (tidak ditampilkan di laporan)")
 cek("A01: POST admin memerlukan kunci juga (GET/POST kedua-duanya)",
     "($_GET['key'] ?? $_POST['key'] ?? '')" in ad, "satu pintu utk GET & POST")
 
@@ -27,6 +30,14 @@ cek("A02: tak ada token bot hard-coded", tg is not None and tg.group(1) == '',
     "telegram_bot_token = '' (diisi via env/hosting, tidak di repo)")
 kunci_api = re.findall(r"(api[_-]?key|secret)['\"]?\s*=>\s*'[^']{8,}'", cfg, re.I)
 cek("A02: tak ada api key/secret lain terisi", not kunci_api, "config bersih")
+# v5.1.2: kredensial MySQL kini di repo (keputusan pemilik, host localhost-only).
+# Butir baru: konsistensi — saat storage=mysql, name/user/pass WAJIB terisi semua
+# (bila salah satu kosong situs diam-diam jatuh ke CSV 600 nomor tanpa peringatan).
+mnpm = {k: re.search(r"'%s'\s*=>\s*'([^']*)'" % k, cfg) for k in ("name", "user", "pass")}
+st_mysql = re.search(r"'storage' => 'mysql'", cfg) is not None
+cek("A02b: storage=mysql → kredensial name/user/pass lengkap",
+    (not st_mysql) or all(m is not None and m.group(1) != '' for m in mnpm.values()),
+    "mysql mode wajib kredensial lengkap; fallback CSV hanya utk kegagalan koneksi")
 
 # A03 Injection — SQL & command & path
 db = open(f"{APP}/includes/sp_db.php", encoding='utf-8').read()

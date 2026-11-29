@@ -1,27 +1,28 @@
 <?php
 /**
  * SEMESTA PERDANA — konfigurasi situs
- * Cukup edit file ini sebelum go-live. Tidak ada konfigurasi lain.
+ * v5.1.2: CONFIG PRODUKSI — kredensial hosting resmi sudah terisi oleh pemilik.
+ * Repo = sumber kebenaran tunggal: deploy via cPanel Git tidak perlu edit apa pun lagi.
  */
 return [
     // Versi aplikasi (tampil sebagai chip di footer; catat setiap upgrade di WORKLOG.md)
-    /* v5.1.1: hotfix mixed content — deteksi HTTPS diperbaiki + aset statis relatif-root */
-    'app_version' => '5.1.1',
+    /* v5.1.2: config produksi dimuat ke repo (keputusan pemilik — tanpa edit manual) */
+    'app_version' => '5.1.2',
 
-    /* ---------- v5.1.0: SUMBER DATA ----------
+    /* ---------- SUMBER DATA ----------
        'csv'   = default aman (600 premium dari data/numbers.csv, tanpa DB)
        'mysql' = SEMUA nomor dari database MySQL (seluruh 177.855).
                  Syarat: impor database/numbers-mysql-full.sql lewat phpMyAdmin,
                  lalu isi kredensial di bawah (dari cPanel → MySQL Databases).
                  Bila koneksi/impornya gagal, situs OTOMATIS jatuh ke CSV —
                  tidak pernah patah. Lihat docs/panduan-deploy-cpanel-v6.pdf. */
-    'storage' => 'csv',
+    'storage' => 'mysql',
     'mysql' => [
         'host'    => 'localhost',   // di hampir semua cPanel tetap 'localhost'
         'port'    => 3306,
-        'name'    => '',            // mis. 'cpaneluser_semesta'
-        'user'    => '',            // mis. 'cpaneluser_semesta'
-        'pass'    => '',            // password user database (bukan password cPanel)
+        'name'    => 'semestaperdana_webid',
+        'user'    => 'semestaperdana_web-id',
+        'pass'    => 'B3rk@h165165',
         'charset' => 'utf8mb4',
     ],
 
@@ -78,7 +79,8 @@ return [
     // Mode demo: menampilkan banner + label "inventaris demo".
     // Set false HANYA setelah sumber inventaris resmi terhubung.
     /* v4.85.0 (Hari 85): kunci akses /admin — KOSONG = halaman admin MATI (fail-closed).
-       Wajib diisi di hosting dengan acak panjang >=24 (mis. `openssl rand -hex 16`) dan dijaga rahasia. */
-    'admin_key' => '',
-    'demo' => true,
+       v5.1.2: terisi (keputusan pemilik) — kunci >=24 karakter, simpan rahasia,
+       rotasi berkala. /admin hanya mengampilkan kesehatan data, tanpa operasi merusak. */
+    'admin_key' => 'V9#qL2@xR7!mK4$pT8&zN5^cW3*yH6@b',
+    'demo' => false,
 ];

@@ -4,16 +4,18 @@
 # File ini dipanggil otomatis oleh cPanel SETIAP KALI Anda menekan
 # tombol "Update from Remote" di tab Git Version Control.
 #
+# v5.1.2: CONFIG PRODUKSI IKUT REPO (keputusan pemilik — tanpa edit manual).
+#   Repo = sumber kebenaran tunggal; config.php di public_html SELALU
+#   mengikuti repo. Mau ganti kredensial/kunci? Edit di GitHub, push,
+#   lalu klik "Update from Remote" — selesai.
+#
 # Yang dilakukan:
-#   1. Cadangkan config.php milik SERVER (kredensial MySQL yang sudah
-#      Anda isi tidak akan tertimpa versi repo yang masih kosong).
-#   2. Salin seluruh isi semesta-perdana-php/ ke public_html/
-#      (termasuk .htaccess yang tersembunyi).
-#   3. Hapus berkas pengembangan dari public_html: dump SQL 30MB,
+#   1. Salin seluruh isi semesta-perdana-php/ ke public_html/
+#      (termasuk .htaccess yang tersembunyi + config.php produksi).
+#   2. Hapus berkas pengembangan dari public_html: dump SQL 30MB,
 #      dokumen PDF internal, backup manifest, worklog — hemat kuota
 #      disk & tidak ada yang bocor ke publik.
-#   4. Pulihkan config.php server.
-#   5. Hapus index.html bawaan cPanel agar halaman aplikasi tampil.
+#   3. Hapus index.html bawaan cPanel agar halaman aplikasi tampil.
 #
 # SESUAIKAN bila nama pengguna cPanel Anda bukan "semestaperdana":
 # ubah baris DEPLOYPATH di bawah ini.
@@ -21,14 +23,10 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home/semestaperdana/public_html/
     - export APPDIR=semesta-perdana-php
-    # 1) Cadangkan config server (abaikan bila belum ada — deploy pertama)
-    - if [ -f $DEPLOYPATH/config.php ]; then /bin/cp -p $DEPLOYPATH/config.php $HOME/.sp-config-server.php; fi
-    # 2) Salin aplikasi ke public_html
+    # 1) Salin aplikasi + config produksi ke public_html
     - /bin/cp -Rf $APPDIR/. $DEPLOYPATH/
-    # 3) Bersihkan berkas pengembangan dari public_html
+    # 2) Bersihkan berkas pengembangan dari public_html
     - /bin/rm -rf $DEPLOYPATH/database $DEPLOYPATH/docs $DEPLOYPATH/backup $DEPLOYPATH/router-dev.php $DEPLOYPATH/WORKLOG.md $DEPLOYPATH/worklog-99.md
-    # 4) Pulihkan config server
-    - if [ -f $HOME/.sp-config-server.php ]; then /bin/cp -p $HOME/.sp-config-server.php $DEPLOYPATH/config.php; fi
-    # 5) Buang halaman placeholder cPanel bila aplikasi sudah ada
+    # 3) Buang halaman placeholder cPanel bila aplikasi sudah ada
     - if [ -f $DEPLOYPATH/index.php ] && [ -f $DEPLOYPATH/index.html ]; then /bin/rm -f $DEPLOYPATH/index.html; fi
     - echo "Deploy SEMESTA PERDANA selesai pada $(date)"
