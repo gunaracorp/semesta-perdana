@@ -4,15 +4,6 @@
   var d = document;
   var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* banner demo */
-  var banner = d.getElementById('demoBanner');
-  var demoClose = d.getElementById('demoClose');
-  try { if (sessionStorage.getItem('sp_demo_closed') === '1' && banner) banner.style.display = 'none'; } catch (e) {}
-  if (demoClose && banner) demoClose.addEventListener('click', function () {
-    banner.style.display = 'none';
-    try { sessionStorage.setItem('sp_demo_closed', '1'); } catch (e) {}
-  });
-
   /* header & back-to-top */
   var header = d.getElementById('siteHeader');
   var backTop = d.getElementById('backTop');
@@ -102,6 +93,14 @@
     var cp = e.target.closest('[data-copy]');
     if (!cp) return;
     copyText(cp.getAttribute('data-copy'));
+    /* v4.0.0: kilat emas sekali pada kartu yang tersalin */
+    var card = cp.closest('.num-card') || cp.closest('.info-card');
+    if (card && !REDUCED) {
+      card.classList.remove('flash');
+      void card.offsetWidth; /* restart animasi */
+      card.classList.add('flash');
+      setTimeout(function () { card.classList.remove('flash'); }, 750);
+    }
   });
 
   /* reveal on scroll */
@@ -113,6 +112,13 @@
       });
     }, { threshold: 0.12 });
     reveals.forEach(function (el) { io.observe(el); });
+    /* v4.0.0: stagger otomatis — anak grid tanpa data-d diberi --i berurutan */
+    d.querySelectorAll('.grid, .cat-grid, .adv-grid, .mini-grid, .hero-stats').forEach(function (grid) {
+      var i = 0;
+      grid.querySelectorAll(':scope > .reveal').forEach(function (el) {
+        if (!el.hasAttribute('data-d')) el.style.setProperty('--i', Math.min(i++, 9));
+      });
+    });
   } else {
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
@@ -132,7 +138,7 @@
       stars = [];
       for (var i = 0; i < n; i++) {
         stars.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.3 + 0.3,
-          p: Math.random() * Math.PI * 2, s: 0.4 + Math.random() * 1.2, g: Math.random() < 0.18 });
+          p: Math.random() * Math.PI * 2, s: 0.4 + Math.random() * 1.2, g: Math.random() < 0.18, v: Math.random() < 0.14 });
       }
     }
     function draw() {
@@ -142,7 +148,7 @@
         var a = 0.25 + 0.55 * Math.abs(Math.sin(ts * 0.012 * st.s + st.p));
         ctx.beginPath();
         ctx.arc(st.x, st.y, st.r, 0, 7);
-        ctx.fillStyle = st.g ? 'rgba(243,217,139,' + a + ')' : 'rgba(214,222,246,' + (a * 0.9) + ')';
+        ctx.fillStyle = st.g ? 'rgba(246,223,158,' + a + ')' : (st.v ? 'rgba(167,139,250,' + (a * 0.85) + ')' : 'rgba(214,222,246,' + (a * 0.9) + ')');
         ctx.fill();
       }
       if (met) {
@@ -150,7 +156,7 @@
         ctx.beginPath();
         ctx.moveTo(met.x, met.y);
         ctx.lineTo(met.x - met.vx * 6, met.y - met.vy * 6);
-        ctx.strokeStyle = 'rgba(243,217,139,.6)';
+        ctx.strokeStyle = 'rgba(246,223,158,.6)';
         ctx.lineWidth = 1.2;
         ctx.stroke();
         if (met.life <= 0 || met.x > w + 40) met = null;
@@ -171,9 +177,25 @@
   }
 })();
 
+/* ===== v4.39.0 (Hari 39): penangkal spam form — honeypot + perangkap waktu ===== */
+(function () {
+  var forms = document.querySelectorAll('form.contact-form');
+  forms.forEach(function (f) { f.setAttribute('data-ts', String(Date.now())); });
+  window.sp_form_ok = function (form) {
+    if (!form) return false;
+    var hp = form.querySelector('input[name=hp]');
+    if (hp && hp.value && hp.value.trim() !== '') return false;  /* honeypot terisi = bot */
+    var ts = parseInt(form.getAttribute('data-ts') || '0', 10);
+    if (ts && Date.now() - ts < 3000) return false;              /* <3 detik = bot */
+    return true;
+  };
+})();
+
 /* form kontak → WhatsApp (tanpa penyimpanan data) */
 function sp_wa_submit(ev) {
   ev.preventDefault();
+  var form = document.getElementById('waForm');
+  if (!window.sp_form_ok || !window.sp_form_ok(form)) return false; /* v4.39.0 */
   var name = (document.getElementById('cfName') || {}).value || '';
   var msg = (document.getElementById('cfMsg') || {}).value || '';
   var body = name ? name + ' — ' + msg : msg;
@@ -182,3 +204,564 @@ function sp_wa_submit(ev) {
   window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(body || 'Halo SEMESTA PERDANA'), '_blank', 'noopener');
   return false;
 }
+
+/* ===== v4.38.0 (Hari 38): form konsultasi budget → pesan terstruktur ke WA ===== */
+function sp_consult_submit(ev) {
+  ev.preventDefault();
+  var form = document.getElementById('cstForm');
+  if (!window.sp_form_ok || !window.sp_form_ok(form)) return false; /* v4.39.0 */
+  var g = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+  var lbl = function (id) {
+    var l = document.querySelector('label[for=' + id + ']');
+    return l ? l.textContent.trim() : id;
+  };
+  var nama = g('csName'), waNo = g('csWa'), budget = g('csBudget'), wish = g('csWish');
+  if (!nama || !waNo) return false;
+  var lines = ['[Konsultasi Budget]', lbl('csName') + ': ' + nama, lbl('csWa') + ': ' + waNo];
+  if (budget) lines.push(lbl('csBudget') + ': ' + budget);
+  if (wish) lines.push(lbl('csWish') + ': ' + wish);
+  var waAdmin = document.body.getAttribute('data-wa-admin') || '';
+  if (!waAdmin) return false;
+  window.open('https://wa.me/' + waAdmin + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+  return false;
+}
+
+/* ===== v4.21.0 (Hari 21): perbandingan nomor — localStorage, maks 3 ===== */
+(function () {
+  var L = window.SP_L10N || {};
+  var KEY = 'sp_cmp';
+  function get() { try { return JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { return []; } }
+  function set(v) { try { localStorage.setItem(KEY, JSON.stringify(v.slice(0, 3))); } catch (e) {} }
+  function mark() {
+    var ids = get().map(function (i) { return String(i.id); });
+    document.querySelectorAll('.cmp-btn').forEach(function (b) {
+      b.classList.toggle('on', ids.indexOf(b.getAttribute('data-cmp')) !== -1);
+    });
+  }
+  function render() {
+    var old = document.getElementById('spCmpBar');
+    if (old) old.remove();
+    var list = get();
+    if (list.length === 0) return;
+    var bar = document.createElement('div');
+    bar.id = 'spCmpBar'; bar.className = 'sp-bar';
+    var txt = document.createElement('span'); txt.className = 'sp-bar-txt';
+    txt.textContent = (L.cmp_bar || 'Compare') + ': ' + list.map(function (i) { return i.n; }).join(' · ');
+    var go = document.createElement('a'); go.className = 'btn btn-gold'; go.href = (L.base || '') + '/bandingkan?ids=' + list.map(function (i) { return i.id; }).join('-');
+    go.textContent = L.cmp_go || 'Compare now';
+    var clr = document.createElement('button'); clr.type = 'button'; clr.className = 'sp-bar-clear';
+    clr.textContent = L.cmp_clear || 'Clear';
+    clr.addEventListener('click', function () { set([]); render(); mark(); });
+    bar.append(txt, go, clr);
+    document.body.appendChild(bar);
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.cmp-btn');
+    if (!b) return;
+    var list = get().filter(function (i) { return String(i.id) !== b.getAttribute('data-cmp'); });
+    if (list.length >= 3) list = list.slice(1); /* penuh: buang tertua, masukkan yang baru */
+    list.push({ id: b.getAttribute('data-cmp'), n: b.getAttribute('data-n'), p: b.getAttribute('data-p') });
+    set(list); render(); mark();
+  });
+  document.addEventListener('sp:cards', mark);
+  mark(); render();
+})();
+
+/* ===== v4.22.0 (Hari 22): riwayat pencarian lokal — localStorage, 10 terakhir, tanpa server ===== */
+(function () {
+  var L = window.SP_L10N || {};
+  var KEY = 'sp_qhx';
+  var form = document.querySelector('.page-catalog form.filters');
+  if (!form) return;
+  var action = form.getAttribute('action') || '/katalog';
+  function get() { try { return JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { return []; } }
+  function set(v) { try { localStorage.setItem(KEY, JSON.stringify(v.slice(0, 10))); } catch (e) {} }
+  function render() {
+    var host = document.getElementById('spQhx');
+    if (host) host.remove();
+    var list = get().filter(Boolean);
+    if (list.length === 0) return;
+    host = document.createElement('div');
+    host.id = 'spQhx'; host.className = 'q-hx';
+    var t = document.createElement('span'); t.className = 'own-label';
+    t.textContent = L.hx_title || 'Recent';
+    host.appendChild(t);
+    list.forEach(function (q) {
+      var a = document.createElement('a');
+      a.className = 'h-chip';
+      a.href = action + '?q=' + encodeURIComponent(q);
+      a.textContent = q;
+      host.appendChild(a);
+    });
+    var clr = document.createElement('button');
+    clr.type = 'button'; clr.className = 'sp-bar-clear';
+    clr.textContent = L.hx_clear || 'Clear';
+    clr.addEventListener('click', function () { set([]); render(); });
+    host.appendChild(clr);
+    form.parentNode.insertBefore(host, form.nextSibling);
+  }
+  form.addEventListener('submit', function () {
+    var q = (form.querySelector('input[name=q]') || {}).value || '';
+    q = q.trim();
+    if (!q) return;
+    var list = get().filter(function (x) { return x !== q; });
+    list.unshift(q);
+    set(list);
+  });
+  render();
+})();
+
+/* ===== v4.23.0 (Hari 23): wishlist favorit — localStorage + kirim daftar via WhatsApp ===== */
+(function () {
+  var L = window.SP_L10N || {};
+  var KEY = 'sp_fav';
+  function get() { try { return JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { return []; } }
+  function set(v) { try { localStorage.setItem(KEY, JSON.stringify(v.slice(0, 50))); } catch (e) {} }
+  function mark() {
+    var ids = get().map(function (i) { return String(i.id); });
+    document.querySelectorAll('.fav-btn').forEach(function (b) {
+      var on = ids.indexOf(b.getAttribute('data-fav')) !== -1;
+      b.classList.toggle('on', on);
+      b.textContent = on ? '★' : '♡';
+      b.title = on ? (L.fav_on || '') : (L.fav_add || '');
+      b.setAttribute('aria-label', b.title);
+    });
+  }
+  function render() {
+    var old = document.getElementById('spFavBar');
+    if (old) old.remove();
+    var list = get();
+    if (list.length === 0) return;
+    var bar = document.createElement('div');
+    bar.id = 'spFavBar'; bar.className = 'sp-bar';
+    var txt = document.createElement('span'); txt.className = 'sp-bar-txt';
+    txt.textContent = (L.fav_title || 'Favorites') + ': ' + list.map(function (i) { return i.n; }).join(' · ');
+    var wa = document.createElement('a');
+    wa.className = 'btn btn-gold'; wa.target = '_blank'; wa.rel = 'noopener';
+    var lines = list.map(function (i, k) { return (k + 1) + '. ' + i.n + ' — ' + i.p + ' — ' + (L.base || '') + i.path; });
+    var msg = (L.fav_wamsg || '').replace('{list}', lines.join('\n'));
+    var waAdmin = document.body.getAttribute('data-wa-admin') || '';
+    wa.href = 'https://wa.me/' + waAdmin + '?text=' + encodeURIComponent(msg);
+    wa.textContent = L.fav_wa || 'Send via WhatsApp';
+    var clr = document.createElement('button');
+    clr.type = 'button'; clr.className = 'sp-bar-clear';
+    clr.textContent = L.fav_clear || 'Clear';
+    clr.addEventListener('click', function () { set([]); render(); mark(); });
+    bar.append(txt, wa, clr);
+    document.body.appendChild(bar);
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.fav-btn');
+    if (!b) return;
+    var before = get();
+    var list = before.filter(function (i) { return String(i.id) !== b.getAttribute('data-fav'); });
+    if (list.length === before.length) { /* belum ada → tandai */
+      list.push({ id: b.getAttribute('data-fav'), n: b.getAttribute('data-n'), p: b.getAttribute('data-p'), path: b.getAttribute('data-path') });
+    }
+    set(list); render(); mark();
+  });
+  document.addEventListener('sp:cards', mark);
+  mark(); render();
+})();
+
+/* ===== v4.27.0 (Hari 27): hybrid scroll — infinite scroll untuk manusia,
+   paginasi server-side tetap utuh untuk robot SEO (link & rel=next tak hilang) ===== */
+(function () {
+  var grid = document.querySelector('.page-catalog .grid');
+  var pagin = document.querySelector('.page-catalog .pagination');
+  if (!grid || !pagin || !('IntersectionObserver' in window) || !window.fetch) return;
+  function nextUrl() {
+    var a = pagin.querySelector('.pg-next a');
+    return a ? a.getAttribute('href') : null;
+  }
+  var busy = false, done = false;
+  var sentinel = document.createElement('div');
+  sentinel.style.height = '1px';
+  pagin.parentNode.insertBefore(sentinel, pagin);
+  var io = new IntersectionObserver(function (obs) {
+    if (!obs[0].isIntersecting || busy || done) return;
+    var url = nextUrl();
+    if (!url) { done = true; return; }
+    busy = true;
+    sentinel.setAttribute('aria-busy', 'true');
+    fetch(url, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var newGrid = doc.querySelector('.page-catalog .grid');
+      if (newGrid && newGrid.children.length) {
+        grid.insertAdjacentHTML('beforeend', newGrid.innerHTML);
+        document.dispatchEvent(new CustomEvent('sp:cards'));
+      }
+      var newPagin = doc.querySelector('.page-catalog .pagination');
+      if (newPagin) pagin.innerHTML = newPagin.innerHTML;
+      try { history.replaceState(null, '', url); } catch (e) {}
+      if (!nextUrl()) done = true;
+      sentinel.removeAttribute('aria-busy');
+      busy = false;
+    }).catch(function () { busy = false; });
+  }, { rootMargin: '600px 0px' });
+  io.observe(sentinel);
+})();
+
+/* ===== v4.45.0 (Hari 45): keranjang multi-nomor — localStorage, maks 10 ===== */
+(function () {
+  var L = window.SP_L10N || {};
+  var KEY = 'sp_cart';
+  function get() { try { return JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { return []; } }
+  function set(v) { try { localStorage.setItem(KEY, JSON.stringify(v.slice(0, 10))); } catch (e) {} }
+  function fmtRp(x) { return 'Rp ' + String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function mark() {
+    var ids = get().map(function (i) { return String(i.id); });
+    document.querySelectorAll('.cart-btn').forEach(function (b) {
+      var on = ids.indexOf(b.getAttribute('data-cart')) !== -1;
+      b.classList.toggle('on', on);
+      b.textContent = on ? '✓' : '+';
+      b.title = on ? (L.cart_on || '') : (L.cart_add || '');
+      b.setAttribute('aria-label', b.title);
+    });
+  }
+  function render() {
+    var old = document.getElementById('spCartBar');
+    if (old) old.remove();
+    var list = get();
+    if (list.length === 0) return;
+    var total = list.reduce(function (s, i) { return s + (parseInt(i.pn, 10) || 0); }, 0);
+    /* v4.46.0 (Hari 46): kalkulator bundling — diskon berjenjang otomatis */
+    function spBund(q) { return q >= 5 ? 15 : q >= 3 ? 10 : q >= 2 ? 5 : 0; }
+    var disc = spBund(list.length);
+    var pot = Math.round(total * disc / 100);
+    var bayar = total - pot;
+    var bar = document.createElement('div');
+    bar.id = 'spCartBar'; bar.className = 'sp-bar';
+    var txt = document.createElement('span'); txt.className = 'sp-bar-txt';
+    var ringkas = (L.cart_bar || 'Cart') + ' (' + list.length + '): ' + list.map(function (i) { return i.n; }).join(' · ');
+    if (disc > 0) ringkas += ' — ' + (L.bundle_line || '').replace('{q}', list.length).replace('{d}', disc).replace('{amt}', '-' + fmtRp(pot));
+    txt.textContent = ringkas;
+    var clearB = document.createElement('button');
+    clearB.className = 'btn btn-ghost btn-sm'; clearB.type = 'button';
+    clearB.textContent = L.cart_clear || 'Clear';
+    clearB.onclick = function () { set([]); render(); mark(); };
+    var wa = document.createElement('a');
+    wa.className = 'btn btn-gold'; wa.target = '_blank'; wa.rel = 'noopener';
+    var lines = list.map(function (i, k) { return (k + 1) + '. ' + i.n + ' — ' + i.p; });
+    var msg = (L.cart_wamsg || '{list}').replace('{list}', lines.join('\n')).replace('{total}', fmtRp(total));
+    /* v4.46.0: baris bundling tetap tampil di pesan */
+    if (disc > 0) msg += '\n' + (L.bundle_line || '').replace('{q}', list.length).replace('{d}', disc).replace('{amt}', '-' + fmtRp(pot));
+    /* v4.52.0 (Hari 52): kupon musiman — validasi sisi klien dari daftar publik */
+    var cp = document.getElementById('spCouponIn');
+    var code = cp ? cp.value.trim().toUpperCase() : '';
+    var kupon = null;
+    var coupons = L.coupons || [];
+    for (var ci = 0; ci < coupons.length; ci++) {
+        if (String(coupons[ci].code).toUpperCase() === code) kupon = coupons[ci];
+    }
+    var cpErr = code !== '' && !kupon;
+    if (kupon && bayar >= (parseInt(kupon.min, 10) || 0)) {
+        var potKupon = Math.round(bayar * (parseInt(kupon.pct, 10) || 0) / 100);
+        msg += '\nKupon ' + kupon.code + ' — diskon ' + kupon.pct + '%: -' + fmtRp(potKupon);
+        bayar -= potKupon;
+    }
+    msg += '\n' + (L.bundle_pay || '') + ': ' + fmtRp(bayar);
+    wa.href = 'https://wa.me/' + (document.body.getAttribute('data-wa-admin') || '') + '?text=' + encodeURIComponent(msg);
+    wa.textContent = L.cart_send || 'Order via WA';
+    /* input kupon di bar (sekali buat per render; nilai ketikan dipertahankan) */
+    if (!document.getElementById('spCouponIn')) {
+        var cin = document.createElement('input');
+        cin.type = 'text'; cin.id = 'spCouponIn'; cin.className = 'coupon-in';
+        cin.placeholder = 'KUPON'; cin.maxLength = 24; cin.value = code;
+        cin.addEventListener('input', function () { render(); });
+        if (cpErr) { cin.style.borderColor = '#e07a5f'; cin.title = code + ' tidak valid/berlaku'; }
+        else if (kupon && potKupon > 0) { cin.style.borderColor = 'var(--ok)'; cin.title = kupon.code + ' diterapkan'; }
+        else { cin.style.borderColor = ''; cin.title = ''; }
+        bar.insertBefore(cin, clearB);
+    }
+    bar.appendChild(txt); bar.appendChild(clearB); bar.appendChild(wa);
+    document.body.appendChild(bar);
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.cart-btn');
+    if (!b) return;
+    var id = b.getAttribute('data-cart');
+    var list = get();
+    var idx = -1;
+    for (var k = 0; k < list.length; k++) if (String(list[k].id) === id) idx = k;
+    if (idx !== -1) { list.splice(idx, 1); }
+    else {
+      if (list.length >= 10) return;
+      list.push({ id: parseInt(id, 10) || id, n: b.getAttribute('data-n'), p: b.getAttribute('data-p'), pn: b.getAttribute('data-pn'), path: b.getAttribute('data-path') });
+    }
+    set(list); render(); mark();
+  });
+  document.addEventListener('DOMContentLoaded', function () { render(); mark(); });
+})();
+
+/* ===== v4.53.0 (Hari 53): referral — simpan ?ref= 30 hari, tempel ke pesan WA ===== */
+(function () {
+  var KEY = 'sp_ref';
+  var ref = '';
+  try {
+    var p = new URLSearchParams(window.location.search);
+    var q = (p.get('ref') || '').trim().toUpperCase();
+    if (q) {
+      /* tanpa cookie (janji privasi situs) — localStorage saja, perangkat pengunjung */
+      try { localStorage.setItem(KEY, JSON.stringify({ code: q, until: Date.now() + 30 * 86400000 })); } catch (e) {}
+    }
+    var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (raw && raw.until > Date.now()) ref = String(raw.code || '').toUpperCase();
+  } catch (e) {}
+  function stamp() {
+    if (!ref) return;
+    var extra = '\nRef: ' + ref;
+    document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (a) {
+      if (a.getAttribute('data-ref-done')) return;
+      var href = a.getAttribute('href');
+      if (href.indexOf('text=') === -1) return;
+      a.setAttribute('href', href + encodeURIComponent(extra));
+      a.setAttribute('data-ref-done', '1');
+    });
+  }
+  document.addEventListener('DOMContentLoaded', stamp);
+  /* keranjang dibangun dinamis → tempel juga setelah render */
+  var obs = new MutationObserver(function () { stamp(); });
+  document.addEventListener('DOMContentLoaded', function () {
+    obs.observe(document.body, { childList: true, subtree: false });
+  });
+})();
+
+/* ===== v4.54.0 (Hari 54): form penawaran korporat → pesan terstruktur ===== */
+function sp_rfq_submit(ev) {
+  ev.preventDefault();
+  var form = document.getElementById('rfqForm');
+  if (!window.sp_form_ok || !window.sp_form_ok(form)) return false;
+  var g = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+  var lbl = function (id) {
+    var l = document.querySelector('label[for=' + id + ']');
+    return l ? l.textContent.trim() : id;
+  };
+  var nama = g('rfName'), waNo = g('rfWa'), qty = g('rfQty'), need = g('rfNeed');
+  if (!nama || !waNo) return false;
+  var lines = ['[Permintaan Penawaran Korporat]', lbl('rfName') + ': ' + nama, lbl('rfWa') + ': ' + waNo];
+  if (qty) lines.push(lbl('rfQty') + ': ' + qty);
+  if (need) lines.push(lbl('rfNeed') + ': ' + need);
+  var waAdmin = document.body.getAttribute('data-wa-admin') || '';
+  if (!waAdmin) return false;
+  window.open('https://wa.me/' + waAdmin + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+  return false;
+}
+
+/* ===== v4.59.0 (Hari 59): registrasi service worker (PWA dasar) ===== */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () { /* tanpa SW pun situs jalan normal */ });
+  });
+}
+
+/* ===== v4.60.0 (Hari 60): pencarian instan client-side — index chunked ===== */
+(function () {
+  var L = window.SP_L10N || {};
+  var input = document.getElementById('sp-q');
+  var panel = document.getElementById('spInstant');
+  if (!input || !panel) return;
+  var idx = null, chunksLoaded = 0, loading = false;
+  var rows = [];           /* semua baris yang sudah termuat */
+  var timer = null;
+
+  function ensureIdx() {
+    if (idx || loading) return;
+    loading = true;
+    fetch('/assets/search/index.json', { credentials: 'omit' })
+      .then(function (r) { return r.json(); })
+      .then(function (m) {
+        idx = m;
+        loadNext();
+      }).catch(function () { loading = false; });
+  }
+  function loadNext() {
+    if (!idx || chunksLoaded >= idx.chunks.length) { loading = false; run(); return; }
+    fetch('/assets/search/' + idx.chunks[chunksLoaded], { credentials: 'omit' })
+      .then(function (r) { return r.json(); })
+      .then(function (c) {
+        rows = rows.concat(c);
+        chunksLoaded++;
+        if (chunksLoaded < idx.chunks.length && rows.filter(matchFilter(curQ)).length < 12) {
+          loadNext();                       /* muat chunk berikut bila hasil belum cukup */
+        } else { loading = false; run(); }
+      }).catch(function () { loading = false; });
+  }
+  function norm(q) {
+    q = q.replace(/\D/g, '');
+    if (q.indexOf('62') === 0) q = q.slice(2);
+    else if (q.indexOf('0') === 0) q = q.slice(1);
+    return q;
+  }
+  var curQ = '';
+  function matchFilter(q) {
+    var n = norm(q);
+    return function (row) { return n !== '' && row[1].indexOf(n) !== -1; };
+  }
+  function fmtRp(x) { return 'Rp ' + String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function fmtNum(n) {
+    if (n.length === 12) return n.slice(0, 4) + '-' + n.slice(4, 8) + '-' + n.slice(8);
+    if (n.length === 11) return n.slice(0, 4) + '-' + n.slice(4, 7) + '-' + n.slice(7);
+    return n;
+  }
+  function run() {
+    var q = input.value.trim();
+    if (q.length < 2) { close(); return; }
+    var m = rows.filter(matchFilter(q));
+    var html = '';
+    if (m.length === 0) {
+      html = '<div class="inst-none">' + (loading ? (L.inst_loading || '…') : (L.inst_none || 'Tidak ada')) + '</div>';
+    } else {
+      html = m.slice(0, 12).map(function (r) {
+        var sold = r[5] !== 'AVAILABLE';
+        return '<a class="inst-item' + (sold ? ' sold' : '') + '" role="option" href="' + r[6] + '">'
+          + '<b>' + fmtNum(r[1]) + '</b><span>' + r[2] + ' · ' + fmtRp(r[4]) + (sold ? ' · ' + (L.inst_none || '') : '') + '</span></a>';
+      }).join('');
+      if (m.length > 12) html += '<a class="inst-more" href="/katalog?q=' + encodeURIComponent(q) + '">' + (L.inst_more || '').replace('{n}', String(m.length)) + '</a>';
+    }
+    panel.innerHTML = html;
+    panel.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+  }
+  function close() { panel.hidden = true; input.setAttribute('aria-expanded', 'false'); }
+  input.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () { ensureIdx(); if (!loading && idx) run(); }, 120);
+  });
+  input.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') close(); });
+  document.addEventListener('click', function (ev) {
+    if (!panel.hidden && !ev.target.closest('#spInstant') && ev.target !== input) close();
+  });
+})();
+
+/* ===== v4.68.0 (Hari 68): tema terang/gelap — localStorage + preferensi OS ===== */
+(function () {
+  var btn = document.getElementById('themeBtn');
+  var root = document.documentElement;
+  var KEY = 'sp_theme';
+  function apply(mode) {
+    root.setAttribute('data-theme', mode);
+    if (btn) btn.textContent = mode === 'light' ? '☀️' : '🌙';
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', mode === 'light' ? '#f4f1ea' : '#060a18');
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (!saved) {
+    saved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  }
+  apply(saved);
+  if (btn) btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    apply(next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+  });
+})();
+
+/* ===== v4.74.0 (Hari 74): salin + Web Share API utk tombol bagikan ===== */
+document.addEventListener('click', function (ev) {
+  var btn = ev.target.closest('.share-btn.copy');
+  if (!btn) return;
+  var url = btn.getAttribute('data-copy') || location.href;
+  if (navigator.share) {
+    navigator.share({ title: document.title, url: url }).catch(function () {});
+    return;
+  }
+  (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
+    .then(function () { spToast && spToast(btn.getAttribute('data-copied') || '✓'); })
+    .catch(function () { /* tanpa clipboard: biarkan tombol diam */ });
+});
+
+/* ===== v4.76.0 (Hari 76): lencana kolektor — dihitung di perangkat ===== */
+(function () {
+  var L = window.SP_L10N || {};
+  var grid = document.getElementById('bdGrid');
+  if (!grid) return;
+  var BD = L.bd_badges || {};
+  function favs() {
+    try { return JSON.parse(localStorage.getItem('sp_fav') || '[]') || []; } catch (e) { return []; }
+  }
+  function toast(msg) { var t = document.getElementById('toast'); if (t) { t.textContent = msg; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 2600); } }
+  var COUNTERS = {};
+  fetch('/assets/search/index.json').then(function (r) { return r.json(); }).then(function (m) {
+    var need = {};
+    favs().forEach(function (f) { need[String(f.id)] = 1; });
+    var chain = Promise.resolve();
+    var rows = [];
+    m.chunks.forEach(function (fn) {
+      chain = chain.then(function () {
+        return fetch('/assets/search/' + fn).then(function (r) { return r.json(); }).then(function (c) {
+          c.forEach(function (row) { if (need[String(row[0])]) rows.push(row); });
+        });
+      });
+    });
+    return chain.then(function () { render(rows); });
+  }).catch(function () { render([]); });
+
+  function render(rows) {
+    var n = favs().length;
+    var cats = {}, ops = {};
+    rows.forEach(function (r) { (r[3] || []).forEach(function (c) { cats[c] = 1; }); ops[r[2]] = 1; });
+    var defs = [
+      ['opener',  n >= 1,          n >= 1 ? n + ' ★' : '0/1'],
+      ['c5',      n >= 5,          Math.min(n, 5) + '/5'],
+      ['c10',     n >= 10,         Math.min(n, 10) + '/10'],
+      ['c20',     n >= 20,         Math.min(n, 20) + '/20'],
+      ['kembar',  !!cats.kembar,   cats.kembar ? '★' : '—'],
+      ['pasangan',!!cats.pasangan, cats.pasangan ? '★' : '—'],
+      ['berurutan',!!cats.berurutan, cats.berurutan ? '★' : '—'],
+      ['ekor88',  !!cats.ekor88,   cats.ekor88 ? '★' : '—'],
+      ['explorer',Object.keys(ops).length >= 3, Math.min(Object.keys(ops).length, 3) + '/3']
+    ];
+    var got = 0;
+    grid.innerHTML = defs.map(function (d) {
+      if (d[1]) got++;
+      return '<article class="num-card bd' + (d[1] ? ' on' : '') + '">'
+        + '<div style="font-size:2rem;line-height:1">' + (d[1] ? '🏅' : '🔒') + '</div>'
+        + '<h3 style="font-size:.95rem;margin:8px 0 4px">' + ((BD[d[0]] || {}).n || d[0]) + '</h3>'
+        + '<p class="m-note" style="font-size:.72rem">' + ((BD[d[0]] || {}).d || '') + '</p>'
+        + '<div class="price-row"><b style="color:var(--gold2)">' + d[2] + '</b></div></article>';
+    }).join('');
+    document.getElementById('bdCount').textContent = String(n);
+    document.getElementById('bdUnlocked').textContent = got + '/' + defs.length;
+    COUNTERS.count = got;
+    var sh = document.getElementById('bdShare');
+    if (sh) sh.addEventListener('click', function () {
+      var txt = (L.bd_share || '').replace('{n}', String(got));
+      var url = location.origin + '/lencana';
+      if (navigator.share) { navigator.share({ title: document.title, text: txt, url: url }).catch(function () {}); return; }
+      window.open('https://wa.me/?text=' + encodeURIComponent(txt + ' ' + url), '_blank', 'noopener');
+      toast('✓');
+    });
+  }
+})();
+
+/* ===== v4.83.0 (Hari 83): A/B test judul hero — 2 varian, ukur klik CTA =====
+   Penugasan deterministik 50/50 (uid lokal + hari); metrik = hitungan server
+   dari ?ref=ab-a / ab-b saat form pencarian dikirim. Tanpa kuki pihak ketiga. */
+(function () {
+  var L = window.SP_L10N || {};
+  if (!document.body.classList.contains('page-home')) return;
+  var uid = null;
+  try {
+    uid = localStorage.getItem('sp_ab_uid');
+    if (!uid) { uid = Math.random().toString(36).slice(2); localStorage.setItem('sp_ab_uid', uid); }
+  } catch (e) { uid = String(Date.now()); }
+  var day = Math.floor(Date.now() / 86400000);
+  var h = 0, s = uid + ':' + day;
+  for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  var variant = (h % 2 === 0) ? 'a' : 'b';
+  try { localStorage.setItem('sp_ab', variant); } catch (e) {}
+  if (variant !== 'b') return;
+  var h1 = document.querySelector('.hero .hero-copy h1');
+  if (h1 && L.hero_vb) {
+    var acc = h1.querySelector('.accent');
+    if (acc) h1.firstChild.textContent = L.hero_vb + ' ';
+  }
+  var form = document.querySelector('.hero .search-box');
+  if (form) {
+    var hid = document.createElement('input');
+    hid.type = 'hidden'; hid.name = 'ref'; hid.value = 'ab-b';
+    form.appendChild(hid);
+  }
+})();

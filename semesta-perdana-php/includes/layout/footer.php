@@ -95,6 +95,11 @@ function layout_footer($page) {
       <span class="sec-badge"><?= e(t('sec.nodata')) ?></span>
       <a class="sec-badge" href="<?= e(url('/privasi')) ?>"><?= e(t('sec.policy')) ?></a>
     </div>
+    <?php /* v6.5.0: MARKETPLACE RESMI — TikTok Shop/Shopee/Tokopedia/Lazada; url kosong = chip "Segera" */ ?>
+    <div class="f-market">
+      <h4><?= e(t('footer.market')) ?></h4>
+      <?= sp_marketplace_chips() ?>
+    </div>
     <div class="f-own">
       <svg class="own-crest" viewBox="0 0 64 64" aria-hidden="true">
         <path d="M32 4l22 8v16c0 15-9.5 25.5-22 32C19.5 53.5 10 43 10 28V12l22-8z" fill="rgba(217,180,91,.08)" stroke="#d9b45b" stroke-width="2"/>
@@ -125,7 +130,7 @@ function layout_footer($page) {
 </nav>
 <button class="backtop" id="backTop" type="button" aria-label="<?= e(t('actions.back_top')) ?>"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="<?= e((defined('SP_BASE_PATH') ? SP_BASE_PATH : '') . '/assets/js/main.js?v=21') ?>" defer></script>
+<script src="<?= e((defined('SP_BASE_PATH') ? SP_BASE_PATH : '') . '/assets/js/main.js?v=22') ?>" defer></script>
 </body>
 </html>
     <?php

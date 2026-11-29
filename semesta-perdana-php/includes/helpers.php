@@ -376,7 +376,8 @@ function sp_rate_limit($key, $max = 30, $window = 60) {
 function sp_company_content() {
     static $data = null;
     if ($data === null) $data = require SP_BASE_DIR . '/data/company.php';
-    $l = isset($GLOBALS['LNG']) ? $GLOBALS['LNG'] : 'id';
+    /* v6.5.0 BUGFIX: $GLOBALS['LNG'] adalah ARRAY bundle bahasa — ambil ['code'], bukan array itu sendiri (TypeError 'Illegal offset type' di PHP 8 → /tentang & halaman legal 500) */
+    $l = isset($GLOBALS['LNG']['code']) ? $GLOBALS['LNG']['code'] : 'id';
     if (isset($data[$l]) && is_array($data[$l]) && $data[$l]) return [$data[$l], false];
     return [$data['en'], true];
 }
@@ -387,7 +388,8 @@ function sp_company_content() {
 function sp_legal_content($doc) {
     static $data = null;
     if ($data === null) $data = require SP_BASE_DIR . '/data/legal.php';
-    $l = isset($GLOBALS['LNG']) ? $GLOBALS['LNG'] : 'id';
+    /* v6.5.0 BUGFIX: $GLOBALS['LNG'] adalah ARRAY bundle bahasa — ambil ['code'], bukan array itu sendiri (TypeError 'Illegal offset type' di PHP 8 → /tentang & halaman legal 500) */
+    $l = isset($GLOBALS['LNG']['code']) ? $GLOBALS['LNG']['code'] : 'id';
     if (isset($data[$doc][$l]) && is_array($data[$doc][$l]) && $data[$doc][$l]) {
         return [$data[$doc][$l], false];
     }
@@ -1090,5 +1092,50 @@ function pagination_html($total, $perPage, $current, $basePath) {
     }
     if ($current < $pages) $out .= $link($current + 1, '→', 'pg-next', 'next');
     $out .= '</ol></nav>';
+    return $out;
+}
+
+/* v6.5.0: blok REKENING RESMI — satu sumber kebenaran dari config.php
+   (persis halaman Pembayaran situs induk basmallahperdana.com).
+   Dipakai di /cara-pembelian & /kontak; tombol Salin memakai handler data-copy. */
+function sp_pay_block() {
+    $accs = $GLOBALS['CFG']['bank_accounts'] ?? [];
+    if (!$accs) return '';
+    $out = '<div class="pay-block reveal" id="rekening-resmi">';
+    $out .= '<h2 class="pay-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>' . e(t('pay.title')) . '</h2>';
+    $out .= '<p class="pay-sub">' . e(t('pay.sub')) . '</p>';
+    $out .= '<div class="pay-grid">';
+    foreach ($accs as $acc) {
+        $plain = preg_replace('/\s+/', '', $acc['number']);
+        $out .= '<div class="pay-card">';
+        $out .= '<span class="pay-label">' . e(t('pay.acc')) . '</span>';
+        $out .= '<span class="pay-num">' . e($acc['number']) . '<button type="button" class="pay-copy" data-copy="' . e($plain) . '">' . e(t('pay.copy')) . '</button></span>';
+        $out .= '<span class="pay-label">' . e(t('pay.holder')) . '</span>';
+        $out .= '<span class="pay-holder">' . e($acc['holder']) . '</span>';
+        $out .= '</div>';
+    }
+    $out .= '</div>';
+    $out .= '<p class="pay-note">' . e(t('pay.note')) . '</p>';
+    $out .= '<p class="pay-sameas">' . e(t('pay.sameas')) . '</p>';
+    $out .= '</div>';
+    return $out;
+}
+
+/* v6.5.0: blok MARKETPLACE RESMI untuk footer — 'url' kosong = chip "Segera"
+   tanpa link mati; saat tim IT mengisi config, chip otomatis menjadi tautan. */
+function sp_marketplace_chips() {
+    $mks = $GLOBALS['CFG']['marketplace'] ?? [];
+    if (!$mks) return '';
+    $bag = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>';
+    $out = '<div class="mkt-row">';
+    foreach ($mks as $mk) {
+        if (!empty($mk['url'])) {
+            $out .= '<a class="mkt-chip" href="' . e($mk['url']) . '" target="_blank" rel="noopener">' . $bag . '<span>' . e($mk['label']) . '</span></a>';
+        } else {
+            $out .= '<span class="mkt-chip soon">' . $bag . '<span>' . e($mk['label']) . '</span><span class="mkt-soon">' . e(t('footer.market_soon')) . '</span></span>';
+        }
+    }
+    $out .= '</div>';
+    $out .= '<p class="mkt-note">' . e(t('footer.market_note')) . '</p>';
     return $out;
 }

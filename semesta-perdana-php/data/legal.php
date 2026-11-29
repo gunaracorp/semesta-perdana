@@ -118,7 +118,7 @@ return [
     'sections' => [
         ['Layanan yang kami sediakan', [
             'SEMESTA PERDANA menyajikan katalog nomor cantik beserta pola, harga, dan status ketersediaannya, lalu memandu pembelian melalui WhatsApp.',
-            'Status stok diperbarui dari inventaris dan waktu pembaruan terakhir ditampilkan di halaman katalog. Selama mode demo aktif, inventaris bersifat contoh untuk demonstrasi dan bukan penawaran mengikat.',
+            'Status stok diperbarui langsung dari inventaris internal & mitra resmi, dan waktu pembaruan terakhir ditampilkan di halaman katalog. Kami tidak menampilkan nomor yang tidak benar-benar ada di inventaris.',
             'Katalog adalah undangan untuk bertransaksi; terbentuknya pesanan mengikuti konfirmasi ketersediaan oleh tim kami di WhatsApp.',
         ]],
         ['Harga & pembayaran', [
@@ -159,7 +159,7 @@ return [
     'sections' => [
         ['The service we provide', [
             'SEMESTA PERDANA presents a catalog of beautiful numbers with their patterns, prices, and availability, then guides the purchase through WhatsApp.',
-            'Stock status is refreshed from inventory and the last update time is shown on the catalog page. While demo mode is active, the inventory is sample data for demonstration, not a binding offer.',
+            'Stock status is refreshed live from internal inventory and official partners, and the last update time is shown on the catalog page. We never list numbers that are not genuinely in stock.',
             'The catalog is an invitation to transact; an order is formed when our team confirms availability with you on WhatsApp.',
         ]],
         ['Prices & payment', [

@@ -1,7 +1,7 @@
 <?php
 /* Halaman: Trending (/trending) — v4.77.0 Hari 77
    'Nomor paling dicari minggu ini' dari pencarian nyata katalog (anonim).
-   Tanpa data → keadaan kosong jujur, TANPA data demo palsu. */
+   Tanpa data → keadaan kosong jujur, TANPA data palsu. */
 $page = ['title' => t('tr.kicker') . ' — ' . $CFG['site_name'], 'desc' => t('tr.sub'), 'path' => '/trending', 'nav' => 'catalog', 'body_class' => 'page-trending'];
 layout_header($page);
 echo page_hero(t('tr.kicker'), t('tr.title'), t('tr.sub'), true);

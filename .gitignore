@@ -1,0 +1,4 @@
+# artefak dev & runtime (tidak ikut repo)
+scripts/preview/node_modules
+semesta-perdana-php/data/tmp/*
+!semesta-perdana-php/data/tmp/.gitkeep

@@ -1,15 +1,18 @@
 <?php
 /**
  * SEMESTA PERDANA — konfigurasi situs
- * v5.1.2: CONFIG PRODUKSI — kredensial hosting resmi sudah terisi oleh pemilik.
- * Repo = sumber kebenaran tunggal: deploy via cPanel Git tidak perlu edit apa pun lagi.
+ * v6.5.0: RILIS BISNIS NYATA — seluruh jejak "demo" dibersihkan dari situs
+ * (banner, FAQ, label, disclaimer, CSS/JS). Situs kini 100% bisnis resmi:
+ * rekening resmi terpasang, modul marketplace disiapkan, SEO full-engine.
+ * Repo = sumber kebenaran tunggal: deploy via cPanel tidak perlu edit apa pun.
  */
 return [
     // Versi aplikasi (tampil sebagai chip di footer; catat setiap upgrade di WORKLOG.md)
     /* v6.0.0 — "SUPER APP SEMESTA PERDANA": nama PT mengikuti NPWP resmi
        (PT Solusi Digital Manajemen Internasional), mode siang bebas hitam →
-       tema ungu royal, footer upgrade, kode toko tersamakan dengan induk. */
-    'app_version' => '6.0.0',
+       tema ungu royal, footer upgrade, kode toko tersamakan dengan induk.
+       v6.5.0 — rilis bisnis nyata: tanpa mode demo, rekening resmi & marketplace. */
+    'app_version' => '6.5.0',
 
     /* ---------- SUMBER DATA ----------
        'csv'   = default aman (600 premium dari data/numbers.csv, tanpa DB)
@@ -85,11 +88,37 @@ return [
     'default_lang' => 'id',
     'langs_enabled' => ['id', 'en', 'zh', 'ja', 'ko', 'ms', 'ar', 'hi', 'es', 'th'],
 
-    // Mode demo: menampilkan banner + label "inventaris demo".
-    // Set false HANYA setelah sumber inventaris resmi terhubung.
     /* v4.85.0 (Hari 85): kunci akses /admin — KOSONG = halaman admin MATI (fail-closed).
        v5.1.2: terisi (keputusan pemilik) — kunci >=24 karakter, simpan rahasia,
        rotasi berkala. /admin hanya mengampilkan kesehatan data, tanpa operasi merusak. */
     'admin_key' => 'V9#qL2@xR7!mK4$pT8&zN5^cW3*yH6@b',
-    'demo' => false,
+
+    /* v6.5.0: REKENING PEMBAYARAN RESMI — persis halaman Pembayaran situs induk
+       basmallahperdana.com (/page/pembayaran). Pemilik rekening: RAHMADINI,
+       Direktur Utama — pemilik semestaperdana.web.id dan grup basmallahperdana.
+       Nama bank tidak tertera di situs induk: selalu dikonfirmasi tim via WhatsApp
+       sebelum transfer (anti-fraud). Tampil di /cara-pembelian & /kontak. */
+    'bank_accounts' => [
+        ['number' => '0540 7977 31', 'holder' => 'RAHMADINI', 'primary' => true],
+    ],
+
+    /* v6.5.0: MARKETPLACE RESMI — TikTok Shop · Shopee · Tokopedia · Lazada.
+       Status: MASIH DIGARAP TIM IT. 'url' = '' → situs menampilkan chip "Segera"
+       (tanpa link mati). Saat toko resmi aktif, tim IT cukup mengisi 'url' di sini —
+       footer, halaman kontak, dan JSON-LD sameAs otomatis mengikuti. */
+    'marketplace' => [
+        'tiktokshop' => ['label' => 'TikTok Shop', 'url' => '', 'handle' => '@semestaperdana'],
+        'shopee'     => ['label' => 'Shopee',      'url' => '', 'handle' => 'semestaperdana'],
+        'tokopedia'  => ['label' => 'Tokopedia',   'url' => '', 'handle' => 'semestaperdana'],
+        'lazada'     => ['label' => 'Lazada',      'url' => '', 'handle' => 'semestaperdana'],
+    ],
+
+    /* v6.5.0: SEO FULL-ENGINE — meta verifikasi mesin pencari.
+       Isi dari Google Search Console / Bing Webmaster Tools / Yandex Webmaster;
+       KOSONG = meta tidak dicetak (aman). Tim IT tinggal menempelkan kodenya. */
+    'seo' => [
+        'google_site_verification' => '',
+        'bing_site_verification'   => '',
+        'yandex_site_verification' => '',
+    ],
 ];

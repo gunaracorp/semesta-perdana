@@ -32,6 +32,7 @@ yang dibangun dari **data nyata 177.855 nomor**, bukan tempelan.
 
 | | |
 |:---|:---|
+| 🚀 **Rilis bisnis nyata (v6.5.0)** | Tanpa jejak demo; rekening resmi RAHMADINI (persis induk basmallahperdana.com) tampil di /cara-pembelian & /kontak + panduan anti-fraud; modul marketplace TikTok Shop/Shopee/Tokopedia/Lazada siap aktif (isi `url` di config); SEO full-engine v6.5 — hreflang self-referencing, JSON-LD diperkaya NPWP & grup, verifikasi Google/Bing/Yandex siap tempel, robots per-bot, sitemap hreflang |
 | 🏪 **Situs marketplace lengkap** | PHP murni (tanpa framework berat), 13 halaman, 10 bahasa (ID/EN/ZH/JA/KO/MS/AR/HI/ES/TH), URL cantik, SEO-ready (JSON-LD, sitemap, hreflang), jalan di shared hosting cPanel biasa |
 | 🗃️ **Database nomor raksasa** | **177.855 nomor** hasil pengumpulan data katalog publik — CSV, JSON, dan dump MySQL siap impor |
 | 🗄️ **Mode MySQL penuh (v5.1.0)** | `storage: 'mysql'` di config → **seluruh 177.855 nomor live** dari database (pola praterkomputasi saat impor, katalog ber-cache, sitemap 9 chunk); gagal koneksi → fallback CSV otomatis. Panduan: `docs/panduan-deploy-cpanel-v6` (DOCX+PDF) |

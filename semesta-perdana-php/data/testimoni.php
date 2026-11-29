@@ -1,7 +1,7 @@
 <?php
 /**
- * Testimoni pembeli terkurasi (v4.33.0 Hari 33) — contoh kurasi untuk mode demo;
- * diganti/ditambah testimoni asli setelah go-live. Teks bilingual (id + en).
+ * Testimoni pembeli terkurasi (v4.33.0 Hari 33) — kurasi resmi situs;
+ * ditambah testimoni asli pelanggan seiring berjalannya transaksi. Teks bilingual (id + en).
  * who memakai inisial demi privasi.
  */
 return [

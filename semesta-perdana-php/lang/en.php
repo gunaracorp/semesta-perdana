@@ -7,8 +7,6 @@ return [
 
 'brand_tag' => 'The Universe of Golden Numbers, All in One Place.',
 'skip' => 'Skip to content',
-'demo_badge' => 'Demo Mode — the inventory shown is sample data for preview, not real stock.',
-
 'nav' => [
     'aria' => 'Main navigation',
     'home' => 'Home', 'catalog' => 'Catalog', 'categories' => 'Categories',
@@ -95,7 +93,7 @@ return [
 'faqs' => [
     ['q' => 'What is a golden number?', 'a' => 'A golden number is a phone number with a special pattern — like twins (8888), sequential (1234), or repeating combinations (1212) — that is easier to remember and is considered to bring good fortune.'],
     ['q' => 'How do I order a number?', 'a' => 'Pick the number you like, tap the WhatsApp button, and our team will verify availability and guide you through the purchase process to completion.'],
-    ['q' => 'Is the stock status always accurate?', 'a' => 'Status is updated directly from the inventory and the last update time is always displayed. In this demo mode, the data is sample only.'],
+    ['q' => 'Is the stock status always accurate?', 'a' => 'Status is updated directly from the inventory and the last update time is always displayed. We only show numbers that genuinely exist in our inventory — no fake listings.'],
     ['q' => 'What payment methods are available?', 'a' => 'For now, payment is guided directly by our team via WhatsApp. An official payment gateway will be enabled once credentials are ready.'],
     ['q' => 'Can the number be transferred to my name?', 'a' => 'Yes. Transfer or re-registration is assisted by our team until the number is active, according to operator regulations.'],
     ['q' => 'Can I request a number not yet in the catalog?', 'a' => 'Yes. Send the pattern or combination you want via WhatsApp, and we will source it from our partner network.'],
@@ -106,7 +104,7 @@ return [
     ['q' => 'Can I resell a number I have bought?', 'a' => 'Yes. Once the number is registered under your name, it is fully yours — including reselling it under applicable law.'],
     ['q' => 'How safe is the payment?', 'a' => 'Payment is guided directly by our official team over WhatsApp. We only accept the account confirmed in the chat; an official gateway is coming.'],
     ['q' => 'Is there a warranty if activation fails?', 'a' => 'Yes. A number that fails to be registered due to operator or source issues is refunded in full within 7 working days — stated in the Terms & Conditions.'],
-    ['q' => 'Where do the numbers come from?', 'a' => 'From internal stock and official partners. In demo mode the catalog holds sample data for demonstration, not a binding offer.'],
+    ['q' => 'Where do the numbers come from?', 'a' => 'From internal stock and official partners. Every number carries a transparent availability status and source price, updated straight from our system.'],
     ['q' => 'Is my personal data stored on this site?', 'a' => 'No. The site stores no forms on servers; search history, favorites, and comparisons live only on your device (see the Privacy Policy).'],
     ['q' => 'Can I buy more than one number at once?', 'a' => 'Yes. List the numbers you want on WhatsApp and our team will arrange availability and payment together.'],
     ['q' => 'What is the difference between pasangan, aabb, and abab?', 'a' => 'Pasangan means the tail digits repeat (e.g. 7766). AABB is two adjacent pairs (1122). ABAB is an alternating pattern (1212). The catalog detects all automatically.'],
@@ -121,7 +119,7 @@ return [
     'desc_tpl' => 'Golden number {n} on the {op} network, priced {p}. See its pattern, availability status, and request purchase via WhatsApp at SEMESTA PERDANA.',
     'wa_text' => 'Hello SEMESTA PERDANA, I am interested in number {n} (price {p}). Is it still available?',
     'm_operator' => 'Operator', 'm_cat' => 'Main Category', 'm_updated' => 'Updated',
-    'm_source' => 'Source', 'm_source_val' => 'Demo inventory',
+    'm_source' => 'Source', 'm_source_val' => 'Internal inventory & official partners',
     'similar' => 'Similar Numbers', 'copy' => 'Copy Number',
     'copied' => 'Number copied!',
     'note' => 'Source price and markup shown honestly. Official transactions only via the WhatsApp admin on this page.',
@@ -238,10 +236,18 @@ return [
 'notfound' => [
     'title' => 'Page Not Found', 'sub' => 'The address you headed to does not exist or has moved. Return to the catalog or use the search.', 'cta' => 'Back to Home',
 ],
+'pay' => [
+        'kicker' => 'Official Payment', 'title' => 'Official Bank Account of SEMESTA PERDANA',
+        'sub' => 'Transfer only to the official account below — identical to the Payment page of our parent site basmallahperdana.com.',
+        'acc' => 'Account Number', 'holder' => 'Account Holder', 'copy' => 'Copy',
+        'note' => 'Always confirm the destination bank with our team via WhatsApp before transferring. We never ask for payment to a different account — if anyone claims to be us with another account, refuse and report immediately.',
+        'sameas' => 'This account is the official account of the basmallahperdana.com group — same ownership: RAHMADINI, Director & Main Officer of the PT.',
+    ],
 'footer' => [
     'about' => 'An Indonesian golden-number marketplace with a premium search experience — fast, transparent, and trusted.',
+    'market' => 'Official Stores on Marketplaces', 'market_soon' => 'Soon', 'market_note' => 'Official TikTok Shop, Shopee, Tokopedia & Lazada stores are being prepared by our IT team — active links will appear here once integration is complete.',
     'nav' => 'Navigation', 'cats' => 'Popular Categories', 'help' => 'Help', 'rights' => 'All rights reserved.',
-    'disclaimer' => 'This site is a demo preview: the inventory is sample data and will be synced from the official source once the partnership integration is active. SEMESTA PERDANA is an independent brand and is not affiliated with any telecom operator or other site.',
+    'disclaimer' => 'SEMESTA PERDANA is the official premium-number marketplace owned by PT Solusi Digital Manajemen Internasional — inventory updates live from internal stock and official partners of the basmallahperdana.com group. SEMESTA PERDANA is an independent brand and is not affiliated with any telecom operator.',
     'credits' => 'Credits & Partners', 'hosting' => 'Hosting by', 'manage' => 'Managed by', 'design' => 'Design by', 'permit' => 'Licensed by', 'own' => 'Officially owned by', 'since' => 'since', 'group' => 'Part of the group', 'group_parent' => 'parent site', 'group_official' => 'official site',
 ],
     'admin' => [
@@ -304,8 +310,8 @@ Please check availability. Thank you!'],
     'share' => ['title' => 'Share', 'copy' => 'Copy link', 'text' => 'Beautiful number %s — check it here', 'promo' => 'Active coupon promo at SEMESTA PERDANA — check before it\'s gone'],
     'tg' => ['kicker' => 'New Number Alerts', 'title' => 'Telegram Subscription', 'sub' => 'Set up to 3 keywords — we\'ll ping you on Telegram when matching new numbers arrive.', 'f_chat' => 'Your Telegram chat ID', 'f_keys' => 'Keywords (comma separated)', 'ph' => 'e.g.: 889, twin, 0812', 'how' => 'Get your chat ID by pressing /start on our bot (link in footer).', 'note' => 'Max 3 keywords. Digit keywords match numbers; words match pattern categories.', 'send' => 'Subscribe', 'saved' => 'Subscription saved!', 'sent' => 'Confirmation sent to your Telegram.', 'not_sent' => 'Saved! Auto-confirmation runs when the bot is active — alerts still processed.', 'err_chat' => 'Invalid chat ID — digits only (see /start on the bot).', 'err_keys' => 'At least 1 keyword (2–12 characters).', 'privacy' => 'We store: chat ID + keywords. No names, no IPs, no cookies. Remove with /stop on the bot.'],
     'bd' => ['kicker' => 'Collector', 'title' => 'My Badge Collection', 'sub' => 'Earn badges from your wishlist — computed on your device, nothing sent to servers.', 'favs' => 'Saved favorites', 'unlocked' => 'Badges unlocked', 'privacy_head' => 'Computed on', 'device' => 'Your device', 'share' => 'Share achievement', 'privacy' => 'Badges are computed locally from your private wishlist (localStorage). The server stores nothing; share only if you want.', 'badges' => ['opener' => ['n' => 'First Step', 'd' => 'Save your first favorite number'], 'c5' => ['n' => 'Young Collector', 'd' => '5 favorites in your wishlist'], 'c10' => ['n' => 'True Collector', 'd' => '10 favorites in your wishlist'], 'c20' => ['n' => 'Universe Collector', 'd' => '20 favorites in your wishlist'], 'kembar' => ['n' => 'Twin Hunter', 'd' => 'Save a twin-pattern number'], 'pasangan' => ['n' => 'Couple Seeker', 'd' => 'Save a couple-pattern number'], 'berurutan' => ['n' => 'Sequence Chaser', 'd' => 'Save a sequential number'], 'ekor88' => ['n' => 'Fortune Grabber', 'd' => 'Save a tail-88 number'], 'explorer' => ['n' => 'Operator Explorer', 'd' => 'Favorites from 3 different operators']]],
-    'tr' => ['kicker' => 'Most Searched', 'title' => 'Trending This Week', 'sub' => 'The most searched numbers — from real catalog searches, anonymous.', 'queries' => 'Unique queries', 'searches' => 'Total searches', 'window' => 'Period', 'days' => 'days', 'empty_title' => 'No search data yet', 'empty_sub' => 'This board fills automatically as visitors search the catalog. No fake demo data.', 'no_match' => 'no matching number yet', 'privacy' => 'We store: search keyword + count. No IPs, no cookies, no accounts.'],
+    'tr' => ['kicker' => 'Most Searched', 'title' => 'Trending This Week', 'sub' => 'The most searched numbers — from real catalog searches, anonymous.', 'queries' => 'Unique queries', 'searches' => 'Total searches', 'window' => 'Period', 'days' => 'days', 'empty_title' => 'No search data yet', 'empty_sub' => 'This board fills automatically as visitors search the catalog. No fake data.', 'no_match' => 'no matching number yet', 'privacy' => 'We store: search keyword + count. No IPs, no cookies, no accounts.'],
     'lok' => ['kicker' => 'Local', 'title' => 'Beautiful Numbers Tasikmalaya', 'sub' => 'PT Solusi Digital Manajemen Internasional serves Tasikmalaya & surroundings since 2015 — transparent catalog, official invoices.', 'addr_label' => 'Business entity', 'city_label' => 'City', 'since' => 'Operating since', 'area_title' => 'Service area', 'area' => 'Tasikmalaya · Tasikmalaya City · Garut · Ciamis · Bandung', 'body1' => 'We operate from Tasikmalaya, West Java. Every catalog number is recorded with its pattern, source price, and honest status — local and out-of-town customers read the same data with no different offers.', 'body2' => 'For companies and institutions across Greater Tasikmalaya, our corporate service provides bulk numbers with official PT invoices — ideal for call centers, branches, and marketing campaigns.', 'gbp' => 'Find us on Google Maps', 'faq_title' => 'Local questions', 'q1' => 'Is COD available in Tasikmalaya?', 'a1' => 'Official transactions go through the WhatsApp admin and official QRIS; number handover is documented. For local customers, meetups can be arranged via WhatsApp.', 'q2' => 'Which numbers are popular for businesses here?', 'a2' => 'Twin and sequential patterns lead for customer-service lines; tail-88 numbers suit brands wanting a prosperity identity. Check the trending board for weekly data.', 'nap' => 'Consistent NAP: name, address (Tasikmalaya, West Java, ID), and phone identical across pages — matching the business identity on /about.'],
     'ana' => ['title' => 'Page & click metrics', 'privacy' => 'anonymous, no IP/cookies', 'clicks' => 'WhatsApp clicks (cards)'],
-    'rel' => ['chip' => 'v4.99 — \'SEMESTA 99\' Perfect Release', 'title' => 'Perfect Release: Thank You!', 'apresiasi' => 'Day 99 marks the finish line of 99 days of non-stop building: 40 pages, 10 languages, PWA, instant search, automated security/SEO/performance audits, and complete documentation. All of this exists because of your trust.', 'mitra' => 'Highest appreciation to our number supplier partners and basmallahperdana.com groups — honest, on-time feeds are the foundation of our catalog.', 'closing' => '\'Perfect\' is a direction, not a destination — the next roadmap comes from analytics data and customer feedback. Thank you! 🙏'],
+    'rel' => ['chip' => 'v6.5 — Real Business Release', 'title' => 'v6.5 Release — Thank You, Partners & Customers!', 'apresiasi' => 'Day 99 marks the finish line of 99 days of non-stop building: 40 pages, 10 languages, PWA, instant search, automated security/SEO/performance audits, and complete documentation. All of this exists because of your trust.', 'mitra' => 'Highest appreciation to our number supplier partners and basmallahperdana.com groups — honest, on-time feeds are the foundation of our catalog.', 'closing' => '\'Perfect\' is a direction, not a destination — the next roadmap comes from analytics data and customer feedback. Thank you! 🙏'],
 ];

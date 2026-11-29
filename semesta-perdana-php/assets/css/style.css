@@ -84,10 +84,6 @@ img,svg{max-width:100%;height:auto}
 .st-sold{color:var(--bad);border-color:rgba(226,96,108,.4);background:rgba(226,96,108,.08)}
 .st-unavailable,.st-hidden{color:var(--hide);border-color:rgba(136,145,168,.35);background:rgba(136,145,168,.08)}
 .op-chip{font-size:.7rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);border:1px solid var(--line2);padding:4px 11px;border-radius:999px;background:var(--glass);white-space:nowrap}
-/* ---------- banner demo ---------- */
-.demo-banner{display:flex;align-items:center;justify-content:center;gap:12px;padding:9px 44px 9px 16px;background:linear-gradient(90deg,rgba(230,194,104,.16),rgba(230,194,104,.05) 60%,transparent);border-bottom:1px solid var(--line);font-size:.8rem;color:var(--gold2);text-align:center;position:relative;z-index:60}
-.demo-banner button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--muted);font-size:1.15rem;cursor:pointer;line-height:1}
-.demo-banner button:hover{color:var(--ink)}
 /* ---------- header — kaca melayang dgn garis cahaya (32 Edge Light) ---------- */
 .site-header{position:sticky;top:0;z-index:50;transition:background .35s ease,box-shadow .35s ease,border-color .35s ease}
 .site-header.scrolled{background:rgba(4,7,17,.78);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 12px 34px rgba(1,4,14,.5);border-bottom:1px solid var(--line2)}
@@ -607,7 +603,7 @@ a.sec-badge{color:var(--ok)}
 @media print{
   body{background:#fff!important}
   body::before,body::after{display:none!important}
-  .site-header,.site-footer,.demo-banner,.sp-bar,.breadcrumb,.no-print,#backTop{display:none!important}
+  .site-header,.site-footer,.sp-bar,.breadcrumb,.no-print,#backTop{display:none!important}
   .inv-sheet{border:0;padding:0}
 }
 
@@ -651,7 +647,6 @@ html[data-theme="light"]{
 }
 html[data-theme="light"] body{background:radial-gradient(1200px 700px at 80% -10%,rgba(122,95,18,.07),transparent),var(--bg)}
 html[data-theme="light"] body::after{opacity:.35}
-html[data-theme="light"] .demo-banner{background:#fff8e0;color:#7a5400}
 html[data-theme="light"] .modal-box{background:rgba(250,247,240,.97)}
 html[data-theme="light"] .lang-menu{background:rgba(250,247,240,.98)}
 html[data-theme="light"] .inst-panel{background:rgba(250,247,240,.98)}
@@ -805,3 +800,32 @@ html[data-theme="light"] .versi-list{
   background:linear-gradient(160deg,rgba(72,52,158,.88),rgba(46,32,110,.86));
   --ink:#f3efe3; --muted:#c9d1e0; --dim:#c2c8e2; --gold:#e6c268; --gold2:#f6df9e;
 }
+
+/* ===== v6.5.0 — REKENING RESMI & MARKETPLACE (identitas korporat rapi ala
+   situs perusahaan raksasa: kartu tenang, bayangan lembut tunggal, tanpa noise) ===== */
+.pay-block{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(18px,3vw,30px);backdrop-filter:blur(10px);box-shadow:var(--shadow)}
+.pay-title{font-family:var(--font-d);font-size:1.15rem;font-weight:600;color:var(--gold2);display:flex;align-items:center;gap:10px}
+.pay-title svg{width:22px;height:22px;flex:0 0 auto}
+.pay-sub{color:var(--muted);font-size:.9rem;margin-top:6px;max-width:68ch}
+.pay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}
+.pay-card{background:rgba(5,9,22,.6);border:1px solid var(--line2);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:8px;transition:border-color .3s,box-shadow .3s}
+.pay-card:hover{border-color:rgba(230,194,104,.5);box-shadow:var(--glow)}
+.pay-label{font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--dim)}
+.pay-num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.35rem;font-weight:600;letter-spacing:2.5px;color:var(--gold2);direction:ltr;unicode-bidi:isolate;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pay-holder{font-weight:700;color:var(--ink);letter-spacing:.5px}
+.pay-copy{margin-inline-start:auto;background:var(--glass);border:1px solid var(--line2);color:var(--gold2);border-radius:10px;padding:6px 12px;font-size:.74rem;font-weight:700;cursor:pointer;transition:border-color .3s,color .3s;white-space:nowrap}
+.pay-copy:hover{border-color:var(--gold);color:var(--gold)}
+.pay-note{margin-top:14px;font-size:.8rem;color:var(--muted);background:rgba(240,180,41,.07);border:1px solid rgba(240,180,41,.25);border-radius:12px;padding:12px 16px;line-height:1.7}
+.pay-sameas{margin-top:10px;font-size:.78rem;color:var(--dim)}
+html[data-theme="light"] .pay-card{background:linear-gradient(180deg,rgba(79,58,168,.95),rgba(64,46,142,.94))}
+html[data-theme="light"] .pay-block{background:linear-gradient(160deg,rgba(72,52,158,.88),rgba(46,32,110,.86));--ink:#f3efe3;--muted:#c9d1e0;--dim:#c2c8e2;--gold:#e6c268;--gold2:#f6df9e}
+
+.f-market{margin-top:26px;padding-top:20px;border-top:1px solid var(--line2)}
+.mkt-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.mkt-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid var(--line2);background:var(--glass);font-size:.82rem;font-weight:600;color:var(--ink);transition:border-color .3s,transform .3s,box-shadow .3s}
+a.mkt-chip:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:var(--glow)}
+.mkt-chip svg{width:16px;height:16px;color:var(--gold2);flex:0 0 auto}
+.mkt-chip.soon{color:var(--dim);cursor:default;border-style:dashed}
+.mkt-chip.soon .mkt-soon{font-size:.64rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--warn);border:1px solid rgba(240,180,41,.4);background:rgba(240,180,41,.08);border-radius:999px;padding:2px 9px}
+.mkt-note{margin-top:10px;font-size:.76rem;color:var(--dim);max-width:70ch}
+@media (max-width:640px){.pay-num{font-size:1.15rem;letter-spacing:2px}.pay-copy{margin-inline-start:0}}

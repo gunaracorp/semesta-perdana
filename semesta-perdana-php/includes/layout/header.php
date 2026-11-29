@@ -22,26 +22,42 @@ function layout_header($page) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($title) ?></title>
 <meta name="description" content="<?= e($desc) ?>">
-<meta name="robots" content="<?= isset($page['noindex']) ? 'noindex, follow' : 'index, follow' ?>">
+<?php /* v6.5.0 (dewan SEO 46 pakar): directives Google+Rich Results — preview gambar penuh utk Discover/News */ ?>
+<meta name="robots" content="<?= isset($page['noindex']) ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' ?>">
 <link rel="canonical" href="<?= e($canonical) ?>">
-<?php foreach ($CFG['langs_enabled'] as $hc):
-    if ($hc === $langCode) continue; ?>
+<?php /* v6.5.0: hreflang SETIAP bahasa termasuk bahasa halaman ini (self-referencing, pola wajib Google) + x-default */ ?>
+<?php foreach ($CFG['langs_enabled'] as $hc): ?>
 <link rel="alternate" hreflang="<?= e($hc) ?>" href="<?= e(canonical_url($path) . '?lang=' . $hc) ?>">
 <?php endforeach; ?>
 <link rel="alternate" hreflang="x-default" href="<?= e(canonical_url($path)) ?>">
+<?php /* v6.5.0: verifikasi mesin pencari — terisi di config seo (Google/Bing/Yandex), kosong = tak dicetak */ ?>
+<?php if (!empty($CFG['seo']['google_site_verification'])): ?><meta name="google-site-verification" content="<?= e($CFG['seo']['google_site_verification']) ?>">
+<?php endif; ?>
+<?php if (!empty($CFG['seo']['bing_site_verification'])): ?><meta name="msvalidate.01" content="<?= e($CFG['seo']['bing_site_verification']) ?>">
+<?php endif; ?>
+<?php if (!empty($CFG['seo']['yandex_site_verification'])): ?><meta name="yandex-verification" content="<?= e($CFG['seo']['yandex_site_verification']) ?>">
+<?php endif; ?>
 <meta name="theme-color" content="#04060f">
+<?php /* v6.5.0: geo-targeting lokal (Bing & mesin lokal) — Tasikmalaya, Jawa Barat */ ?>
+<meta name="geo.region" content="ID-JB">
+<meta name="geo.placename" content="Tasikmalaya, Jawa Barat, Indonesia">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="<?= e($CFG['site_name']) ?>">
 <meta property="og:title" content="<?= e($page['title']) ?>">
 <meta property="og:description" content="<?= e($desc) ?>">
 <meta property="og:url" content="<?= e($canonical) ?>">
 <meta property="og:locale" content="<?= e($langCode) ?>">
+<?php foreach ($CFG['langs_enabled'] as $hc): if ($hc === $langCode) continue; ?>
+<meta property="og:locale:alternate" content="<?= e($hc) ?>">
+<?php endforeach; ?>
 <?php /* v4.73.0 (Hari 73): og:image per halaman — kartu share 1200×630 dibangun builder (assets/og/); default og-home */ ?>
 <meta property="og:image" content="<?= e($siteUrl . ($page['og_image'] ?? '/assets/og/og-home.png')) ?>">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="<?= e($page['title']) ?> — <?= e($CFG['site_name']) ?>">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="<?= e($siteUrl . ($page['og_image'] ?? '/assets/og/og-home.png')) ?>">
+<meta name="twitter:image:alt" content="<?= e($page['title']) ?> — <?= e($CFG['site_name']) ?>">
 <meta name="twitter:title" content="<?= e($page['title']) ?>">
 <meta name="twitter:description" content="<?= e($desc) ?>">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23060a18'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%23d9b45b' stroke-width='2.5'/%3E%3Ccircle cx='53' cy='14' r='3.5' fill='%23f3d98b'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23d9b45b' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
@@ -50,18 +66,34 @@ function layout_header($page) {
 <?php /* v4.10.0 audit: weight 800 tak terpakai dihapus; v4.11.0 (Hari 11): CSS font non-render-blocking + preload CSS utama */ ?>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="preload" as="style" fetchpriority="high" href="<?= e($basePath . '/assets/css/style.css?v=12') ?>">
-<link rel="stylesheet" href="<?= e($basePath . '/assets/css/style.css?v=12') ?>">
+<link rel="preload" as="style" fetchpriority="high" href="<?= e($basePath . '/assets/css/style.css?v=13') ?>">
+<link rel="stylesheet" href="<?= e($basePath . '/assets/css/style.css?v=13') ?>">
 <?php /* v4.59.0 (Hari 59): PWA dasar — manifest + theme-color; SW diregistrasi di main.js */ ?>
 <link rel="manifest" href="<?= e($basePath . '/assets/manifest.webmanifest') ?>">
 <meta name="theme-color" content="#04060f">
 <?php
-// JSON-LD sitewide
+/* v6.5.0 (dewan SEO 46 pakar): JSON-LD sitewide diperkaya — identitas entitas
+   lengkap (logo, NPWP, alamat, kontak, grup induk, marketplace sameAs) agar
+   Google & Bing memahami PT, grup bisnis, dan kanal resmi secara eksak. */
+$sameAs = [SP_CANONICAL . '/', 'https://basmallahperdana.com', 'https://semestaperdana.web.id'];
+foreach (($CFG['marketplace'] ?? []) as $mk) {
+    if (!empty($mk['url'])) $sameAs[] = $mk['url'];
+}
 $sitewide = [
     ['@context' => 'https://schema.org', '@type' => 'Organization',
-        'name' => $CFG['site_name'], 'url' => SP_CANONICAL . '/', 'description' => $CFG['tagline'], 'slogan' => $CFG['tagline']],
+        'name' => $CFG['site_name'], 'url' => SP_CANONICAL . '/', 'description' => $CFG['tagline'], 'slogan' => $CFG['tagline'],
+        'logo' => $siteUrl . '/assets/og/og-home.png', 'image' => $siteUrl . '/assets/og/og-home.png',
+        'foundingDate' => '2015', 'areaServed' => ['@type' => 'Country', 'name' => 'Indonesia'],
+        'taxID' => '03.989.768.1-425.000',
+        'address' => ['@type' => 'PostalAddress', 'streetAddress' => 'KP Gunung Guntur RT. 22 RW. 6, Padasuka, Sukarame',
+            'addressLocality' => 'Tasikmalaya', 'addressRegion' => 'Jawa Barat', 'addressCountry' => 'ID'],
+        'contactPoint' => ['@type' => 'ContactPoint', 'contactType' => 'customer service',
+            'telephone' => '+' . $CFG['wa_admin'], 'availableLanguage' => ['id', 'en']],
+        'parentOrganization' => ['@type' => 'Organization', 'name' => 'Grup Basmallah Perdana', 'url' => 'https://basmallahperdana.com'],
+        'sameAs' => $sameAs],
     ['@context' => 'https://schema.org', '@type' => 'WebSite',
         'name' => $CFG['site_name'], 'url' => SP_CANONICAL . '/', 'inLanguage' => $langCode,
+        'publisher' => ['@type' => 'Organization', 'name' => $CFG['site_name']],
         'potentialAction' => ['@type' => 'SearchAction', 'target' => SP_CANONICAL . '/katalog?q={search_term_string}', 'query-input' => 'required name=search_term_string']],
 ];
 $faqsAll = tr('faqs');
@@ -103,12 +135,7 @@ foreach ($allLd as $ld): ?>
 </head>
 <body class="<?= e(isset($page['body_class']) ? $page['body_class'] : 'page') ?>" data-wa-admin="<?= e($CFG['wa_admin']) ?>" data-toast-copied="<?= e(t('number_page.copied')) ?>">
 <a class="skip" href="#main"><?= e(t('skip')) ?></a>
-<?php if (!empty($CFG['demo'])): ?>
-<div class="demo-banner" id="demoBanner">
-  <span><?= e(t('demo_badge')) ?></span>
-  <button id="demoClose" type="button" aria-label="<?= e(t('actions.close')) ?>">&times;</button>
-</div>
-<?php endif; ?>
+<?php /* v6.5.0: banner demo DIHAPUS — situs bisnis resmi penuh, tanpa label pratinjau. */ ?>
 <header class="site-header" id="siteHeader">
   <div class="container h-in">
     <a class="brand" href="<?= e(url('/')) ?>" aria-label="<?= e($CFG['site_name']) ?>">

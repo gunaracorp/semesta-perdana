@@ -16,11 +16,20 @@ $CHUNK_SIZE = 20000;
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 
 /* ---------- helper keluaran ---------- */
-$sp_emit_urls = function (array $urls) {
+/* v6.5.0 (dewan SEO 46 pakar): hreflang xhtml:link per URL — $alt=true utk
+   segmen kecil (pages/kategori/operator/artikel); chunk nomor 20rb URL tetap polos. */
+$sp_langs = ['id', 'en', 'zh', 'ja', 'ko', 'ms', 'ar', 'hi', 'es', 'th'];
+$sp_emit_urls = function (array $urls, bool $alt = false) use ($sp_langs) {
     ?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"<?= $alt ? ' xmlns:xhtml="http://www.w3.org/1999/xhtml"' : '' ?>>
 <?php foreach ($urls as $u): ?>
-  <url><loc><?= e(canonical_url($u[0])) ?></loc><lastmod><?= e($u[2]) ?></lastmod><priority><?= e($u[1]) ?></priority></url>
+  <url><loc><?= e(canonical_url($u[0])) ?></loc><lastmod><?= e($u[2]) ?></lastmod><priority><?= e($u[1]) ?></priority>
+<?php if ($alt): foreach ($sp_langs as $hc): ?>
+    <xhtml:link rel="alternate" hreflang="<?= e($hc) ?>" href="<?= e(canonical_url($u[0]) . '?lang=' . $hc) ?>"/>
+<?php endforeach; ?>
+    <xhtml:link rel="alternate" hreflang="x-default" href="<?= e(canonical_url($u[0])) ?>"/>
+<?php endif; ?>
+  </url>
 <?php endforeach; ?>
 </urlset>
 <?php
@@ -92,4 +101,4 @@ if ($seg === 'pages') {
 } else {
     http_response_code(404); header('Content-Type: text/plain; charset=UTF-8'); echo 'sitemap tidak dikenal'; exit;
 }
-$sp_emit_urls($urls);
+$sp_emit_urls($urls, true);

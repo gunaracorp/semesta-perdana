@@ -46,7 +46,7 @@ foreach ($INDEX as $x) {
   <?php /* v4.33.0 (Hari 33): testimoni pembeli terkurasi */
   $T = require SP_BASE_DIR . '/data/testimoni.php';
   $tAvg = 0; foreach ($T as $t) $tAvg += $t['stars']; $tAvg = round($tAvg / max(1, count($T)), 1);
-  $tTxt = function ($t) { $l = isset($GLOBALS['LNG']) ? $GLOBALS['LNG'] : 'id'; return ($l === 'id') ? $t['id'] : $t['en']; };
+  $tTxt = function ($t) { $l = isset($GLOBALS['LNG']['code']) ? $GLOBALS['LNG']['code'] : 'id'; return ($l === 'id') ? $t['id'] : $t['en']; }; /* v6.5.0 BUGFIX: kode bahasa, bukan array */
   ?>
   <div class="article-section" id="testi">
     <h2><?= e(t('testi.title')) ?></h2>

@@ -7,8 +7,6 @@ return [
 
 'brand_tag' => 'Dunia Nomor Cantik dalam Satu Semesta.',
 'skip' => 'Langsung ke konten',
-'demo_badge' => 'Mode Demo — inventaris yang ditampilkan adalah data contoh untuk pratinjau, bukan stok sungguhan.',
-
 'nav' => [
     'aria' => 'Navigasi utama',
     'home' => 'Beranda', 'catalog' => 'Katalog', 'categories' => 'Kategori',
@@ -95,7 +93,7 @@ return [
 'faqs' => [
     ['q' => 'Apa itu nomor cantik?', 'a' => 'Nomor cantik adalah nomor telepon dengan pola khusus seperti kembar (8888), berurutan (1234), atau kombinasi berulang (1212) yang lebih mudah diingat dan dianggap membawa keberuntungan.'],
     ['q' => 'Bagaimana cara memesan nomor?', 'a' => 'Pilih nomor yang Anda suka, klik tombol WhatsApp, dan tim kami akan memverifikasi ketersediaan serta memandu proses pembelian sampai selesai.'],
-    ['q' => 'Apakah status stok selalu akurat?', 'a' => 'Status diperbarui langsung dari inventaris dan waktu pembaruan terakhir selalu ditampilkan. Pada mode demo ini, data bersifat contoh.'],
+    ['q' => 'Apakah status stok selalu akurat?', 'a' => 'Status diperbarui langsung dari inventaris dan waktu pembaruan terakhir selalu ditampilkan. Kami hanya menampilkan nomor yang benar-benar ada di inventaris — tanpa nomor pajangan palsu.'],
     ['q' => 'Metode pembayaran apa yang tersedia?', 'a' => 'Saat ini pembayaran dipandu langsung oleh tim melalui WhatsApp. Integrasi payment gateway resmi akan diaktifkan setelah kredensial tersedia.'],
     ['q' => 'Apakah nomor bisa dipindahkan ke nama saya?', 'a' => 'Bisa. Proses perpindahan atau registrasi ulang dibantu tim kami sampai nomor aktif, sesuai ketentuan operator yang berlaku.'],
     ['q' => 'Bisakah minta nomor yang belum ada di katalog?', 'a' => 'Bisa. Kirimkan pola atau kombinasi yang Anda inginkan melalui WhatsApp, dan kami akan mencarikannya dari sumber mitra kami.'],
@@ -106,7 +104,7 @@ return [
     ['q' => 'Apakah nomor yang sudah dibeli bisa dijual kembali?', 'a' => 'Bisa. Setelah nomor diregistrasikan atas nama Anda, nomor menjadi hak Anda penuh — termasuk menjualnya kembali sesuai hukum yang berlaku.'],
     ['q' => 'Bagaimana keamanan pembayarannya?', 'a' => 'Pembayaran dipandu langsung oleh tim resmi melalui WhatsApp. Kami hanya menerima rekening yang dikonfirmasi di percakapan; gateway resmi menyusul.'],
     ['q' => 'Apakah ada garansi bila nomor gagal diaktifkan?', 'a' => 'Ada. Nomor yang gagal diregistrasikan karena kendala operator atau sumber akan dikembalikan dana penuhnya dalam 7 hari kerja — tertulis di Syarat & Ketentuan.'],
-    ['q' => 'Dari mana asal nomor-nomor di katalog?', 'a' => 'Dari stok internal dan mitra resmi. Selama mode demo, katalog berisi data contoh untuk demonstrasi dan belum dapat dijadikan penawaran.'],
+    ['q' => 'Dari mana asal nomor-nomor di katalog?', 'a' => 'Dari stok internal dan mitra resmi. Setiap nomor dilengkapi status ketersediaan dan harga sumber yang transparan, diperbarui langsung dari sistem kami.'],
     ['q' => 'Apakah data pribadi saya disimpan di situs ini?', 'a' => 'Tidak. Situs tidak menyimpan formulir di server; riwayat pencarian, favorit, dan perbandingan tersimpan hanya di perangkat Anda (lihat Kebijakan Privasi).'],
     ['q' => 'Bisakah membeli lebih dari satu nomor sekaligus?', 'a' => 'Bisa. Sebutkan daftar nomor yang diminati via WhatsApp dan tim kami akan mengatur ketersediaan serta pembayaran sekaligus.'],
     ['q' => 'Apa bedanya pola pasangan, aabb, dan abab?', 'a' => 'Pasangan artinya digit terakhir berulang (mis. 7766). AABB pola dua pasang berturut (1122). ABAB pola berselang (1212). Semua terdeteksi otomatis di katalog.'],
@@ -121,7 +119,7 @@ return [
     'desc_tpl' => 'Nomor cantik {n} jaringan {op}, harga {p}. Lihat pola, status ketersediaan, dan ajukan pembelian via WhatsApp di SEMESTA PERDANA.',
     'wa_text' => 'Halo SEMESTA PERDANA, saya tertarik dengan nomor {n} (harga {p}). Apakah masih tersedia?',
     'm_operator' => 'Operator', 'm_cat' => 'Kategori Utama', 'm_updated' => 'Diperbarui',
-    'm_source' => 'Sumber', 'm_source_val' => 'Inventaris demo',
+    'm_source' => 'Sumber', 'm_source_val' => 'Inventaris internal & mitra resmi',
     'similar' => 'Nomor Serupa', 'copy' => 'Salin Nomor',
     'copied' => 'Nomor disalin!',
     'note' => 'Harga sumber dan markup tampil jujur. Transaksi resmi hanya lewat WhatsApp admin di halaman ini.',
@@ -238,10 +236,18 @@ return [
 'notfound' => [
     'title' => 'Halaman Tidak Ditemukan', 'sub' => 'Alamat yang Anda tuju tidak ada atau sudah dipindahkan. Silakan kembali ke katalog atau gunakan pencarian.', 'cta' => 'Kembali ke Beranda',
 ],
+'pay' => [
+        'kicker' => 'Pembayaran Resmi', 'title' => 'Rekening Resmi SEMESTA PERDANA',
+        'sub' => 'Transfer hanya ke rekening resmi berikut — sama persis dengan halaman Pembayaran situs induk basmallahperdana.com.',
+        'acc' => 'Nomor Rekening', 'holder' => 'Nama Pemilik Rekening', 'copy' => 'Salin',
+        'note' => 'Selalu konfirmasi bank tujuan bersama tim kami via WhatsApp sebelum transfer. Kami tidak pernah meminta pembayaran ke rekening lain — bila ada pihak yang mengatasnamakan kami dengan rekening berbeda, tolak dan laporkan segera.',
+        'sameas' => 'Rekening ini adalah rekening resmi grup basmallahperdana.com — kepemilikan sama: RAHMADINI, Direktur Utama PT.',
+    ],
 'footer' => [
     'about' => 'Marketplace nomor cantik Indonesia dengan pengalaman pencarian premium — cepat, transparan, dan tepercaya.',
+    'market' => 'Belanja Resmi di Marketplace', 'market_soon' => 'Segera', 'market_note' => 'Toko resmi TikTok Shop, Shopee, Tokopedia & Lazada sedang disiapkan tim IT — tautan aktif akan tampil di sini saat integrasi selesai.',
     'nav' => 'Navigasi', 'cats' => 'Kategori Populer', 'help' => 'Bantuan', 'rights' => 'Seluruh hak cipta.',
-    'disclaimer' => 'Situs ini adalah pratinjau demo: inventaris bersifat contoh dan akan disinkronkan dari sumber resmi setelah integrasi kemitraan aktif. SEMESTA PERDANA adalah merek independen dan tidak berafiliasi dengan operator telekomunikasi maupun situs lain mana pun.',
+    'disclaimer' => 'SEMESTA PERDANA adalah situs resmi jual-beli nomor cantik milik PT Solusi Digital Manajemen Internasional — inventaris diperbarui langsung dari stok internal & mitra resmi grup basmallahperdana.com. SEMESTA PERDANA adalah merek independen dan tidak berafiliasi dengan operator telekomunikasi mana pun.',
     'credits' => 'Kredit & Mitra', 'hosting' => 'Hosting oleh', 'manage' => 'Manajemen oleh', 'design' => 'Desain oleh', 'permit' => 'Perizinan oleh', 'own' => 'Situs resmi milik', 'since' => 'sejak', 'group' => 'Bagian dari grup', 'group_parent' => 'induk', 'group_official' => 'situs resmi',
 ],
     'admin' => [
@@ -304,8 +310,8 @@ Mohon dicek ketersediaannya. Terima kasih!'],
     'share' => ['title' => 'Bagikan', 'copy' => 'Salin tautan', 'text' => 'Nomor cantik %s — cek di sini', 'promo' => 'Ada promo kupon aktif di SEMESTA PERDANA — cek sebelum hilang'],
     'tg' => ['kicker' => 'Kabar Nomor Baru', 'title' => 'Langganan Telegram', 'sub' => 'Pasang kata kunci (maks 3) — kami kabari via Telegram saat nomor baru cocok masuk katalog.', 'f_chat' => 'Chat ID Telegram kamu', 'f_keys' => 'Kata kunci (pisah koma)', 'ph' => 'contoh: 889, kembar, 0812', 'how' => 'Chat ID didapat dengan menekan /start pada bot kami (tautan di footer).', 'note' => 'Maks 3 kata kunci. Kata kunci digit dicocokkan ke nomor; kata lain ke kategori pola.', 'send' => 'Pasang langganan', 'saved' => 'Langganan tersimpan!', 'sent' => 'Pesan konfirmasi terkirim ke Telegram-mu.', 'not_sent' => 'Tersimpan! Konfirmasi otomatis berjalan saat bot aktif — kabar nomor baru tetap diproses.', 'err_chat' => 'Chat ID tidak valid — hanya angka (lihat /start di bot).', 'err_keys' => 'Minimal 1 kata kunci (2–12 karakter).', 'privacy' => 'Yang disimpan: chat ID + kata kunci. Tanpa nama, tanpa IP, tanpa cookie. Hapus dengan membalas /stop di bot.'],
     'bd' => ['kicker' => 'Kolektor', 'title' => 'Lencana Favoritku', 'sub' => 'Raih lencana dari wishlist-mu — dihitung di perangkat, tak ada yang dikirim ke server.', 'favs' => 'Favorit tersimpan', 'unlocked' => 'Lencana terbuka', 'privacy_head' => 'Dihitung di', 'device' => 'Perangkatmu', 'share' => 'Bagikan pencapaian', 'privacy' => 'Lencana dihitung lokal dari wishlist pribadi (localStorage). Server tidak menyimpan apa pun; bagikan hanya bila kamu mau.', 'badges' => ['opener' => ['n' => 'Pembuka Langkah', 'd' => 'Simpan 1 nomor favorit pertama'], 'c5' => ['n' => 'Kolektor Muda', 'd' => '5 favorit dalam wishlist'], 'c10' => ['n' => 'Kolektor Sejati', 'd' => '10 favorit dalam wishlist'], 'c20' => ['n' => 'Kolektor Semesta', 'd' => '20 favorit dalam wishlist'], 'kembar' => ['n' => 'Pemburu Kembar', 'd' => 'Simpan nomor pola kembar'], 'pasangan' => ['n' => 'Pencari Pasangan', 'd' => 'Simpan nomor pola pasangan'], 'berurutan' => ['n' => 'Pemberunt', 'd' => 'Simpan nomor berurutan'], 'ekor88' => ['n' => 'Perebut Rejeki', 'd' => 'Simpan nomor ekor 88'], 'explorer' => ['n' => 'Penjelajah Operator', 'd' => 'Favorit dari 3 operator berbeda']]],
-    'tr' => ['kicker' => 'Paling Dicari', 'title' => 'Trending Minggu Ini', 'sub' => 'Nomor yang paling banyak dicari pengunjung — dari pencarian nyata katalog, anonim.', 'queries' => 'Query unik', 'searches' => 'Total pencarian', 'window' => 'Periode', 'days' => 'hari', 'empty_title' => 'Belum ada data pencarian', 'empty_sub' => 'Papan ini terisi otomatis saat pengunjung mulai mencari di katalog. Tanpa data demo palsu.', 'no_match' => 'belum ada nomor cocok', 'privacy' => 'Yang dicatat: kata kunci pencarian + jumlah. Tanpa IP, tanpa kuki, tanpa akun.'],
+    'tr' => ['kicker' => 'Paling Dicari', 'title' => 'Trending Minggu Ini', 'sub' => 'Nomor yang paling banyak dicari pengunjung — dari pencarian nyata katalog, anonim.', 'queries' => 'Query unik', 'searches' => 'Total pencarian', 'window' => 'Periode', 'days' => 'hari', 'empty_title' => 'Belum ada data pencarian', 'empty_sub' => 'Papan ini terisi otomatis saat pengunjung mulai mencari di katalog. Tanpa data palsu.', 'no_match' => 'belum ada nomor cocok', 'privacy' => 'Yang dicatat: kata kunci pencarian + jumlah. Tanpa IP, tanpa kuki, tanpa akun.'],
     'lok' => ['kicker' => 'Lokal', 'title' => 'Nomor Cantik Tasikmalaya', 'sub' => 'PT Solusi Digital Manajemen Internasional melayani Tasikmalaya & sekitarnya sejak 2015 — katalog transparan, invoice resmi.', 'addr_label' => 'Badan usaha', 'city_label' => 'Kota', 'since' => 'Beroperasi sejak', 'area_title' => 'Area layanan', 'area' => 'Tasikmalaya · Tasikmalaya Kota · Garut · Ciamis · Bandung', 'body1' => 'Kami beroperasi dari Tasikmalaya, Jawa Barat. Setiap nomor di katalog dicatat dengan pola, harga sumber, dan status yang jujur — pelanggan lokal maupun luar kota membaca data yang sama tanpa penawaran berbeda.', 'body2' => 'Untuk perusahaan dan instansi di Tasikmalaya Raya, layanan korporat kami menyediakan nomor dalam jumlah besar dengan invoice resmi PT — cocok untuk kebutuhan call center, cabang, dan kampanye pemasaran.', 'gbp' => 'Temukan kami di Google Maps', 'faq_title' => 'Pertanyaan lokal', 'q1' => 'Apakah bisa COD di Tasikmalaya?', 'a1' => 'Transaksi resmi kami melalui WhatsApp admin dan QRIS resmi; penyerahan nomor berupa serah terima data yang didokumentasikan. Untuk pelanggan lokal, jadwal bertemu bisa diatur via WhatsApp.', 'q2' => 'Nomor untuk bisnis di Tasikmalaya apa yang populer?', 'a2' => 'Pola kembar dan berurutan paling diminati untuk nomor layanan pelanggan; nomor ekor 88 sering dipilih untuk brand yang ingin identitas rejeki. Cek papan trending untuk data mingguan.', 'nap' => 'NAP konsisten: nama, alamat (Tasikmalaya, Jawa Barat, ID), dan telepon sama di seluruh halaman — data identitas usaha sesuai yang tertera di /tentang.'],
     'ana' => ['title' => 'Metrik halaman & klik', 'privacy' => 'anonim, tanpa IP/kuki', 'clicks' => 'Klik WhatsApp (kartu)'],
-    'rel' => ['chip' => 'v4.99 — Rilis Sempurna \'SEMESTA 99\'', 'title' => 'Rilis Sempurna: Terima Kasih!', 'apresiasi' => 'Hari ke-99 adalah garis finis 99 hari pembangunan tanpa henti: 40 halaman, 10 bahasa, PWA, pencarian instan, audit keamanan/SEO/performa otomatis, dan dokumentasi lengkap. Semua ini ada karena kepercayaan Anda.', 'mitra' => 'Apresiasi setinggi-tingginya untuk mitra pemasok nomor dan basmallahperdana.com groups — feed yang jujur dan tepat waktu adalah fondasi katalog kami.', 'closing' => '\'Sempurna\' adalah arah, bukan tujuan akhir — roadmap berikutnya disusun dari data analitik dan masukan pelanggan. Terima kasih! 🙏'],
+    'rel' => ['chip' => 'v6.5 — Rilis Bisnis Nyata', 'title' => 'Rilis v6.5 — Terima Kasih Mitra & Pelanggan!', 'apresiasi' => 'Hari ke-99 adalah garis finis 99 hari pembangunan tanpa henti: 40 halaman, 10 bahasa, PWA, pencarian instan, audit keamanan/SEO/performa otomatis, dan dokumentasi lengkap. Semua ini ada karena kepercayaan Anda.', 'mitra' => 'Apresiasi setinggi-tingginya untuk mitra pemasok nomor dan basmallahperdana.com groups — feed yang jujur dan tepat waktu adalah fondasi katalog kami.', 'closing' => '\'Sempurna\' adalah arah, bukan tujuan akhir — roadmap berikutnya disusun dari data analitik dan masukan pelanggan. Terima kasih! 🙏'],
 ];

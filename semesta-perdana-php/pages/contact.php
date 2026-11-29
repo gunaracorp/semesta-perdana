@@ -35,6 +35,9 @@ layout_header($page);
     <div class="article-body"><?php foreach ($contact['body'] as $p): ?><p><?= e($p) ?></p><?php endforeach; ?></div>
   </div>
 
+  <?php /* v6.5.0: rekening resmi — satu sumber kebenaran dari config.php, anti-fraud */ ?>
+  <?= sp_pay_block() ?>
+
   <form class="contact-form reveal" id="waForm" onsubmit="return sp_wa_submit(event)">
     <h2><?= e($contact['form_title']) ?></h2>
     <?php /* v4.39.0 (Hari 39): honeypot anti-bot — tersembunyi dari manusia */ ?>

@@ -4,15 +4,6 @@
   var d = document;
   var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* banner demo */
-  var banner = d.getElementById('demoBanner');
-  var demoClose = d.getElementById('demoClose');
-  try { if (sessionStorage.getItem('sp_demo_closed') === '1' && banner) banner.style.display = 'none'; } catch (e) {}
-  if (demoClose && banner) demoClose.addEventListener('click', function () {
-    banner.style.display = 'none';
-    try { sessionStorage.setItem('sp_demo_closed', '1'); } catch (e) {}
-  });
-
   /* header & back-to-top */
   var header = d.getElementById('siteHeader');
   var backTop = d.getElementById('backTop');

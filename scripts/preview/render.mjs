@@ -11,7 +11,7 @@ import * as loaderMod from '/tmp/php-wasm/node_modules/@php-wasm/node-8-2/asynci
 import fs from 'node:fs';
 import path from 'node:path';
 
-const SRC = '/home/z/my-project/download/semesta-perdana-php';
+const SRC = '/home/z/my-project/semesta-perdana/semesta-perdana-php';
 const OUT = '/home/z/my-project/download/preview-semesta-perdana';
 const DOCROOT = '/var/www';
 const HOST = 'http://localhost';
@@ -119,7 +119,10 @@ fs.mkdirSync(OUT, { recursive: true });
 fs.cpSync(path.join(SRC, 'assets'), path.join(OUT, 'assets'), { recursive: true });
 
 let done = 0, fail = [];
+const SP_SLEEP = 265; /* v6.5.0: hormati rate limiter produksi (240 hal./menit) */
+const sp_wait = (ms) => new Promise((r) => setTimeout(r, ms));
 async function render(job) {
+  await sp_wait(SP_SLEEP);
   const res = await handler.request({ url: job.url });
   if (res.httpStatusCode !== 200) { fail.push(`${job.url} → ${res.httpStatusCode}`); return; }
   const rel = relFor(job.out);
@@ -140,6 +143,7 @@ const OPS = ['telkomsel', 'xl', 'axis', 'indosat', 'tri', 'smartfren'];
 for (const j of [ { u: '/katalog', o: 'katalog.html' },
   ...CATS.map(c => ({ u: `/kategori/${c}`, o: `kategori/${c}.html` })),
   ...OPS.map(o => ({ u: `/operator/${o}`, o: `operator/${o}.html` })) ]) {
+  await sp_wait(SP_SLEEP);
   const res = await handler.request({ url: j.u });
   if (res.httpStatusCode !== 200) { fail.push(`${j.u} → ${res.httpStatusCode}`); continue; }
   const mp = maxPageFrom(res.text);

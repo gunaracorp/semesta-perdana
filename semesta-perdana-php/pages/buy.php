@@ -29,6 +29,9 @@ $buy = tr('buy');
     <?php foreach ($buy['s3'] as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
   </div>
 
+  <?php /* v6.5.0: rekening resmi — satu sumber kebenaran dari config.php, anti-fraud */ ?>
+  <?= sp_pay_block() ?>
+
   <div class="checklist">
     <div class="check-item"><span class="p-chip">✓</span><?= e(t('advs.1.t')) ?></div>
     <div class="check-item"><span class="p-chip">✓</span><?= e(t('faqs.3.q')) ?></div>
