@@ -13,6 +13,20 @@ $chunk = isset($matches[2]) && $matches[2] !== '' ? max(1, (int)$matches[2]) : 0
 $today = date('Y-m-d');
 $CHUNK_SIZE = 20000;
 
+/* v8.1.1 (fix): segmen tak dikenal → 404 bersih SEBELUM prolog XML dicetak.
+   Dulu: prolog terlanjur tercetak + 'sitemap tidak dikenal' + status 200
+   = XML rusak yang bisa diindeks bot. Sekarang ditolak di sini. */
+$sp_seg_ok = ['pages', 'kategori', 'operator', 'artikel', 'image'];
+if ($seg !== 'nomor' && !in_array($seg, $sp_seg_ok, true)) {
+    if ($seg !== 'index' && $seg !== '') {
+        http_response_code(404); header('Content-Type: text/plain; charset=UTF-8'); echo 'sitemap tidak dikenal'; exit;
+    }
+}
+/* v8.1.1 (fix): chunk nomor di luar rentang → 404 sebelum prolog (dulu 200 + XML rusak) */
+if ($seg === 'nomor' && $chunk > max(1, (int)ceil(count($INDEX) / $CHUNK_SIZE))) {
+    http_response_code(404); header('Content-Type: text/plain; charset=UTF-8'); echo 'chunk tidak ada'; exit;
+}
+
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 
 /* ---------- helper keluaran ---------- */

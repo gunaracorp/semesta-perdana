@@ -46,10 +46,14 @@ $artMeta = [ ['apa-itu-nomor-cantik', 1767844800], ['memilih-nomor-untuk-bisnis'
       </div>
       <p class="search-hint"><?= e(t('hero.search_hint')) ?></p>
       <div class="hero-stats">
-        <div class="stat reveal"><div class="stat-n"><?= e(fmt_num($stats['total'])) ?></div><div class="stat-l"><?= e(t('stats.total')) ?></div></div>
-        <div class="stat reveal" data-d="1"><div class="stat-n"><?= e(fmt_num($stats['avail'])) ?></div><div class="stat-l"><?= e(t('stats.avail')) ?></div></div>
-        <div class="stat reveal" data-d="2"><div class="stat-n"><?= e(fmt_num(count($stats['ops']))) ?></div><div class="stat-l"><?= e(t('stats.ops')) ?></div></div>
-        <div class="stat reveal" data-d="3"><div class="stat-n"><?= e(fmt_num(count($stats['cats']))) ?></div><div class="stat-l"><?= e(t('stats.cats')) ?></div></div>
+        <?php /* v8.1.1 (fix): count-up v8 tak pernah jalan — JS menarget
+           [data-count] tapi atributnya tak pernah dirender. Sekarang tiap
+           .stat-n membawa data-count; angka server-rendered tetap sebagai
+           fallback no-JS, JS menganimasikan 0 → target saat terlihat. */ ?>
+        <div class="stat reveal"><div class="stat-n" data-count="<?= (int)$stats['total'] ?>"><?= e(fmt_num($stats['total'])) ?></div><div class="stat-l"><?= e(t('stats.total')) ?></div></div>
+        <div class="stat reveal" data-d="1"><div class="stat-n" data-count="<?= (int)$stats['avail'] ?>"><?= e(fmt_num($stats['avail'])) ?></div><div class="stat-l"><?= e(t('stats.avail')) ?></div></div>
+        <div class="stat reveal" data-d="2"><div class="stat-n" data-count="<?= (int)count($stats['ops']) ?>"><?= e(fmt_num(count($stats['ops']))) ?></div><div class="stat-l"><?= e(t('stats.ops')) ?></div></div>
+        <div class="stat reveal" data-d="3"><div class="stat-n" data-count="<?= (int)count($stats['cats']) ?>"><?= e(fmt_num(count($stats['cats']))) ?></div><div class="stat-l"><?= e(t('stats.cats')) ?></div></div>
       </div>
       <p class="updated"><?= e(t('hero.updated')) ?> <b><?= e(sp_now_updated()) ?></b></p>
     </div>

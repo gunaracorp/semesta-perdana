@@ -126,9 +126,48 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | **v6.0.0** | **29-11-2026** | **👑 SUPER APP SEMESTA PERDANA v.6 — nama PT sesuai NPWP resmi PT Solusi Digital Manajemen Internasional (03.989.768.1-425.000, KPP Pratama Tasikmalaya) di 23 file; mode siang BEBAS HITAM → ungu royal (header/footer/search-row/select/nav/scrollbar + ink violet) — audit kontras 28 pasangan SEMUA AA; footer upgrade (badge Super App + blok legal NPWP + grup induk & situs resmi); KODE TOKO 28 persis induk basmallahperdana.com (dropdown 'Semua Kode' '*') + i18n 10 bahasa; CSS v12** | ✅ **Rilis** |
 | **v6.5.0** | **29-11-2026** | **🚀 RILIS BISNIS NYATA — tanpa jejak demo; rekening resmi RAHMADINI (persis induk basmallahperdana.com) di /cara-pembelian & /kontak + anti-fraud; modul marketplace TikTok Shop/Shopee/Tokopedia/Lazada (chip 'Segera'); SEO FULL-ENGINE v6.5 konsilium 46 dewan pakar (robots meta Rich Results, hreflang self-referencing, og:locale:alternate, JSON-LD Organization diperkaya NPWP/kontak/grup/sameAs, verifikasi GSC/Bing/Yandex siap tempel, robots.txt per-bot, sitemap hreflang xhtml:link, CSS v13/JS v22)** | ✅ **Rilis** |
 | **v6.5.1** | **29-11-2026** | **🔐 VERIFIKASI GOOGLE SEARCH CONSOLE AKTIF — kode resmi pemilik DHT7aoEmLtKNJ1RwCZ8BcqE4Kqtt4Ph698Lo0Mpbyjs ditetapkan di config (seo.google_site_verification); meta <meta name="google-site-verification"> otomatis tercetak di SEMUA halaman via header.php; terverifikasi render PHP 8.2 wasm 4/4 rute (/, /faq, /tentang, /katalog) 200 OK; php-wasm renderer kini permanen di scripts/preview (package.json + node_modules) + patch storage CSV khusus wasm** | ✅ **Rilis** |
+| **v8.1.1** | **29-11-2026** | **🛠️ Audit final + bugfix (3): sitemap guard ×2, count-up beranda hidup; README full rewrite; penutup proyek** | ✅ **Rilis final** |
 | **v8.1.0** | **29-11-2026** | **💬 Widget WhatsApp live chat — FAB kanan-bawah → panel chat (chip cepat, input bebas, konteks nomor otomatis, i18n 10 bahasa)** | ✅ **Rilis** |
 | **v8.0.0** | **29-11-2026** | **👑 MAHAKARYA — gabungan 10 fitur terkaya industri nomor cantik (Skor Cantik 0-100, /peruntukan numerologi, e-sertifikat, cicilan, tawar harga, ticker LIVE, pattern builder, urgensi stok nyata, ItemList JSON-LD, image sitemap) + animasi ringan CSS-first + i18n 10 bahasa penuh** | ✅ **Rilis** |
 | **v7.0.0** | **29-11-2026** | **🌟 SEO FULL POWER + PENGUNJUNG LIVE — schema Store/LocalBusiness sitewide (NAP, jam buka, priceRange, paymentAccepted); protokol IndexNow aktif (kunci f3a9c1e7… + file publik root, robots mencatat); llms.txt untuk mesin jawaban era-AI; robots.txt Disallow /api/; WIDGET PENGUNJUNG LIVE: /api/live sesi anonim cookie acak (tanpa IP), window 180 dtk, file data/tmp/live.json, badge hijau kiri-bawah refresh 45 dtk, floor tampilan di config; NOTIFIKASI CHECKOUT TERBARU tiap 1 menit (kartu pertama ±18 dtk) dari data/checkout-dummy.php 100 pesanan (30 katalog asli + 70 pola bangkitan, nama ter-masking); i18n 10 bahasa (grup live & co); cache-buster CSS v14 / JS v23; footer Super App v.7; halaman /riwayat-versi entri v7.0.0** | ✅ **Rilis** |
+
+---
+
+## 🛠️ v8.1.1 — Audit Final + Bugfix + Penutup Proyek (2026-11-29)
+
+Permintaan pemilik: "fix semua bug yang ada, update README full fitur & animasi, update worklog — ini last." Dilakukan audit menyeluruh berlapis lalu perbaikan:
+
+### Audit yang dijalankan
+- **Lint**: PHP 66/66 file, `node --check` JS — hijau.
+- **Rute**: 70+ URL (semua halaman, sort ×3, pencarian, pagination, kategori, operator, artikel nyata dari sitemap, nomor id+slug, legal, API, robots, 404, 9 bahasa × 3 rute) — status benar semua, **NIHIL** PHP warning/notice.
+- **I18n**: auditor DEFINITIF baru (`scripts/i18n_parity.py` — flatten JSON 10 bahasa + kunci statis kode): **692 kunci/bahasa identik, 399 kunci statis tersedia, NIHIL gap**. (Auditor lama `i18n_audit_v8.php` menghasilkan false positive dari kunci dinamis `t('cats.'.$slug)` — digantikan.)
+- **JSON-LD**: valid (json.loads) di beranda, katalog, peruntukan, FAQ, nomor.
+- **Sitemap XML**: valid semua segmen; segmen/chunk tak dikenal kini 404 presisi.
+- **XSS**: refleksi query & atribut — aman (ter-escape `e()`).
+- **Data**: numbers.csv 601 baris, checkout 100 entri, /api/live JSON valid.
+- **Browser headless**: widget chat buka/kirim + konteks nomor otomatis, ticker, backtop, progress bar, score chips, bahasa ×10 — semua hidup.
+
+### 3 bug ditemukan & diperbaiki
+1. **Sitemap segmen tak dikenal → XML rusak + status 200** (`/sitemap-news.xml` dsb): prolog XML terlanjur di-echo sebelum pemeriksaan, lalu teks "sitemap tidak dikenal" ditambahkan → keluaran tak-valid yang bisa diindeks bot. **Fix**: guard segmen di `pages/sitemap.php` SEBELUM output apa pun → 404 text/plain bersih.
+2. **Chunk nomor di luar rentang** (`/sitemap-nomor-99999.xml`) — bug sekelas: prolog + "chunk tidak ada" + 200. **Fix**: cek `chunk > nchunk` dipindah ke guard pre-output.
+3. **Animasi count-up statistik beranda MATI TOTAL sejak v8** — JS menarget `[data-count]` tapi markup `pages/home.php` tidak pernah merender atribut itu; empat statistik beranda hanya statis. **Fix**: `.stat-n` kini membawa `data-count` (angka server-rendered tetap fallback no-JS); terverifikasi di browser: 4 elemen teranimasi 0 → target.
+
+### Dokumentasi final
+- **README.md full rewrite** (dari jaman v4.99): ringkasan stack, fitur lengkap semua era (katalog, widget WA chat, halaman nomor, sosial bukti, PWA), **daftar 12 grup animasi**, arsitektur pohon file + alur permintaan, i18n, keamanan/privasi, deploy cPanel step-by-step, dan checklist QA v8.1.1.
+
+**File berubah:** `pages/sitemap.php` (2 guard), `pages/home.php` (data-count ×4), `README.md` (rewrite), `config.php` (8.1.1), `pages/versi.php`, WORKLOG (entri ini).
+
+---
+
+## 🏁 PENUTUP PROYEK (2026-11-29)
+
+Perjalanan **99+ hari pengembangan** berakhir di **v8.1.1 — Super App nomor cantik**:
+PHP murni tanpa build step, 10 bahasa paritas penuh, PWA, SEO industri-lengkap
+(skor cantik, peruntukan numerologi, e-sertifikat, cicilan, tawar, ticker live,
+pattern builder, image sitemap), widget WhatsApp live chat berkonteks otomatis,
+12 animasi CSS-first, dan QA otomatis berlapis. Repository:
+`github.com/gunaracorp/semesta-perdana` · zip upload siap cPanel di setiap rilis.
+**Status akhir: PRODUKSI.** 🏆
 
 ---
 
