@@ -122,8 +122,21 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | **v5.1.0** | **07-03-2027** | **🗄️ MODE MYSQL PENUH — seluruh 177.855 nomor live dari database (fallback CSV tak pernah patah) + bug bash besar (parse error header & 10 file bahasa, admin cats, hero.vb, sitemap streaming, suite portabel)** | ✅ **Rilis** |
 | **v5.1.1** | **29-11-2026** | **🎨 HOTFIX LIVE — situs hosting cPanel tampil tanpa warna: deteksi HTTPS terbalik di index.php (port 443 dianggap http → mixed content diblokir browser) + aset statis kini relatif-root (kebal skema/proxy); cache-buster CSS v10 & JS v21** | ✅ **Hotfix terverifikasi** |
 | **v5.1.2** | **29-11-2026** | **⚙️ CONFIG PRODUKSI IKUT REPO — kredensial MySQL (mode mysql, 177.855 nomor), admin_key, demo=false dimuat oleh pemilik; deploy cPanel kini benar-benar tanpa edit manual; audit A01 diselaraskan (kunci ≥24) + butir baru A02b (kredensial lengkap)** | ✅ **Rilis** |
+| **v5.1.3** | **29-11-2026** | **🎯 KONTRAS WCAG AA MODE SIANG — permukaan gelap permanen (footer/header/nav/input/kartu kontak) teksnya terang semua: SEBELUM 1,2–1,9:1 → SESUDAH 5,3–8,9:1 (audit terukur sp_kontras_audit.py); kartu kontak terang + aksen ungu-indigo (pilihan pemilik); CSS cache-buster v11** | ✅ **Rilis** |
 
 ---
+
+## 🎯 v5.1.3 — Kontras WCAG AA Mode Siang (2026-11-29) — Semua Teks Jelas, Tanpa Kecuali
+
+Laporan pemilik (3 screenshot mode siang): footer, chip keamanan hijau, copyright/disclaimer, nav, dan kartu kontak **nyaris tak terbaca**. Permintaan tegas: *"tulisan dan background harus bersebrangan agar jelas — background hitam tulisan otomatis timbul putih, begitupun sebaliknya"* + aksen ungu atau biru untuk teks yang buruk (dipilih: **ungu-indigo**).
+
+**Akar masalah:** komponen dengan latar gelap permanen (`.site-footer` rgba(3,5,13,.78), header scrolled, `.search-row`/`.select` rgba(5,9,22,.72)) tetap gelap di mode siang, tetapi teksnya memakai token tema terang (`--muted:#565f7a`, `--dim:#5c6478`, `--ok:#146a4b`) yang justru GELAP → gelap-atas-gelap. Kartu kontak sebaliknya: gradasi navy gelap (`rgba(13,19,42,.6)`) dengan teks gelap → kabur dua-duanya.
+
+**Fix (arsitektur scoped-token):** di mode siang, token teks **di dalam lingkup permukaan gelap** dikembalikan ke nilai terang kelas gelap (footer: ink/muted/dim/gold/ok terang; `.nav`; `.search-row`+`.select`). Kartu `.contact-box` di mode siang dibuat terang penuh (gradasi gading) dengan subjudul & meta **ungu-indigo** (#3f3a9e/#514b9d). `.brand-name` header diberi gradien emas terang. Semua override ter-scope `html[data-theme="light"]` — **tema malam tidak tersentuh sama sekali**.
+
+**Audit terukur (scripts/sp_kontras_audit.py, bukan opini):** 11 pasangan teks×latar dihitung rumus luminans WCAG 2.1 — SEBELUM 1,21–1,95:1 (semua GAGAL), SESUDAH 5,26–8,94:1 (semua AA). Skrip permanen = gerbang regresi kontras.
+
+**Verifikasi:** lint PHP ✓; regresi penuh ✓; audit keamanan 0 temuan ✓; uji skema 7/7 ✓; screenshot headless-browser mode siang (footer + kontak) diverifikasi visual; CSS cache-buster v11 (pengunjung dapat CSS baru).
 
 ## ⚙️ v5.1.2 — Config Produksi Ikut Repo (2026-11-29) — Deploy Tanpa Edit Manual
 

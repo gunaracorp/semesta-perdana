@@ -6,8 +6,8 @@
  */
 return [
     // Versi aplikasi (tampil sebagai chip di footer; catat setiap upgrade di WORKLOG.md)
-    /* v5.1.2: config produksi dimuat ke repo (keputusan pemilik — tanpa edit manual) */
-    'app_version' => '5.1.2',
+    /* v5.1.3: kontras WCAG AA mode siang — permukaan gelap tetap gelap, teksnya wajib terang */
+    'app_version' => '5.1.3',
 
     /* ---------- SUMBER DATA ----------
        'csv'   = default aman (600 premium dari data/numbers.csv, tanpa DB)
