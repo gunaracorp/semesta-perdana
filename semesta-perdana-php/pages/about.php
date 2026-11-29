@@ -103,7 +103,7 @@ $ld = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemLis
 /* v4.31.0: profil Organization untuk pengetahuan mesin pencari */
 $ldOrg = ['@context' => 'https://schema.org', '@type' => 'Organization',
     'name' => $CFG['site_name'],
-    'legalName' => 'PT Solusi Digital Bisnis Manajemen',
+    'legalName' => 'PT Solusi Digital Manajemen Internasional',
     'foundingDate' => '2015',
     'url' => canonical_url('/'),
     'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Tasikmalaya', 'addressRegion' => 'Jawa Barat', 'addressCountry' => 'ID'],

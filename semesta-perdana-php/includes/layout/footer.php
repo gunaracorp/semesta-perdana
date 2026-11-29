@@ -1,7 +1,7 @@
 <?php
 /**
  * Footer global. Dipanggil: layout_footer($page);
- * Kredit & kepemilikan: PT Solusi Digital Bisnis Manajemen — Tasikmalaya (sejak 2015).
+ * Kredit & kepemilikan: PT Solusi Digital Manajemen Internasional — Tasikmalaya (sejak 2015).
  */
 function layout_footer($page) {
     global $CFG, $LNG;
@@ -101,11 +101,15 @@ function layout_footer($page) {
         <path d="M32 12l14 5v11c0 10-6 17-14 21-8-4-14-11-14-21V17l14-5z" fill="none" stroke="rgba(217,180,91,.45)" stroke-width="1.2"/>
         <text x="32" y="40" font-family="Georgia,serif" font-size="24" fill="#f3d98b" text-anchor="middle">SP</text>
       </svg>
+      <?php /* v6.0.0: nama rilis resmi dari pemilik — Super App Semesta Perdana v.6 */ ?>
+      <p class="super-badge">Super App Semesta Perdana · v.6</p>
       <p class="own-label"><?= e(t('footer.own')) ?></p>
-      <p class="own-name">PT Solusi Digital Bisnis Manajemen</p>
+      <p class="own-name">PT Solusi Digital Manajemen Internasional</p>
       <p class="own-sub">Tasikmalaya · <?= e(t('footer.since')) ?> 2015</p>
+      <?php /* v6.0.0: legal resmi sesuai kartu NPWP KPP Pratama Tasikmalaya */ ?>
+      <p class="own-legal">NPWP 03.989.768.1-425.000 · KPP Pratama Tasikmalaya<br>KP Gunung Guntur RT. 22 RW. 6, Padasuka, Sukarame, Kab. Tasikmalaya, Jawa Barat</p>
     </div>
-    <p class="f-group"><?= e(t('footer.group')) ?> <a href="https://basmallahperdana.com" target="_blank" rel="noopener">basmallahperdana.com groups</a></p>
+    <p class="f-group"><?= e(t('footer.group')) ?> <a href="https://basmallahperdana.com" target="_blank" rel="noopener">basmallahperdana.com</a> <span aria-hidden="true">·</span> <?= e(t('footer.group_parent')) ?> <span aria-hidden="true">·</span> <a href="https://semestaperdana.web.id" target="_blank" rel="noopener">semestaperdana.web.id</a> <?= e(t('footer.group_official')) ?></p>
   </div>
   <div class="container f-bottom">
     <p class="copy">© <?= date('Y') ?> <?= e($CFG['site_name']) ?> · <?= e(preg_replace('#^https?://#', '', SP_CANONICAL)) ?> — <?= e(t('footer.rights')) ?><span class="v-chip" title="Versi aplikasi">v<?= e($CFG['app_version'] ?? '4.0.0') ?></span></p>

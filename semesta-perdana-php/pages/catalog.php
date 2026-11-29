@@ -30,6 +30,9 @@ if ($pmin !== '' && $pmax !== '' && (float)$pmin > (float)$pmax) { [$pmin, $pmax
 $opsSel = isset($_GET['ops']) && is_array($_GET['ops']) ? array_values(array_intersect($_GET['ops'], array_keys($ops))) : [];
 $twin   = isset($_GET['twin']) && in_array((string)$_GET['twin'], ['2','3','4','5'], true) ? (string)$_GET['twin'] : '';
 $seq    = isset($_GET['seq']) && in_array((string)$_GET['seq'], ['3','4','5','6'], true) ? (string)$_GET['seq'] : '';
+/* v6.0.0: kode toko — daftar persis induk basmallahperdana.com; '*' = Semua Kode */
+$kodeRaw = (string)($_GET['kode'] ?? '');
+$kode    = ($kodeRaw === '*' || in_array($kodeRaw, $CFG['store_codes'] ?? [], true)) ? $kodeRaw : '';
 $pageno = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
 
 /* v4.77.0 (Hari 77): catat pencarian nyata (digit ≥3, anonim) — dasar /trending */
@@ -45,7 +48,8 @@ $ranges = price_ranges();
 if ($price !== '' && !isset($ranges[(int)$price])) $price = '';
 
 $filters = ['q' => $q, 'op' => $op, 'cat' => $cat, 'status' => $status, 'price' => $price, 'sort' => $sort,
-            'pmin' => $pmin, 'pmax' => $pmax, 'ops' => $opsSel, 'twin' => $twin, 'seq' => $seq];
+            'pmin' => $pmin, 'pmax' => $pmax, 'ops' => $opsSel, 'twin' => $twin, 'seq' => $seq,
+            'kode' => $kode]; /* v6.0.0: +kode toko */
 $list = filter_numbers($filters);
 $perPage = (int)$CFG['per_page'];
 $total = count($list);
@@ -99,6 +103,12 @@ $selPrice = function ($r) use ($price) {
         <select class="select" id="fCat" name="cat">
           <option value=""><?= e(t('fields.all_cat')) ?></option>
           <?php foreach (sp_cat_meta() as $k => $m): ?><option value="<?= e($k) ?>"<?= $k === $cat ? ' selected' : '' ?>><?= e(t('cats.' . $k)) ?></option><?php endforeach; ?>
+        </select></div>
+      <?php /* v6.0.0: KODE TOKO — penyamaan dropdown "Kode" induk basmallahperdana.com ('*' = Semua Kode) */ ?>
+      <div class="field"><label for="fKode"><?= e(t('fields.kode')) ?></label>
+        <select class="select" id="fKode" name="kode">
+          <option value="*"><?= e(t('fields.kode_all')) ?></option>
+          <?php foreach ($CFG['store_codes'] as $kc): ?><option value="<?= e($kc) ?>"<?= $kc === $kode ? ' selected' : '' ?>><?= e($kc) ?></option><?php endforeach; ?>
         </select></div>
       <div class="field"><label for="fStatus"><?= e(t('fields.status')) ?></label>
         <select class="select" id="fStatus" name="status">

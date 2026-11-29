@@ -50,8 +50,8 @@ function layout_header($page) {
 <?php /* v4.10.0 audit: weight 800 tak terpakai dihapus; v4.11.0 (Hari 11): CSS font non-render-blocking + preload CSS utama */ ?>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="preload" as="style" fetchpriority="high" href="<?= e($basePath . '/assets/css/style.css?v=11') ?>">
-<link rel="stylesheet" href="<?= e($basePath . '/assets/css/style.css?v=11') ?>">
+<link rel="preload" as="style" fetchpriority="high" href="<?= e($basePath . '/assets/css/style.css?v=12') ?>">
+<link rel="stylesheet" href="<?= e($basePath . '/assets/css/style.css?v=12') ?>">
 <?php /* v4.59.0 (Hari 59): PWA dasar — manifest + theme-color; SW diregistrasi di main.js */ ?>
 <link rel="manifest" href="<?= e($basePath . '/assets/manifest.webmanifest') ?>">
 <meta name="theme-color" content="#04060f">

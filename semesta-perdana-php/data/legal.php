@@ -51,7 +51,7 @@ return [
             'Kode aplikasi diperiksa dan diperbarui secara rutin; setiap rilis dicatat di changelog publik.',
         ]],
         ['Penanggung jawab & perubahan kebijakan', [
-            'Penanggung jawab data: PT Solusi Digital Bisnis Manajemen — Tasikmalaya, Jawa Barat (sejak 2015).',
+            'Penanggung jawab data: PT Solusi Digital Manajemen Internasional — Tasikmalaya, Jawa Barat (sejak 2015).',
             'Pertanyaan privasi: hubungi kami melalui WhatsApp di nomor yang tertera pada halaman Kontak.',
             'Bila kebijakan ini berubah, tanggal pembaruan di atas akan disesuaikan dan perubahan penting diumumkan di halaman ini.',
         ]],
@@ -99,7 +99,7 @@ return [
             'The application code is reviewed and updated regularly; every release is noted in the public changelog.',
         ]],
         ['Data controller & policy changes', [
-            'Data controller: PT Solusi Digital Bisnis Manajemen — Tasikmalaya, West Java (since 2015).',
+            'Data controller: PT Solusi Digital Manajemen Internasional — Tasikmalaya, West Java (since 2015).',
             'Privacy questions: reach us through WhatsApp at the number shown on the Contact page.',
             'If this policy changes, the update date above will be revised and significant changes will be announced on this page.',
         ]],

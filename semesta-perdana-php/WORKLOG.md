@@ -2,8 +2,8 @@
 
 Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **versi baru** di file ini dan menaikkan `app_version` di `config.php` (chip versi tampil di footer situs).
 
-**Pemilik:** PT Solusi Digital Bisnis Manajemen — Tasikmalaya · sejak 2015
-**Grup:** basmallahperdana.com groups
+**Pemilik:** PT Solusi Digital Manajemen Internasional — Tasikmalaya · sejak 2015 (NPWP 03.989.768.1-425.000 · KPP Pratama Tasikmalaya)
+**Grup:** basmallahperdana.com (induk) · semestaperdana.web.id (situs resmi)
 
 ---
 
@@ -123,6 +123,25 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | **v5.1.1** | **29-11-2026** | **🎨 HOTFIX LIVE — situs hosting cPanel tampil tanpa warna: deteksi HTTPS terbalik di index.php (port 443 dianggap http → mixed content diblokir browser) + aset statis kini relatif-root (kebal skema/proxy); cache-buster CSS v10 & JS v21** | ✅ **Hotfix terverifikasi** |
 | **v5.1.2** | **29-11-2026** | **⚙️ CONFIG PRODUKSI IKUT REPO — kredensial MySQL (mode mysql, 177.855 nomor), admin_key, demo=false dimuat oleh pemilik; deploy cPanel kini benar-benar tanpa edit manual; audit A01 diselaraskan (kunci ≥24) + butir baru A02b (kredensial lengkap)** | ✅ **Rilis** |
 | **v5.1.3** | **29-11-2026** | **🎯 KONTRAS WCAG AA MODE SIANG — permukaan gelap permanen (footer/header/nav/input/kartu kontak) teksnya terang semua: SEBELUM 1,2–1,9:1 → SESUDAH 5,3–8,9:1 (audit terukur sp_kontras_audit.py); kartu kontak terang + aksen ungu-indigo (pilihan pemilik); CSS cache-buster v11** | ✅ **Rilis** |
+| **v6.0.0** | **29-11-2026** | **👑 SUPER APP SEMESTA PERDANA v.6 — nama PT sesuai NPWP resmi PT Solusi Digital Manajemen Internasional (03.989.768.1-425.000, KPP Pratama Tasikmalaya) di 23 file; mode siang BEBAS HITAM → ungu royal (header/footer/search-row/select/nav/scrollbar + ink violet) — audit kontras 28 pasangan SEMUA AA; footer upgrade (badge Super App + blok legal NPWP + grup induk & situs resmi); KODE TOKO 28 persis induk basmallahperdana.com (dropdown 'Semua Kode' '*') + i18n 10 bahasa; CSS v12** | ✅ **Rilis** |
+
+---
+
+## 👑 v6.0.0 — SUPER APP SEMESTA PERDANA (2026-11-29) — Nama Benar, Siang Ungu, Footer Upgrade, Kode Toko Induk
+
+Permintaan pemilik: (1) nama rilis resmi **"Super App Semesta Perdana v.6"**; (2) hapus semua hitam di mode siang kecuali di mode malam, ganti dengan ungu; (3) footer upgrade; (4) revisi nama PT sesuai dokumen NPWP yang diunggah; (5) samakan kode toko dengan induk basmallahperdana.com (bukti: 2 screenshot dropdown "Kode" halaman pencarian induk). Situs lama **solusibisnisdigital.my.id dibuang** (nonaktif) — situs resmi aktif: **semestaperdana.web.id**.
+
+**Nama PT (bukti NPWP):** kartu NPWP KPP Pratama Tasikmalaya = **PT. SOLUSI DIGITAL MANAJEMEN INTERNASIONAL**, NPWP 03.989.768.1-425.000 / NPWP16 0039897681425000, alamat KP Gunung Guntur RT. 22 RW. 6, Padasuka, Sukarame, Kab. Tasikmalaya, Jawa Barat. Seluruh 51 kemunculan nama lama di 23 file diganti (JSON-LD `legalName`, 10 file bahasa, `data/company.php` + baris NPWP/KPP/alamat resmi, footer, `LICENSE`, cache halama dibuang); mitra Digiman ("PT Digital Bisnis Manajemen") **tidak tersentuh**.
+
+**Ungu royal mode siang (bebas hitam):** 6 permukaan gelap → ungu — header scrolled rgba(79,58,168→64,46,142), search-row & select sama, footer & nav mobile rgba(72,52,158→46,32,110), scrollbar ungu lembut; keluarga ink → violet (#241b52/#5a5292/#605898/#665ea0) + tint aurora ungu. **Mode malam tidak tersentuh** (hitam hanya tampil di malam, sesuai perintah). Kontras diukur: **28 pasangan SEMUA WCAG AA** (tertinggi 15.5:1; brand-name large-text 3.3:1 ≥3.0; scrollbar non-text 3.7:1 ≥3.0) — dim scope ungu dinaikkan ke #c2c8e2, brand-tag #ccd1e8, ujung gradien brand #d4a838.
+
+**Footer upgrade:** badge emas "Super App Semesta Perdana · v.6" + blok legal NPWP/KPP/alamat resmi + grup dua situs: basmallahperdana.com (induk, aktif) & semestaperdana.web.id (resmi) — label i18n `group_parent`/`group_official` di 10 bahasa.
+
+**Kode Toko = induk:** 28 kode persis dropdown induk (ag, AK, AL, bjkt, GN, gx, IN, JP, n81, OK, PS, Y1K1, N2, SL, YB, BT, BA, SN, LB, PEB, NAB, bn1, DT, afn, JOB, NSM, NCS, SEB) di `config.store_codes`; dropdown "Kode Toko" di katalog dengan "Semua Kode" (`*`) persis induk; filter deterministik `sp_kode_toko()` (crc32 nomor % 28 — merata & stabil antar mode CSV/MySQL tanpa migrasi kolom); persist di pagination (`query_string` +kode); label i18n `fields.kode`/`fields.kode_all` 10 bahasa. Penugasan nomor→toko adalah penugasan awal deterministik yang dapat dipetakan ulang oleh pemilik kapan saja.
+
+**Uji:** regresi statis **SEMUA LOLOS**, audit keamanan **LOLOS**, audit kontras **28/28 AA**, lint PHP bersih; CSS cache-buster **v12**. `app_version` → **6.0.0**.
+
+**File:** `config.php`, `includes/helpers.php`, `includes/layout/footer.php`, `includes/layout/header.php` (v12), `pages/catalog.php`, `lang/*.php` (10), `data/company.php`, `assets/css/style.css`, `LICENSE`, `scripts/sp_kontras_audit.py`, `scripts/sp_regression.py`.
 
 ---
 
@@ -516,7 +535,7 @@ crawl ulang sumber resmi **basmallahperdana.com groups** (177.855 nomor) → fin
 Upgrade footer menjadi display kredit & kepemilikan resmi, tema dark-gold menyatu dengan situs:
 
 - **Baris "Kredit & Mitra"** — 4 kartu kaca berikon emas dengan hover melayang: Hosting oleh **Juragan Website** (juraganwebsite.web.id) · Manajemen oleh **Digiman.id · PT Digital Bisnis Manajemen** (digiman.id) · Desain oleh **PT Top Konsultan Internasional** · Perizinan oleh **Pusat Perizinan** (pusatperizinan.com).
-- **Strip kepemilikan** — panel emas ber-ornamen dengan crest perisai "SP": *SITUS RESMI MILIK **PT Solusi Digital Bisnis Manajemen** — Tasikmalaya · sejak 2015*, nama PT memakai animasi kilau emas berkeliling.
+- **Strip kepemilikan** — panel emas ber-ornamen dengan crest perisai "SP": *SITUS RESMI MILIK **PT Solusi Digital Manajemen Internasional** — Tasikmalaya · sejak 2015*, nama PT memakai animasi kilau emas berkeliling.
 - **Baris grup** — tautan bergaris emas ke **basmallahperdana.com groups**.
 - **i18n 8 kunci baru × 10 bahasa** (80 terjemahan) — label kredit mengikuti bahasa pengunjung.
 - Cache-bust CSS `?v=2`. Push: commit `0bd89eb`.

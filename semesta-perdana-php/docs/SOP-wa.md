@@ -1,7 +1,7 @@
 # SOP WhatsApp Business — SEMESTA PERDANA
 
 > Standar Operasional Prosedur kanal WhatsApp admin. Pemilik dokumen: tim
-> komunikasi PT Solusi Digital Bisnis Manajemen. Versi 1.0 (Hari 36 Worklog-99).
+> komunikasi PT Solusi Digital Manajemen Internasional. Versi 1.0 (Hari 36 Worklog-99).
 > Prinsip dasar: **cepat, jujur, dan tidak pernah menyimpan data pribadi
 > pelanggan di luar percakapan WhatsApp.**
 

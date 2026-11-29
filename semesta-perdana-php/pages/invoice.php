@@ -22,7 +22,7 @@ layout_header($page);
     <div class="inv-head">
       <div>
         <div class="inv-brand"><?= e($CFG['site_name']) ?></div>
-        <div class="inv-pt">PT Solusi Digital Bisnis Manajemen — Tasikmalaya, Jawa Barat</div>
+        <div class="inv-pt">PT Solusi Digital Manajemen Internasional — Tasikmalaya, Jawa Barat</div>
         <div class="inv-pt">semestaperdana.web.id · WA +<?= e($CFG['wa_admin']) ?></div>
       </div>
       <div class="inv-meta">
@@ -53,7 +53,7 @@ layout_header($page);
     </table>
     <div class="inv-pay">
       <b>Cara bayar:</b> QRIS statis di <?= e(canonical_url('/qris')) ?> — satu kode untuk semua bank/e-wallet.
-      Nama penerima resmi: <b>PT Solusi Digital Bisnis Manajemen</b>. Kirim bukti ke WhatsApp admin; verifikasi maksimal 15 menit.
+      Nama penerima resmi: <b>PT Solusi Digital Manajemen Internasional</b>. Kirim bukti ke WhatsApp admin; verifikasi maksimal 15 menit.
       Bila nomor gagal diregistrasikan karena kendala operator, dana kembali penuh (Syarat &amp; Ketentuan, Hari 30).
     </div>
     <div class="inv-sign">

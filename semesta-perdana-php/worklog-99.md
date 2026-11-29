@@ -4,7 +4,7 @@
 
 **Tujuan:** 99 hari upgrade bertahap — satu fitur per hari — dari v4.0.0 (Aurum Motion) menuju aplikasi nomor cantik yang **sempurna**.
 **Mulai:** Hari 1 · Sabtu, 28 November 2026 — **Selesai target:** Hari 99 (tanggal otomatis di bawah)
-**Pemilik:** PT Solusi Digital Bisnis Manajemen — Tasikmalaya · sejak 2015 · grup basmallahperdana.com groups
+**Pemilik:** PT Solusi Digital Manajemen Internasional — Tasikmalaya · sejak 2015 · grup basmallahperdana.com groups
 
 ---
 
@@ -258,7 +258,7 @@
 - **Rencana:** Halaman Tentang: legalitas, visi-misi, alamat Tasikmalaya, kontak PT.
 - **File/Area:** pages/tentang
 - **Status:** ✅ Selesai (08-01-2027)
-- **Catatan kerja:** Profil PT lengkap di /tentang: data/company.php bilingual (legalitas 9 baris: PT Solusi Digital Bisnis Manajemen, sejak 2015, Tasikmalaya; nomor NIB/SK jujur 'menyusul' — tidak diklaim palsu), visi, 4 misi, alamat & kontak + JSON-LD Organization (logo dihapus — file tak ada, schema tetap valid). Komit a83deda.
+- **Catatan kerja:** Profil PT lengkap di /tentang: data/company.php bilingual (legalitas 9 baris: PT Solusi Digital Manajemen Internasional, sejak 2015, Tasikmalaya; nomor NIB/SK jujur 'menyusul' — tidak diklaim palsu), visi, 4 misi, alamat & kontak + JSON-LD Organization (logo dihapus — file tak ada, schema tetap valid). Komit a83deda.
 
 ### Hari 32 · Selasa, 29-12-2026 · `v4.32.0` — Dokumen perizinan tampil
 
@@ -614,7 +614,7 @@
 - **Rencana:** Landing lokal + tautan Google Business Profile PT.
 - **File/Area:** pages/, lang/
 - **Status:** ✅ Selesai (19-02-2027)
-- **Catatan kerja:** SEO lokal Tasikmalaya: /tasikmalaya (NAP konsisten /tentang: PT Solusi Digital Bisnis Manajemen · Tasikmalaya Jawa Barat ID; area 5 kota; FAQ lokal ×2) + JSON-LD LocalBusiness (areaServed, sameAs) + tautan Google Maps SEARCH (jujur: bukan tautan GBP palsu). TEMUAN: kunci buatan 'nav.corporate' tak ada di 10 bahasa (tail -1 memotong 9 temuan lain) → ganti 'kor.title' terverifikasi. Komit 2affd66 + 6013da8.
+- **Catatan kerja:** SEO lokal Tasikmalaya: /tasikmalaya (NAP konsisten /tentang: PT Solusi Digital Manajemen Internasional · Tasikmalaya Jawa Barat ID; area 5 kota; FAQ lokal ×2) + JSON-LD LocalBusiness (areaServed, sameAs) + tautan Google Maps SEARCH (jujur: bukan tautan GBP palsu). TEMUAN: kunci buatan 'nav.corporate' tak ada di 10 bahasa (tail -1 memotong 9 temuan lain) → ganti 'kor.title' terverifikasi. Komit 2affd66 + 6013da8.
 
 ### Hari 81 · Selasa, 16-02-2027 · `v4.81.0` — Newsletter bulanan
 

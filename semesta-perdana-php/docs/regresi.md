@@ -49,4 +49,4 @@ satu per satu.
 | Peran | Nama | Tanggal |
 |---|---|---|
 | Engineering | (Worklog-99 otomasi) | 04-03-2027 |
-| Pemilik produk | PT Solusi Digital Bisnis Manajemen | ☐ tanda tangan di handover.md |
+| Pemilik produk | PT Solusi Digital Manajemen Internasional | ☐ tanda tangan di handover.md |

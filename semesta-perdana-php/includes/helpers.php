@@ -491,8 +491,17 @@ function price_ranges() {
         ['min' => 100000000],
     ];
 }
+/** v6.0.0 (Super App): KODE TOKO — penyamaan dengan induk basmallahperdana.com.
+ *  Penugasan nomor→toko deterministik (crc32 % 28): merata, stabil antar mode
+ *  data (CSV/MySQL), tanpa migrasi kolom. Pemilik dapat memetakan ulang nanti. */
+function sp_kode_toko($nomor) {
+    global $CFG;
+    $codes = $CFG['store_codes'] ?? [];
+    if (!$codes) return '';
+    return $codes[crc32((string)$nomor) % count($codes)];
+}
 function filter_numbers($filters) {
-    global $INDEX;
+    global $INDEX, $CFG;
     $list = [];
     /* v4.15.0: aturan semantik dari query (gajian/bos/kembar/...) */
     $semCats = []; $semMin = null; $semMax = null;
@@ -518,6 +527,10 @@ function filter_numbers($filters) {
         if (!empty($filters['op']) && $x['op'] !== $filters['op']) continue;
         if (!empty($filters['cat']) && !in_array($filters['cat'], $x['cats'], true)) continue;
         if (!empty($filters['status']) && $x['s'] !== $filters['status']) continue;
+        /* v6.0.0: kode toko — '*' = Semua Kode (persis induk basmallahperdana.com) */
+        if (!empty($filters['kode']) && $filters['kode'] !== '*'
+            && in_array($filters['kode'], $CFG['store_codes'] ?? [], true)
+            && sp_kode_toko($x['n']) !== $filters['kode']) continue;
         if (isset($filters['price']) && $filters['price'] !== '') {
             $ranges = price_ranges();
             $i = (int)$filters['price'];
@@ -550,7 +563,7 @@ function filter_numbers($filters) {
     return $list;
 }
 function query_string($overrides = []) {
-    $base = ['q','op','cat','status','price','sort','pmin','pmax','ops','twin','seq','page']; /* v4.17.0-v4.19.0: +6 kunci */
+    $base = ['q','op','cat','status','price','sort','pmin','pmax','ops','twin','seq','kode','page']; /* v4.17.0-v4.19.0: +6 kunci · v6.0.0: +kode toko */
     $out = [];
     foreach ($base as $k) {
         $v = isset($overrides[$k]) ? $overrides[$k] : (isset($_GET[$k]) ? $_GET[$k] : '');

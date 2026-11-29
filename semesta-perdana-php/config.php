@@ -6,8 +6,10 @@
  */
 return [
     // Versi aplikasi (tampil sebagai chip di footer; catat setiap upgrade di WORKLOG.md)
-    /* v5.1.3: kontras WCAG AA mode siang — permukaan gelap tetap gelap, teksnya wajib terang */
-    'app_version' => '5.1.3',
+    /* v6.0.0 — "SUPER APP SEMESTA PERDANA": nama PT mengikuti NPWP resmi
+       (PT Solusi Digital Manajemen Internasional), mode siang bebas hitam →
+       tema ungu royal, footer upgrade, kode toko tersamakan dengan induk. */
+    'app_version' => '6.0.0',
 
     /* ---------- SUMBER DATA ----------
        'csv'   = default aman (600 premium dari data/numbers.csv, tanpa DB)
@@ -29,6 +31,13 @@ return [
     // Nama situs (dipakai di title, JSON-LD, footer)
     'site_name' => 'SEMESTA PERDANA',
     'tagline'   => 'Dunia Nomor Cantik dalam Satu Semesta.',
+
+    /* v6.0.0: KODE TOKO — persis daftar reseller induk basmallahperdana.com
+       (dropdown "Kode" halaman pencarian induk, terkunci 28 kode; '*' = Semua Kode).
+       Penugasan nomor→toko deterministik via sp_kode_toko() di helpers.php. */
+    'store_codes' => ['ag','AK','AL','bjkt','GN','gx','IN','JP','n81','OK','PS','Y1K1',
+                      'N2','SL','YB','BT','BA','SN','LB','PEB','NAB','bn1','DT','afn',
+                      'JOB','NSM','NCS','SEB'],
 
     // Domain final untuk canonical / sitemap / hreflang.
     // Jika masih tahap dev, biarkan kosong ('') — canonical memakai URL saat itu.

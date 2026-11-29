@@ -5,7 +5,7 @@ Inventaris lisensi seluruh konten aplikasi — hasil pemeriksaan berkas nyata.
 ## 1. Kode program
 
 - Seluruh PHP/CSS/JS/Python di repo: **karya asli proyek SEMESTA PERDANA**,
-  hak cipta milik **PT Solusi Digital Bisnis Manajemen** (lihat `LICENSE`).
+  hak cipta milik **PT Solusi Digital Manajemen Internasional** (lihat `LICENSE`).
 - Tanpa pustaka pihak ketiga di runtime (nol dependensi Composer/npm).
 
 ## 2. Font (Google Fonts CDN)

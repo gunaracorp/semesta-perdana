@@ -725,3 +725,83 @@ html[data-theme="light"] .site-footer .credit-card{
   --ink:#1a2237; --muted:#565f7a; --dim:#5c6478;
   --gold:#7a5f12; --gold2:#6d5610; --gold-deep:#5c4706;
 }
+
+/* ===== v6.0.0 — SUPER APP SEMESTA PERDANA: mode siang bebas hitam → ungu royal =====
+   Permintaan pemilik: SEMUA permukaan hitam/navi gelap di mode siang diganti ungu;
+   mode malam tetap kosmos gelap utuh (hitam hanya boleh tampil di mode malam).
+   Kontras diukur WCAG AA — scripts/sp_kontras_audit.py (pasangan ungu→teks terang).
+   Catatan: ujung gelap gradien brand-name (#c99b2e pada #4f3aa8 = 3.28) memenuhi
+   AA large-text ≥3.0 (font brand ≥1.35rem tebal). */
+html[data-theme="light"]{
+  --ink:#241b52; --muted:#5a5292; --dim:#605898; --hide:#665ea0;
+  --line2:rgba(84,62,160,.14);
+}
+html[data-theme="light"] body{background:radial-gradient(1200px 700px at 80% -10%,rgba(94,70,220,.09),transparent),radial-gradient(900px 560px at 12% -2%,rgba(122,95,18,.06),transparent),var(--bg)}
+html[data-theme="light"] .site-header.scrolled{
+  background:linear-gradient(180deg,rgba(79,58,168,.94),rgba(64,46,142,.93));
+  border-bottom-color:rgba(230,194,104,.3);
+  box-shadow:0 12px 34px rgba(58,42,134,.4);
+}
+html[data-theme="light"] .search-row{
+  background:linear-gradient(180deg,rgba(79,58,168,.96),rgba(64,46,142,.95));
+  border-color:rgba(230,194,104,.32);
+}
+html[data-theme="light"] .select{
+  background-image:linear-gradient(180deg,rgba(79,58,168,.96),rgba(64,46,142,.95)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23dfe4f2' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 12px center;
+  border-color:rgba(230,194,104,.32);
+}
+html[data-theme="light"] .site-footer{
+  background:linear-gradient(180deg,rgba(72,52,158,.94),rgba(46,32,110,.94));
+}
+html[data-theme="light"] .nav{
+  background:linear-gradient(180deg,rgba(72,52,158,.97),rgba(46,32,110,.97));
+}
+/* teks terang di atas ungu: dim/hide dinaikkan agar AA terjaga di ungu terang #4f3aa8 */
+html[data-theme="light"] .search-row,
+html[data-theme="light"] .select,
+html[data-theme="light"] .site-footer,
+html[data-theme="light"] .nav{--dim:#c2c8e2}
+html[data-theme="light"] .site-footer{--hide:#c0c3da}
+html[data-theme="light"] .site-header .brand-tag{color:#ccd1e8}
+/* kartu kredit-mitra di dalam footer: latar terang → teks violet (bukan hitam) */
+html[data-theme="light"] .site-footer .credit-card{
+  --ink:#241b52; --muted:#5a5292; --dim:#605898;
+  --gold:#7a5f12; --gold2:#6d5610; --gold-deep:#5c4706;
+}
+/* scrollbar: hitam-navi → ungu lembut di mode siang */
+html[data-theme="light"] ::-webkit-scrollbar-track{background:#efe9e2}
+html[data-theme="light"] ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8169c4,#6a55ab);border:1px solid rgba(230,194,104,.25);border-radius:8px}
+html[data-theme="light"] ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#9582d4,#7b65bd)}
+
+/* v6.0.0 — footer upgrade: blok legal NPWP + badge SUPER APP + grup bisnis */
+.super-badge{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:6px 14px;border-radius:999px;border:1px solid rgba(230,194,104,.5);background:linear-gradient(120deg,rgba(230,194,104,.16),rgba(230,194,104,.06));color:#f6df9e;font-size:.72rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;box-shadow:0 0 16px rgba(230,194,104,.14) inset}
+.own-legal{margin-top:8px;font-size:.76rem;line-height:1.7;color:var(--muted);max-width:52ch}
+.f-group a{border-bottom:1px dotted rgba(230,194,104,.5)}
+.f-group a:hover{color:#f6df9e}
+
+/* ===== v6.0.0b — sapu bersih terakhir: sisa permukaan gelap di mode siang → ungu ===== */
+html[data-theme="light"] .sample-card{
+  background:linear-gradient(165deg,rgba(72,52,158,.92),rgba(46,32,110,.9));
+  --gold:#e6c268; --gold2:#f6df9e; --dim:#c2c8e2; --ok:#63d9a6;
+  box-shadow:0 24px 60px rgba(58,42,134,.45),0 0 0 1px rgba(230,194,104,.1) inset;
+}
+html[data-theme="light"] .float-c{
+  background:linear-gradient(150deg,rgba(72,52,158,.94),rgba(46,32,110,.94));
+  --gold:#e6c268; --gold2:#f6df9e;
+}
+html[data-theme="light"] .cf-row input{
+  background:linear-gradient(180deg,rgba(79,58,168,.95),rgba(64,46,142,.94));
+  color:#f3efe3;border-color:rgba(230,194,104,.32);
+}
+html[data-theme="light"] .cf-row input::placeholder{color:#ccd1e8}
+html[data-theme="light"] .cf-row input:focus{border-color:var(--gold);color:#f3efe3}
+html[data-theme="light"] .testi-card{
+  background:linear-gradient(160deg,rgba(72,52,158,.88),rgba(46,32,110,.86));
+  --ink:#f3efe3; --muted:#c9d1e0; --dim:#c2c8e2; --gold:#e6c268; --gold2:#f6df9e;
+}
+html[data-theme="light"] .versi-list{
+  background:linear-gradient(160deg,rgba(72,52,158,.88),rgba(46,32,110,.86));
+  --ink:#f3efe3; --muted:#c9d1e0; --dim:#c2c8e2; --gold:#e6c268; --gold2:#f6df9e;
+}

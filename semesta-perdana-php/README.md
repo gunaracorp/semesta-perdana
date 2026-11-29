@@ -100,5 +100,5 @@ titik, honeypot, prepared statements, audit OWASP otomatis 21/21
 
 ## Lisensi
 
-Kode & konten: milik PT Solusi Digital Bisnis Manajemen (lihat
+Kode & konten: milik PT Solusi Digital Manajemen Internasional (lihat
 `docs/legal-konten.md` untuk atribusi font/data).

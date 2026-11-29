@@ -1,9 +1,9 @@
 <?php
 /* Halaman: SEO lokal (/tasikmalaya) — v4.80.0 Hari 80
-   Landing lokal PT Solusi Digital Bisnis Manajemen — Tasikmalaya.
+   Landing lokal PT Solusi Digital Manajemen Internasional — Tasikmalaya.
    NAP konsisten dengan /tentang (tanpa jalan, karena sumber tak menyebut);
    tautan Google Maps (bukan tautan GBP palsu — profil belum terverifikasi). */
-$pt = 'PT Solusi Digital Bisnis Manajemen';
+$pt = 'PT Solusi Digital Manajemen Internasional';
 $page = [
     'title' => t('lok.title') . ' — ' . $CFG['site_name'],
     'desc' => t('lok.sub'),

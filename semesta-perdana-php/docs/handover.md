@@ -1,6 +1,6 @@
 # Handover & Pelatihan — SEMESTA PERDANA (v4.91.0, Hari 91 Worklog-99)
 
-Paket serah terima ke admin PT Solusi Digital Bisnis Manajemen. Prinsip:
+Paket serah terima ke admin PT Solusi Digital Manajemen Internasional. Prinsip:
 **siapa pun setelah Hari 99 bisa menumbuhkan aplikasi ini** tanpa penulis asal.
 
 ## 1. Paket serah terima (checklist)
