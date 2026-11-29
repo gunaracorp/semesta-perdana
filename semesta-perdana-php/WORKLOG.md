@@ -126,10 +126,56 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | **v6.0.0** | **29-11-2026** | **👑 SUPER APP SEMESTA PERDANA v.6 — nama PT sesuai NPWP resmi PT Solusi Digital Manajemen Internasional (03.989.768.1-425.000, KPP Pratama Tasikmalaya) di 23 file; mode siang BEBAS HITAM → ungu royal (header/footer/search-row/select/nav/scrollbar + ink violet) — audit kontras 28 pasangan SEMUA AA; footer upgrade (badge Super App + blok legal NPWP + grup induk & situs resmi); KODE TOKO 28 persis induk basmallahperdana.com (dropdown 'Semua Kode' '*') + i18n 10 bahasa; CSS v12** | ✅ **Rilis** |
 | **v6.5.0** | **29-11-2026** | **🚀 RILIS BISNIS NYATA — tanpa jejak demo; rekening resmi RAHMADINI (persis induk basmallahperdana.com) di /cara-pembelian & /kontak + anti-fraud; modul marketplace TikTok Shop/Shopee/Tokopedia/Lazada (chip 'Segera'); SEO FULL-ENGINE v6.5 konsilium 46 dewan pakar (robots meta Rich Results, hreflang self-referencing, og:locale:alternate, JSON-LD Organization diperkaya NPWP/kontak/grup/sameAs, verifikasi GSC/Bing/Yandex siap tempel, robots.txt per-bot, sitemap hreflang xhtml:link, CSS v13/JS v22)** | ✅ **Rilis** |
 | **v6.5.1** | **29-11-2026** | **🔐 VERIFIKASI GOOGLE SEARCH CONSOLE AKTIF — kode resmi pemilik DHT7aoEmLtKNJ1RwCZ8BcqE4Kqtt4Ph698Lo0Mpbyjs ditetapkan di config (seo.google_site_verification); meta <meta name="google-site-verification"> otomatis tercetak di SEMUA halaman via header.php; terverifikasi render PHP 8.2 wasm 4/4 rute (/, /faq, /tentang, /katalog) 200 OK; php-wasm renderer kini permanen di scripts/preview (package.json + node_modules) + patch storage CSV khusus wasm** | ✅ **Rilis** |
+| **v8.2.0** | **29-11-2026** | **🗄️ Restorasi full database 177.855 nomor (kode toko basmallahperdana.com) + sw.js + tema anti-flash + search 89 chunk** | ✅ **Rilis** |
 | **v8.1.1** | **29-11-2026** | **🛠️ Audit final + bugfix (3): sitemap guard ×2, count-up beranda hidup; README full rewrite; penutup proyek** | ✅ **Rilis final** |
 | **v8.1.0** | **29-11-2026** | **💬 Widget WhatsApp live chat — FAB kanan-bawah → panel chat (chip cepat, input bebas, konteks nomor otomatis, i18n 10 bahasa)** | ✅ **Rilis** |
 | **v8.0.0** | **29-11-2026** | **👑 MAHAKARYA — gabungan 10 fitur terkaya industri nomor cantik (Skor Cantik 0-100, /peruntukan numerologi, e-sertifikat, cicilan, tawar harga, ticker LIVE, pattern builder, urgensi stok nyata, ItemList JSON-LD, image sitemap) + animasi ringan CSS-first + i18n 10 bahasa penuh** | ✅ **Rilis** |
 | **v7.0.0** | **29-11-2026** | **🌟 SEO FULL POWER + PENGUNJUNG LIVE — schema Store/LocalBusiness sitewide (NAP, jam buka, priceRange, paymentAccepted); protokol IndexNow aktif (kunci f3a9c1e7… + file publik root, robots mencatat); llms.txt untuk mesin jawaban era-AI; robots.txt Disallow /api/; WIDGET PENGUNJUNG LIVE: /api/live sesi anonim cookie acak (tanpa IP), window 180 dtk, file data/tmp/live.json, badge hijau kiri-bawah refresh 45 dtk, floor tampilan di config; NOTIFIKASI CHECKOUT TERBARU tiap 1 menit (kartu pertama ±18 dtk) dari data/checkout-dummy.php 100 pesanan (30 katalog asli + 70 pola bangkitan, nama ter-masking); i18n 10 bahasa (grup live & co); cache-buster CSS v14 / JS v23; footer Super App v.7; halaman /riwayat-versi entri v7.0.0** | ✅ **Rilis** |
+
+---
+
+## 🗄️ v8.2.0 — Restorasi Full Database + Perbaikan Deploy (2026-11-29)
+
+Laporan pemilik: tema siang-malam tidak jalan, WhatsApp live tidak hidup, pencarian
+hanya 600 (harusnya 177rb). Diagnosis akar masalah:
+
+1. **Fallback CSV diam-diam** — `config.php` sudah `'storage' => 'mysql'` dengan
+   dump lengkap `database/numbers-mysql-full.sql` (177.855 nomor, dataset induk
+   **basmallahperdana.com**, kolom pola praterkomputasi), tetapi impor ke MySQL
+   cPanel belum dilakukan → aplikasi jatuh ke CSV 600 (desain anti-crash v5.1.0).
+2. **`sw.js` TIDAK ADA di repo** padahal main.js me-registrasinya — dan deploy
+   lama yang menempel di cache browser membuat fitur baru (widget WA v8.1,
+   tema) tampak mati.
+3. Index pencarian instan hanya 600 (1 chunk) karena dibangun dari sqlite lama.
+
+**Perbaikan v8.2.0:**
+- **Search index 177.855**: `scripts/sp_build_search.py` membaca dump lengkap →
+  **89 chunk × 2.000** di `assets/search/` (lazy-load sampai 12 hasil tercapai);
+  markup berjenjang identik helpers.php (verifikasi: 1.000.000 sumber + kembar
+  12% → 1.120.000).
+- **numbers.sqlite 177.855** (lapisan sp_db) + **test-mysql-schema.sqlite**
+  (skema MySQL penuh) via `scripts/sp_build_sqlite.py`.
+- **sw.js sungguhan**: halaman network-first (deploy baru SELALU tampil — akar
+  keluhan "tidak jalan" setelah update), aset `?v=` SWR, `offline.html`
+  berbranding tema, cache lama dihapus saat activate, skipWaiting+clientsClaim.
+- **Tema anti-flash**: inline script di `<head>` set `data-theme` dari
+  localStorage SEBELUM CSS — toggle 🌙/☀️ bekerja walau main.js tertunda/basi.
+- **Diagnostik deploy**: banner versi di konsol; CSS v17 / JS v26 (cache-bust).
+- **Memory**: `.htaccess` memory_limit 512M (IfModule mod_php) + wajib MultiPHP
+  INI 512M — didokumentasi.
+- **Dokumentasi**: `docs/mysql-mode.md` — SOP impor phpMyAdmin 4 langkah,
+  verifikasi, tabel troubleshooting (pdo_mysql, kredensial, memori).
+
+**Uji jalur MySQL penuh secara lokal** (SP_MYSQL_TEST_DSN=sqlite):
+home 200 + statistik **177.855** (count-up), katalog 1,2 dtk, halaman nomor id
+90.000 → 200, **sitemap-nomor 9 chunk**, pencarian instan "88" → 13 hasil live
+dari chunk, tema dark→light, panel WA terbuka, banner versi tampil.
+
+**File:** `assets/search/*` (89 chunk), `database/numbers.sqlite`,
+`database/test-mysql-schema.sqlite`, `scripts/sp_build_search.py`,
+`scripts/sp_build_sqlite.py`, `sw.js`, `offline.html`, `.htaccess`,
+`includes/layout/header.php`, `includes/layout/footer.php`, `assets/js/main.js`,
+`docs/mysql-mode.md`, `README.md`, `config.php` (8.2.0), `pages/versi.php`.
 
 ---
 

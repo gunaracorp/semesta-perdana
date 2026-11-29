@@ -5,9 +5,10 @@ Marketplace nomor cantik premium Indonesia — PHP murni, tanpa database wajib,
 tanpa Composer, tanpa build step. Upload ke shared hosting Indonesia dan
 langsung jalan.
 
-> Status: **produksi v8.1.1** — 10 bahasa penuh (692 kunci/bahasa, paritas
-> terverifikasi otomatis), 600 nomor premium bawaan (mendukung dataset
-> puluhan ribu via CSV), PWA + offline shell, widget WhatsApp live chat,
+> Status: **produksi v8.2.0** — 10 bahasa penuh (692 kunci/bahasa, paritas
+> terverifikasi otomatis), **177.855 nomor via MySQL** (pencarian instan 89 chunk,
+> sitemap 9 chunk × 20rb) dengan fallback CSV 600 anti-crash, PWA + service worker
+> network-first + offline shell, widget WhatsApp live chat,
 > skor kecantikan numerik, e-sertifikat, dan 12 animasi CSS-first.
 > QA rilis: lint 66/66, 70+ rute hijau, i18n NIHIL gap, JSON-LD valid,
 > XSS aman, sitemap XML valid.
@@ -19,7 +20,7 @@ langsung jalan.
 | | |
 |---|---|
 | Stack | PHP 7.4+ murni (tanpa framework), CSS & JS vanilla, PWA |
-| Data | `data/numbers.csv` (600 premium bawaan) + `data/checkout-dummy.php` (100 pesanan) — tanpa DB wajib |
+| Data | **MySQL mode: 177.855 nomor** (`database/numbers-mysql-full.sql` — dataset induk basmallahperdana.com, pola praterkomputasi) + fallback CSV 600 premium anti-crash + `data/checkout-dummy.php` |
 | Bahasa | 10: Indonesia, Inggris, 中文, 日本語, 한국어, Melayu, العربية (RTL), हिन्दी, Español, ไทย |
 | Halaman | 21 rute halaman + sitemap berchunk + API mini |
 | SEO | JSON-LD (Organization, WebSite+SearchAction, ItemList, Product, FAQ, Breadcrumb), OG/Twitter card per halaman, hreflang × 10, image sitemap, canonical, noindex presisi |
@@ -31,8 +32,8 @@ langsung jalan.
 ## ✨ Fitur lengkap
 
 ### Katalog & pencarian
-- **600 nomor premium** dari CSV (Telkomsel, XL, AXIS, Indosat, TRI, Smartfren, By.U) — operasi tanpa DB; dataset besar tetap satu CSV.
-- **Pencarian instan client-side** — pola wildcard `*8888*`, `0812*`, `*1212*`, `*88` dieksekusi di browser tanpa round-trip server.
+- **177.855 nomor dari MySQL** (dataset induk basmallahperdana.com; Telkomsel, XL, AXIS, Indosat, TRI, Smartfren) — pola praterkomputasi saat impor, tanpa analisis per permintaan; fallback CSV 600 premium bila DB gagal (situs tak pernah patah). SOP: `docs/mysql-mode.md`.
+- **Pencarian instan 177.855 nomor client-side** — 89 chunk lazy-load (muat seperlunya sampai 12 hasil tercapai), pola wildcard `*8888*`, `0812*`, `*1212*`, `*88` tanpa round-trip server.
 - **Pattern Builder visual** — 4 slot digit + penempatan awalan/tengah/ekoran, query wildcard dibangun live.
 - **Filter & sort lengkap** — operator, kategori pola, rentang harga, status; sort `Paling Cantik` (skor), harga, terbaru.
 - **Halaman kategori & operator** dengan meta SEO sendiri (judul, deskripsi, intro panjang).
@@ -68,7 +69,7 @@ langsung jalan.
 - **Riwayat versi** publik — changelog lengkap aplikasi.
 
 ### PWA & UX
-- Manifest + service worker (offline shell, precache inti, stale-while-revalidate untuk aset).
+- Manifest + **service worker v8.2.0** (`sw.js`): halaman **network-first** (deploy baru langsung tampil — tak ada lagi fitur "tidak jalan" karena cache basi), aset berversi stale-while-revalidate, `offline.html` berbranding, cache lama dihapus otomatis.
 - Tema **gelap/terang** + 10 bahasa (menu selector), pengaturan tersimpan.
 - Bottom-nav mobile (tap target ≥44px), back-to-top, breadcrumb, RTL penuh untuk العربية.
 - Tabel & panel responsif; widget chat panel full-width di ponsel.
@@ -165,7 +166,7 @@ footer (widget chat + JS v=25). Sitemap berchunk streaming agar dataset
 5. PWA & SSL: pastikan HTTPS aktif (manifest + SW butuh secure context).
 6. Submit `https://domainmu/sitemap.xml` ke Google Search Console.
 
-**Dev lokal**: `php -S 127.0.0.1:8099 router-dev.php` (routing identik produksi).
+**Dev lokal + uji DB penuh tanpa MySQL**: `php -S 127.0.0.1:8099 router-dev.php`; untuk memainkan seluruh 177.855 nomor: `python3 scripts/sp_build_sqlite.py` lalu `SP_MYSQL_TEST_DSN=sqlite:$PWD/database/test-mysql-schema.sqlite php -d memory_limit=1024M -S 127.0.0.1:8099 router-dev.php` (lihat `docs/mysql-mode.md`).
 
 ---
 

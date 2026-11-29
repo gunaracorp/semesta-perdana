@@ -16,7 +16,7 @@ return [
        (Skor Cantik, /peruntukan, e-sertifikat, cicilan, tawar harga, ticker LIVE,
        pattern builder, urgensi stok nyata, ItemList JSON-LD, image sitemap)
        + animasi ringan CSS-first. v7.0.0 — SEO FULL POWER + pengunjung live. */
-    'app_version' => '8.1.1',
+    'app_version' => '8.2.0',
 
     /* v7.0.0: PENGUNJUNG LIVE + NOTIFIKASI CHECKOUT — sosial bukti di semua halaman.
        - /api/live  : hitungan pengunjung online (sesi anonim 3 menit terakhir,

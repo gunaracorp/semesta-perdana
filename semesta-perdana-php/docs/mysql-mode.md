@@ -1,0 +1,62 @@
+# MySQL Mode — Full Database 177.855 Nomor (v8.2.0)
+
+Sumber data resmi: **dataset nomor induk basmallahperdana.com** — dump penuh
+`database/numbers-mysql-full.sql` (177.855 nomor, kolom pola praterkomputasi:
+`operator, cat_primary, cats, run_d, run_len, serial_len, ekor`).
+
+## Kenapa situs bisa "hanya 600"?
+
+`config.php` memakai `'storage' => 'mysql'`. Bila koneksi/tabel MySQL **gagal**
+(impornya belum dilakukan, kredensial salah, atau ekstensi `pdo_mysql` mati),
+aplikasi **jatuh diam-diam ke CSV 600 premium** agar situs tidak patah. Ini
+desain anti-crash v5.1.0 — bukan bug. Cek status nyata: **/admin** (blok
+"Penyimpanan") atau error log di `data/tmp/`.
+
+## Impor via phpMyAdmin (cPanel) — 3 langkah
+
+1. Buat database + user (mis. `semestaperdana_webid`) dan beri ALL PRIVILEGES.
+2. Isi kredensial di `config.php` → blok `'mysql' => [...]` (host hampir selalu `localhost`).
+3. phpMyAdmin → pilih database → tab **Import**:
+   a. `database/schema.sql` (buat tabel `numbers`),
+   b. `database/numbers-mysql-full.sql` (isi 177.855 baris, ±15 MB —
+      gunakan `numbers-mysql-full.sql.gz` bila limit unggah 8 MB).
+4. Verifikasi: buka **/admin** → baris MySQL harus menampilkan 177.855; beranda
+   memuat "Nomor Terdaftar 177.855"; sitemap nomor menjadi 9 chunk
+   (`/sitemap-nomor.xml`).
+
+## Wajib: memory_limit ≥ 512M
+
+Mode MySQL memuat index per permintaan (desain v5.1.0 — pola praterkomputasi,
+buffer refcount). Set di **MultiPHP INI Editor cPanel**: `memory_limit = 512M`.
+Untuk mod_php, `.htaccess` v8.2.0 sudah menyetel otomatis.
+
+## Troubleshooting cepat
+
+| Gejala | Sebab | Solusi |
+|---|---|---|
+| Admin: "CSV fallback" | DB belum diimpor | Ikuti 4 langkah di atas |
+| Admin: koneksi gagal | Kredensial/prefix user salah | Samakan persis dgn cPanel (user DB sering berprefix) |
+| Admin: pdo_mysql tidak ada | Ekstensi mati | cPanel → Select PHP Version → centang pdo_mysql |
+| Halaman 500 / kosong | memory_limit rendah | 512M (MultiPHP INI) |
+| Pencarian instan masih 600 | cache aset lama | Aset memakai `?v=` — SW v8.2.0 network-first; Ctrl+F5 |
+
+## Uji lokal tanpa MySQL (untuk pengembang)
+
+`includes/sp_mysql.php` membaca `SP_MYSQL_TEST_DSN` (PDO DSN apa pun, mis.
+sqlite) sebelum kredensial produksi:
+
+```bash
+python3 scripts/sp_build_sqlite.py     # bangun database/test-mysql-schema.sqlite
+SP_MYSQL_TEST_DSN="sqlite:$PWD/database/test-mysql-schema.sqlite" \
+  php -d memory_limit=1024M -S 127.0.0.1:8099 router-dev.php
+```
+
+Seluruh jalur MySQL (katalog, detail nomor, skor, sitemap 9 chunk, statistik)
+lalu berjalan dengan 177.855 nomor identik produksi.
+
+## Rebuild artefak data (jika dataset diperbarui)
+
+```bash
+python3 scripts/sp_build_search.py     # 89 chunk pencarian instan → assets/search/
+python3 scripts/sp_build_sqlite.py     # numbers.sqlite (sp_db) + test-mysql-schema.sqlite
+```

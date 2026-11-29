@@ -1047,3 +1047,9 @@ document.addEventListener('click', function (ev) {
   send.addEventListener('click', function () { submit(); });
   input.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') submit(); });
 })();
+
+/* ===== v8.2.0: banner versi di konsol — verifikasi deploy jadi mudah ===== */
+(function () {
+  var ver = (document.querySelector('.v-chip') || {}).textContent || '';
+  try { console.log('%c👑 SEMESTA PERDANA ' + ver + ' — DB 177.855 nomor · 10 bahasa · PWA', 'color:#e6c268;font-weight:bold'); } catch (e) {}
+})();
