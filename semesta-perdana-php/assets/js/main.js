@@ -962,3 +962,88 @@ document.addEventListener('click', function (ev) {
     });
   }
 })();
+
+/* ===== v8.1.0: WIDGET WHATSAPP LIVE CHAT — FAB kanan-bawah → panel chat.
+   Tanpa storage: pesan user + konteks halaman → wa.me admin. ===== */
+(function () {
+  'use strict';
+  var d = document;
+  var WAC = window.SP_WAC || {};
+  var fab = d.getElementById('wacFab');
+  var panel = d.getElementById('wacPanel');
+  var closeBtn = d.getElementById('wacClose');
+  var body = d.getElementById('wacBody');
+  var chips = d.getElementById('wacChips');
+  var input = d.getElementById('wacInput');
+  var send = d.getElementById('wacSend');
+  var badge = d.getElementById('wacBadge');
+  if (!fab || !panel || !body || !input || !send) return;
+
+  /* konteks nomor: /nomor/{id}/{slug} → slug slug-angka (LTR aman di URL) */
+  var numCtx = '';
+  var mNum = location.pathname.match(/\/nomor\/(\d+)\/([0-9-]+)/);
+  if (mNum && WAC.ctx) {
+    var numDigits = mNum[2].replace(/-/g, '');
+    var disp = numDigits.length === 12 ? numDigits.slice(0, 4) + '-' + numDigits.slice(4, 8) + '-' + numDigits.slice(8)
+             : numDigits.length === 11 ? numDigits.slice(0, 4) + '-' + numDigits.slice(4, 7) + '-' + numDigits.slice(7)
+             : numDigits;
+    numCtx = '\n' + WAC.ctx.replace('{n}', disp).replace('{u}', location.href);
+  }
+
+  var openPanel = function () {
+    panel.hidden = false;
+    fab.setAttribute('aria-expanded', 'true');
+    if (badge) badge.style.display = 'none';
+    setTimeout(function () { try { input.focus(); } catch (e) {} }, 120);
+  };
+  var closePanel = function () {
+    panel.hidden = true;
+    fab.setAttribute('aria-expanded', 'false');
+    fab.focus();
+  };
+  fab.addEventListener('click', function () { panel.hidden ? openPanel() : closePanel(); });
+  if (closeBtn) closeBtn.addEventListener('click', closePanel);
+  d.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && !panel.hidden) closePanel();
+  });
+
+  var waOpen = function (text) {
+    var url = 'https://wa.me/' + (WAC.admin || '') + '?text=' + encodeURIComponent(text + numCtx);
+    window.open(url, '_blank', 'noopener');
+  };
+  var addBubble = function (text) {
+    var el = d.createElement('div');
+    el.className = 'wac-msg wac-msg-out';
+    el.textContent = text;
+    var t = d.createElement('span');
+    t.className = 'wac-time';
+    t.textContent = new Date().toTimeString().slice(0, 5);
+    el.appendChild(t);
+    body.appendChild(el);
+    if (chips) chips.style.display = 'none';
+    body.scrollTop = body.scrollHeight;
+  };
+  var submit = function (raw) {
+    var text = (raw || input.value || '').trim();
+    if (!text) { input.focus(); return; }
+    input.value = '';
+    addBubble(text);
+    var hint = d.createElement('div');
+    hint.className = 'wac-typing';
+    hint.innerHTML = '<span></span><span></span><span></span>';
+    body.appendChild(hint);
+    body.scrollTop = body.scrollHeight;
+    setTimeout(function () {
+      if (hint.parentNode) hint.parentNode.removeChild(hint);
+      waOpen(text);
+    }, 850);
+  };
+  if (chips) {
+    chips.addEventListener('click', function (ev) {
+      var b = ev.target.closest('.wac-chip');
+      if (b) submit(b.getAttribute('data-wac') || b.textContent);
+    });
+  }
+  send.addEventListener('click', function () { submit(); });
+  input.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') submit(); });
+})();

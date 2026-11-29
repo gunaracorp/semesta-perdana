@@ -422,4 +422,21 @@ return [
         'date' => '발행',
         'verify' => '검증',
     ],
+    /* v8.1.0: widget WhatsApp live chat */
+    'wac' => [
+        'aria' => 'WhatsApp 채팅',
+        'name' => 'SEMESTA PERDANA 상담',
+        'status' => '온라인 — 5분 내 응답',
+        'greet' => '안녕하세요! 👑 SEMESTA PERDANA 상담입니다. 프리미엄 번호를 찾고 계신가요? 예산에 맞는 최고의 번호를 도와드립니다.',
+        'ph' => '메시지 입력…',
+        'send' => '보내기',
+        'open_hint' => 'WhatsApp 여는 중…',
+        'powered' => '관리자 수동 응답 — 봇 아님',
+        'ctx_tpl' => '내가 보고 있는 번호: {n} — {u}',
+        'c1' => '번호 가격 문의',
+        'c2' => '예산 상담',
+        'c3' => '할부·가격 제안',
+        'c4' => '기업/대량 번호',
+        'c5' => '선물용 번호',
+    ],
 ];

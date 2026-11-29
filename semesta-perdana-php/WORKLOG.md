@@ -126,8 +126,24 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | **v6.0.0** | **29-11-2026** | **👑 SUPER APP SEMESTA PERDANA v.6 — nama PT sesuai NPWP resmi PT Solusi Digital Manajemen Internasional (03.989.768.1-425.000, KPP Pratama Tasikmalaya) di 23 file; mode siang BEBAS HITAM → ungu royal (header/footer/search-row/select/nav/scrollbar + ink violet) — audit kontras 28 pasangan SEMUA AA; footer upgrade (badge Super App + blok legal NPWP + grup induk & situs resmi); KODE TOKO 28 persis induk basmallahperdana.com (dropdown 'Semua Kode' '*') + i18n 10 bahasa; CSS v12** | ✅ **Rilis** |
 | **v6.5.0** | **29-11-2026** | **🚀 RILIS BISNIS NYATA — tanpa jejak demo; rekening resmi RAHMADINI (persis induk basmallahperdana.com) di /cara-pembelian & /kontak + anti-fraud; modul marketplace TikTok Shop/Shopee/Tokopedia/Lazada (chip 'Segera'); SEO FULL-ENGINE v6.5 konsilium 46 dewan pakar (robots meta Rich Results, hreflang self-referencing, og:locale:alternate, JSON-LD Organization diperkaya NPWP/kontak/grup/sameAs, verifikasi GSC/Bing/Yandex siap tempel, robots.txt per-bot, sitemap hreflang xhtml:link, CSS v13/JS v22)** | ✅ **Rilis** |
 | **v6.5.1** | **29-11-2026** | **🔐 VERIFIKASI GOOGLE SEARCH CONSOLE AKTIF — kode resmi pemilik DHT7aoEmLtKNJ1RwCZ8BcqE4Kqtt4Ph698Lo0Mpbyjs ditetapkan di config (seo.google_site_verification); meta <meta name="google-site-verification"> otomatis tercetak di SEMUA halaman via header.php; terverifikasi render PHP 8.2 wasm 4/4 rute (/, /faq, /tentang, /katalog) 200 OK; php-wasm renderer kini permanen di scripts/preview (package.json + node_modules) + patch storage CSV khusus wasm** | ✅ **Rilis** |
+| **v8.1.0** | **29-11-2026** | **💬 Widget WhatsApp live chat — FAB kanan-bawah → panel chat (chip cepat, input bebas, konteks nomor otomatis, i18n 10 bahasa)** | ✅ **Rilis** |
 | **v8.0.0** | **29-11-2026** | **👑 MAHAKARYA — gabungan 10 fitur terkaya industri nomor cantik (Skor Cantik 0-100, /peruntukan numerologi, e-sertifikat, cicilan, tawar harga, ticker LIVE, pattern builder, urgensi stok nyata, ItemList JSON-LD, image sitemap) + animasi ringan CSS-first + i18n 10 bahasa penuh** | ✅ **Rilis** |
 | **v7.0.0** | **29-11-2026** | **🌟 SEO FULL POWER + PENGUNJUNG LIVE — schema Store/LocalBusiness sitewide (NAP, jam buka, priceRange, paymentAccepted); protokol IndexNow aktif (kunci f3a9c1e7… + file publik root, robots mencatat); llms.txt untuk mesin jawaban era-AI; robots.txt Disallow /api/; WIDGET PENGUNJUNG LIVE: /api/live sesi anonim cookie acak (tanpa IP), window 180 dtk, file data/tmp/live.json, badge hijau kiri-bawah refresh 45 dtk, floor tampilan di config; NOTIFIKASI CHECKOUT TERBARU tiap 1 menit (kartu pertama ±18 dtk) dari data/checkout-dummy.php 100 pesanan (30 katalog asli + 70 pola bangkitan, nama ter-masking); i18n 10 bahasa (grup live & co); cache-buster CSS v14 / JS v23; footer Super App v.7; halaman /riwayat-versi entri v7.0.0** | ✅ **Rilis** |
+
+---
+
+## 💬 v8.1.0 — Widget WhatsApp Live Chat (2026-11-29)
+
+Permintaan pemilik: widget WhatsApp seperti live chat — satu-satunya yang terlewat dari v8. Dibangun penuh:
+
+- **FAB** 56px kanan-bawah (gradien #25D366→#128C7E, pulse ring CSS, badge unread "1" emas) — posisi bebas karena sp-live & sp-co ada di kiri-bawah; RTL mirror ke kiri.
+- **Panel chat** 340px: header gradien WA (#128C7E→#075E54) + avatar emas + status "Online — balasan < 5 menit" (dot hijau), gelembung sapaan admin + jam, **5 chip pertanyaan cepat** (harga / konsultasi budget / cicilan & tawar / korporat-grosir / hadiah), input bebas + tombol kirim (ikon panah SVG), footer "respons manual admin — bukan bot".
+- **Interaksi**: chip/input → gelembung user (kanan, hijau) → indikator mengetik 3 titik (850ms) → `wa.me` admin dengan pesan prefilled + **konteks otomatis**: saat dibuka dari halaman /nomor, pesan menyertakan "Nomor yang saya lihat: {n} — URL halaman". Badge unread hilang setelah buka pertama; Escape menutup; focus input otomatis.
+- **Aksesibilitas & polish**: aria-expanded/aria-controls/aria-label, tema terang/gelap, RTL, @media print hidden, prefers-reduced-motion, mobile (panel full-width minus 24px).
+- **i18n**: grup `wac` (16 kunci) × 10 bahasa — alat scripts/add_i18n_v81.py (idempoten).
+- CSS v16 / JS v25; config **8.1.0**; versi.php entri v8.1.0; zip upload di-rebuild.
+
+**File berubah:** `includes/layout/footer.php` (markup + SP_WAC), `assets/js/main.js` (seksi v8.1), `assets/css/style.css` (seksi v8.1), `lang/*.php` ×10, `config.php`, `pages/versi.php`, `WORKLOG.md`.
 
 ---
 

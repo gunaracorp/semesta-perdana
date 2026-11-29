@@ -422,4 +422,21 @@ return [
         'date' => '签发',
         'verify' => '验证',
     ],
+    /* v8.1.0: widget WhatsApp live chat */
+    'wac' => [
+        'aria' => 'WhatsApp 聊天',
+        'name' => 'SEMESTA PERDANA 客服',
+        'status' => '在线 — 5分钟内回复',
+        'greet' => '您好！👑 我是 SEMESTA PERDANA 客服。想找靓号？随便问 — 我帮您按预算挑选最合适的号码。',
+        'ph' => '输入消息…',
+        'send' => '发送',
+        'open_hint' => '正在打开 WhatsApp…',
+        'powered' => '人工客服回复 — 非机器人',
+        'ctx_tpl' => '我正在查看的号码：{n} — {u}',
+        'c1' => '询问号码价格',
+        'c2' => '预算咨询',
+        'c3' => '分期与议价',
+        'c4' => '企业 / 批量号码',
+        'c5' => '送礼号码',
+    ],
 ];
