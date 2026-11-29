@@ -120,6 +120,25 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | **v5.0.0** | **06-03-2027** | **✨ AURUM NOVA — redesign futuristik penuh (pasca-99): aurora kosmik, kaca premium, Sora, hologram emas; 477 selector, semua uji hijau** | ✅ **Rilis** |
 | **v5.0.0+1** | **06-03-2027** | **📘 Addendum — Panduan Deploy Shared Hosting (DOCX+PDF, 34 halaman) + skrip generator dokumen** | ✅ **Dokumen baru — kode tak berubah** |
 | **v5.1.0** | **07-03-2027** | **🗄️ MODE MYSQL PENUH — seluruh 177.855 nomor live dari database (fallback CSV tak pernah patah) + bug bash besar (parse error header & 10 file bahasa, admin cats, hero.vb, sitemap streaming, suite portabel)** | ✅ **Rilis** |
+| **v5.1.1** | **29-11-2026** | **🎨 HOTFIX LIVE — situs hosting cPanel tampil tanpa warna: deteksi HTTPS terbalik di index.php (port 443 dianggap http → mixed content diblokir browser) + aset statis kini relatif-root (kebal skema/proxy); cache-buster CSS v10 & JS v21** | ✅ **Hotfix terverifikasi** |
+
+---
+
+## 🎨 v5.1.1 — HOTFIX: Situs Live Tanpa Warna (2026-11-29) — Deteksi HTTPS Terbalik
+
+**Gejala nyata dari hosting cPanel (PHP 8.5):** situs live penuh konten (menu, katalog, nomor) tetapi **tanpa satu pun gaya** — HTML polos. Konten tampil lengkap = PHP berjalan baik; yang gagal hanya pemuatan `style.css`.
+
+**Akar masalah (index.php baris deteksi skema):**
+`$scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' && $_SERVER['SERVER_PORT'] != 443) ? 'https' : 'http'`
+Logikanya menuntut **port ≠ 443** agar dianggap HTTPS — terbalik. Di hosting sungguhan (HTTPS di port 443) kondisi pasti gagal → `$scheme='http'` → `<link>` CSS menjadi `http://domain/...` di halaman `https://domain/...` → **browser memblokir (mixed content)** → tanpa CSS/JS/manifest. Tidak tertangkap uji karena: server dev (port 8080, http) benar, dan uji ber-proxy memakai `X-Forwarded-Proto` yang menutupi bug.
+
+**Perbaikan (v5.1.1):**
+1. `index.php` — deteksi HTTPS ditulis ulang: https bila `HTTPS` aktif **ATAU** port 443 **ATAU** `HTTP_X_FORWARDED_SSL=on` **ATAU** `HTTP_X_FORWARDED_PROTO=https`; `X-Forwarded-Proto: http` tetap dihormati sebagai http. `SP_BASE_PATH` baru (path relatif-root).
+2. `header.php` + `footer.php` — aset statis (**style.css v10**, **manifest**, **main.js v21**) kini memakai URL **relatif-root** (`/assets/...`): tidak lagi bergantung skema/host/proxy — mixed content mustahil untuk aset statis, apa pun konfigurasi hostingnya. Cache-buster dinaikkan agar browser pengunjung mengambil versi baru.
+3. `og:image`/`twitter:image` tetap absolut memakai `$siteUrl` (kini https benar) — crawler butuh URL absolut.
+4. `config.php` → `app_version 5.1.1`; pin versi di `scripts/sp_regression.py` mengikuti.
+
+**Verifikasi:** lint PHP 8.4 bersih; simulasi 6 skenario server (http dev, https:443, https:8443, proxy CF, proxy LiteSpeed, http-eksplisit) semua menghasilkan skema benar; suite regresi penuh hijau; smoke test render `php -S` memastikan `<link>` aset relatif-root tanpa host absolut.
 
 ---
 

@@ -145,7 +145,7 @@ for w in ["qris", "invoice", "promo", "korporat", "feed_json", "feed_csv"]:
 for rute in ["/qris", "/invoice", "/promo", "/korporat", r"/feed\.json", r"/feed\.csv"]:
     cek(f"rute Fase4 {rute}", rute in idx_txt)
 cfg = open(os.path.join(APP, "config.php"), encoding="utf-8").read()
-cek("config Fase4 (telegram/markup/coupons/referrals + nomor resmi)", all(x in cfg for x in ["telegram_bot_token", "'markup'", "'coupons'", "'referrals'", "6285858585809"]) and "5.1.0" in cfg)
+cek("config Fase4 (telegram/markup/coupons/referrals + nomor resmi)", all(x in cfg for x in ["telegram_bot_token", "'markup'", "'coupons'", "'referrals'", "6285858585809"]) and "5.1.1" in cfg)
 cek("helper Fase4 (booking/telegram/markup/kupon/ref/freshness)", all(x in hlp for x in ["sp_booking_add", "sp_telegram_notify", "sp_display_price", "sp_markup_pct", "sp_coupons_active", "sp_ref_log", "sp_data_freshness"]))
 cek("kupon valid: kode + until + min di config", "TAHUNBARU27" in cfg and "RAMADAN27" in cfg)
 js = open(os.path.join(APP, "assets", "js", "main.js"), encoding="utf-8").read()
@@ -187,7 +187,7 @@ cek("Fase5: aksesibilitas (focus emas + reduced-motion + dim diperbaiki)", all(x
 cek("Fase5: light mode (data-theme=light + toggle)", 'html[data-theme="light"]' in css and "themeBtn" in open(os.path.join(APP, "includes", "layout", "header.php"), encoding="utf-8").read())
 cek("Fase5: mobile (bottom-nav + tap 44px)", ".bottom-nav{position:fixed" in css and "min-height:44px" in css and "bottom-nav" in ft)
 cek("Fase5: docs benchmark + load-test", os.path.exists(os.path.join(APP, "docs", "benchmark-fase5.md")) and os.path.exists(os.path.join(APP, "docs", "load-test.md")))
-cek("Fase5: versi 4.70.0 (naik ke 4.84.0 di Fase 6)", "5.1.0" in cfg)
+cek("Fase5: versi 4.70.0 (naik ke 4.84.0 di Fase 6)", "5.1.1" in cfg)
 
 # ---------- 11. Fase 6 (Hari 71-84) ----------
 ix = open(os.path.join(APP, "index.php"), encoding="utf-8").read()
@@ -216,7 +216,7 @@ cek("Fase6: newsletter (builder+html+latest)", os.path.exists(os.path.join(SCRIP
 cek("Fase6: analitik self-host (view+click+/out)", "function sp_track_view" in hlp and "'#^/out/([0-9]+)$#'" in ix and "TIDAK dicatat" in open(os.path.join(APP, "docs", "analitik.md"), encoding="utf-8").read())
 cek("Fase6: kartu WA lewat /out (terukur)", "url('/out/' . (int)$x['id'])" in hlp)
 cek("Fase6: A/B hero (JS+hook+aturan pemenang)", "sp_ab" in j and "preg_match('/^ab-[ab]$/'" in ix and "≥ 14 hari" in open(os.path.join(APP, "docs", "ab-test.md"), encoding="utf-8").read())
-cek("Fase6: strategi growth + versi 4.84.0", os.path.exists(os.path.join(APP, "docs", "strategi-growth.md")) and "5.1.0" in cfg)
+cek("Fase6: strategi growth + versi 4.84.0", os.path.exists(os.path.join(APP, "docs", "strategi-growth.md")) and "5.1.1" in cfg)
 
 print("\nHASIL:", "SEMUA LOLOS ✓" if not gagal else f"GAGAL: {gagal}")
 sys.exit(1 if gagal else 0)

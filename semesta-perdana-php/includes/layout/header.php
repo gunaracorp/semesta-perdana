@@ -13,6 +13,7 @@ function layout_header($page) {
     $desc = isset($page['desc']) ? $page['desc'] : $CFG['tagline'];
     $nav = isset($page['nav']) ? $page['nav'] : '';
     $siteUrl = SP_BASE_URL;
+    $basePath = defined('SP_BASE_PATH') ? SP_BASE_PATH : ''; /* v5.1.1: aset statis relatif-root — kebal mixed content */
     ?>
 <!DOCTYPE html>
 <html lang="<?= e($langCode) ?>" dir="<?= e($dir) ?>">
@@ -49,10 +50,10 @@ function layout_header($page) {
 <?php /* v4.10.0 audit: weight 800 tak terpakai dihapus; v4.11.0 (Hari 11): CSS font non-render-blocking + preload CSS utama */ ?>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="preload" as="style" fetchpriority="high" href="<?= e($siteUrl . '/assets/css/style.css?v=9') ?>">
-<link rel="stylesheet" href="<?= e($siteUrl . '/assets/css/style.css?v=9') ?>">
+<link rel="preload" as="style" fetchpriority="high" href="<?= e($basePath . '/assets/css/style.css?v=10') ?>">
+<link rel="stylesheet" href="<?= e($basePath . '/assets/css/style.css?v=10') ?>">
 <?php /* v4.59.0 (Hari 59): PWA dasar — manifest + theme-color; SW diregistrasi di main.js */ ?>
-<link rel="manifest" href="<?= e($siteUrl . '/assets/manifest.webmanifest') ?>">
+<link rel="manifest" href="<?= e($basePath . '/assets/manifest.webmanifest') ?>">
 <meta name="theme-color" content="#04060f">
 <?php
 // JSON-LD sitewide

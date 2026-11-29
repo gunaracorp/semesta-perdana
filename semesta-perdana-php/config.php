@@ -5,8 +5,8 @@
  */
 return [
     // Versi aplikasi (tampil sebagai chip di footer; catat setiap upgrade di WORKLOG.md)
-    /* v5.1.0: mode MySQL — seluruh dataset 177.855 nomor tampil dari database */
-    'app_version' => '5.1.0',
+    /* v5.1.1: hotfix mixed content — deteksi HTTPS diperbaiki + aset statis relatif-root */
+    'app_version' => '5.1.1',
 
     /* ---------- v5.1.0: SUMBER DATA ----------
        'csv'   = default aman (600 premium dari data/numbers.csv, tanpa DB)

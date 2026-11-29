@@ -14,11 +14,24 @@ define('SP_BASE_DIR', __DIR__);
 $CFG = require SP_BASE_DIR . '/config.php';
 
 /* ---------- dasar URL ---------- */
-$scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' && $_SERVER['SERVER_PORT'] != 443) ? 'https' : 'http';
-if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') $scheme = 'https';
+/* v5.1.1 FIX: deteksi HTTPS sebelumnya TERBALIK — kondisi menuntut port != 443,
+   sehingga di hosting cPanel sungguhan (HTTPS di port 443) $scheme selalu 'http'
+   → semua URL aset (CSS/JS/manifest) jadi http:// di halaman https:// → browser
+   memblokir mixed content → situs tampil tanpa warna sama sekali.
+   Kini: https bila HTTPS aktif, ATAU port 443, ATAU X-Forwarded-Ssl on,
+   ATAU X-Forwarded-Proto https (proxy/Cloudflare). */
+$xfp = isset($_SERVER['HTTP_X_FORWARDED_PROTO']) ? strtolower((string)$_SERVER['HTTP_X_FORWARDED_PROTO']) : '';
+$scheme = (
+    (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    || (isset($_SERVER['SERVER_PORT']) && (int)$_SERVER['SERVER_PORT'] === 443)
+    || (isset($_SERVER['HTTP_X_FORWARDED_SSL']) && $_SERVER['HTTP_X_FORWARDED_SSL'] === 'on')
+    || $xfp === 'https'
+) ? 'https' : 'http';
+if ($xfp === 'http') $scheme = 'http';
 $host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'localhost';
 $BASE = rtrim(str_replace('\\', '/', dirname(isset($_SERVER['SCRIPT_NAME']) ? $_SERVER['SCRIPT_NAME'] : '/')), '/');
 define('SP_BASE_URL', $scheme . '://' . $host . $BASE);
+define('SP_BASE_PATH', $BASE); /* v5.1.1: path relatif-root utk aset statis — kebal skema & proxy */
 $CANON = rtrim((string)$CFG['canonical_base'], '/');
 define('SP_CANONICAL', $CANON !== '' ? $CANON . $BASE : SP_BASE_URL);
 $GLOBALS['BASE_COOKIE'] = ($BASE === '' || $BASE === '/') ? '/' : $BASE;
