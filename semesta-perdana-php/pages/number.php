@@ -80,7 +80,7 @@ $ld = [
       <?php if ($spinLucky): ?><span class="lucky-chip">✦ <?= e(t('spin.lucky')) ?></span><?php endif; ?>
     </div>
     <div class="num nh-num"><?= e(fnum($x['n'])) ?></div>
-    <div class="pat m-pat"><?php foreach (chip_labels($x) as $c): ?><span class="p-chip"><?= e($c) ?></span><?php endforeach; ?></div>
+    <div class="pat m-pat"><?php foreach (chip_labels($x) as $c): ?><span class="p-chip"><?= e($c) ?></span><?php endforeach; ?><?= score_chip($x['n']) /* v8.0.0: Skor Cantik 0-100 */ ?></div>
     <?php /* v4.51.0 (Hari 51): harga jual (markup) + harga sumber selalu transparan */
     $dp = sp_display_price($x); $pct = sp_markup_pct($x); ?>
     <div class="m-price"><?= e(fmt_idr($dp)) ?></div>
@@ -93,6 +93,12 @@ $ld = [
       <div><?= e(t('fresh.title')) ?><b><?= e($fr['age'] !== null && $fr['age'] < 1 ? t('fresh.now') : t('fresh.ago', ['m' => fmt_num($fr['age'] ?? 0)])) ?></b></div>
       <?php /* v4.44.0 (Hari 44): status booking aktif */ $bkMap = sp_bookings_map(); ?>
       <?php if (isset($bkMap[$x['n']])): ?><div><?= e(t('book.until', ['d' => date('d-m-Y H:i', $bkMap[$x['n']])])) ?></div><?php endif; ?>
+      <?php /* v8.0.0: jumlah dilihat NYATA (analitik anonim situs, bukan rekayasa) */
+      $vViews = sp_views(); $vk = parse_url($x['path'], PHP_URL_PATH) ?: $x['path'];
+      $vKey = isset($vViews[$vk]) ? $vk : null;
+      if ($vKey !== null && $vViews[$vKey] > 0): ?>
+      <div><?= e(t('urg.views_lbl')) ?><b><?= e(fmt_num($vViews[$vKey])) ?>×</b></div>
+      <?php endif; ?>
       <div><?= e(t('number_page.m_source')) ?><b><?= e(t('number_page.m_source_val')) ?></b></div>
     </div>
     <?php /* v4.79.0 (Hari 79): badge kemitraan grup resmi di detail nomor */ ?>
@@ -101,6 +107,30 @@ $ld = [
       <a class="btn btn-gold" href="<?= e(wa_link($x)) ?>" target="_blank" rel="noopener"><?= e(t('card.wa')) ?></a>
       <button type="button" class="cart-btn" aria-label="<?= e(t('cart.add')) ?>" data-cart="<?= (int)$x['id'] ?>" data-n="<?= e(fnum($x['n'])) ?>" data-p="<?= e(fmt_idr($x['p'])) ?>" data-pn="<?= (int)$x['p'] ?>" data-path="<?= e($x['path']) ?>">+ <?= e(t('cart.add')) ?></button>
       <button class="btn btn-ghost" type="button" data-copy="<?= e(fnum($x['n'])) ?>"><?= e(t('number_page.copy')) ?></button>
+      <a class="btn btn-ghost" href="<?= e(url('/sertifikat') . '?nomor=' . rawurlencode($x['n'])) ?>">🏅 <?= e(t('cert.title')) ?></a>
+    </div>
+    <?php /* v8.0.0: SIMULASI CICILAN + TAWAR HARGA — fitur andalan situs nomor cantik besar.
+       Cicilan: estimasi ramah (tanpa bunga tersembunyi, final via admin) dgn slider tenor.
+       Tawar: WhatsApp prefilled penawaran wajar (90% harga) — batas jujur dinyatakan. */
+    $dpCicilan = $dp; ?>
+    <div class="fin-row">
+      <div class="fin-card">
+        <div class="fin-title">💳 <?= e(t('cicil.title')) ?></div>
+        <div class="fin-tenors" role="group" aria-label="<?= e(t('cicil.title')) ?>">
+          <?php foreach ([3, 6, 12] as $tn): ?>
+          <button type="button" class="fin-tenor<?= $tn === 3 ? ' cur' : '' ?>" data-tenor="<?= $tn ?>" data-price="<?= (int)$dpCicilan ?>"><?= $tn ?>× <?= e(t('cicil.mo')) ?></button>
+          <?php endforeach; ?>
+        </div>
+        <div class="fin-out" id="finOut" data-tpl="<?= e(t('cicil.permo_tpl', ['n' => '{n}'])) ?>"><?= e(t('cicil.permo_tpl', ['n' => fmt_idr((int)ceil($dpCicilan / 3 / 1000) * 1000)])) ?></div>
+        <div class="fin-note"><?= e(t('cicil.note')) ?></div>
+        <a class="btn btn-ghost btn-sm" href="https://wa.me/<?= e($CFG['wa_admin']) ?>?text=<?= e(rawurlencode(t('cicil.wa_tpl', ['n' => fnum($x['n']), 'p' => fmt_idr($dpCicilan)]))) ?>" target="_blank" rel="noopener"><?= e(t('cicil.cta')) ?></a>
+      </div>
+      <div class="fin-card">
+        <div class="fin-title">🤝 <?= e(t('tawar.title')) ?></div>
+        <div class="fin-out"><?= e(t('tawar.base_tpl', ['p' => fmt_idr((int)(ceil($dpCicilan * 0.9 / 1000) * 1000))])) ?></div>
+        <div class="fin-note"><?= e(t('tawar.note')) ?></div>
+        <a class="btn btn-ghost btn-sm" href="https://wa.me/<?= e($CFG['wa_admin']) ?>?text=<?= e(rawurlencode(t('tawar.wa_tpl', ['n' => fnum($x['n']), 'p' => fmt_idr($dpCicilan), 'o' => fmt_idr((int)(ceil($dpCicilan * 0.9 / 1000) * 1000))]))) ?>" target="_blank" rel="noopener"><?= e(t('tawar.btn')) ?></a>
+      </div>
     </div>
     <p class="m-note"><?= e(t('number_page.note')) ?></p>
     <?= /* v4.74.0 (Hari 74): tombol bagikan dgn pelacakan kampanye ?ref=share-{kanal} */

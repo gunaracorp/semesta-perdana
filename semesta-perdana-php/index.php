@@ -129,6 +129,8 @@ $ROUTES = [
     ['#^/feed\.csv$#',           'feed_csv'],
     ['#^/api/nomor$#',           'api_nomor'],
     ['#^/api/live$#',            'api_live'],
+    ['#^/peruntukan$#',          'peruntukan'], /* v8.0.0: cek keberuntungan numerologi */
+    ['#^/sertifikat$#',          'sertifikat'], /* v8.0.0: e-sertifikat kepemilikan */
     ['#^/operator$#',            'operator_index'],
     ['#^/langganan$#',           'langganan'],
     ['#^/lencana$#',             'lencana'],

@@ -43,7 +43,7 @@ if ($op !== '' && !isset($ops[$op])) $op = '';
 $catKeys = array_keys(sp_cat_meta());
 if ($cat !== '' && !in_array($cat, $catKeys, true)) $cat = '';
 if (!in_array($status, ['AVAILABLE', 'RESERVED', 'SOLD'], true)) $status = '';
-if (!in_array($sort, ['new', 'asc', 'desc'], true)) $sort = 'new';
+if (!in_array($sort, ['new', 'asc', 'desc', 'score'], true)) $sort = 'new'; /* v8.0.0: +tercantik */
 $ranges = price_ranges();
 if ($price !== '' && !isset($ranges[(int)$price])) $price = '';
 
@@ -129,7 +129,7 @@ $selPrice = function ($r) use ($price) {
       </div>
       <div class="field"><label for="fSort"><?= e(t('fields.sort')) ?></label>
         <select class="select" id="fSort" name="sort">
-          <?php foreach (['new', 'asc', 'desc'] as $sk): ?><option value="<?= e($sk) ?>"<?= $sk === $sort ? ' selected' : '' ?>><?= e(t('sorts.' . $sk)) ?></option><?php endforeach; ?>
+          <?php foreach (['new', 'asc', 'desc', 'score'] as $sk): ?><option value="<?= e($sk) ?>"<?= $sk === $sort ? ' selected' : '' ?>><?= e(t('sorts.' . $sk)) ?></option><?php endforeach; ?>
         </select></div>
       <?php /* v4.19.0 (Hari 19): tingkat kembaran & keberurutan minimal */ ?>
       <div class="field"><label for="fTwin"><?= e(t('fields2.twin')) ?></label>
@@ -148,6 +148,36 @@ $selPrice = function ($r) use ($price) {
       <a class="btn btn-ghost" href="<?= e(url('/spin') . ($pmax !== '' ? '?max=' . rawurlencode($pmax) : '')) ?>"><?= e(t('spin.btn')) ?></a>
       <a class="link-btn" href="<?= e(url('/katalog')) ?>"><?= e(t('actions.reset')) ?></a></div>
   </form>
+
+  <?php /* v8.0.0: PATTERN BUILDER VISUAL — rakit pola nomor slot demi slot
+     (fitur andalan situs nomor cantik besar): 4 slot digit bebas + penempatan
+     awalan/tengah/ekoran → query wildcard otomatis ke pencarian instan. */ ?>
+  <div class="pb-box reveal" id="pbBox">
+    <div class="pb-head"><span class="pb-ico" aria-hidden="true">🧩</span>
+      <div><div class="pb-title"><?= e(t('build.title')) ?></div>
+      <div class="pb-sub"><?= e(t('build.sub')) ?></div></div>
+    </div>
+    <div class="pb-row">
+      <div class="pb-place">
+        <label for="pbPos"><?= e(t('build.place')) ?></label>
+        <select class="select" id="pbPos">
+          <option value="pre"><?= e(t('build.pre')) ?></option>
+          <option value="mid" selected><?= e(t('build.mid')) ?></option>
+          <option value="suf"><?= e(t('build.suf')) ?></option>
+        </select>
+      </div>
+      <div class="pb-slots" role="group" aria-label="<?= e(t('build.title')) ?>">
+        <?php for ($spi = 0; $spi < 4; $spi++): ?>
+        <select class="select pb-slot" data-slot="<?= $spi ?>" aria-label="<?= e(t('build.slot')) ?> <?= $spi + 1 ?>">
+          <option value="">*</option>
+          <?php for ($d = 0; $d <= 9; $d++): ?><option value="<?= $d ?>"><?= $d ?></option><?php endfor; ?>
+        </select>
+        <?php endfor; ?>
+      </div>
+      <button type="button" class="btn btn-gold btn-sm" id="pbApply"><?= e(t('build.apply')) ?></button>
+      <span class="pb-q" id="pbQ" aria-live="polite"></span>
+    </div>
+  </div>
 
   <div class="results-head">
     <p id="resCount"><?= $total > 0 ? t('results.showing', ['a' => fmt_num(count($shown)), 'b' => fmt_num($total)]) : '' ?>
@@ -202,6 +232,20 @@ $crumbLd = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'it
     ['@type' => 'ListItem', 'position' => 2, 'name' => t('catalog_page.crumb'), 'item' => canonical_url('/katalog')],
 ]];
 echo '<script type="application/ld+json">' . json_encode($crumbLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>';
+/* v8.0.0: ItemList JSON-LD — 12 nomor teratas halaman ini sebagai ItemList of Product
+   (kandidat rich result listing mesin pencari; posisi = urutan tampil nyata) */
+$ilItems = [];
+foreach (array_slice($shown, 0, 12) as $ix => $item) {
+    $ilItems[] = ['@type' => 'ListItem', 'position' => $ix + 1,
+        'url' => canonical_url($item['path']),
+        'name' => 'Nomor ' . fnum($item['n'])];
+}
+if ($ilItems) {
+    $ilLd = ['@context' => 'https://schema.org', '@type' => 'ItemList',
+        'name' => t('catalog_page.crumb') . ' — ' . $CFG['site_name'],
+        'numberOfItems' => count($ilItems), 'itemListElement' => $ilItems];
+    echo '<script type="application/ld+json">' . json_encode($ilLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>';
+}
 layout_footer($page);
 
 if ($spCacheOn && $spCacheKey !== '') {

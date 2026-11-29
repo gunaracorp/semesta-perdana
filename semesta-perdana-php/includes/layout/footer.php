@@ -39,6 +39,7 @@ function layout_footer($page) {
         <li><a href="<?= e(url('/operator')) ?>"><?= e(t('opl.title')) ?></a></li>
         <li><a href="<?= e(url('/kategori/kembar')) ?>"><?= e(t('nav.categories')) ?></a></li>
         <li><a href="<?= e(url('/statistik-harga')) ?>"><?= e(t('heat.title')) ?></a></li>
+        <li><a href="<?= e(url('/peruntukan')) ?>">🔮 <?= e(t('prt.crumb')) ?></a></li>
         <li><a href="<?= e(url('/cara-pembelian')) ?>"><?= e(t('nav.buy')) ?></a></li>
         <li><a href="<?= e(url('/tentang')) ?>"><?= e(t('nav.about')) ?></a></li>
         <li><a href="<?= e(url('/izin')) ?>"><?= e(t('izin.kicker')) ?></a></li>
@@ -107,7 +108,7 @@ function layout_footer($page) {
         <text x="32" y="40" font-family="Georgia,serif" font-size="24" fill="#f3d98b" text-anchor="middle">SP</text>
       </svg>
       <?php /* v6.0.0: nama rilis resmi dari pemilik — Super App Semesta Perdana v.6 */ ?>
-      <p class="super-badge">Super App Semesta Perdana · v.7</p>
+      <p class="super-badge">Super App Semesta Perdana · v.8</p>
       <p class="own-label"><?= e(t('footer.own')) ?></p>
       <p class="own-name">PT Solusi Digital Manajemen Internasional</p>
       <p class="own-sub">Tasikmalaya · <?= e(t('footer.since')) ?> 2015</p>
@@ -130,7 +131,7 @@ function layout_footer($page) {
 </nav>
 <button class="backtop" id="backTop" type="button" aria-label="<?= e(t('actions.back_top')) ?>"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="<?= e((defined('SP_BASE_PATH') ? SP_BASE_PATH : '') . '/assets/js/main.js?v=23') ?>" defer></script>
+<script src="<?= e((defined('SP_BASE_PATH') ? SP_BASE_PATH : '') . '/assets/js/main.js?v=24') ?>" defer></script>
 </body>
 </html>
     <?php

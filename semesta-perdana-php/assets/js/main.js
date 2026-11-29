@@ -835,3 +835,130 @@ document.addEventListener('click', function (ev) {
     setInterval(coShow, 60000);      /* lalu tepat tiap 1 menit */
   }
 })();
+
+/* ===== v8.0.0: MAHAKARYA — ticker LIVE, micro-animasi ringan, pattern builder,
+   kalkulator cicilan. Semua CSS-first/IO, hormati prefers-reduced-motion. ===== */
+(function () {
+  'use strict';
+  var d = document;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var LIVE = window.SP_LIVE || {};
+  var CO = window.SP_CHECKOUT || {};
+  var fmtRp = function (n) { try { return 'Rp ' + Number(n).toLocaleString('id-ID'); } catch (e) { return 'Rp ' + n; } };
+  var fmtNum = function (s) {
+    s = String(s || '');
+    if (s.length === 12) return s.slice(0, 4) + '-' + s.slice(4, 8) + '-' + s.slice(8);
+    if (s.length === 11) return s.slice(0, 4) + '-' + s.slice(4, 7) + '-' + s.slice(7);
+    return s;
+  };
+
+  /* ---------- 1) scroll progress bar (2px emas di atas) ---------- */
+  var prog = d.createElement('div');
+  prog.className = 'sp-progress';
+  prog.setAttribute('aria-hidden', 'true');
+  d.body.appendChild(prog);
+  var updProg = function () {
+    var h = d.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+  };
+  window.addEventListener('scroll', updProg, { passive: true });
+  updProg();
+
+  /* ---------- 2) ticker LIVE — pesanan terbaru + pengunjung online ---------- */
+  var ticker = d.getElementById('spTicker');
+  if (ticker && CO.list && CO.list.length > 0) {
+    var items = CO.list.slice(0, 14).map(function (x) {
+      return (LIVE.tickTpl || '{num} · {p}').replace('{num}', fmtNum(x.num)).replace('{p}', fmtRp(x.price));
+    });
+    if (LIVE.tickLive) items.unshift(LIVE.tickLive.replace('{n}', '…'));
+    var run = items.map(function (t) { return '<span class="sp-ticker-item">' + t + '</span>'; }).join('<span class="sp-ticker-sep">◆</span>');
+    /* dua salinan utk loop mulus; live count di-refresh tiap 45 dtk via /api/live */
+    ticker.innerHTML = '<span class="sp-ticker-run">' + run + '</span><span class="sp-ticker-run">' + run + '</span>';
+    var liveItem = ticker.querySelector('.sp-ticker-item');
+    if (liveItem && LIVE.api && !reduce) {
+      fetch(LIVE.api, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { if (j && typeof j.online === 'number') liveItem.textContent = LIVE.tickLive.replace('{n}', String(j.online)); })
+        .catch(function () {});
+    }
+  }
+
+  /* ---------- 3) count-up statistik (halaman beranda) ---------- */
+  var counters = d.querySelectorAll('[data-count]');
+  if (counters.length && 'IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        var el = en.target, target = parseInt(el.getAttribute('data-count'), 10) || 0, t0 = null, dur = 1100;
+        var step = function (ts) {
+          if (!t0) t0 = ts;
+          var p = Math.min(1, (ts - t0) / dur);
+          var val = Math.round(target * (1 - Math.pow(1 - p, 3)));
+          el.textContent = val.toLocaleString('id-ID');
+          if (p < 1) window.requestAnimationFrame(step);
+        };
+        window.requestAnimationFrame(step);
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- 4) tilt 3D halus kartu hero nomor (desktop pointer) ---------- */
+  var tiltEl = d.querySelector('.num-hero .nh-num');
+  if (tiltEl && window.matchMedia('(pointer:fine)').matches && !reduce) {
+    var card = tiltEl.closest('.num-hero') || tiltEl;
+    var onMove = function (ev) {
+      var b = card.getBoundingClientRect();
+      var x = (ev.clientX - b.left) / b.width - 0.5;
+      var y = (ev.clientY - b.top) / b.height - 0.5;
+      tiltEl.style.transform = 'perspective(700px) rotateY(' + (x * 7).toFixed(2) + 'deg) rotateX(' + (-y * 6).toFixed(2) + 'deg)';
+    };
+    var onLeave = function () { tiltEl.style.transform = ''; };
+    card.addEventListener('pointermove', onMove);
+    card.addEventListener('pointerleave', onLeave);
+  }
+
+  /* ---------- 5) pattern builder (katalog): slot → query wildcard ---------- */
+  var pbSlots = d.querySelectorAll('.pb-slot');
+  var pbPos = d.getElementById('pbPos');
+  var pbApply = d.getElementById('pbApply');
+  var pbQ = d.getElementById('pbQ');
+  if (pbSlots.length && pbPos && pbApply && pbQ) {
+    var pbQuery = function () {
+      var pat = Array.prototype.map.call(pbSlots, function (s) { return s.value || '*'; }).join('');
+      while (pat.length > 1 && pat.slice(-1) === '*') pat = pat.slice(0, -1);
+      while (pat.length > 1 && pat[0] === '*') pat = pat.slice(1);
+      var pos = pbPos.value;
+      if (pos === 'pre') return pat.replace(/\*/g, '') + '*';
+      if (pos === 'suf') return '*' + pat.replace(/\*/g, '');
+      return '*' + pat + '*';
+    };
+    var pbRefresh = function () { pbQ.textContent = pbQuery(); };
+    pbSlots.forEach(function (s) { s.addEventListener('change', pbRefresh); });
+    pbPos.addEventListener('change', pbRefresh);
+    pbRefresh();
+    pbApply.addEventListener('click', function () {
+      var q = pbQuery();
+      var inp = d.getElementById('qInput') || d.querySelector('input[name="q"]');
+      if (inp) inp.value = q;
+      var form = inp && inp.closest('form');
+      if (form) form.submit(); else { location.href = location.pathname + '?q=' + encodeURIComponent(q); }
+    });
+  }
+
+  /* ---------- 6) kalkulator cicilan (halaman nomor) ---------- */
+  var tenorBtns = d.querySelectorAll('.fin-tenor');
+  var finOut = d.getElementById('finOut');
+  if (tenorBtns.length && finOut) {
+    tenorBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        tenorBtns.forEach(function (x2) { x2.classList.remove('cur'); });
+        b.classList.add('cur');
+        var t = parseInt(b.getAttribute('data-tenor'), 10) || 3;
+        var p = parseInt(b.getAttribute('data-price'), 10) || 0;
+        var mo = Math.ceil(p / t / 1000) * 1000;
+        finOut.textContent = (finOut.getAttribute('data-tpl') || '± {n}/bulan').replace('{n}', fmtRp(mo));
+      });
+    });
+  }
+})();

@@ -126,7 +126,41 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | **v6.0.0** | **29-11-2026** | **👑 SUPER APP SEMESTA PERDANA v.6 — nama PT sesuai NPWP resmi PT Solusi Digital Manajemen Internasional (03.989.768.1-425.000, KPP Pratama Tasikmalaya) di 23 file; mode siang BEBAS HITAM → ungu royal (header/footer/search-row/select/nav/scrollbar + ink violet) — audit kontras 28 pasangan SEMUA AA; footer upgrade (badge Super App + blok legal NPWP + grup induk & situs resmi); KODE TOKO 28 persis induk basmallahperdana.com (dropdown 'Semua Kode' '*') + i18n 10 bahasa; CSS v12** | ✅ **Rilis** |
 | **v6.5.0** | **29-11-2026** | **🚀 RILIS BISNIS NYATA — tanpa jejak demo; rekening resmi RAHMADINI (persis induk basmallahperdana.com) di /cara-pembelian & /kontak + anti-fraud; modul marketplace TikTok Shop/Shopee/Tokopedia/Lazada (chip 'Segera'); SEO FULL-ENGINE v6.5 konsilium 46 dewan pakar (robots meta Rich Results, hreflang self-referencing, og:locale:alternate, JSON-LD Organization diperkaya NPWP/kontak/grup/sameAs, verifikasi GSC/Bing/Yandex siap tempel, robots.txt per-bot, sitemap hreflang xhtml:link, CSS v13/JS v22)** | ✅ **Rilis** |
 | **v6.5.1** | **29-11-2026** | **🔐 VERIFIKASI GOOGLE SEARCH CONSOLE AKTIF — kode resmi pemilik DHT7aoEmLtKNJ1RwCZ8BcqE4Kqtt4Ph698Lo0Mpbyjs ditetapkan di config (seo.google_site_verification); meta <meta name="google-site-verification"> otomatis tercetak di SEMUA halaman via header.php; terverifikasi render PHP 8.2 wasm 4/4 rute (/, /faq, /tentang, /katalog) 200 OK; php-wasm renderer kini permanen di scripts/preview (package.json + node_modules) + patch storage CSV khusus wasm** | ✅ **Rilis** |
+| **v8.0.0** | **29-11-2026** | **👑 MAHAKARYA — gabungan 10 fitur terkaya industri nomor cantik (Skor Cantik 0-100, /peruntukan numerologi, e-sertifikat, cicilan, tawar harga, ticker LIVE, pattern builder, urgensi stok nyata, ItemList JSON-LD, image sitemap) + animasi ringan CSS-first + i18n 10 bahasa penuh** | ✅ **Rilis** |
 | **v7.0.0** | **29-11-2026** | **🌟 SEO FULL POWER + PENGUNJUNG LIVE — schema Store/LocalBusiness sitewide (NAP, jam buka, priceRange, paymentAccepted); protokol IndexNow aktif (kunci f3a9c1e7… + file publik root, robots mencatat); llms.txt untuk mesin jawaban era-AI; robots.txt Disallow /api/; WIDGET PENGUNJUNG LIVE: /api/live sesi anonim cookie acak (tanpa IP), window 180 dtk, file data/tmp/live.json, badge hijau kiri-bawah refresh 45 dtk, floor tampilan di config; NOTIFIKASI CHECKOUT TERBARU tiap 1 menit (kartu pertama ±18 dtk) dari data/checkout-dummy.php 100 pesanan (30 katalog asli + 70 pola bangkitan, nama ter-masking); i18n 10 bahasa (grup live & co); cache-buster CSS v14 / JS v23; footer Super App v.7; halaman /riwayat-versi entri v7.0.0** | ✅ **Rilis** |
+
+---
+
+## 👑 v8.0.0 — MAHAKARYA (2026-11-29) — Gabungan 10 Fitur Terkaya Industri Nomor Cantik + Animasi Ringan
+
+Instruksi pemilik: upgrade ke **v8 — keluarkan semua ide brilian, gabungan 100 dewan pakar lintas bidang (SEO, desain, animasi ringan), riset situs nomor cantik terbesar Indonesia, jadikan situs paling kaya fitur di industri**. Riset kompetitor (operator resmi Telkomsel/Tri/IM3 + reseller besar) memetakan fitur dominan industri; yang belum ada di situs kini dibangun:
+
+### A. 10 fitur baru (gabungan terkaya di industri)
+1. **SKOR CANTIK 0-100** (`sp_score()` helpers.php) — deterministik dari run kembar (maks +27), berurutan ±1 (maks +18), palindrom (+12), ekor 88 (+7) / kembar (+5), kelangkaan digit (maks +10), pola tahun lahir (+4); clamp 30-100. Badge ★ di semua kartu & halaman nomor + sort **'Paling Cantik'** (seri → termurah dulu).
+2. **/peruntukan** — cek kecocokan numerologi tanggal lahir × nomor: life-path & angka nomor direduksi 1-9, skor dasar 100 − selisih×8 + bonus deterministik (digit hari lahir +6, angka 8 +4, ekor kembar +3, clamp 62-100); 3 aspek rezeki/karier/jodoh dari komposisi digit (set 289/148/269); hasil SELALU positif; **rekomendasi 3 nomor AVAILABLE nyata** (mengandung digit life-path, sort skor→harga); FAQ JSON-LD 2 pertanyaan; konten SEO panjang id (en utk bahasa lain + content_note diterjemahkan); share WA prefilled.
+3. **E-SERTIFIKAT /sertifikat** — pengakuan resmi kepemilikan: sheet A4 premium (border emas ganda, brand, nomor besar, chip pola + Skor Cantik, blok legal PT + NPWP, seri SP-ymd-xxxxx), tombol 🖨 print (CSS @media print menyembunyikan chrome situs), link verifikasi ke halaman nomor; noindex; tombol 🏅 di setiap halaman nomor.
+4. **SIMULASI CICILAN** (halaman nomor) — tenor 3/6/12 bulan, angsuran dibulatkan ke ribuan, JS realtime, disclaimer jujur (skema final via admin), CTA WA prefilled.
+5. **TAWAR HARGA** (halaman nomor) — tawaran wajar mulai 90% harga (dibulatkan ke ribuan), WA prefilled dengan harga & penawaran terisi, batas jujur dinyatakan.
+6. **TICKER LIVE** — bar 34px di bawah header situs-wide: pesanan terbaru (SP_CHECKOUT) + pengunjung online (/api/live, refresh 45 dtk), marquee CSS-only 2 salinan loop mulus, pause hover, mati di reduced-motion & 'live' disabled & /admin.
+7. **PATTERN BUILDER** (katalog) — 4 slot digit (0-9/*) + penempatan awalan/tengah/ekoran → query wildcard otomatis (*88*, 0812*, *1188), preview query live, submit ke pencarian.
+8. **URGENSI STOK NYATA** — kategori & operator: chip ⏳ '{n} nomor pola ini tersisa' (dari INDEX real); halaman nomor: jumlah dilihat real dari analitik anonim situs (bukan rekayasa).
+9. **ItemList JSON-LD** — katalog & kategori (12 item teratas, posisi nyata); operator sudah punya sejak v4.72.
+10. **IMAGE SITEMAP /sitemap-image.xml** — semua kartu OG assets/og/*.png dgn image:image + title; masuk sitemap index.
+
+### B. Animasi & desain ringan (CSS-first, hormati reduced-motion)
+- **Scroll progress bar** 2px emas di atas (rAF-free, passive scroll).
+- **Count-up statistik** beranda (IntersectionObserver + cubic ease, mati di reduced-motion).
+- **Tilt 3D halus** nomor hero (pointer-fine saja, maks 7°, reset pointerleave).
+- Shimmer/pulse dari v4-v7 tetap; tidak ada library eksternal — tetap 1 file JS & 1 file CSS.
+
+### C. i18n — 10 bahasa penuh
+Grup baru: `score`, `urg`, `cicil`, `tawar`, `ticker`, `build`, `prt` (31 kunci), `cert` (15 kunci) + patch `sorts.score`. Konten panjang peruntukan: id & en penuh; zh/ja/ko/ms/ar/hi/es/th memakai UI diterjemahkan penuh + konten bahasa Inggris + content_note bahasa masing-masing (jelas & jujur). Alat: scripts/add_i18n_v8.py (idempoten).
+
+### D. Lain-lain
+- Cache-buster **CSS v15 / JS v24**; footer **Super App v.8**; footer nav 🔮 Peruntukan; halaman /riwayat-versi entri v8; WORKLOG tabel + seksi; zip upload di-rebuild; llms.txt +/peruntukan.
+- Urus mode-file acak (837 file 644→755) direstore sebelum commit — tree bersih.
+
+**File baru:** `pages/peruntukan.php`, `pages/sertifikat.php`, `scripts/add_i18n_v8.py`. **File berubah:** `includes/helpers.php` (sp_score/score_chip/sort), `pages/{catalog,category,operator,number,peruntukan,sitemap,versi}.php`, `index.php` (2 route), `includes/layout/{header,footer}.php` (ticker + v.8 + injeksi ticker data), `assets/js/main.js` (seksi v8), `assets/css/style.css` (seksi v8), `lang/*.php` ×10, `config.php` (8.0.0), `WORKLOG.md`, `llms.txt`, `semesta-perdana-upload.zip`.
 
 ---
 

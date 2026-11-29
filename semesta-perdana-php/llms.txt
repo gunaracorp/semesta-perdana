@@ -23,6 +23,8 @@ SEMESTA PERDANA menjual nomor cantik pra-aktif (ponsel) berbagai operator Indone
 - /trending — nomor paling dicari minggu ini (data pencarian nyata, anonim)
 - /korporat — penawaran pembelian nomor massal untuk perusahaan
 - /tasikmalaya — halaman lokal: layanan nomor cantik area Tasikmalaya
+- /peruntukan — cek kecocokan numerologi nomor & tanggal lahir (transparan, rekomendasi nomor nyata)
+- /sertifikat — e-sertifikat pengakuan resmi nomor cantik (print-ready)
 - /cara-pembelian — panduan transaksi, rekening resmi, QRIS
 - /faq — pertanyaan yang sering diajukan
 - /artikel — artikel blog otomatis dari data katalog (tren pola & harga)

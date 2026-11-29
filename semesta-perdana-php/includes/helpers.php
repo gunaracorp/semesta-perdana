@@ -205,6 +205,49 @@ function sp_ensure_a(&$x) {
     return $x['a'];
 }
 
+/* ---------- v8.0.0: SKOR CANTIK — skor kemewahan pola 0–100 (deterministik)
+   Komponen: kembaran (run), berurutan (±1), palindrom, ekor 88/kembar,
+   kelangkaan digit, pola tahun lahir. Murni dari string nomor — bekerja
+   identik untuk mode CSV maupun MySQL. */
+function sp_score($n) {
+    $d = preg_replace('/\D/', '', (string)$n);
+    $len = strlen($d);
+    if ($len < 6) return 50;
+    $score = 35;
+    /* kembaran: run digit sama terpanjang */
+    $maxRun = 1; $run = 1;
+    for ($i = 1; $i < $len; $i++) {
+        if ($d[$i] === $d[$i - 1]) { $run++; if ($run > $maxRun) $maxRun = $run; }
+        else $run = 1;
+    }
+    $score += min(27, ($maxRun - 1) * 9);
+    /* berurutan naik/turun terpanjang */
+    $maxSeq = 1; $seq = 1;
+    for ($i = 1; $i < $len; $i++) {
+        $delta = ord($d[$i]) - ord($d[$i - 1]);
+        if ($delta === 1 || $delta === -1) { $seq++; if ($seq > $maxSeq) $maxSeq = $seq; }
+        else $seq = 1;
+    }
+    $score += max(0, min(18, ($maxSeq - 1) * 6));
+    /* palindrom penuh */
+    if ($d === strrev($d)) $score += 12;
+    /* ekor: 88 klasik (+7), ekor kembar lain (+5) */
+    $tail2 = substr($d, -2);
+    if ($tail2 === '88') $score += 7;
+    elseif ($tail2[0] === $tail2[1]) $score += 5;
+    /* kelangkaan digit: semakin sedikit digit berbeda semakin langka (maks 10) */
+    $uniq = count(str_split(count_chars($d, 3)));
+    $score += max(0, 10 - ($uniq - 1) * 2);
+    /* tahun lahir 19xx/20xx di dalam nomor */
+    if (preg_match('/(19|20)\d{2}/', $d)) $score += 4;
+    return max(30, min(100, $score));
+}
+/** chip skor siap render (badge bintang di kartu & halaman nomor) */
+function score_chip($n) {
+    $s = sp_score($n);
+    return '<span class="score-chip" title="' . e(t('score.tip')) . '">★ ' . e(t('score.lbl')) . ' ' . $s . '</span>';
+}
+
 /** label chip siap tampil (teks mengikuti bahasa aktif) */
 function chip_labels($x) {
     $a = sp_ensure_a($x);
@@ -561,6 +604,8 @@ function filter_numbers($filters) {
     $sort = isset($filters['sort']) ? $filters['sort'] : 'new';
     if ($sort === 'asc') usort($list, function ($a, $b) { return $a['p'] <=> $b['p']; });
     elseif ($sort === 'desc') usort($list, function ($a, $b) { return $b['p'] <=> $a['p']; });
+    elseif ($sort === 'score') usort($list, function ($a, $b) { /* v8.0.0: paling cantik dulu; seri → termurah dulu */
+        return sp_score($b['n']) <=> sp_score($a['n']) ?: $a['p'] <=> $b['p']; });
     else usort($list, function ($a, $b) { return $b['added'] <=> $a['added']; });
     return $list;
 }
@@ -596,7 +641,8 @@ function card_html($x) {
         . '<div class="nc-top"><span class="op-chip">' . e($x['op']) . '</span>'
         . '<span class="status-chip ' . status_class($x['s']) . '">' . e($label) . '</span>' . $bkChip . '</div>'
         . '<div class="num">' . e(fnum($x['n'])) . '</div>'
-        . '<div class="pat">' . $chips . '</div>'
+        /* v8.0.0: badge Skor Cantik — kemewahan pola 0-100, pembeda industri */
+        . '<div class="pat">' . $chips . score_chip($x['n']) . '</div>'
         . '<div class="price-row"><div><div class="price-lbl">' . e(t('card.price')) . '</div>'
         . '<div class="price">' . $dps . (!empty(sp_price_flags()[$x['n']]) ? ' <span class="drop-chip">▼ ' . e(t('chip_drop')) . '</span>' : '') . '</div></div></div>'
         . '<div class="nc-actions">'

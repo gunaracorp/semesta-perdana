@@ -67,7 +67,10 @@ layout_header($page);
   </div>
   <?php endif; ?>
   <p class="sec-sub" style="margin-top:14px"><?= e(t('operator_page.about_tpl', ['op' => $op])) ?></p>
-  <div class="results-head" style="margin-top:18px"><p><?= e(t('category_page.count_tpl', ['n' => fmt_num($total)])) ?></p>
+  <div class="results-head" style="margin-top:18px"><p><?= e(t('category_page.count_tpl', ['n' => fmt_num($total)])) ?>
+    <?php /* v8.0.0: urgensi stok NYATA */ ?>
+    <?php if ($total > 0): ?><span class="urg-chip" title="<?= e(t('urg.tip')) ?>">⏳ <?= e(t('urg.left_tpl', ['n' => fmt_num($total)])) ?></span><?php endif; ?>
+  </p>
     <a class="link-btn" href="<?= e(url('/katalog?op=' . rawurlencode($op))) ?>"><?= e(t('home.see_all')) ?></a></div>
   <?php if ($total === 0): ?>
   <div class="empty">

@@ -72,7 +72,7 @@ if ($seg === 'nomor') {
 
 /* ---------- mode sitemap index ---------- */
 if ($seg === 'index' || $seg === '') {
-    $subs = ['pages', 'kategori', 'operator', 'artikel'];
+    $subs = ['pages', 'kategori', 'operator', 'artikel', 'image']; /* v8.0.0: +image */
     ?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <?php foreach ($subs as $s): ?>
@@ -91,13 +91,33 @@ if ($seg === 'pages') {
              ['/cara-pembelian', '0.7', $today], ['/tentang', '0.6', $today],
              ['/faq', '0.6', $today], ['/artikel', '0.7', $today], ['/kontak', '0.6', $today],
              /* v4.86.0 (Hari 86): halaman Fase 6 masuk peta situs */
-             ['/tasikmalaya', '0.7', $today], ['/trending', '0.5', $today], ['/langganan', '0.4', $today], ['/lencana', '0.4', $today]];
+             ['/tasikmalaya', '0.7', $today], ['/trending', '0.5', $today], ['/langganan', '0.4', $today], ['/lencana', '0.4', $today],
+             /* v8.0.0: cek peruntukan — landing keyword numerologi */
+             ['/peruntukan', '0.6', $today]];
 } elseif ($seg === 'kategori') {
     foreach (sp_cat_meta() as $meta) $urls[] = ['/kategori/' . $meta['slug'], '0.8', $today];
 } elseif ($seg === 'operator') {
     foreach (sp_op_meta() as $meta) $urls[] = ['/operator/' . $meta['slug'], '0.7', $today];
 } elseif ($seg === 'artikel') {
     foreach (sp_article_meta() as $slug => $ts) $urls[] = ['/artikel/' . $slug, '0.6', date('Y-m-d', $ts)];
+} elseif ($seg === 'image') {
+    /* v8.0.0: Google Image Sitemap — semua kartu OG 1200×630 (assets/og/) */
+    $ogDir = SP_BASE_DIR . '/assets/og';
+    if (is_dir($ogDir)) {
+        $ogScan = scandir($ogDir);
+        sort($ogScan);
+        /* deklarasi xml sudah dicetak di atas — cukup urlset */ ?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<?php foreach ($ogScan as $og): if (!preg_match('/\.png$/', $og)) continue; ?>
+  <url><loc><?= e(canonical_url('/')) ?></loc><lastmod><?= e($today) ?></lastmod>
+    <image:image><image:loc><?= e(canonical_url('/assets/og/' . $og)) ?></image:loc><image:title><?= e($CFG['site_name'] . ' — ' . $CFG['tagline']) ?></image:title></image:image>
+  </url>
+<?php endforeach; ?>
+</urlset>
+<?php
+        exit;
+    }
+    http_response_code(404); header('Content-Type: text/plain; charset=UTF-8'); echo 'tidak ada gambar'; exit;
 } else {
     http_response_code(404); header('Content-Type: text/plain; charset=UTF-8'); echo 'sitemap tidak dikenal'; exit;
 }

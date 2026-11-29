@@ -66,8 +66,8 @@ function layout_header($page) {
 <?php /* v4.10.0 audit: weight 800 tak terpakai dihapus; v4.11.0 (Hari 11): CSS font non-render-blocking + preload CSS utama */ ?>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="preload" as="style" fetchpriority="high" href="<?= e($basePath . '/assets/css/style.css?v=14') ?>">
-<link rel="stylesheet" href="<?= e($basePath . '/assets/css/style.css?v=14') ?>">
+<link rel="preload" as="style" fetchpriority="high" href="<?= e($basePath . '/assets/css/style.css?v=15') ?>">
+<link rel="stylesheet" href="<?= e($basePath . '/assets/css/style.css?v=15') ?>">
 <?php /* v4.59.0 (Hari 59): PWA dasar — manifest + theme-color; SW diregistrasi di main.js */ ?>
 <link rel="manifest" href="<?= e($basePath . '/assets/manifest.webmanifest') ?>">
 <meta name="theme-color" content="#04060f">
@@ -155,7 +155,7 @@ if (!empty($CFG['live']['checkout']) && is_file(SP_BASE_DIR . '/data/checkout-du
     if (is_array($spCoAll)) $spCoList = array_slice($spCoAll, 0, 100);
 }
 ?>
-<script>window.SP_LIVE={api:<?= json_encode(SP_BASE_PATH . '/api/live') ?>,label:<?= json_encode(t('live.online'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,title:<?= json_encode(t('live.label'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>};window.SP_CHECKOUT={just:<?= json_encode(t('co.just'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,ago:<?= json_encode(t('co.ago'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,list:<?= json_encode($spCoList, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>};</script>
+<script>window.SP_LIVE={api:<?= json_encode(SP_BASE_PATH . '/api/live') ?>,label:<?= json_encode(t('live.online'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,title:<?= json_encode(t('live.label'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,tickHead:<?= json_encode(t('ticker.head'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,tickTpl:<?= json_encode(t('ticker.tpl'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,tickLive:<?= json_encode(t('ticker.live'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>};window.SP_CHECKOUT={just:<?= json_encode(t('co.just'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,ago:<?= json_encode(t('co.ago'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,list:<?= json_encode($spCoList, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>};</script>
 <?php endif; ?>
 </head>
 <body class="<?= e(isset($page['body_class']) ? $page['body_class'] : 'page') ?>" data-wa-admin="<?= e($CFG['wa_admin']) ?>" data-toast-copied="<?= e(t('number_page.copied')) ?>">
@@ -197,6 +197,15 @@ if (!empty($CFG['live']['checkout']) && is_file(SP_BASE_DIR . '/data/checkout-du
     </div>
   </div>
 </header>
+<?php /* v8.0.0: TICKER LIVE — bar pesanan terbaru berjalan di bawah header
+   (sosial bukti industri nomor cantik terbesar). CSS-only marquee, pause hover,
+   mati otomatis di prefers-reduced-motion & bila 'live' disabled. */ ?>
+<?php if ($spLiveOn ?? false): ?>
+<div class="sp-ticker" aria-hidden="true">
+  <span class="sp-ticker-badge"><span class="sp-ticker-dot"></span>LIVE</span>
+  <div class="sp-ticker-clip"><div class="sp-ticker-inner" id="spTicker"></div></div>
+</div>
+<?php endif; ?>
 <main id="main">
     <?php
 }

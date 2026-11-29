@@ -12,9 +12,11 @@ return [
        (PT Solusi Digital Manajemen Internasional), mode siang bebas hitam →
        tema ungu royal, footer upgrade, kode toko tersamakan dengan induk.
        v6.5.0 — rilis bisnis nyata: tanpa mode demo, rekening resmi & marketplace.
-/* v7.0.0 — "SEO FULL POWER + PENGUNJUNG LIVE": konsilium dewan pakar SEO dunia.
-       v6.5.1 — verifikasi Google Search Console aktif (meta resmi semua halaman). */
-    'app_version' => '7.0.0',
+/* v8.0.0 — "MAHAKARYA": gabungan 10 fitur terkaya industri nomor cantik Indonesia
+       (Skor Cantik, /peruntukan, e-sertifikat, cicilan, tawar harga, ticker LIVE,
+       pattern builder, urgensi stok nyata, ItemList JSON-LD, image sitemap)
+       + animasi ringan CSS-first. v7.0.0 — SEO FULL POWER + pengunjung live. */
+    'app_version' => '8.0.0',
 
     /* v7.0.0: PENGUNJUNG LIVE + NOTIFIKASI CHECKOUT — sosial bukti di semua halaman.
        - /api/live  : hitungan pengunjung online (sesi anonim 3 menit terakhir,
