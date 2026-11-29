@@ -107,7 +107,7 @@ function layout_footer($page) {
         <text x="32" y="40" font-family="Georgia,serif" font-size="24" fill="#f3d98b" text-anchor="middle">SP</text>
       </svg>
       <?php /* v6.0.0: nama rilis resmi dari pemilik — Super App Semesta Perdana v.6 */ ?>
-      <p class="super-badge">Super App Semesta Perdana · v.6</p>
+      <p class="super-badge">Super App Semesta Perdana · v.7</p>
       <p class="own-label"><?= e(t('footer.own')) ?></p>
       <p class="own-name">PT Solusi Digital Manajemen Internasional</p>
       <p class="own-sub">Tasikmalaya · <?= e(t('footer.since')) ?> 2015</p>
@@ -130,7 +130,7 @@ function layout_footer($page) {
 </nav>
 <button class="backtop" id="backTop" type="button" aria-label="<?= e(t('actions.back_top')) ?>"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="<?= e((defined('SP_BASE_PATH') ? SP_BASE_PATH : '') . '/assets/js/main.js?v=22') ?>" defer></script>
+<script src="<?= e((defined('SP_BASE_PATH') ? SP_BASE_PATH : '') . '/assets/js/main.js?v=23') ?>" defer></script>
 </body>
 </html>
     <?php

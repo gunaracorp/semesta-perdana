@@ -12,8 +12,23 @@ return [
        (PT Solusi Digital Manajemen Internasional), mode siang bebas hitam →
        tema ungu royal, footer upgrade, kode toko tersamakan dengan induk.
        v6.5.0 — rilis bisnis nyata: tanpa mode demo, rekening resmi & marketplace.
+/* v7.0.0 — "SEO FULL POWER + PENGUNJUNG LIVE": konsilium dewan pakar SEO dunia.
        v6.5.1 — verifikasi Google Search Console aktif (meta resmi semua halaman). */
-    'app_version' => '6.5.1',
+    'app_version' => '7.0.0',
+
+    /* v7.0.0: PENGUNJUNG LIVE + NOTIFIKASI CHECKOUT — sosial bukti di semua halaman.
+       - /api/live  : hitungan pengunjung online (sesi anonim 3 menit terakhir,
+                      file JSON tanpa IP tanpa data pribadi) + widget badge hijau.
+       - 'floor'    : dasar tampilan online yang dijumlahkan dgn pengunjung nyata
+                      (0 = tampil angka nyata saja).
+       - 'checkout' : notifikasi "Checkout Terbaru" tiap 1 menit dari
+                      data/checkout-dummy.php (100 pesanan nomor cantik). */
+    'live' => [
+        'enabled'    => true,
+        'window_sec' => 180, /* sesi dianggap online selama 3 menit terakhir */
+        'floor'      => 7,   /* dasar tampilan — naikkan/turunkan sesuai ramai sepi */
+        'checkout'   => true,
+    ],
 
     /* ---------- SUMBER DATA ----------
        'csv'   = default aman (600 premium dari data/numbers.csv, tanpa DB)
@@ -124,5 +139,9 @@ return [
         'google_site_verification' => 'DHT7aoEmLtKNJ1RwCZ8BcqE4Kqtt4Ph698Lo0Mpbyjs',
         'bing_site_verification'   => '',
         'yandex_site_verification' => '',
+        /* v7.0.0: KUNCI INDEXNOW — protokol ping resmi Bing/Seznam/Yandex/Yep.
+           File kunci publik {key}.txt ada di root repo; ping dikirim tim ke
+           https://api.indexnow.org/indexnow?url=URL&key=KUNCI setiap rilis. */
+        'indexnow_key' => 'f3a9c1e7d24b5860a91c47e2b6d0583f',
     ],
 ];

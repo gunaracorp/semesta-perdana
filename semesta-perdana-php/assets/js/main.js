@@ -765,3 +765,73 @@ document.addEventListener('click', function (ev) {
     form.appendChild(hid);
   }
 })();
+
+/* ===== v7.0.0: PENGUNJUNG LIVE + NOTIFIKASI CHECKOUT TERBARU =====
+   - Badge hijau kiri-bawah: jumlah pengunjung online dari /api/live
+     (sesi anonim server-side; refresh tiap 45 detik, tanpa data pribadi).
+   - Kartu "Checkout Terbaru": berputar tiap 1 menit dari window.SP_CHECKOUT
+     (100 pesanan nomor cantik), muncul pertama ±18 detik setelah halaman dibuka.
+   Mati otomatis bila config 'live'['enabled'] false (data tak di-inject). */
+(function () {
+  'use strict';
+  var d = document;
+  var LIVE = window.SP_LIVE || {};
+  var CO = window.SP_CHECKOUT || {};
+  var fmtRp = function (n) {
+    try { return 'Rp ' + Number(n).toLocaleString('id-ID'); } catch (e) { return 'Rp ' + n; }
+  };
+  var fmtNum = function (s) {
+    s = String(s || '');
+    if (s.length === 12) return s.slice(0, 4) + '-' + s.slice(4, 8) + '-' + s.slice(8);
+    if (s.length === 11) return s.slice(0, 4) + '-' + s.slice(4, 7) + '-' + s.slice(7);
+    return s;
+  };
+
+  /* ---------- badge pengunjung online ---------- */
+  if (LIVE.api) {
+    var badge = d.createElement('div');
+    badge.className = 'sp-live';
+    badge.setAttribute('role', 'status');
+    badge.setAttribute('aria-live', 'polite');
+    badge.setAttribute('aria-label', LIVE.title || 'Pengunjung aktif');
+    badge.innerHTML = '<span class="sp-live-dot" aria-hidden="true"></span><span class="sp-live-txt">…</span>';
+    var badgeTxt = badge.querySelector('.sp-live-txt');
+    var liveSet = function (n) {
+      badgeTxt.textContent = (LIVE.label || '{n} orang online').replace('{n}', String(n));
+      badge.classList.add('show');
+    };
+    var liveFetch = function () {
+      fetch(LIVE.api, { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { if (j && typeof j.online === 'number' && j.online >= 0) liveSet(j.online); })
+        .catch(function () {});
+    };
+    d.body.appendChild(badge);
+    liveFetch();
+    setInterval(liveFetch, 45000);
+  }
+
+  /* ---------- notifikasi checkout tiap 1 menit ---------- */
+  if (CO.list && CO.list.length > 0) {
+    var card = d.createElement('div');
+    card.className = 'sp-co';
+    card.setAttribute('role', 'status');
+    card.setAttribute('aria-live', 'polite');
+    d.body.appendChild(card);
+    var i = Math.floor(Math.random() * CO.list.length);
+    var coShow = function () {
+      var x = CO.list[i % CO.list.length]; i++;
+      card.innerHTML =
+        '<span class="sp-co-ico" aria-hidden="true">🛒</span>' +
+        '<span class="sp-co-body">' +
+        '<span class="sp-co-h">' + CO.just + ' <span class="sp-co-time">· ' + CO.ago + '</span></span>' +
+        '<span class="sp-co-num">' + fmtNum(x.num) + '</span>' +
+        '<span class="sp-co-meta">' + fmtRp(x.price) + ' · ' + x.name + ' · ' + x.city + '</span>' +
+        '</span>';
+      card.classList.add('show');
+      setTimeout(function () { card.classList.remove('show'); }, 6500);
+    };
+    setTimeout(coShow, 18000);       /* kartu pertama ±18 detik */
+    setInterval(coShow, 60000);      /* lalu tepat tiap 1 menit */
+  }
+})();

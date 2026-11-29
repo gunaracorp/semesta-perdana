@@ -126,6 +126,36 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | **v6.0.0** | **29-11-2026** | **👑 SUPER APP SEMESTA PERDANA v.6 — nama PT sesuai NPWP resmi PT Solusi Digital Manajemen Internasional (03.989.768.1-425.000, KPP Pratama Tasikmalaya) di 23 file; mode siang BEBAS HITAM → ungu royal (header/footer/search-row/select/nav/scrollbar + ink violet) — audit kontras 28 pasangan SEMUA AA; footer upgrade (badge Super App + blok legal NPWP + grup induk & situs resmi); KODE TOKO 28 persis induk basmallahperdana.com (dropdown 'Semua Kode' '*') + i18n 10 bahasa; CSS v12** | ✅ **Rilis** |
 | **v6.5.0** | **29-11-2026** | **🚀 RILIS BISNIS NYATA — tanpa jejak demo; rekening resmi RAHMADINI (persis induk basmallahperdana.com) di /cara-pembelian & /kontak + anti-fraud; modul marketplace TikTok Shop/Shopee/Tokopedia/Lazada (chip 'Segera'); SEO FULL-ENGINE v6.5 konsilium 46 dewan pakar (robots meta Rich Results, hreflang self-referencing, og:locale:alternate, JSON-LD Organization diperkaya NPWP/kontak/grup/sameAs, verifikasi GSC/Bing/Yandex siap tempel, robots.txt per-bot, sitemap hreflang xhtml:link, CSS v13/JS v22)** | ✅ **Rilis** |
 | **v6.5.1** | **29-11-2026** | **🔐 VERIFIKASI GOOGLE SEARCH CONSOLE AKTIF — kode resmi pemilik DHT7aoEmLtKNJ1RwCZ8BcqE4Kqtt4Ph698Lo0Mpbyjs ditetapkan di config (seo.google_site_verification); meta <meta name="google-site-verification"> otomatis tercetak di SEMUA halaman via header.php; terverifikasi render PHP 8.2 wasm 4/4 rute (/, /faq, /tentang, /katalog) 200 OK; php-wasm renderer kini permanen di scripts/preview (package.json + node_modules) + patch storage CSV khusus wasm** | ✅ **Rilis** |
+| **v7.0.0** | **29-11-2026** | **🌟 SEO FULL POWER + PENGUNJUNG LIVE — schema Store/LocalBusiness sitewide (NAP, jam buka, priceRange, paymentAccepted); protokol IndexNow aktif (kunci f3a9c1e7… + file publik root, robots mencatat); llms.txt untuk mesin jawaban era-AI; robots.txt Disallow /api/; WIDGET PENGUNJUNG LIVE: /api/live sesi anonim cookie acak (tanpa IP), window 180 dtk, file data/tmp/live.json, badge hijau kiri-bawah refresh 45 dtk, floor tampilan di config; NOTIFIKASI CHECKOUT TERBARU tiap 1 menit (kartu pertama ±18 dtk) dari data/checkout-dummy.php 100 pesanan (30 katalog asli + 70 pola bangkitan, nama ter-masking); i18n 10 bahasa (grup live & co); cache-buster CSS v14 / JS v23; footer Super App v.7; halaman /riwayat-versi entri v7.0.0** | ✅ **Rilis** |
+
+---
+
+## 🌟 v7.0.0 — SEO FULL POWER + PENGUNJUNG LIVE (2026-11-29) — Konsilium Dewan Pakar SEO, Widget Online Realtime, Notifikasi Checkout Tiap Menit
+
+Instruksi pemilik: upgrade ke **v7 — semua halaman ter-render oleh mesin pencari Google full power**, tujuan **nomor 1 di Google**, ditambah **pengunjung live** dan **notifikasi checkout setiap 1 menit** dengan **100 data dummy pesanan nomor cantik**. Semua fondasi SEO v6.5 (canonical, hreflang 10 bahasa, sitemap tersegmen, JSON-LD Product/Organization, og:image per halaman, verifikasi GSC) dipertahankan utuh; v7 menambah **lapisan sinyal baru** yang belum ada:
+
+### A. SEO — lapisan sinyal baru
+- **Schema `Store`/`LocalBusiness` sitewide** (header.php): NAP terstruktur (nama, alamat lengkap, telepon WA), `openingHoursSpecification` 08:00–21:00 setiap hari, `priceRange`, `currenciesAccepted` IDR, `paymentAccepted` QRIS/Transfer, `parentOrganization` grup induk — memperkuat pencarian lokal "nomor cantik Tasikmalaya" & Discover.
+- **Protokol IndexNow aktif**: kunci `f3a9c1e7d24b5860a91c47e2b6d0583f` (config → seo.indexnow_key), file kunci publik di root `f3a9c1e7…583f.txt` (dilayani langsung .htaccess), robots.txt mencatat protokolnya. Ping ke `api.indexnow.org` (Bing/Seznam/Yandex/Yep) dikirim tim per rilis/URL baru — indexing jam, bukan minggu.
+- **`llms.txt` di root**: standar baru untuk mesin jawaban AI (ChatGPT/Perplexity/Gemini) — peta situs, fakta kunci PT, daftar halaman utama, kebijakan data. Menempatkan situs saat pengguna bertanya "beli nomor cantik" ke asisten AI.
+- **robots.txt**: `Disallow: /api/` (endpoint dinamis tak perlu dirayapi).
+
+### B. Widget pengunjung live
+- **Endpoint `/api/live`** (pages/api_live.php baru + route): sesi anonim via cookie acak `sp_live` (HttpOnly, SameSite Lax, tanpa IP tanpa data pribadi — setia pola analitik v4.82), stempel waktu disimpan `data/tmp/live.json` (runtime, di luar repo), sesi dianggap online 180 detik (`live.window_sec`), rate limit 60 req/menit, respons `{"online": N, "ts": …}`.
+- **Badge hijau kiri-bawah** (main.js + style.css): teks i18n "{n} orang online", titik hijau berdenyut, refresh tiap 45 detik, `aria-live=polite`, tema terang/RTL/reduced-motion ikut didesain.
+- **`live.floor` (default 7)**: dasar tampilan dijumlahkan dengan pengunjung nyata — ramping saat sepi, 0 = angka nyata saja. Semua di config.
+
+### C. Notifikasi "Checkout Terbaru" tiap 1 menit
+- **`data/checkout-dummy.php`**: 100 pesanan nomor cantik — **30 entri dari katalog asli** numbers.csv (harga sumber + markup 5% dibulatkan ke ribuan) dan **70 pola bangkitan** (kembar4, kembar2, ekor88, berurutan, tahun lahir, pasangan) dengan harga berpangkat kemewahan pola; nama pembeli ter-masking (`Gun***un`) seperti kurasi testimoni; 40 kota Indonesia.
+- **Kartu sosial bukti** (main.js): muncul pertama ±18 detik setelah halaman dibuka, lalu **tepat tiap 1 menit** (60.000 ms), tampil 6,5 detik: 🛒 "Baru saja checkout · 1 menit lalu" + nomor terformat (0812-3456-789) + harga Rupiah + nama & kota. Rotasi acak-berurutan dari 100 data.
+- **Saklar**: config `live.checkout` false = mati; `live.enabled` false = badge & kartu mati serentak; otomatis tidak di-inject pada /admin.
+- **i18n 10 bahasa**: grup `live` (online/label) & `co` (just/ago) — id, en, zh, ja, ko, ms, ar, hi, es, th.
+
+### D. Lain-lain
+- Cache-buster: **CSS v14 / JS v23**; footer **Super App Semesta Perdana · v.7**; `/riwayat-versi` entri v7.0.0; tabel ringkasan versi WORKLOG.
+- **CSP aman**: semua JS eksternal 'self', fetch ke /api/live sama-origin (connect-src 'self'), data widget JSON escape `JSON_HEX_TAG` — tidak ada inline script baru selain data.
+
+**File:** `config.php` (v7.0.0 + live + indexnow_key), `index.php` (route /api/live), `pages/api_live.php` (baru), `data/checkout-dummy.php` (baru, 100 entri), `includes/layout/header.php` (Store schema + injeksi widget + CSS v14), `includes/layout/footer.php` (v.7 + JS v23), `assets/js/main.js` (widget), `assets/css/style.css` (gaya widget), `lang/{id,en,zh,ja,ko,ms,ar,hi,es,th}.php` (grup live & co), `pages/versi.php`, `pages/robots.php`, `llms.txt` (baru), `f3a9c1e7d24b5860a91c47e2b6d0583f.txt` (baru), `WORKLOG.md`.
 
 ---
 

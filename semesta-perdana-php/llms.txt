@@ -1,0 +1,34 @@
+# SEMESTA PERDANA
+
+> Dunia Nomor Cantik dalam Satu Semesta — marketplace nomor cantik (premium phone numbers) resmi PT Solusi Digital Manajemen Internasional, Tasikmalaya, Jawa Barat, Indonesia. Beroperasi sejak 2015.
+
+## Tentang
+SEMESTA PERDANA menjual nomor cantik pra-aktif (ponsel) berbagai operator Indonesia: Telkomsel, XL, AXIS, Indosat, Tri, Smartfren. Katalog berisi 177.855 nomor dengan pola: kembar (angka berulang), pasangan, berurutan, ekor 88, dan tahun lahir. Transaksi resmi via WhatsApp admin + QRIS; invoice resmi PT; layanan korporat untuk pembelian 10-100+ nomor dengan penawaran khusus.
+
+## Fakta Kunci
+- Nama legal: PT Solusi Digital Manajemen Internasional (NPWP 03.989.768.1-425.000)
+- Lokasi: KP Gunung Guntur RT. 22 RW. 6, Padasuka, Sukarame, Kab. Tasikmalaya, Jawa Barat, Indonesia
+- WhatsApp admin resmi: +62 858-5858-5809
+- Grup induk: basmallahperdana.com
+- Situs: https://semestaperdana.web.id
+- Bahasa: Indonesia, Inggris, Mandarin, Jepang, Korea, Melayu, Arab, Hindi, Spanyol, Thai
+
+## Halaman Utama
+- / — beranda: pencarian nomor, kategori pola, kupon aktif
+- /katalog — katalog lengkap dengan pencarian & filter
+- /kategori/{kembar|pasangan|berurutan|ekor88|tahun} — katalog per pola
+- /operator/{telkomsel|xl|axis|indosat|tri|smartfren} — katalog per operator
+- /nomor/{nomor} — halaman detail nomor (harga, pola, ketersediaan, pesan via WhatsApp)
+- /statistik-harga — statistik & peta panas harga berdasarkan data katalog
+- /trending — nomor paling dicari minggu ini (data pencarian nyata, anonim)
+- /korporat — penawaran pembelian nomor massal untuk perusahaan
+- /tasikmalaya — halaman lokal: layanan nomor cantik area Tasikmalaya
+- /cara-pembelian — panduan transaksi, rekening resmi, QRIS
+- /faq — pertanyaan yang sering diajukan
+- /artikel — artikel blog otomatis dari data katalog (tren pola & harga)
+- /kontak — kontak resmi & konsultasi budget
+- /promo — kupon diskon aktif
+- /sitemap.xml — indeks sitemap (halaman, kategori, operator, artikel, nomor per-chunk)
+
+## Kebijakan Data
+Situs tidak menyimpan data pribadi pengunjung: tanpa akun, tanpa IP tersimpan, tanpa pelacak pihak ketiga. Pesanan dilakukan via WhatsApp.

@@ -7,8 +7,10 @@ Disallow: /pages/
 Disallow: /database/
 Disallow: /admin
 Disallow: /out/
+Disallow: /api/
 
-# v6.5.0 (dewan SEO 46 pakar): sambut mesin pencari utama secara eksplisit
+# v7.0.0: protokol IndexNow aktif — kunci publik di /f3a9c1e7d24b5860a91c47e2b6d0583f.txt
+# (ping cepat ke Bing/Seznam/Yandex/Yep setiap URL baru/berubah)
 User-agent: Googlebot
 Allow: /
 Disallow: /admin

@@ -66,8 +66,8 @@ function layout_header($page) {
 <?php /* v4.10.0 audit: weight 800 tak terpakai dihapus; v4.11.0 (Hari 11): CSS font non-render-blocking + preload CSS utama */ ?>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="preload" as="style" fetchpriority="high" href="<?= e($basePath . '/assets/css/style.css?v=13') ?>">
-<link rel="stylesheet" href="<?= e($basePath . '/assets/css/style.css?v=13') ?>">
+<link rel="preload" as="style" fetchpriority="high" href="<?= e($basePath . '/assets/css/style.css?v=14') ?>">
+<link rel="stylesheet" href="<?= e($basePath . '/assets/css/style.css?v=14') ?>">
 <?php /* v4.59.0 (Hari 59): PWA dasar — manifest + theme-color; SW diregistrasi di main.js */ ?>
 <link rel="manifest" href="<?= e($basePath . '/assets/manifest.webmanifest') ?>">
 <meta name="theme-color" content="#04060f">
@@ -95,6 +95,18 @@ $sitewide = [
         'name' => $CFG['site_name'], 'url' => SP_CANONICAL . '/', 'inLanguage' => $langCode,
         'publisher' => ['@type' => 'Organization', 'name' => $CFG['site_name']],
         'potentialAction' => ['@type' => 'SearchAction', 'target' => SP_CANONICAL . '/katalog?q={search_term_string}', 'query-input' => 'required name=search_term_string']],
+    /* v7.0.0 (SEO full power): Store/LocalBusiness — peta lokal & Discover,
+       melengkapi halaman /tasikmalaya dengan sinyal NAP terstruktur sitewide. */
+    ['@context' => 'https://schema.org', '@type' => 'Store',
+        'name' => $CFG['site_name'], 'url' => SP_CANONICAL . '/',
+        'image' => $siteUrl . '/assets/og/og-home.png',
+        'description' => $desc,
+        'priceRange' => 'Rp 100.000 - Rp 15.000.000', 'currenciesAccepted' => 'IDR', 'paymentAccepted' => 'QRIS, Transfer Bank',
+        'openingHoursSpecification' => ['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], 'opens' => '08:00', 'closes' => '21:00'],
+        'address' => ['@type' => 'PostalAddress', 'streetAddress' => 'KP Gunung Guntur RT. 22 RW. 6, Padasuka, Sukarame',
+            'addressLocality' => 'Tasikmalaya', 'addressRegion' => 'Jawa Barat', 'postalCode' => '46115', 'addressCountry' => 'ID'],
+        'telephone' => '+' . $CFG['wa_admin'],
+        'parentOrganization' => ['@type' => 'Organization', 'name' => 'Grup Basmallah Perdana', 'url' => 'https://basmallahperdana.com']],
 ];
 $faqsAll = tr('faqs');
 if (is_array($faqsAll) && count($faqsAll) > 0) {
@@ -132,6 +144,19 @@ foreach ($allLd as $ld): ?>
         return ['code' => $c['code'], 'pct' => (int)$c['pct'], 'until' => $c['until'], 'min' => (int)$c['min']];
     }, sp_coupons_active()),
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;</script>
+<?php /* v7.0.0: pengunjung live + notifikasi checkout — data widget di-inject di sini,
+   mati otomatis pada halaman admin & bila 'live'['enabled'] false di config */ ?>
+<?php $spLiveOn = !empty($CFG['live']['enabled']) && strpos($path, '/admin') !== 0; ?>
+<?php if ($spLiveOn): ?>
+<?php
+$spCoList = [];
+if (!empty($CFG['live']['checkout']) && is_file(SP_BASE_DIR . '/data/checkout-dummy.php')) {
+    $spCoAll = require SP_BASE_DIR . '/data/checkout-dummy.php';
+    if (is_array($spCoAll)) $spCoList = array_slice($spCoAll, 0, 100);
+}
+?>
+<script>window.SP_LIVE={api:<?= json_encode(SP_BASE_PATH . '/api/live') ?>,label:<?= json_encode(t('live.online'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,title:<?= json_encode(t('live.label'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>};window.SP_CHECKOUT={just:<?= json_encode(t('co.just'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,ago:<?= json_encode(t('co.ago'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,list:<?= json_encode($spCoList, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>};</script>
+<?php endif; ?>
 </head>
 <body class="<?= e(isset($page['body_class']) ? $page['body_class'] : 'page') ?>" data-wa-admin="<?= e($CFG['wa_admin']) ?>" data-toast-copied="<?= e(t('number_page.copied')) ?>">
 <a class="skip" href="#main"><?= e(t('skip')) ?></a>

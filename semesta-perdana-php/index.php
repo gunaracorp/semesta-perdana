@@ -128,6 +128,7 @@ $ROUTES = [
     ['#^/feed\.json$#',          'feed_json'],
     ['#^/feed\.csv$#',           'feed_csv'],
     ['#^/api/nomor$#',           'api_nomor'],
+    ['#^/api/live$#',            'api_live'],
     ['#^/operator$#',            'operator_index'],
     ['#^/langganan$#',           'langganan'],
     ['#^/lencana$#',             'lencana'],
