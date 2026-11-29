@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Hari 77 Worklog-99: uji trending — hitung query digit, jendela 7 hari,
 cap 300 kunci, keadaan kosong jujur, best-match nomor."""
+import os
 import json, re, sys, time
-APP = "/tmp/push-semesta/semesta-perdana-php"
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "semesta-perdana-php")
 hlp = open(f"{APP}/includes/helpers.php", encoding='utf-8').read()
 tp = open(f"{APP}/pages/trending.php", encoding='utf-8').read()
 cg = open(f"{APP}/pages/catalog.php", encoding='utf-8').read()

@@ -34,6 +34,7 @@ yang dibangun dari **data nyata 177.855 nomor**, bukan tempelan.
 |:---|:---|
 | 🏪 **Situs marketplace lengkap** | PHP murni (tanpa framework berat), 13 halaman, 10 bahasa (ID/EN/ZH/JA/KO/MS/AR/HI/ES/TH), URL cantik, SEO-ready (JSON-LD, sitemap, hreflang), jalan di shared hosting cPanel biasa |
 | 🗃️ **Database nomor raksasa** | **177.855 nomor** hasil pengumpulan data katalog publik — CSV, JSON, dan dump MySQL siap impor |
+| 🗄️ **Mode MySQL penuh (v5.1.0)** | `storage: 'mysql'` di config → **seluruh 177.855 nomor live** dari database (pola praterkomputasi saat impor, katalog ber-cache, sitemap 9 chunk); gagal koneksi → fallback CSV otomatis. Panduan: `docs/panduan-deploy-cpanel-v6` (DOCX+PDF) |
 | 🧠 **Mesin deteksi pola** | 9 pola khusus terdeteksi otomatis dari **angka asli** (tidak pernah diubah): kembar, pasangan, berurutan, AA BB, AB BA, ekor-88, ekor-00, tahun, simetris |
 | 💎 **Kurasi premium** | 600 nomor terbaik (Rp 150rb–10jt) aktif di situs — subset ringan yang tetap nyata dan cepat |
 | 🤖 **Auto-update mingguan** | GitHub Actions scrape ulang sumber tiap Senin 09.00 WIB, refresh CSV + SQL + badge + grafik README **otomatis** |

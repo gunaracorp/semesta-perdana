@@ -3,6 +3,7 @@
 sha256. Kredensial (config.php produksi) dibackup DI HOSTING via cPanel —
 tidak pernah masuk arsip yang dibagikan. Output: backup/semesta-<tgl>.tar.gz
 + backup/manifest.json."""
+import os
 import hashlib, json, os, subprocess, sys, time
 
 APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'semesta-perdana-php')

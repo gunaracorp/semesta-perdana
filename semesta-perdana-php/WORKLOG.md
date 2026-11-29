@@ -119,6 +119,32 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | **v4.99.0** | **06-03-2027** | **Hari 99 — 🏆 RILIS SEMPURNA 'SEMESTA 99'** | ✅ **Rilis (99/99 hari Worklog-99)** |
 | **v5.0.0** | **06-03-2027** | **✨ AURUM NOVA — redesign futuristik penuh (pasca-99): aurora kosmik, kaca premium, Sora, hologram emas; 477 selector, semua uji hijau** | ✅ **Rilis** |
 | **v5.0.0+1** | **06-03-2027** | **📘 Addendum — Panduan Deploy Shared Hosting (DOCX+PDF, 34 halaman) + skrip generator dokumen** | ✅ **Dokumen baru — kode tak berubah** |
+| **v5.1.0** | **07-03-2027** | **🗄️ MODE MYSQL PENUH — seluruh 177.855 nomor live dari database (fallback CSV tak pernah patah) + bug bash besar (parse error header & 10 file bahasa, admin cats, hero.vb, sitemap streaming, suite portabel)** | ✅ **Rilis** |
+
+---
+
+## 🗄️ v5.1.0 — MODE MYSQL PENUH (2027-03-07) — Semua 177.855 Nomor Live dari Database
+
+Permintaan pemilik: **seluruh ratusan ribu nomor tampil di website memakai MySQL**, plus **fix semua bug yang ada**, plus panduan deploy cPanel dari nol sampai live.
+
+**Fitur baru (kode):**
+- **Lapisan MySQL opsional** (`includes/sp_mysql.php`) — config `storage: 'csv' | 'mysql'` + kredensial. Bila koneksi/impornya gagal → situs jatuh ke CSV (600 premium) secara diam + catat log; **tidak ada jalur yang bergantung DB** (prinsip Hari 61 dijaga).
+- **Dump siap-impor** `database/numbers-mysql-full.sql` (14 MB) + `.gz` (1,2 MB) — 177.855 baris dgn kolom pola **praterkomputasi** (operator, cat_primary, cats, run_d, run_len, serial_len, ekor) yang dibangun dari **port engine yang sama dengan aplikasi** (`scripts/sp_engine_port.py`); generator + validator round-trip ada di `scripts/sp_make_mysql_full.py` & `sp_validate_mysql_full.py` (25 sampel acak cocok 100%).
+- **Hemat memori** — loader membangun baris langsung siap-indeks + berbagi string/array identik antar baris (refcounted); peak **164 MB** (memuat 177 ribu baris + render beranda, diukur nyata), sehingga `memory_limit` ≥192M cukup (256M disarankan). Di bawah itu → fallback CSV otomatis.
+- **Halaman & endpoint ikut 177 ribu:** beranda/kategori/operator/statistik dihitung dari dataset penuh; katalog tetap ber-cache HTML (TTL 600 dtk, kunci kini memuat mode+sig DB); sitemap nomor jadi **9 chunk × 20.000 URL streaming** (tanpa menampung array penuh); API `/api/nomor` total akurat dgn penampungan dibatasi; feed reseller dibatasi 5.000 baris teratas (catatan jujur di meta JSON); "nomor serupa" jadi pencarian top-4 berjalan; /impan memakai bucket skor.
+- **/admin & /status** menampilkan sumber data aktif (CSV 600 / MySQL 177.855 + waktu sinkron DB).
+
+**Bug bash (ditemukan & diperbaiki di rilis ini):**
+1. **KRITIS** `includes/layout/header.php` — tag `<?= ?>` bersarang di dalam blok PHP array (2 titik) → parse error → **seluruh situs 500** sejak commit v5.0.0. Diperbaiki: array asli dimasukkan langsung ke `json_encode`.
+2. **KRITIS** 10 file `lang/*.php` — korupsi patcher i18n v4.35-v4.99: 13 koma ganda `],,` per file, 3 penutup grup dimakan (hero/number_page/catalog_page), puing koma blog, array ditutup terlalu dini di ekor — diperbaiki seragam via skrip (lint + tokenizer bracket BALANCED).
+3. **Live bug `hero.vb`** — kunci varian B A/B di top-level, bukan dalam grup `hero` → judul varian B menampilkan string mentah `hero.vb` ke pengunjung; kini pindah ke grup hero ×10 bahasa.
+4. **/admin "Stok per kategori" kosong sejak v4.50.0** — membaca `$x['cats']` dari baris CSV mentah (kunci itu baru ada di INDEX); kini pakai `$GLOBALS['INDEX']`.
+5. **Suite uji tidak portabel** — 15 skrip memakai path sandbox penulis `/tmp/push-semesta/...`; kini relatif root repo (dapat dijalankan di clone mana pun), plus assertion usang diselaraskan (nama halaman artikel, marker CSS v4.74.0 yang hilang saat AURUM NOVA, pin versi).
+6. Regresi `sp_regression.py` kini **SEMUA LOLOS** (136 cek), scanner i18n **LOLOS**, audit keamanan 21 ✓, SEO ✓, perf/a11y ✓, dead-code 98/0, E2E 13 ✓, UAT ✓ — dijalankan ulang nyata pada v5.1.0.
+
+**Uji mode MySQL (nyata, bukan simulasi):** matriks 30+ rute 200/301/302 benar; API `total: 177855`; markup kategori benar (kembar 1jt → 1.120.000); feed 5.000+catatan; sitemap chunk-1 tepat 20.000 URL; angka beranda `177.855`; mode CSV (fallback) juga diuji ulang penuh — semua hijau, log bersih.
+
+**File:** `includes/sp_mysql.php` (baru), `includes/helpers.php`, `index.php`, `config.php`, `database/schema.sql` + `database/numbers-mysql-full.sql(.gz)` (baru), `pages/{admin,heat,impan,number,feed_json,feed_csv,api_nomor,sitemap}.php`, `scripts/sp_make_mysql_full.py`, `scripts/sp_validate_mysql_full.py`, 15 skrip suite, tutorial `docs/panduan-deploy-cpanel-v6.*`.
 
 ---
 

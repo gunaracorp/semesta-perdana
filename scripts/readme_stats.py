@@ -13,7 +13,7 @@ import sys
 from collections import Counter
 
 ROOT = os.environ.get("SP_ROOT", "/home/z/my-project/download")
-REPO = sys.argv[1] if len(sys.argv) > 1 else "/tmp/push-semesta"
+REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 ASSETS = os.path.join(REPO, ".github", "assets")
 os.makedirs(ASSETS, exist_ok=True)
 

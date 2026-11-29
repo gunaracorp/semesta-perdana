@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """Port Python dari mesin pola & filter PHP SEMESTA PERDANA (helpers.php)
 untuk uji logika sungguhan tanpa PHP runtime. Sumber kebenaran: CSV katalog.
@@ -5,7 +6,7 @@ Pemakaian: python3 sp_engine_port.py           → uji skenario Fase 2
            python3 sp_engine_port.py IMPAN <nomor> → analisis nomor impan"""
 import csv, math, os, re, sys
 
-APP = os.environ.get("SP_APP_DIR", "/tmp/push-semesta/semesta-perdana-php")
+APP = os.environ.get("SP_APP_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "semesta-perdana-php"))
 CAT_META = {
     "kembar": ["kembar"], "pasangan": ["pasangan"], "berurutan": ["berurutan"],
     "ekor88": ["ekor88"], "ekor00": ["ekor00"], "abab": ["abab"], "aabb": ["aabb"],

@@ -5,8 +5,25 @@
  */
 return [
     // Versi aplikasi (tampil sebagai chip di footer; catat setiap upgrade di WORKLOG.md)
-    /* v5.0.0: AURUM NOVA — redesign futuristik pasca-rilis 99 (46 dewan pakar); roadmap data-nyata */
-    'app_version' => '5.0.0',  // Worklog-99 Hari 84 — rilis stabil Fase 6 (19-02-2027)
+    /* v5.1.0: mode MySQL — seluruh dataset 177.855 nomor tampil dari database */
+    'app_version' => '5.1.0',
+
+    /* ---------- v5.1.0: SUMBER DATA ----------
+       'csv'   = default aman (600 premium dari data/numbers.csv, tanpa DB)
+       'mysql' = SEMUA nomor dari database MySQL (seluruh 177.855).
+                 Syarat: impor database/numbers-mysql-full.sql lewat phpMyAdmin,
+                 lalu isi kredensial di bawah (dari cPanel → MySQL Databases).
+                 Bila koneksi/impornya gagal, situs OTOMATIS jatuh ke CSV —
+                 tidak pernah patah. Lihat docs/panduan-deploy-cpanel-v6.pdf. */
+    'storage' => 'csv',
+    'mysql' => [
+        'host'    => 'localhost',   // di hampir semua cPanel tetap 'localhost'
+        'port'    => 3306,
+        'name'    => '',            // mis. 'cpaneluser_semesta'
+        'user'    => '',            // mis. 'cpaneluser_semesta'
+        'pass'    => '',            // password user database (bukan password cPanel)
+        'charset' => 'utf8mb4',
+    ],
 
     // Nama situs (dipakai di title, JSON-LD, footer)
     'site_name' => 'SEMESTA PERDANA',

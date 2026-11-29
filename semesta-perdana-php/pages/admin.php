@@ -31,7 +31,10 @@ $page = [
 ];
 layout_header($page);
 $CFGg = $GLOBALS['CFG'];
-$nums = sp_load_numbers();
+/* v5.1.0 fix: pakai $INDEX (bukan sp_load_numbers) — baris INDEX punya cats &
+   op siap pakai. Sebelumnya $x['cats'] dibaca dari baris CSV mentah yang TIDAK
+   punya kunci itu → "Stok per kategori" selalu kosong sejak v4.50.0. */
+$nums = $GLOBALS['INDEX'];
 $total = count($nums);
 $prices = [];
 $perOp = [];
@@ -39,7 +42,7 @@ $perSt = [];
 $perCat = [];   /* v4.50.0 (Hari 50): stok per kategori */
 foreach ($nums as $x) {
     $prices[] = $x['p'];
-    $op = detect_operator($x['n']);
+    $op = $x['op'];
     $perOp[$op] = ($perOp[$op] ?? 0) + 1;
     $perSt[$x['s']] = ($perSt[$x['s']] ?? 0) + 1;
     foreach ($x['cats'] as $cc) {
@@ -54,8 +57,15 @@ sort($prices);
 $min = $total ? $prices[0] : 0;
 $max = $total ? $prices[$total - 1] : 0;
 $med = $total ? $prices[(int)floor(($total - 1) / 2)] : 0;
-$mt = @filemtime(SP_BASE_DIR . '/data/numbers.csv');
-$age = $mt ? max(0, (int)floor((time() - $mt) / 86400)) : null;
+/* v5.1.0: mode MySQL — umur data dari MAX(updated_at) database, bukan mtime CSV */
+$mt = null; $age = null;
+if (($CFGg['storage'] ?? 'csv') === 'mysql' && function_exists('sp_mysql_info') && ($mInfo = sp_mysql_info())) {
+    $mt = $mInfo['synced'] !== '' ? strtotime($mInfo['synced']) : null;
+    $age = $mt ? max(0, (int)floor((time() - $mt) / 86400)) : null;
+} else {
+    $mt = @filemtime(SP_BASE_DIR . '/data/numbers.csv');
+    $age = $mt ? max(0, (int)floor((time() - $mt) / 86400)) : null;
+}
 $fhist = SP_BASE_DIR . '/data/price-history.json';
 $histOk = is_readable($fhist);
 ksort($perOp);
@@ -74,6 +84,16 @@ ksort($perOp);
     <div><?= e(t('admin.files')) ?> · price-history.json<b><?= $histOk ? e(t('admin.ok')) : e(t('admin.no')) ?></b></div>
     <?php /* v4.61.0 (Hari 61): lapisan DB opsional — paritas csv↔sqlite dipantau */ $dbSt = sp_db_stats(); ?>
     <div>Lapisan DB (v4.61.0)<b><?= e($dbSt['sumber'] === 'sqlite' ? 'SQLite aktif · ' . number_format($dbSt['total'], 0, ',', '.') : 'CSV (fallback)') ?></b></div>
+    <?php /* v5.1.0: sumber data aktif — CSV 600 premium atau MySQL seluruh dataset */ ?>
+    <div>Sumber data (v5.1.0)<b><?php
+        if (($CFGg['storage'] ?? 'csv') === 'mysql' && ($mInfo2 = sp_mysql_info())) {
+            echo e('MySQL · ' . number_format($mInfo2['total'], 0, ',', '.') . ' nomor · ' . number_format($mInfo2['avail'], 0, ',', '.') . ' tersedia');
+        } elseif (($CFGg['storage'] ?? 'csv') === 'mysql') {
+            echo e('MySQL GAGAL — fallback CSV (cek log di bawah)');
+        } else {
+            echo e('CSV · ' . number_format(count($nums), 0, ',', '.') . ' premium');
+        }
+    ?></b></div>
   </div>
   <div class="reveal" style="margin-top:22px">
     <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px">Kesehatan log (<?= e(date('d-m-Y')) ?>)</h4>

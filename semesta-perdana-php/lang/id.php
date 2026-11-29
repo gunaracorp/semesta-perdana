@@ -56,7 +56,8 @@ return [
     'search_hint' => 'Tips: 0812* = awalan · *8888 = akhiran · *1212* = mengandung · spasi diabaikan',
     'updated' => 'Inventaris diperbarui:', 'sample_note' => 'Pratinjau tampilan kartu nomor',
     'sub' => 'Nomor cantik dengan pola, harga, dan status yang jujur — diperbarui dari sumber terbaru, tanpa markup gelap.',
-,
+    'vb' => 'Nomor cantik, harga jujur',
+],
 'stats' => ['total' => 'Nomor Terdaftar', 'avail' => 'Siap Dimiliki', 'ops' => 'Operator', 'cats' => 'Kategori Pola'],
 
 'home' => [
@@ -98,19 +99,19 @@ return [
     ['q' => 'Apakah nomor bisa dipindahkan ke nama saya?', 'a' => 'Bisa. Proses perpindahan atau registrasi ulang dibantu tim kami sampai nomor aktif, sesuai ketentuan operator yang berlaku.'],
     ['q' => 'Bisakah minta nomor yang belum ada di katalog?', 'a' => 'Bisa. Kirimkan pola atau kombinasi yang Anda inginkan melalui WhatsApp, dan kami akan mencarikannya dari sumber mitra kami.'],
 
-    ['q' => 'Apakah saya perlu membuat akun untuk membeli?', 'a' => 'Tidak perlu. Tidak ada registrasi akun di situs ini — seluruh proses pencarian, penawaran, dan pembelian berjalan lewat WhatsApp dengan tim kami.'],,
-    ['q' => 'Berapa lama proses sampai nomor aktif?', 'a' => 'Umumnya 1–3 hari kerja setelah pembayaran dikonfirmasi, tergantung antrian registrasi operator. Tim memberi kabar progres di setiap tahap.'],,
-    ['q' => 'Apakah harga di katalog bersifat final?', 'a' => 'Harga katalog mengikuti sumber inventaris dan bisa berubah. Harga yang mengikat adalah yang dikonfirmasi tim kami saat Anda membeli.'],,
-    ['q' => 'Apakah nomor yang sudah dibeli bisa dijual kembali?', 'a' => 'Bisa. Setelah nomor diregistrasikan atas nama Anda, nomor menjadi hak Anda penuh — termasuk menjualnya kembali sesuai hukum yang berlaku.'],,
-    ['q' => 'Bagaimana keamanan pembayarannya?', 'a' => 'Pembayaran dipandu langsung oleh tim resmi melalui WhatsApp. Kami hanya menerima rekening yang dikonfirmasi di percakapan; gateway resmi menyusul.'],,
-    ['q' => 'Apakah ada garansi bila nomor gagal diaktifkan?', 'a' => 'Ada. Nomor yang gagal diregistrasikan karena kendala operator atau sumber akan dikembalikan dana penuhnya dalam 7 hari kerja — tertulis di Syarat & Ketentuan.'],,
-    ['q' => 'Dari mana asal nomor-nomor di katalog?', 'a' => 'Dari stok internal dan mitra resmi. Selama mode demo, katalog berisi data contoh untuk demonstrasi dan belum dapat dijadikan penawaran.'],,
-    ['q' => 'Apakah data pribadi saya disimpan di situs ini?', 'a' => 'Tidak. Situs tidak menyimpan formulir di server; riwayat pencarian, favorit, dan perbandingan tersimpan hanya di perangkat Anda (lihat Kebijakan Privasi).'],,
-    ['q' => 'Bisakah membeli lebih dari satu nomor sekaligus?', 'a' => 'Bisa. Sebutkan daftar nomor yang diminati via WhatsApp dan tim kami akan mengatur ketersediaan serta pembayaran sekaligus.'],,
-    ['q' => 'Apa bedanya pola pasangan, aabb, dan abab?', 'a' => 'Pasangan artinya digit terakhir berulang (mis. 7766). AABB pola dua pasang berturut (1122). ABAB pola berselang (1212). Semua terdeteksi otomatis di katalog.'],,
-    ['q' => 'Apakah membeli nomor cantik legal?', 'a' => 'Legal. Nomor telepon adalah hak operator yang dilepas ke pengguna; kami hanya mempertemukan pembeli dengan nomor dari sumber resmi, registrasi tetap resmi di operator.'],,
-    ['q' => 'Bisakah saya melihat bukti nomor sebelum membayar?', 'a' => 'Bisa. Minta tim kami mengirim tangkapan layar atau bukti kepemilikan dari sumbernya sebelum pembayaran; kami senang membantu.'],,
-    ['q' => 'Apakah ada nomor yang cocok untuk bisnis atau UMKM?', 'a' => 'Ada banyak pola gampang diingat. Gunakan filter kategori atau isi form konsultasi budget di halaman Kontak — kami merekomendasikan sesuai anggaran.'],,
+    ['q' => 'Apakah saya perlu membuat akun untuk membeli?', 'a' => 'Tidak perlu. Tidak ada registrasi akun di situs ini — seluruh proses pencarian, penawaran, dan pembelian berjalan lewat WhatsApp dengan tim kami.'],
+    ['q' => 'Berapa lama proses sampai nomor aktif?', 'a' => 'Umumnya 1–3 hari kerja setelah pembayaran dikonfirmasi, tergantung antrian registrasi operator. Tim memberi kabar progres di setiap tahap.'],
+    ['q' => 'Apakah harga di katalog bersifat final?', 'a' => 'Harga katalog mengikuti sumber inventaris dan bisa berubah. Harga yang mengikat adalah yang dikonfirmasi tim kami saat Anda membeli.'],
+    ['q' => 'Apakah nomor yang sudah dibeli bisa dijual kembali?', 'a' => 'Bisa. Setelah nomor diregistrasikan atas nama Anda, nomor menjadi hak Anda penuh — termasuk menjualnya kembali sesuai hukum yang berlaku.'],
+    ['q' => 'Bagaimana keamanan pembayarannya?', 'a' => 'Pembayaran dipandu langsung oleh tim resmi melalui WhatsApp. Kami hanya menerima rekening yang dikonfirmasi di percakapan; gateway resmi menyusul.'],
+    ['q' => 'Apakah ada garansi bila nomor gagal diaktifkan?', 'a' => 'Ada. Nomor yang gagal diregistrasikan karena kendala operator atau sumber akan dikembalikan dana penuhnya dalam 7 hari kerja — tertulis di Syarat & Ketentuan.'],
+    ['q' => 'Dari mana asal nomor-nomor di katalog?', 'a' => 'Dari stok internal dan mitra resmi. Selama mode demo, katalog berisi data contoh untuk demonstrasi dan belum dapat dijadikan penawaran.'],
+    ['q' => 'Apakah data pribadi saya disimpan di situs ini?', 'a' => 'Tidak. Situs tidak menyimpan formulir di server; riwayat pencarian, favorit, dan perbandingan tersimpan hanya di perangkat Anda (lihat Kebijakan Privasi).'],
+    ['q' => 'Bisakah membeli lebih dari satu nomor sekaligus?', 'a' => 'Bisa. Sebutkan daftar nomor yang diminati via WhatsApp dan tim kami akan mengatur ketersediaan serta pembayaran sekaligus.'],
+    ['q' => 'Apa bedanya pola pasangan, aabb, dan abab?', 'a' => 'Pasangan artinya digit terakhir berulang (mis. 7766). AABB pola dua pasang berturut (1122). ABAB pola berselang (1212). Semua terdeteksi otomatis di katalog.'],
+    ['q' => 'Apakah membeli nomor cantik legal?', 'a' => 'Legal. Nomor telepon adalah hak operator yang dilepas ke pengguna; kami hanya mempertemukan pembeli dengan nomor dari sumber resmi, registrasi tetap resmi di operator.'],
+    ['q' => 'Bisakah saya melihat bukti nomor sebelum membayar?', 'a' => 'Bisa. Minta tim kami mengirim tangkapan layar atau bukti kepemilikan dari sumbernya sebelum pembayaran; kami senang membantu.'],
+    ['q' => 'Apakah ada nomor yang cocok untuk bisnis atau UMKM?', 'a' => 'Ada banyak pola gampang diingat. Gunakan filter kategori atau isi form konsultasi budget di halaman Kontak — kami merekomendasikan sesuai anggaran.'],
     ['q' => 'Bagaimana cara mengajukan komplain atau klaim?', 'a' => 'Ajukan maksimal 3 hari setelah penyerahan nomor dengan bukti pembayaran ke WhatsApp admin. Kami menanggapi maksimal 3 hari kerja sesuai Ketentuan.'],],
 
 'number_page' => [
@@ -123,7 +124,7 @@ return [
     'similar' => 'Nomor Serupa', 'copy' => 'Salin Nomor',
     'copied' => 'Nomor disalin!',
     'note' => 'Harga sumber dan markup tampil jujur. Transaksi resmi hanya lewat WhatsApp admin di halaman ini.',
-,
+],
 'category_page' => [
     'crumb' => 'Kategori',
     'title_tpl' => '{cat}',
@@ -140,7 +141,7 @@ return [
     'kicker' => 'Mesin Pencarian Nomor', 'title' => 'Katalog Nomor Cantik',
     'crumb' => 'Katalog',
     'sub' => 'Katalog lengkap: filter operator, pola, harga, dan status jujur — cari instan tanpa server.',
-,
+],
 'buy' => [
     'kicker' => 'Panduan', 'title' => 'Cara Pembelian', 'sub' => 'Empat langkah mudah dari pencarian hingga nomor aktif di tangan Anda.',
     'crumb' => 'Cara Pembelian',
@@ -224,7 +225,6 @@ return [
             'Jika ekor 88 menjadi pilihan Anda, perhatikan juga sisa digitnya. Nomor yang baik biasanya memiliki pola sekunder di bagian depan, sehingga keseluruhan nomor terasa utuh saat diucapkan. Jelajahi kategori Ekor 88 di katalog kami untuk melihat pilihan yang tersedia hari ini, dan gunakan pencarian *88 untuk menyaring langsung nomor berakhiran keberuntungan tersebut.',
         ],
     ],
-,
     'tren-nomor-cantik-2027' => [
         'title' => 'Tren Nomor Cantik 2027',
         'excerpt' => 'Pola apa yang paling dicari di awal 2027, bagaimana harga bergerak, dan cara memakai fitur katalog terbaru untuk memilih lebih cepat.',
@@ -308,4 +308,3 @@ Mohon dicek ketersediaannya. Terima kasih!'],
     'ana' => ['title' => 'Metrik halaman & klik', 'privacy' => 'anonim, tanpa IP/kuki', 'clicks' => 'Klik WhatsApp (kartu)'],
     'rel' => ['chip' => 'v4.99 — Rilis Sempurna \'SEMESTA 99\'', 'title' => 'Rilis Sempurna: Terima Kasih!', 'apresiasi' => 'Hari ke-99 adalah garis finis 99 hari pembangunan tanpa henti: 40 halaman, 10 bahasa, PWA, pencarian instan, audit keamanan/SEO/performa otomatis, dan dokumentasi lengkap. Semua ini ada karena kepercayaan Anda.', 'mitra' => 'Apresiasi setinggi-tingginya untuk mitra pemasok nomor dan basmallahperdana.com groups — feed yang jujur dan tepat waktu adalah fondasi katalog kami.', 'closing' => '\'Sempurna\' adalah arah, bukan tujuan akhir — roadmap berikutnya disusun dari data analitik dan masukan pelanggan. Terima kasih! 🙏'],
 ];
-    'vb' => 'Nomor cantik, harga jujur',

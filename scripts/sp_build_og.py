@@ -3,6 +3,7 @@
 sosmed). PNG 1200×630 — scraper (WhatsApp/IG) tak mendukung SVG, jadi dibangun
 statis saat sync. Kartu: latar semesta + cincin emas + judul + harga/domain.
 Sumber data: port engine (satu kebenaran)."""
+import os
 import math, os, sys
 from PIL import Image, ImageDraw, ImageFont
 

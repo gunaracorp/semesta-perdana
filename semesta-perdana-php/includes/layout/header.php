@@ -90,14 +90,14 @@ foreach ($allLd as $ld): ?>
     /* v4.46.0 (Hari 46): kalkulator bundling */
     'bundle_line' => t('bundle.line'), 'bundle_pay' => t('bundle.pay'),
     /* v4.76.0 (Hari 76): lencana kolektor (badges = dict bersarang) */
-    'bd_badges' => <?= json_encode(tr('bd')['badges'] ?? [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>,
+    'bd_badges' => (tr('bd')['badges'] ?? []),
     'bd_share' => t('bd.share'),
     /* v4.83.0 (Hari 83): A/B hero varian B */
     'hero_vb' => t('hero.vb'),
     /* v4.52.0 (Hari 52): kupon aktif (publik di /promo juga) + label */
-    'coupons' => <?= json_encode(array_map(function ($c) {
+    'coupons' => array_map(function ($c) {
         return ['code' => $c['code'], 'pct' => (int)$c['pct'], 'until' => $c['until'], 'min' => (int)$c['min']];
-    }, sp_coupons_active()), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>,
+    }, sp_coupons_active()),
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;</script>
 </head>
 <body class="<?= e(isset($page['body_class']) ? $page['body_class'] : 'page') ?>" data-wa-admin="<?= e($CFG['wa_admin']) ?>" data-toast-copied="<?= e(t('number_page.copied')) ?>">

@@ -17,15 +17,19 @@ $page = max(1, (int)($_GET['page'] ?? 1));
 
 $ops = array_keys(sp_op_meta());
 $catKeys = array_keys(sp_cat_meta());
+/* v5.1.0: total dihitung penuh, baris ditampung maks 5000 pertama (dipotong
+   per halaman dari itu) — memori tetap terkendali untuk dataset 177 ribu */
+$STORE_CAP = 5000;
 $items = [];
+$total = 0;
 foreach ($GLOBALS['INDEX'] as $x) {
     if ($q !== '' && strpos($x['n'], $q) === false) continue;
     if ($op !== '' && in_array($op, $ops, true) && $x['op'] !== $op) continue;
     if ($cat !== '' && in_array($cat, $catKeys, true) && !in_array($cat, $x['cats'], true)) continue;
     if (in_array($status, ['AVAILABLE', 'RESERVED', 'SOLD'], true) && $x['s'] !== $status) continue;
-    $items[] = $x;
+    $total++;
+    if (count($items) < $STORE_CAP) $items[] = $x;
 }
-$total = count($items);
 $items = array_slice($items, ($page - 1) * $limit, $limit);
 $out = [];
 foreach ($items as $x) {

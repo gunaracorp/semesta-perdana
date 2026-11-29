@@ -24,17 +24,27 @@ $page = [
 layout_header($page);
 
 /* nomor serupa (v4.26.0 Hari 26): 4 kandidat — kategori utama sama,
-   diurutkan kedekatan harga (upsell natural), fallback operator sama */
+   diurutkan kedekatan harga (upsell natural), fallback operator sama.
+   v5.1.0: pencarian top-4 berjalan (tanpa menampung semua kandidat) —
+   hasil setara dgn sort penuh, hemat memori untuk dataset 177 ribu. */
 $sim = [];
+$simIds = [];
 foreach ($GLOBALS['INDEX'] as $v) {
     if ($v['id'] === $x['id'] || $v['s'] !== 'AVAILABLE') continue;
-    if ($x['primary'] && $v['primary'] === $x['primary']) $sim[] = $v;
+    if ($x['primary'] && $v['primary'] === $x['primary']) {
+        $diff = abs($v['p'] - $x['p']);
+        if (count($sim) < 4) { $sim[] = $v; $simIds[$v['id']] = 1; continue; }
+        /* ganti kandidat terjauh bila $v lebih dekat harga (urutan seri tetap stabil) */
+        $worst = -1.0; $wi = -1;
+        foreach ($sim as $i2 => $c) { $d2 = abs($c['p'] - $x['p']); if ($d2 > $worst) { $worst = $d2; $wi = $i2; } }
+        if ($diff < $worst) { $simIds[(int)$sim[$wi]['id']] = null; $sim[$wi] = $v; $simIds[$v['id']] = 1; }
+    }
 }
 usort($sim, function ($a, $b) use ($x) { return abs($a['p'] - $x['p']) <=> abs($b['p'] - $x['p']); });
 if (count($sim) < 4) {
     foreach ($GLOBALS['INDEX'] as $v) {
-        if ($v['id'] === $x['id'] || $v['s'] !== 'AVAILABLE' || in_array($v, $sim, true)) continue;
-        if ($v['op'] === $x['op']) $sim[] = $v;
+        if ($v['id'] === $x['id'] || $v['s'] !== 'AVAILABLE' || isset($simIds[$v['id']])) continue;
+        if ($v['op'] === $x['op']) { $sim[] = $v; $simIds[$v['id']] = 1; }
         if (count($sim) >= 4) break;
     }
 }

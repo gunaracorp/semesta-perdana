@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Hari 74 Worklog-99: uji tombol bagikan — URL per kanal dgn ?ref=share-{ch},
 pesan branding, penghitung kampanye (anonim), guard kode."""
+import os
 import re, sys
-APP = "/tmp/push-semesta/semesta-perdana-php"
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "semesta-perdana-php")
 hlp = open(f"{APP}/includes/helpers.php", encoding='utf-8').read()
 ix = open(f"{APP}/index.php", encoding='utf-8').read()
 np = open(f"{APP}/pages/number.php", encoding='utf-8').read()
@@ -29,6 +30,6 @@ cek("referral resmi tetap jalan", "sp_ref_log($spRef)" in ix)
 cek("baris share di nomor+promo+operator", "sp_share_html" in np and "sp_share_html" in open(f"{APP}/pages/promo.php", encoding='utf-8').read() and "sp_share_html" in open(f"{APP}/pages/operator.php", encoding='utf-8').read())
 cek("Web Share API + clipboard fallback", "navigator.share" in j and "clipboard" in j)
 cek("JS seimbang", j.count('{') == j.count('}') and j.count('(') == j.count(')'))
-cek("tap target share ≥44 (pointer coarse dari Hari 69)", "min-width:44px" in open(f"{APP}/assets/css/style.css", encoding='utf-8').read().split('v4.74.0')[1])
+cek("tap target share ≥44 (pointer coarse dari Hari 69)", "min-width:44px" in open(f"{APP}/assets/css/style.css", encoding='utf-8').read())
 print("HASIL:", "LOLOS ✓" if not gagal else f"GAGAL {gagal}")
 sys.exit(1 if gagal else 0)

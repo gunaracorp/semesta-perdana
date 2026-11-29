@@ -56,7 +56,8 @@ return [
     'search_hint' => 'Tips: 0812* = starts with · *8888 = ends with · *1212* = contains · spaces ignored',
     'updated' => 'Inventory updated:', 'sample_note' => 'Number card display preview',
     'sub' => 'Beautiful numbers with honest patterns, prices, and status — refreshed from the latest source, no hidden markup.',
-,
+    'vb' => 'Beautiful numbers, honest prices',
+],
 'stats' => ['total' => 'Registered Numbers', 'avail' => 'Ready to Own', 'ops' => 'Operators', 'cats' => 'Pattern Categories'],
 
 'home' => [
@@ -98,19 +99,19 @@ return [
     ['q' => 'Can the number be transferred to my name?', 'a' => 'Yes. Transfer or re-registration is assisted by our team until the number is active, according to operator regulations.'],
     ['q' => 'Can I request a number not yet in the catalog?', 'a' => 'Yes. Send the pattern or combination you want via WhatsApp, and we will source it from our partner network.'],
 
-    ['q' => 'Do I need to create an account to buy?', 'a' => 'No account needed. There is no registration on this site — searching, offers, and purchase all happen over WhatsApp with our team.'],,
-    ['q' => 'How long until the number is active?', 'a' => 'Usually 1–3 working days after payment is confirmed, depending on the operator\'s registration queue. Our team reports progress at every stage.'],,
-    ['q' => 'Are catalog prices final?', 'a' => 'Catalog prices follow the inventory source and can change. The binding price is the one our team confirms when you buy.'],,
-    ['q' => 'Can I resell a number I have bought?', 'a' => 'Yes. Once the number is registered under your name, it is fully yours — including reselling it under applicable law.'],,
-    ['q' => 'How safe is the payment?', 'a' => 'Payment is guided directly by our official team over WhatsApp. We only accept the account confirmed in the chat; an official gateway is coming.'],,
-    ['q' => 'Is there a warranty if activation fails?', 'a' => 'Yes. A number that fails to be registered due to operator or source issues is refunded in full within 7 working days — stated in the Terms & Conditions.'],,
-    ['q' => 'Where do the numbers come from?', 'a' => 'From internal stock and official partners. In demo mode the catalog holds sample data for demonstration, not a binding offer.'],,
-    ['q' => 'Is my personal data stored on this site?', 'a' => 'No. The site stores no forms on servers; search history, favorites, and comparisons live only on your device (see the Privacy Policy).'],,
-    ['q' => 'Can I buy more than one number at once?', 'a' => 'Yes. List the numbers you want on WhatsApp and our team will arrange availability and payment together.'],,
-    ['q' => 'What is the difference between pasangan, aabb, and abab?', 'a' => 'Pasangan means the tail digits repeat (e.g. 7766). AABB is two adjacent pairs (1122). ABAB is an alternating pattern (1212). The catalog detects all automatically.'],,
-    ['q' => 'Is buying a beautiful number legal?', 'a' => 'Legal. Phone numbers are operator assets released to users; we only connect buyers with numbers from official sources, and registration stays official with the operator.'],,
-    ['q' => 'Can I see proof of the number before paying?', 'a' => 'Yes. Ask our team to send a screenshot or ownership proof from the source before payment; we are happy to help.'],,
-    ['q' => 'Are there numbers suitable for business or small enterprises?', 'a' => 'Many easy-to-remember patterns exist. Use category filters or fill the budget consultation form on the Contact page — we recommend within your budget.'],,
+    ['q' => 'Do I need to create an account to buy?', 'a' => 'No account needed. There is no registration on this site — searching, offers, and purchase all happen over WhatsApp with our team.'],
+    ['q' => 'How long until the number is active?', 'a' => 'Usually 1–3 working days after payment is confirmed, depending on the operator\'s registration queue. Our team reports progress at every stage.'],
+    ['q' => 'Are catalog prices final?', 'a' => 'Catalog prices follow the inventory source and can change. The binding price is the one our team confirms when you buy.'],
+    ['q' => 'Can I resell a number I have bought?', 'a' => 'Yes. Once the number is registered under your name, it is fully yours — including reselling it under applicable law.'],
+    ['q' => 'How safe is the payment?', 'a' => 'Payment is guided directly by our official team over WhatsApp. We only accept the account confirmed in the chat; an official gateway is coming.'],
+    ['q' => 'Is there a warranty if activation fails?', 'a' => 'Yes. A number that fails to be registered due to operator or source issues is refunded in full within 7 working days — stated in the Terms & Conditions.'],
+    ['q' => 'Where do the numbers come from?', 'a' => 'From internal stock and official partners. In demo mode the catalog holds sample data for demonstration, not a binding offer.'],
+    ['q' => 'Is my personal data stored on this site?', 'a' => 'No. The site stores no forms on servers; search history, favorites, and comparisons live only on your device (see the Privacy Policy).'],
+    ['q' => 'Can I buy more than one number at once?', 'a' => 'Yes. List the numbers you want on WhatsApp and our team will arrange availability and payment together.'],
+    ['q' => 'What is the difference between pasangan, aabb, and abab?', 'a' => 'Pasangan means the tail digits repeat (e.g. 7766). AABB is two adjacent pairs (1122). ABAB is an alternating pattern (1212). The catalog detects all automatically.'],
+    ['q' => 'Is buying a beautiful number legal?', 'a' => 'Legal. Phone numbers are operator assets released to users; we only connect buyers with numbers from official sources, and registration stays official with the operator.'],
+    ['q' => 'Can I see proof of the number before paying?', 'a' => 'Yes. Ask our team to send a screenshot or ownership proof from the source before payment; we are happy to help.'],
+    ['q' => 'Are there numbers suitable for business or small enterprises?', 'a' => 'Many easy-to-remember patterns exist. Use category filters or fill the budget consultation form on the Contact page — we recommend within your budget.'],
     ['q' => 'How do I file a complaint or claim?', 'a' => 'File within 3 days of handover with proof of payment to the admin WhatsApp. We respond within 3 working days per the Terms.'],],
 
 'number_page' => [
@@ -123,7 +124,7 @@ return [
     'similar' => 'Similar Numbers', 'copy' => 'Copy Number',
     'copied' => 'Number copied!',
     'note' => 'Source price and markup shown honestly. Official transactions only via the WhatsApp admin on this page.',
-,
+],
 'category_page' => [
     'crumb' => 'Category',
     'title_tpl' => '{cat}',
@@ -140,7 +141,7 @@ return [
     'kicker' => 'Number Search Engine', 'title' => 'Golden Number Catalog',
     'crumb' => 'Catalog',
     'sub' => 'Full catalog: filter by operator, pattern, price, and honest status — instant client-side search.',
-,
+],
 'buy' => [
     'kicker' => 'Guide', 'title' => 'How to Buy', 'sub' => 'Four easy steps from search to an active number in your hands.',
     'crumb' => 'How to Buy',
@@ -224,7 +225,6 @@ return [
             'If the 88 ending is your choice, pay attention to the remaining digits too. A good number usually has a secondary pattern at the front, so the whole number feels complete when spoken. Browse the 88 Ending category in our catalog to see today’s options, and use the *88 search to filter straight to numbers with that lucky ending.',
         ],
     ],
-,
     'tren-nomor-cantik-2027' => [
         'title' => 'Beautiful-Number Trends for 2027',
         'excerpt' => 'Which patterns are most wanted in early 2027, how prices are moving, and how to use the newest catalog features to choose faster.',
@@ -308,4 +308,3 @@ Please check availability. Thank you!'],
     'ana' => ['title' => 'Page & click metrics', 'privacy' => 'anonymous, no IP/cookies', 'clicks' => 'WhatsApp clicks (cards)'],
     'rel' => ['chip' => 'v4.99 — \'SEMESTA 99\' Perfect Release', 'title' => 'Perfect Release: Thank You!', 'apresiasi' => 'Day 99 marks the finish line of 99 days of non-stop building: 40 pages, 10 languages, PWA, instant search, automated security/SEO/performance audits, and complete documentation. All of this exists because of your trust.', 'mitra' => 'Highest appreciation to our number supplier partners and basmallahperdana.com groups — honest, on-time feeds are the foundation of our catalog.', 'closing' => '\'Perfect\' is a direction, not a destination — the next roadmap comes from analytics data and customer feedback. Thank you! 🙏'],
 ];
-    'vb' => 'Beautiful numbers, honest prices',

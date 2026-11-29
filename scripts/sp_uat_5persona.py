@@ -3,11 +3,12 @@
 'pengunjung' berbeda, berjalan melawan KODE NYATA (bukan stub). Setiap gesekan
 yang ditemukan dicatat utk bug bash Hari 94. UAT manusia asli tetap dijadwalkan
 di hosting (docs/uat.md — agenda serahan)."""
+import os
 import json, math, os, re, sys
-sys.path.insert(0, '/tmp/push-semesta/scripts')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
 from sp_engine_port import load_index
 
-APP = "/tmp/push-semesta/semesta-perdana-php"
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "semesta-perdana-php")
 MARKUP = {'default': 5, 'cats': {'ekor88': 20, 'kembar': 12, 'pasangan': 10, 'berurutan': 8, 'tahun': 6}}
 ggesekan = []
 

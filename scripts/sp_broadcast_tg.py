@@ -4,6 +4,7 @@ Membaca pelanggan (data/tmp/tg_subscribers.json di host) + nomor baru vs
 data/tmp/last_broadcast_ids.json → kirim kabar via bot (kata kunci: digit
 substring di nomor ATAU nama kategori). JUJUR: tanpa token bot → keluar
 dengan pesan jelas, tanpa pengiriman palsu. Jalankan via cron/workflow sync."""
+import os
 import json, os, sys
 
 APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'semesta-perdana-php')

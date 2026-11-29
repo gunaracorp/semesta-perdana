@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Hari 83 Worklog-99: uji A/B hero — penugasan deterministik 50/50, ref hook
 server dgn cap 2 kunci, teks varian B ×10, aturan pemenang terdokumentasi."""
+import os
 import hashlib, re, sys
-APP = "/tmp/push-semesta/semesta-perdana-php"
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "semesta-perdana-php")
 j = open(f"{APP}/assets/js/main.js", encoding='utf-8').read()
 ix = open(f"{APP}/index.php", encoding='utf-8').read()
 h = open(f"{APP}/includes/layout/header.php", encoding='utf-8').read()

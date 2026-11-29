@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Hari 76 Worklog-99: uji lencana kolektor — threshold badge dari favorit
 sampel, pemetaan id→cats/op via indeks pencarian, privasi lokal."""
+import os
 import json, sys
-APP = "/tmp/push-semesta/semesta-perdana-php"
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "semesta-perdana-php")
 m = json.load(open(f"{APP}/assets/search/index.json"))
 rows = {}
 for fn in m['chunks']:

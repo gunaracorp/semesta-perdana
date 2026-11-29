@@ -5,6 +5,7 @@ HTML email ringkas (tabel inline-CSS utk klien email): nomor unggulan
 berhenti berlangganan. JUJUR: aplikasi TIDAK menyimpan email pembaca
 (privasi) — pengiriman manual oleh pengelola lewat tool email eksternal;
 daftar dikelola di luar aplikasi."""
+import os
 import json, math, os, sys
 from collections import Counter
 

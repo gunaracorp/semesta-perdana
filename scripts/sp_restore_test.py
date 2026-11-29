@@ -3,6 +3,7 @@
 (1) backup → (2) rusakkan salinan → (3) restore → (4) verifikasi hash &
 jumlah. Ini UJI NYATA (bukan dokumen): dijalankan terhadap salinan data/
 di direktori latihan sementara."""
+import os
 import hashlib, json, os, shutil, subprocess, sys, tempfile, time
 
 APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'semesta-perdana-php')

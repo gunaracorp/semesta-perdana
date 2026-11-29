@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Hari 75 Worklog-99: uji langganan Telegram — validasi chat/keys, dedupe,
 matching kata kunci (digit substring / kategori), jujur tanpa token."""
+import os
 import re, sys
-APP = "/tmp/push-semesta/semesta-perdana-php"
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "semesta-perdana-php")
 hlp = open(f"{APP}/includes/helpers.php", encoding='utf-8').read()
 pg = open(f"{APP}/pages/langganan.php", encoding='utf-8').read()
-bs = open("/tmp/push-semesta/scripts/sp_broadcast_tg.py", encoding='utf-8').read()
+bs = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sp_broadcast_tg.py"), encoding='utf-8').read()
 gagal = []
 def cek(n, ok, info=""):
     print(("✓" if ok else "✗"), n, info)

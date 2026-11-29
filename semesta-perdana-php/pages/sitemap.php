@@ -26,11 +26,11 @@ $sp_emit_urls = function (array $urls) {
 <?php
 };
 
-/* ---------- sitemap-nomor: kumpulkan sekali untuk chunking ---------- */
+/* ---------- sitemap-nomor: streaming per chunk (v5.1.0 — tanpa menampung
+   seluruh URL dataset 177 ribu dalam satu array) ---------- */
 if ($seg === 'nomor') {
-    $all = [];
-    foreach ($INDEX as $x) $all[] = [$x['path'], '0.8', date('Y-m-d', $x['added'])];
-    $nchunk = max(1, (int)ceil(count($all) / $CHUNK_SIZE));
+    $totalN = count($INDEX);
+    $nchunk = max(1, (int)ceil($totalN / $CHUNK_SIZE));
     if ($chunk === 0) { /* mode index chunk */
         ?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -42,7 +42,22 @@ if ($seg === 'nomor') {
         exit;
     }
     if ($chunk > $nchunk) { http_response_code(404); header('Content-Type: text/plain'); echo 'chunk tidak ada'; exit; }
-    $sp_emit_urls(array_slice($all, ($chunk - 1) * $CHUNK_SIZE, $CHUNK_SIZE));
+    $lo = ($chunk - 1) * $CHUNK_SIZE;
+    $hi = $lo + $CHUNK_SIZE;
+    ?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<?php
+    $i = 0;
+    foreach ($INDEX as $x) {
+        if ($i >= $hi) break;
+        if ($i >= $lo): ?>
+  <url><loc><?= e(canonical_url($x['path'])) ?></loc><lastmod><?= e(date('Y-m-d', $x['added'])) ?></lastmod><priority>0.8</priority></url>
+<?php endif;
+        $i++;
+    }
+    ?>
+</urlset>
+<?php
     exit;
 }
 

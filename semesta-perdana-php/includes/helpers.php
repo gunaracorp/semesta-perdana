@@ -195,9 +195,20 @@ function analyze_number($num) {
         'cats' => $cats, 'primary' => $primary,
     ];
 }
+/* v5.1.0: analisis malas — baris MySQL menyimpan pola ringkas saat impor;
+   struktur 'a' penuh dihitung HANYA untuk nomor yang benar-benar tampil
+   (kartu katalog, detail nomor, impan) lalu disimpan kembali di baris itu. */
+function sp_ensure_a(&$x) {
+    if (isset($x['a']) && is_array($x['a'])) return $x['a'];
+    if (!isset($x['n'])) return null;
+    $x['a'] = analyze_number($x['n']);
+    return $x['a'];
+}
+
 /** label chip siap tampil (teks mengikuti bahasa aktif) */
 function chip_labels($x) {
-    $a = isset($x['a']) && is_array($x['a']) ? $x['a'] : $x;
+    $a = sp_ensure_a($x);
+    if (!$a || !is_array($a)) return [];
     $chips = [];
     $run = $a['run'];
     if ($run['len'] >= 2) $chips[] = $run['d'] . '×' . $run['len'];
@@ -217,6 +228,65 @@ function sp_load_numbers() {
     static $rows = null;
     if ($rows !== null) return $rows;
     $rows = [];
+    /* v5.1.0: mode mysql — SEMUA baris dari database (pola praterkomputasi
+       saat impor; analisis penuh hanya utk nomor yang tampil). Baris dibangun
+       LANGSUNG siap-indeks (sudah berisi added+path) agar sp_build_index
+       pass-through tanpa menyalin 177 ribu baris — hemat memori. Bila DB
+       gagal dihubungi → jatuh ke CSV di bawah; situs tidak patah. */
+    if (function_exists('sp_mysql_mode') && sp_mysql_mode()) {
+        $pdo = sp_mysql_pdo();
+        if ($pdo !== null) {
+            try {
+                $st = $pdo->query('SELECT id, nomor, harga, status, umur_hari, operator, cat_primary, cats, run_d, run_len, serial_len, ekor FROM numbers ORDER BY id');
+                $now = time();
+                /* v5.1.0: nilai berulang (operator, primary, kombinasi kategori,
+                   status, dsb.) dibagi satu buffer refcounted — bukan salinan
+                   per baris; memuat 177 ribu baris tetap dalam batas memori */
+                $opBuf = []; $priBuf = []; $catsBuf = []; $sBuf = []; $rdBuf = []; $ekBuf = [];
+                while ($r = $st->fetch(PDO::FETCH_ASSOC)) {
+                    $spN = preg_replace('/\D/', '', (string)$r['nomor']);
+                    $spOp = (string)$r['operator'];
+                    $spOp = $opBuf[$spOp] ?? ($opBuf[$spOp] = $spOp);
+                    $spPri = (string)$r['cat_primary'];
+                    $spPri = $priBuf[$spPri] ?? ($priBuf[$spPri] = $spPri);
+                    $spCats = (string)$r['cats'];
+                    if ($spCats === '') $spCats = [];
+                    else $spCats = $catsBuf[$spCats] ?? ($catsBuf[$spCats] = explode('|', $spCats));
+                    $spS = trim((string)$r['status']);
+                    if ($spS === '') $spS = 'AVAILABLE';
+                    $spS = $sBuf[$spS] ?? ($sBuf[$spS] = $spS);
+                    $spRd = (string)$r['run_d'];
+                    $spRd = $rdBuf[$spRd] ?? ($rdBuf[$spRd] = $spRd);
+                    $spEk = (string)$r['ekor'];
+                    $spEk = $spEk === '' ? null : ($ekBuf[$spEk] ?? ($ekBuf[$spEk] = $spEk));
+                    $rows[] = [
+                        'id' => (int)$r['id'],
+                        'n'  => $spN,
+                        'p'  => (float)$r['harga'],
+                        's'  => $spS,
+                        'd'  => (int)$r['umur_hari'],
+                        'op'       => $spOp,
+                        'primary'  => $spPri,
+                        'cats'     => $spCats,
+                        'run_d'    => $spRd,
+                        'run_len'  => (int)$r['run_len'],
+                        'slen'     => (int)$r['serial_len'],
+                        'ekor'     => $spEk,
+                        'a'        => null,
+                        'added'    => $now - ((int)$r['umur_hari']) * 86400,
+                        'path'     => '/nomor/' . (int)$r['id'] . '/' . number_slug($spN),
+                    ];
+                }
+                unset($opBuf, $priBuf, $catsBuf, $sBuf, $rdBuf, $ekBuf);
+                $st->closeCursor();
+                if ($rows) return $rows;
+                if (function_exists('sp_log_error')) sp_log_error('mysql load: tabel numbers kosong — fallback CSV');
+            } catch (Throwable $e) {
+                if (function_exists('sp_log_error')) sp_log_error('mysql load: ' . $e->getMessage());
+            }
+            $rows = []; /* jatuh ke CSV */
+        }
+    }
     $file = SP_BASE_DIR . '/data/numbers.csv';
     if (($h = fopen($file, 'r')) !== false) {
         fgetcsv($h); // header
@@ -249,13 +319,18 @@ function sp_price_flags() {
 function sp_build_index() {
     $index = [];
     foreach (sp_load_numbers() as $x) {
-        $a = analyze_number($x['n']);
-        $x['op'] = detect_operator($x['n']);
-        $x['added'] = time() - $x['d'] * 86400;
-        $x['cats'] = $a['cats'];
-        $x['primary'] = $a['primary'];
-        $x['a'] = $a;
-        $x['path'] = '/nomor/' . $x['id'] . '/' . number_slug($x['n']);
+        if (isset($x['path']) && isset($x['cats'])) {
+            /* v5.1.0: baris MySQL sudah siap-indeks (pola praterkomputasi +
+               added + path dihitung saat memuat) — pass-through tanpa salinan */
+        } else {
+            $a = analyze_number($x['n']);
+            $x['op'] = detect_operator($x['n']);
+            $x['added'] = time() - $x['d'] * 86400;
+            $x['cats'] = $a['cats'];
+            $x['primary'] = $a['primary'];
+            $x['a'] = $a;
+            $x['path'] = '/nomor/' . $x['id'] . '/' . number_slug($x['n']);
+        }
         $index[] = $x;
     }
     return $index;
@@ -455,11 +530,17 @@ function filter_numbers($filters) {
         /* v4.17.0: rentang harga bebas min–max */
         if (isset($filters['pmin']) && $filters['pmin'] !== '' && $x['p'] < (float)$filters['pmin']) continue;
         if (isset($filters['pmax']) && $filters['pmax'] !== '' && $x['p'] > (float)$filters['pmax']) continue;
-        /* v4.19.0: tingkat kembaran & keberurutan minimal */
-        if (isset($filters['twin']) && $filters['twin'] !== '' && (int)$filters['twin'] > 1
-            && (!isset($x['a']['run']) || $x['a']['run']['len'] < (int)$filters['twin'])) continue;
-        if (isset($filters['seq']) && $filters['seq'] !== '' && (int)$filters['seq'] > 2
-            && (!isset($x['a']['slen']) || $x['a']['slen'] < (int)$filters['seq'])) continue;
+        /* v4.19.0: tingkat kembaran & keberurutan minimal
+           v5.1.0: baris MySQL memakai kolom praterkomputasi run_len/slen
+           (tanpa 'a' penuh) — kedua mode menghasilkan filter yang sama */
+        if (isset($filters['twin']) && $filters['twin'] !== '' && (int)$filters['twin'] > 1) {
+            $xRunLen = isset($x['a']) && is_array($x['a']) ? ($x['a']['run']['len'] ?? 0) : ($x['run_len'] ?? 0);
+            if ($xRunLen < (int)$filters['twin']) continue;
+        }
+        if (isset($filters['seq']) && $filters['seq'] !== '' && (int)$filters['seq'] > 2) {
+            $xSeqLen = isset($x['a']) && is_array($x['a']) ? ($x['a']['slen'] ?? 0) : ($x['slen'] ?? 0);
+            if ($xSeqLen < (int)$filters['seq']) continue;
+        }
         $list[] = $x;
     }
     $sort = isset($filters['sort']) ? $filters['sort'] : 'new';
@@ -651,7 +732,10 @@ function sp_log_tail($n = 10) {
 function sp_cache_bust() {
     $csv = @filemtime(SP_BASE_DIR . '/data/numbers.csv') ?: 0;
     $bk = @filemtime(SP_BASE_DIR . '/data/tmp/bookings.json') ?: 0;
-    return substr(sha1($csv . '|' . $bk . '|' . ($GLOBALS['CFG']['app_version'] ?? '')), 0, 10);
+    /* v5.1.0: mode penyimpanan ikut jadi sidik jari — ganti CSV↔MySQL atau
+       re-impor dataset (sig berubah) → cache lama kedaluwarsa otomatis */
+    $mode = ($GLOBALS['CFG']['storage'] ?? 'csv') === 'mysql' && function_exists('sp_mysql_sig') ? sp_mysql_sig() : 'csv';
+    return substr(sha1($csv . '|' . $bk . '|' . $mode . '|' . ($GLOBALS['CFG']['app_version'] ?? '')), 0, 10);
 }
 function sp_cache_fname($key) {
     return SP_BASE_DIR . '/data/tmp/cache/' . preg_replace('/[^a-z0-9_-]/i', '', $key) . '.html';

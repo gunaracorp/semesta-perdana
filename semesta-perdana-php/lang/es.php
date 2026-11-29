@@ -56,7 +56,8 @@ return [
     'search_hint' => 'Consejo: 0812* = comienza por · *8888 = termina en · *1212* = contiene · los espacios se ignoran',
     'updated' => 'Inventario actualizado:', 'sample_note' => 'Vista previa de la tarjeta de número',
     'sub' => 'Números bonitos con patrones, precios y estado honestos — actualizados de la fuente más reciente, sin recargos ocultos.',
-,
+    'vb' => 'Números bonitos, precios honestos',
+],
 'stats' => ['total' => 'Números registrados', 'avail' => 'Listos para tener', 'ops' => 'Operadoras', 'cats' => 'Categorías de patrones'],
 
 'home' => [
@@ -98,19 +99,19 @@ return [
     ['q' => '¿Puedo transferir el número a mi nombre?', 'a' => 'Sí. Asistimos la transferencia o el nuevo registro hasta que el número quede activo, conforme a la normativa de la operadora.'],
     ['q' => '¿Puedo pedir un número que no está en el catálogo?', 'a' => 'Sí. Envía el patrón o la combinación que deseas por WhatsApp y lo buscaremos en nuestra red de socios.'],
 
-    ['q' => '¿Necesito crear una cuenta para comprar?', 'a' => 'No hace falta. El sitio no tiene registro de cuentas — la búsqueda, las ofertas y la compra se realizan por WhatsApp con nuestro equipo.'],,
-    ['q' => '¿Cuánto tarda el número en activarse?', 'a' => 'Normalmente 1–3 días hábiles tras confirmar el pago, según la fila de registro del operador. El equipo informa el avance en cada etapa.'],,
-    ['q' => '¿Los precios del catálogo son finales?', 'a' => 'Los precios del catálogo siguen la fuente del inventario y pueden cambiar. El precio vinculante es el que el equipo confirma al comprar.'],,
-    ['q' => '¿Puedo revender un número comprado?', 'a' => 'Sí. Una vez registrado a su nombre, el número es totalmente suyo — incluida la reventa conforme a la ley aplicable.'],,
-    ['q' => '¿Qué tan seguro es el pago?', 'a' => 'El pago lo guía directamente nuestro equipo oficial por WhatsApp. Solo aceptamos la cuenta confirmada en el chat; el gateway oficial llegará pronto.'],,
-    ['q' => '¿Hay garantía si la activación falla?', 'a' => 'Sí. Un número que no se registra por problemas del operador o de la fuente se reembolsa íntegro en 7 días hábiles — indicado en los Términos y Condiciones.'],,
-    ['q' => '¿De dónde salen los números del catálogo?', 'a' => 'De stock interno y socios oficiales. En modo demo el catálogo son datos de ejemplo y no una oferta vinculante.'],,
-    ['q' => '¿Se guardan mis datos personales en el sitio?', 'a' => 'No. El sitio no almacena formularios en servidores; el historial de búsqueda, favoritos y comparaciones viven solo en su dispositivo (vea la Política de Privacidad).'],,
-    ['q' => '¿Puedo comprar más de un número a la vez?', 'a' => 'Sí. Envíe por WhatsApp la lista de números que desea y el equipo organizará disponibilidad y pago en conjunto.'],,
-    ['q' => '¿Qué diferencia hay entre pasangan, aabb y abab?', 'a' => 'Pasangan: los dígitos finales se repiten (ej. 7766). AABB: dos pares adyacentes (1122). ABAB: patrón alternado (1212). El catálogo lo detecta automáticamente.'],,
-    ['q' => '¿Es legal comprar un número bonito?', 'a' => 'Legal. Los números telefónicos son activos del operador liberados a los usuarios; solo conectamos compradores con números de fuentes oficiales y el registro sigue siendo oficial ante el operador.'],,
-    ['q' => '¿Puedo ver una prueba del número antes de pagar?', 'a' => 'Sí. Pida al equipo una captura o prueba de propiedad de la fuente antes de pagar; con gusto lo hacemos.'],,
-    ['q' => '¿Hay números para negocios o microempresas?', 'a' => 'Hay muchos patrones fáciles de recordar. Use los filtros de categoría o complete el formulario de consulta de presupuesto en la página de Contacto — recomendamos según su presupuesto.'],,
+    ['q' => '¿Necesito crear una cuenta para comprar?', 'a' => 'No hace falta. El sitio no tiene registro de cuentas — la búsqueda, las ofertas y la compra se realizan por WhatsApp con nuestro equipo.'],
+    ['q' => '¿Cuánto tarda el número en activarse?', 'a' => 'Normalmente 1–3 días hábiles tras confirmar el pago, según la fila de registro del operador. El equipo informa el avance en cada etapa.'],
+    ['q' => '¿Los precios del catálogo son finales?', 'a' => 'Los precios del catálogo siguen la fuente del inventario y pueden cambiar. El precio vinculante es el que el equipo confirma al comprar.'],
+    ['q' => '¿Puedo revender un número comprado?', 'a' => 'Sí. Una vez registrado a su nombre, el número es totalmente suyo — incluida la reventa conforme a la ley aplicable.'],
+    ['q' => '¿Qué tan seguro es el pago?', 'a' => 'El pago lo guía directamente nuestro equipo oficial por WhatsApp. Solo aceptamos la cuenta confirmada en el chat; el gateway oficial llegará pronto.'],
+    ['q' => '¿Hay garantía si la activación falla?', 'a' => 'Sí. Un número que no se registra por problemas del operador o de la fuente se reembolsa íntegro en 7 días hábiles — indicado en los Términos y Condiciones.'],
+    ['q' => '¿De dónde salen los números del catálogo?', 'a' => 'De stock interno y socios oficiales. En modo demo el catálogo son datos de ejemplo y no una oferta vinculante.'],
+    ['q' => '¿Se guardan mis datos personales en el sitio?', 'a' => 'No. El sitio no almacena formularios en servidores; el historial de búsqueda, favoritos y comparaciones viven solo en su dispositivo (vea la Política de Privacidad).'],
+    ['q' => '¿Puedo comprar más de un número a la vez?', 'a' => 'Sí. Envíe por WhatsApp la lista de números que desea y el equipo organizará disponibilidad y pago en conjunto.'],
+    ['q' => '¿Qué diferencia hay entre pasangan, aabb y abab?', 'a' => 'Pasangan: los dígitos finales se repiten (ej. 7766). AABB: dos pares adyacentes (1122). ABAB: patrón alternado (1212). El catálogo lo detecta automáticamente.'],
+    ['q' => '¿Es legal comprar un número bonito?', 'a' => 'Legal. Los números telefónicos son activos del operador liberados a los usuarios; solo conectamos compradores con números de fuentes oficiales y el registro sigue siendo oficial ante el operador.'],
+    ['q' => '¿Puedo ver una prueba del número antes de pagar?', 'a' => 'Sí. Pida al equipo una captura o prueba de propiedad de la fuente antes de pagar; con gusto lo hacemos.'],
+    ['q' => '¿Hay números para negocios o microempresas?', 'a' => 'Hay muchos patrones fáciles de recordar. Use los filtros de categoría o complete el formulario de consulta de presupuesto en la página de Contacto — recomendamos según su presupuesto.'],
     ['q' => '¿Cómo presento una queja o reclamo?', 'a' => 'Dentro de 3 días tras la entrega, con prueba de pago, al WhatsApp del admin. Respondemos en máximo 3 días hábiles según los Términos.'],],
 
 'number_page' => [
@@ -123,7 +124,7 @@ return [
     'similar' => 'Números similares', 'copy' => 'Copiar número',
     'copied' => '¡Número copiado!',
     'note' => 'Precio de origen y recargo mostrados con honestidad. Transacciones oficiales solo por el admin de WhatsApp de esta página.',
-,
+],
 'category_page' => [
     'crumb' => 'Categoría',
     'title_tpl' => '{cat}',
@@ -140,7 +141,7 @@ return [
     'kicker' => 'Buscador de números', 'title' => 'Catálogo de números dorados',
     'crumb' => 'Catálogo',
     'sub' => 'Catálogo completo: filtra por operador, patrón, precio y estado honesto — búsqueda instantánea.',
-,
+],
 'buy' => [
     'kicker' => 'Guía', 'title' => 'Cómo comprar', 'sub' => 'Cuatro pasos sencillos desde la búsqueda hasta tener el número activo.',
     'crumb' => 'Cómo comprar',
@@ -224,7 +225,6 @@ return [
             'Si la terminación 88 es tu elección, fíjate también en los dígitos restantes. Un buen número suele tener un patrón secundario al principio, de modo que el número entero se siente completo al pronunciarse. Explora la categoría Terminación 88 en nuestro catálogo para ver las opciones de hoy, y usa la búsqueda *88 para filtrar directamente los números con esa terminación de la suerte.',
         ],
     ],
-,
     'tren-nomor-cantik-2027' => [
         'title' => 'Tendencias de Números Bonitos 2027',
         'excerpt' => 'Qué patrones se buscan más a inicios de 2027, cómo se mueven los precios y cómo usar las funciones nuevas del catálogo para elegir más rápido.',
@@ -308,4 +308,3 @@ Por favor verifiquen disponibilidad. ¡Gracias!'],
     'ana' => ['title' => 'Métricas de páginas y clics', 'privacy' => 'anónimo, sin IP/cookies', 'clicks' => 'Clics de WhatsApp (tarjetas)'],
     'rel' => ['chip' => 'v4.99 — Lanzamiento perfecto \'SEMESTA 99\'', 'title' => 'Lanzamiento perfecto: ¡Gracias!', 'apresiasi' => 'El día 99 es la meta de 99 días de construcción sin parar: 40 páginas, 10 idiomas, PWA, búsqueda instantánea, auditorías automáticas de seguridad/SEO/rendimiento y documentación completa. Todo existe gracias a vuestra confianza.', 'mitra' => 'Máximo agradecimiento a nuestros socios proveedores de números y a basmallahperdana.com groups — los feeds honestos y puntuales son la base de nuestro catálogo.', 'closing' => '\'Perfecto\' es una dirección, no un destino — la siguiente hoja de ruta saldrá de los datos analíticos y el feedback de los clientes. ¡Gracias! 🙏'],
 ];
-    'vb' => 'Números bonitos, precios honestos',

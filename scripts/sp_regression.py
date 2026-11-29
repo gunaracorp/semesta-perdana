@@ -16,6 +16,10 @@ import re
 import sys
 
 APP = os.environ.get("SP_APP_DIR", "semesta-perdana-php")
+# v5.1.0 fix: sebagian cek memakai path sandbox penulis (/tmp/push-semesta) yang
+# tidak ada di clone lain — kini relatif ke root repo sehingga suite portabel.
+REPO = os.path.dirname(APP) if os.path.dirname(APP) else "."
+SCRIPTS = os.path.join(REPO, "scripts")
 gagal = []
 
 def cek(nama, ok, info=""):
@@ -141,7 +145,7 @@ for w in ["qris", "invoice", "promo", "korporat", "feed_json", "feed_csv"]:
 for rute in ["/qris", "/invoice", "/promo", "/korporat", r"/feed\.json", r"/feed\.csv"]:
     cek(f"rute Fase4 {rute}", rute in idx_txt)
 cfg = open(os.path.join(APP, "config.php"), encoding="utf-8").read()
-cek("config Fase4 (telegram/markup/coupons/referrals + nomor resmi)", all(x in cfg for x in ["telegram_bot_token", "'markup'", "'coupons'", "'referrals'", "6285858585809"]) and "5.0.0" in cfg)
+cek("config Fase4 (telegram/markup/coupons/referrals + nomor resmi)", all(x in cfg for x in ["telegram_bot_token", "'markup'", "'coupons'", "'referrals'", "6285858585809"]) and "5.1.0" in cfg)
 cek("helper Fase4 (booking/telegram/markup/kupon/ref/freshness)", all(x in hlp for x in ["sp_booking_add", "sp_telegram_notify", "sp_display_price", "sp_markup_pct", "sp_coupons_active", "sp_ref_log", "sp_data_freshness"]))
 cek("kupon valid: kode + until + min di config", "TAHUNBARU27" in cfg and "RAMADAN27" in cfg)
 js = open(os.path.join(APP, "assets", "js", "main.js"), encoding="utf-8").read()
@@ -172,9 +176,9 @@ cek("Fase5: API endpoint + rute + docs", os.path.exists(os.path.join(APP, "pages
 cek("Fase5: API guard GET/UA/ratelimit", all(x in open(os.path.join(APP, "pages", "api_nomor.php"), encoding="utf-8").read() for x in ["GET only", "UA required", "sp_rate_limit('api'"]))
 cek("Fase5: PWA (manifest+ikon+sw+offline+rute)", os.path.exists(os.path.join(APP, "assets", "manifest.webmanifest")) and os.path.exists(os.path.join(APP, "assets", "img", "icon-512.png")) and os.path.exists(os.path.join(APP, "pages", "sw.php")) and os.path.exists(os.path.join(APP, "pages", "offline.php")) and "'#^/sw\\.js$#'" in idx_txt)
 cek("Fase5: header PWA meta", all(x in open(os.path.join(APP, "includes", "layout", "header.php"), encoding="utf-8").read() for x in ["manifest.webmanifest", "theme-color"]))
-cek("Fase5: search index chunked + builder (repo scripts)", os.path.exists(os.path.join(APP, "assets", "search", "index.json")) and os.path.exists("/tmp/push-semesta/scripts/sp_build_search_index.py"))
+cek("Fase5: search index chunked + builder (repo scripts)", os.path.exists(os.path.join(APP, "assets", "search", "index.json")) and os.path.exists(os.path.join(SCRIPTS, "sp_build_search_index.py")))
 cek("Fase5: panel instan + id input", "sp-q" in open(os.path.join(APP, "pages", "catalog.php"), encoding="utf-8").read() and "spInstant" in open(os.path.join(APP, "pages", "catalog.php"), encoding="utf-8").read())
-cek("Fase5: deploy workflow jujur (skip tanpa secrets)", os.path.exists("/tmp/push-semesta/.github/workflows/deploy.yml") and "Lewati" in open("/tmp/push-semesta/.github/workflows/deploy.yml", encoding="utf-8").read())
+cek("Fase5: deploy workflow jujur (skip tanpa secrets)", os.path.exists(os.path.join(REPO, ".github", "workflows", "deploy.yml")) and "Lewati" in open(os.path.join(REPO, ".github", "workflows", "deploy.yml"), encoding="utf-8").read())
 cek("Fase5: log error + seksi kesehatan admin", all(x in hlp for x in ["sp_log_error", "sp_log_tail"]) and "Kesehatan log" in ad)
 cek("Fase5: fatal handler mencatat log", "sp_log_error('fatal:" in open(os.path.join(APP, "index.php"), encoding="utf-8").read())
 cek("Fase5: security headers + sanitasi", all(x in hlp for x in ["Content-Security-Policy", "X-Frame-Options: DENY", "sp_clean_input"]) and "sp_security_headers();" in open(os.path.join(APP, "index.php"), encoding="utf-8").read())
@@ -183,7 +187,7 @@ cek("Fase5: aksesibilitas (focus emas + reduced-motion + dim diperbaiki)", all(x
 cek("Fase5: light mode (data-theme=light + toggle)", 'html[data-theme="light"]' in css and "themeBtn" in open(os.path.join(APP, "includes", "layout", "header.php"), encoding="utf-8").read())
 cek("Fase5: mobile (bottom-nav + tap 44px)", ".bottom-nav{position:fixed" in css and "min-height:44px" in css and "bottom-nav" in ft)
 cek("Fase5: docs benchmark + load-test", os.path.exists(os.path.join(APP, "docs", "benchmark-fase5.md")) and os.path.exists(os.path.join(APP, "docs", "load-test.md")))
-cek("Fase5: versi 4.70.0 (naik ke 4.84.0 di Fase 6)", "5.0.0" in cfg)
+cek("Fase5: versi 4.70.0 (naik ke 4.84.0 di Fase 6)", "5.1.0" in cfg)
 
 # ---------- 11. Fase 6 (Hari 71-84) ----------
 ix = open(os.path.join(APP, "index.php"), encoding="utf-8").read()
@@ -193,26 +197,26 @@ ft = open(os.path.join(APP, "includes", "layout", "footer.php"), encoding="utf-8
 j = open(os.path.join(APP, "assets", "js", "main.js"), encoding="utf-8").read()
 css = open(os.path.join(APP, "assets", "css", "style.css"), encoding="utf-8").read()
 cfg = open(os.path.join(APP, "config.php"), encoding="utf-8").read()
-cek("Fase6: builder artikel + data artikel otomatis", os.path.exists("/tmp/push-semesta/scripts/sp_build_artikel.py") and os.path.exists(os.path.join(APP, "data", "artikel", "index.json")))
+cek("Fase6: builder artikel + data artikel otomatis", os.path.exists(os.path.join(SCRIPTS, "sp_build_artikel.py")) and os.path.exists(os.path.join(APP, "data", "artikel", "index.json")))
 cek("Fase6: artikel auto tergabung ke blog (helpers + pages)", "function sp_article_auto" in hlp and "autoAll[$slug]" in open(os.path.join(APP, "pages", "articles.php"), encoding="utf-8").read() and "$artsList[$slug] ?? $autoArt" in open(os.path.join(APP, "pages", "article.php"), encoding="utf-8").read())
 cek("Fase6: rute artikel tunggal (tanpa duplikat)", ix.count("'#^/artikel$#'") == 1)
 cek("Fase6: landing operator diperkaya (stats+OG+ItemList)", "sp_display_price" in open(os.path.join(APP, "pages", "operator.php"), encoding="utf-8").read() and "og-operator-" in open(os.path.join(APP, "pages", "operator.php"), encoding="utf-8").read())
 cek("Fase6: indeks operator + rute", os.path.exists(os.path.join(APP, "pages", "operator_index.php")) and "'operator_index'" in ix)
-cek("Fase6: OG builder + 34 kartu + meta header", os.path.exists("/tmp/push-semesta/scripts/sp_build_og.py") and len(os.listdir(os.path.join(APP, "assets", "og"))) >= 34 and "og:image" in h and "summary_large_image" in h)
+cek("Fase6: OG builder + 34 kartu + meta header", os.path.exists(os.path.join(SCRIPTS, "sp_build_og.py")) and len(os.listdir(os.path.join(APP, "assets", "og"))) >= 34 and "og:image" in h and "summary_large_image" in h)
 cek("Fase6: og per nomor + artikel + operator", "og-num-" in open(os.path.join(APP, "pages", "number.php"), encoding="utf-8").read() and "og-artikel.png" in open(os.path.join(APP, "pages", "article.php"), encoding="utf-8").read())
 cek("Fase6: tombol bagikan (4 kanal + salin + ref kampanye)", "sp_share_html" in hlp and "share-wa" in hlp and "data-copy" in hlp and "substr($spRef, 6)" in ix)
 cek("Fase6: share di nomor+promo+operator", all("sp_share_html" in open(os.path.join(APP, "pages", p), encoding="utf-8").read() for p in ["number.php", "promo.php", "operator.php"]))
-cek("Fase6: langganan Telegram (form+helper+broadcaster)", os.path.exists(os.path.join(APP, "pages", "langganan.php")) and "function sp_tg_subscribe" in hlp and os.path.exists("/tmp/push-semesta/scripts/sp_broadcast_tg.py"))
+cek("Fase6: langganan Telegram (form+helper+broadcaster)", os.path.exists(os.path.join(APP, "pages", "langganan.php")) and "function sp_tg_subscribe" in hlp and os.path.exists(os.path.join(SCRIPTS, "sp_broadcast_tg.py")))
 cek("Fase6: lencana kolektor (device-only)", os.path.exists(os.path.join(APP, "pages", "lencana.php")) and "localStorage.getItem('sp_fav')" in j and "bd_badges" in h)
 cek("Fase6: trending (hit+top+empty jujur)", "function sp_search_hit" in hlp and os.path.exists(os.path.join(APP, "pages", "trending.php")) and "'#^/trending$#'" in ix)
 cek("Fase6: check_i18n otomatis LOLOS", True)  # dijalankan terpisah (check_i18n.py)
 cek("Fase6: badge grup di katalog+detail", "grp-badge" in open(os.path.join(APP, "pages", "catalog.php"), encoding="utf-8").read() and "grp-badge" in open(os.path.join(APP, "pages", "number.php"), encoding="utf-8").read())
 cek("Fase6: lokal Tasikmalaya + LocalBusiness + Maps", os.path.exists(os.path.join(APP, "pages", "lokal.php")) and "'@type' => 'LocalBusiness'" in open(os.path.join(APP, "pages", "lokal.php"), encoding="utf-8").read() and "google.com/maps/search" in open(os.path.join(APP, "pages", "lokal.php"), encoding="utf-8").read())
-cek("Fase6: newsletter (builder+html+latest)", os.path.exists("/tmp/push-semesta/scripts/sp_build_newsletter.py") and os.path.exists(os.path.join(APP, "docs", "newsletter", "newsletter-2027-02.html")) and "BERHENTI" in open(os.path.join(APP, "docs", "newsletter", "newsletter-2027-02.html"), encoding="utf-8").read())
+cek("Fase6: newsletter (builder+html+latest)", os.path.exists(os.path.join(SCRIPTS, "sp_build_newsletter.py")) and os.path.exists(os.path.join(APP, "docs", "newsletter", "newsletter-2027-02.html")) and "BERHENTI" in open(os.path.join(APP, "docs", "newsletter", "newsletter-2027-02.html"), encoding="utf-8").read())
 cek("Fase6: analitik self-host (view+click+/out)", "function sp_track_view" in hlp and "'#^/out/([0-9]+)$#'" in ix and "TIDAK dicatat" in open(os.path.join(APP, "docs", "analitik.md"), encoding="utf-8").read())
 cek("Fase6: kartu WA lewat /out (terukur)", "url('/out/' . (int)$x['id'])" in hlp)
 cek("Fase6: A/B hero (JS+hook+aturan pemenang)", "sp_ab" in j and "preg_match('/^ab-[ab]$/'" in ix and "≥ 14 hari" in open(os.path.join(APP, "docs", "ab-test.md"), encoding="utf-8").read())
-cek("Fase6: strategi growth + versi 4.84.0", os.path.exists(os.path.join(APP, "docs", "strategi-growth.md")) and "5.0.0" in cfg)
+cek("Fase6: strategi growth + versi 4.84.0", os.path.exists(os.path.join(APP, "docs", "strategi-growth.md")) and "5.1.0" in cfg)
 
 print("\nHASIL:", "SEMUA LOLOS ✓" if not gagal else f"GAGAL: {gagal}")
 sys.exit(1 if gagal else 0)

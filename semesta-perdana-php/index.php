@@ -26,6 +26,7 @@ $GLOBALS['BASE_COOKIE'] = ($BASE === '' || $BASE === '/') ? '/' : $BASE;
 /* ---------- helper & i18n ---------- */
 require SP_BASE_DIR . '/includes/helpers.php';
 require SP_BASE_DIR . '/includes/sp_db.php';
+require SP_BASE_DIR . '/includes/sp_mysql.php'; /* v5.1.0: mode MySQL opsional — semua nomor via DB */
 /* v4.64.0 (Hari 64): security headers sebelum output apa pun + sanitasi kontrol karakter */
 sp_security_headers();
 sp_clean_input($_GET);
@@ -38,7 +39,7 @@ require SP_BASE_DIR . '/includes/layout/footer.php';
 $LNG = i18n_init($CFG);
 $L = $LNG['data'];
 
-/* ---------- data inventaris (CSV) ---------- */
+/* ---------- data inventaris (CSV atau MySQL — lihat config.storage) ---------- */
 $INDEX = sp_build_index();
 $CATS = sp_cat_meta();
 $OPS = sp_op_meta();

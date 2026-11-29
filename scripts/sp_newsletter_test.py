@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Hari 81 Worklog-99: uji newsletter — unggulan data nyata, harga markup,
 artikel, struktur email, unsubscribe."""
+import os
 import json, math, re, sys
-sys.path.insert(0, '/tmp/push-semesta/scripts')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
 from sp_engine_port import load_index
-APP = "/tmp/push-semesta/semesta-perdana-php"
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "semesta-perdana-php")
 MARKUP = {'default': 5, 'cats': {'ekor88': 20, 'kembar': 12, 'pasangan': 10, 'berurutan': 8, 'tahun': 6}}
 def disp(p, cats):
     for c, pct in MARKUP['cats'].items():

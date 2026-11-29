@@ -4,6 +4,7 @@ Chunked agar sanggup naik ke 177 ribu nomor: chunk 2000 item → 89 berkas.
 Sumber data: port engine (load_index) — SATU sumber kebenaran dgn aplikasi;
 harga_jual dihitung DI BUILDER (markup integer identik PHP). Jalankan ulang
 setiap sinkronisasi mingguan (bisa dihook workflow sync)."""
+import os
 import json, math, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

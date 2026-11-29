@@ -3,9 +3,10 @@
 Tiga jalur diukur: (A) render katalog tanpa cache (filter + 12 kartu),
 (B) cache HIT (string saja), (C) beban serentak 8 pekerja × 50 permintaan.
 Metodologi uji beban di host asli (ab/k6) ada di docs/load-test.md."""
+import os
 import sys, time, statistics
 from concurrent.futures import ThreadPoolExecutor
-sys.path.insert(0, '/tmp/push-semesta/scripts')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
 from sp_engine_port import load_index
 
 MARKUP = {'default': 5, 'cats': {'ekor88': 20, 'kembar': 12, 'pasangan': 10, 'berurutan': 8, 'tahun': 6}}

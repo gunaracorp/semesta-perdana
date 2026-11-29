@@ -7,13 +7,20 @@ $page = [
     'path' => '/statistik-harga', 'nav' => '', 'body_class' => 'page-heat',
 ];
 layout_header($page);
-$avail = array_values(array_filter($GLOBALS['INDEX'], function ($x) { return $x['s'] === 'AVAILABLE'; }));
+/* v5.1.0: satu pass tanpa menyalin baris (hemat memori untuk dataset 177 ribu —
+   hanya harga (int) yang dikumpulkan per kategori/operator; render sama persis) */
 $maxP = 0;
-foreach ($avail as $x) { if ($x['p'] > $maxP) $maxP = $x['p']; }
-/* statistik satu kelompok nomor */
-$stats = function (array $list) {
-    if (!$list) return null;
-    $ps = array_map(function ($x) { return $x['p']; }, $list);
+$byCat = [];
+$byOp = [];
+foreach ($GLOBALS['INDEX'] as $x) {
+    if ($x['s'] !== 'AVAILABLE') continue;
+    if ($x['p'] > $maxP) $maxP = $x['p'];
+    foreach ($x['cats'] as $k) $byCat[$k][] = $x['p'];
+    $byOp[$x['op']][] = $x['p'];
+}
+/* statistik satu kelompok harga */
+$stats = function (array $ps) {
+    if (!$ps) return null;
     sort($ps);
     $n = count($ps);
     $med = $n % 2 ? $ps[intdiv($n, 2)] : ($ps[intdiv($n, 2) - 1] + $ps[intdiv($n, 2)]) / 2;
@@ -40,19 +47,13 @@ $heatRow = function ($label, $s) use ($w) {
 <div class="container" style="padding-top:6px">
   <?= crumb_html([[t('nav.home'), '/'], [t('heat.title'), '']]) ?>
 
-  <?php /* ---- per kategori pola ---- */
-  $byCat = [];
-  foreach ($avail as $x) foreach ($x['cats'] as $k) $byCat[$k][] = $x;
-  ?>
+  <?php /* ---- per kategori pola ---- */ ?>
   <div class="versi-list reveal" style="margin-top:16px">
     <div style="padding:12px 14px"><span class="sec-k"><?= e(t('heat.cat_title')) ?></span></div>
     <?php foreach (sp_cat_meta() as $k => $m): $s = $stats($byCat[$k] ?? []); if ($s) $heatRow(t('cats.' . $k), $s); endforeach; ?>
   </div>
 
-  <?php /* ---- per operator ---- */
-  $byOp = [];
-  foreach ($avail as $x) $byOp[$x['op']][] = $x;
-  ?>
+  <?php /* ---- per operator ---- */ ?>
   <div class="versi-list reveal" style="margin-top:22px">
     <div style="padding:12px 14px"><span class="sec-k"><?= e(t('heat.op_title')) ?></span></div>
     <?php foreach (array_keys(sp_op_meta()) as $op): $s = $stats($byOp[$op] ?? []); if ($s) $heatRow($op, $s); endforeach; ?>

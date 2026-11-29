@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Hari 82 Worklog-99: uji analitik privasi — bump dgn cap, /out redirect,
 kartu pakai /out, TANPA IP/kuki di kode tracking."""
+import os
 import re, sys
-APP = "/tmp/push-semesta/semesta-perdana-php"
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "semesta-perdana-php")
 hlp = open(f"{APP}/includes/helpers.php", encoding='utf-8').read()
 ix = open(f"{APP}/index.php", encoding='utf-8').read()
 op = open(f"{APP}/pages/out.php", encoding='utf-8').read()

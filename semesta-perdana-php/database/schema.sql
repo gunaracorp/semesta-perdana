@@ -1,7 +1,10 @@
--- SEMESTA PERDANA — skema MySQL (fase produksi berikutnya)
--- Saat ini situs berjalan dengan data/numbers.csv (tanpa database).
--- Skema ini disiapkan agar transisi ke MySQL di shared hosting cukup
--- mengimpor file ini lewat phpMyAdmin dan mengganti loader di includes/helpers.php.
+-- SEMESTA PERDANA — skema MySQL
+-- v5.1.0: tabel `numbers` menyertakan KOLOM PRA-TERKOMPUTASI pola
+-- (operator, cat_primary, cats, run_d, run_len, serial_len, ekor) yang diisi
+-- oleh database/numbers-mysql-full.sql (dibangun scripts/sp_make_mysql_full.py
+-- dari port engine yang sama dengan aplikasi) — aplikasi membaca tabel ini
+-- apa adanya, tanpa analisis pola per permintaan.
+-- Cara impor lengkap utk pemula: docs/panduan-deploy-cpanel-v6 (DOCX+PDF).
 
 CREATE TABLE IF NOT EXISTS `numbers` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -9,12 +12,22 @@ CREATE TABLE IF NOT EXISTS `numbers` (
   `harga` BIGINT UNSIGNED NOT NULL DEFAULT 0,
   `status` ENUM('AVAILABLE','RESERVED','SOLD','HIDDEN') NOT NULL DEFAULT 'AVAILABLE',
   `umur_hari` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `operator` VARCHAR(16) NOT NULL DEFAULT '',
+  `cat_primary` VARCHAR(16) NOT NULL DEFAULT '',
+  `cats` VARCHAR(64) NOT NULL DEFAULT '',
+  `run_d` CHAR(1) NOT NULL DEFAULT '',
+  `run_len` TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  `serial_len` TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  `ekor` CHAR(2) NULL DEFAULT NULL,
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_nomor` (`nomor`),
   KEY `idx_status_harga` (`status`, `harga`),
-  KEY `idx_nomor` (`nomor`)
+  KEY `idx_nomor` (`nomor`),
+  KEY `idx_operator` (`operator`),
+  KEY `idx_cat_primary` (`cat_primary`),
+  KEY `idx_cats` (`cats`(32))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `number_categories` (

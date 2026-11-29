@@ -3,6 +3,7 @@
 per pekan dari DATA NYATA (tren pola, statistik kategori, harga per operator).
 Output: data/artikel/{slug}.json — tanpa fakta karangan. Jalankan ulang tiap
 sinkronisasi mingguan; artikel lama dibiarkan (arsip)."""
+import os
 import json, math, os, sys
 from collections import Counter
 from datetime import date, timedelta

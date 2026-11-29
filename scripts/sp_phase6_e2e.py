@@ -2,10 +2,11 @@
 """Hari 84 Worklog-99 (v4.84.0): uji END-TO-END Fase 6 — perjalanan pengunjung:
 beranda → baca artikel otomatis → landing operator → share → langganan kata
 kunci → kumpulkan lencana → ikut trending → newsletter & A/B siap dipakai."""
+import os
 import json, math, os, re, sys, time
-sys.path.insert(0, '/tmp/push-semesta/scripts')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
 from sp_engine_port import load_index
-APP = "/tmp/push-semesta/semesta-perdana-php"
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "semesta-perdana-php")
 gagal = []
 def cek(n, ok, info=""):
     print(("✓" if ok else "✗"), n, info)

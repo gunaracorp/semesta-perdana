@@ -9,15 +9,27 @@ $a = null; $sim = []; $myOp = '';
 if ($valid) {
     $a = analyze_number($n);
     $myOp = detect_operator($n);
-    /* skor kemiripan: kategori sama ×2, digit kembar sama, ekor sama, operator sama */
+    /* skor kemiripan: kategori sama ×2, digit kembar sama, ekor sama, operator sama
+       v5.1.0: baris MySQL memakai pola praterkomputasi (run_d/run_len/ekor) —
+       kandidat per tingkat skor dibatasi 500 (hasil 4 teratas tetap sebanding,
+       memori tetap terkendali untuk dataset 177 ribu) */
+    $BUCKET_CAP = 500;
+    $bucket = [];
     $cand = [];
     foreach ($GLOBALS['INDEX'] as $v) {
         if ($v['s'] !== 'AVAILABLE') continue;
         $score = count(array_intersect($a['cats'], $v['cats'])) * 2;
-        if ($a['run']['len'] >= 2 && $a['run']['d'] === $v['a']['run']['d']) $score++;
-        if ($a['ekor'] && $a['ekor'] === $v['a']['ekor']) $score++;
+        $vRunD = isset($v['a']) && is_array($v['a']) ? ($v['a']['run']['d'] ?? '') : ($v['run_d'] ?? '');
+        $vRunLen = isset($v['a']) && is_array($v['a']) ? ($v['a']['run']['len'] ?? 0) : ($v['run_len'] ?? 0);
+        $vEkor = isset($v['a']) && is_array($v['a']) ? ($v['a']['ekor'] ?? null) : ($v['ekor'] ?? null);
+        if ($a['run']['len'] >= 2 && $a['run']['d'] === $vRunD) $score++;
+        if ($a['ekor'] && $a['ekor'] === $vEkor) $score++;
         if ($myOp === $v['op']) $score++;
-        if ($score > 0) $cand[] = ['v' => $v, 'sc' => $score];
+        if ($score <= 0) continue;
+        if (!isset($bucket[$score])) $bucket[$score] = 0;
+        if ($bucket[$score] >= $BUCKET_CAP) continue;
+        $bucket[$score]++;
+        $cand[] = ['v' => $v, 'sc' => $score];
     }
     usort($cand, function ($x, $y) {
         return ($y['sc'] <=> $x['sc']) ?: ($x['v']['p'] <=> $y['v']['p']);
