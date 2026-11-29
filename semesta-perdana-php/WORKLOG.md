@@ -125,6 +125,20 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | **v5.1.3** | **29-11-2026** | **🎯 KONTRAS WCAG AA MODE SIANG — permukaan gelap permanen (footer/header/nav/input/kartu kontak) teksnya terang semua: SEBELUM 1,2–1,9:1 → SESUDAH 5,3–8,9:1 (audit terukur sp_kontras_audit.py); kartu kontak terang + aksen ungu-indigo (pilihan pemilik); CSS cache-buster v11** | ✅ **Rilis** |
 | **v6.0.0** | **29-11-2026** | **👑 SUPER APP SEMESTA PERDANA v.6 — nama PT sesuai NPWP resmi PT Solusi Digital Manajemen Internasional (03.989.768.1-425.000, KPP Pratama Tasikmalaya) di 23 file; mode siang BEBAS HITAM → ungu royal (header/footer/search-row/select/nav/scrollbar + ink violet) — audit kontras 28 pasangan SEMUA AA; footer upgrade (badge Super App + blok legal NPWP + grup induk & situs resmi); KODE TOKO 28 persis induk basmallahperdana.com (dropdown 'Semua Kode' '*') + i18n 10 bahasa; CSS v12** | ✅ **Rilis** |
 | **v6.5.0** | **29-11-2026** | **🚀 RILIS BISNIS NYATA — tanpa jejak demo; rekening resmi RAHMADINI (persis induk basmallahperdana.com) di /cara-pembelian & /kontak + anti-fraud; modul marketplace TikTok Shop/Shopee/Tokopedia/Lazada (chip 'Segera'); SEO FULL-ENGINE v6.5 konsilium 46 dewan pakar (robots meta Rich Results, hreflang self-referencing, og:locale:alternate, JSON-LD Organization diperkaya NPWP/kontak/grup/sameAs, verifikasi GSC/Bing/Yandex siap tempel, robots.txt per-bot, sitemap hreflang xhtml:link, CSS v13/JS v22)** | ✅ **Rilis** |
+| **v6.5.1** | **29-11-2026** | **🔐 VERIFIKASI GOOGLE SEARCH CONSOLE AKTIF — kode resmi pemilik DHT7aoEmLtKNJ1RwCZ8BcqE4Kqtt4Ph698Lo0Mpbyjs ditetapkan di config (seo.google_site_verification); meta <meta name="google-site-verification"> otomatis tercetak di SEMUA halaman via header.php; terverifikasi render PHP 8.2 wasm 4/4 rute (/, /faq, /tentang, /katalog) 200 OK; php-wasm renderer kini permanen di scripts/preview (package.json + node_modules) + patch storage CSV khusus wasm** | ✅ **Rilis** |
+
+---
+
+## 🔐 v6.5.1 — Verifikasi Google Search Console Aktif (2026-11-29)
+
+Aktivasi langkah terakhir SEO verifikasi kepemilikan situs yang disiapkan sejak v6.5.0. Kode diberikan langsung oleh pemilik dari **Google Search Console** (properti `semestaperdana.web.id`), lalu ditetapkan di satu tempat: `config.php → seo.google_site_verification`. `header.php` otomatis mencetak meta tag di seluruh halaman (katalog, detail nomor, artikel, halaman statis, 404/500) — tanpa satu pun file halaman yang perlu diubah.
+
+- **Meta terpasang global:** `<meta name="google-site-verification" content="DHT7aoEmLtKNJ1RwCZ8BcqE4Kqtt4Ph698Lo0Mpbyjs">` — hanya dicetak bila config terisi, jadi varian tanpa kode tetap bersih.
+- **Bukti render (PHP 8.2 wasm):** 4/4 rute uji (`/`, `/faq`, `/tentang`, `/katalog`) status 200 dan memuat meta persis — skrip bukti `scripts/preview/probe-verifikasi.mjs` (baru).
+- **Infrastruktur renderer:** `@php-wasm/node` kini terpasang **permanen** di `scripts/preview/` (package.json + node_modules, bukan lagi symlink ke /tmp yang mudah terhapus); `render.mjs` & probe memakai path lokal; config di dalam FS wasm di-patch ke dataset CSV (MySQL hanya untuk hosting) sehingga render tidak menyentuh socket database.
+- **Langkah pemilik setelah deploy:** buka [Search Console](https://search.google.com/search-console) → properti `semestaperdana.web.id` → klik **Verifikasi**. Selesai — sitemap `sitemap.xml` sudah siap diajukan.
+
+**File:** `config.php` (kode + app_version 6.5.1), `WORKLOG.md`, `scripts/preview/{probe-verifikasi.mjs,render.mjs,package.json}`.
 
 ---
 

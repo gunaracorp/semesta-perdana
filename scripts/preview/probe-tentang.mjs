@@ -1,5 +1,5 @@
 import { PHP, PHPRequestHandler, loadPHPRuntime } from '@php-wasm/universal';
-import * as loaderMod from '/tmp/php-wasm/node_modules/@php-wasm/node-8-2/asyncify/php_8_2.js';
+import * as loaderMod from './node_modules/@php-wasm/node-8-2/asyncify/php_8_2.js';
 import fs from 'node:fs'; import path from 'node:path';
 const SRC = process.argv[2] || '/home/z/my-project/semesta-perdana/semesta-perdana-php';
 const DOCROOT = '/var/www';

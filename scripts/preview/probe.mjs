@@ -1,5 +1,5 @@
 import { PHP, PHPRequestHandler, loadPHPRuntime } from '@php-wasm/universal';
-import * as loaderMod from '/tmp/php-wasm/node_modules/@php-wasm/node-8-2/asyncify/php_8_2.js';
+import * as loaderMod from './node_modules/@php-wasm/node-8-2/asyncify/php_8_2.js';
 const rid = await loadPHPRuntime(loaderMod, { phpWasmAsyncMode: 'asyncify' });
 const php = new PHP(rid);
 php.mkdirTree('/var/www');

@@ -7,7 +7,7 @@
  * Output: /home/z/my-project/download/preview-semesta-perdana/
  */
 import { PHP, PHPRequestHandler, loadPHPRuntime } from '@php-wasm/universal';
-import * as loaderMod from '/tmp/php-wasm/node_modules/@php-wasm/node-8-2/asyncify/php_8_2.js';
+import * as loaderMod from './node_modules/@php-wasm/node-8-2/asyncify/php_8_2.js';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -46,6 +46,12 @@ for (const rel of walk(SRC)) {
   php.mkdirTree(path.dirname(p));
   php.writeFile(p, fs.readFileSync(path.join(SRC, rel)));
 }
+/* Pratinjau memakai dataset CSV — MySQL hanya ada di hosting. Patch config
+   HANYA di dalam FS wasm (repo tidak tersentuh), agar render tidak mencoba
+   membuka socket database yang tidak tersedia di sandbox. */
+php.writeFile(DOCROOT + '/config.php',
+  fs.readFileSync(path.join(SRC, 'config.php'), 'utf8')
+    .replace("'storage' => 'mysql'", "'storage' => 'csv'"));
 const handler = new PHPRequestHandler({
   php, documentRoot: DOCROOT, absoluteUrl: HOST + '/',
   getFileNotFoundAction: () => ({ type: 'internal-redirect', uri: '/index.php' }),

@@ -11,8 +11,9 @@ return [
     /* v6.0.0 — "SUPER APP SEMESTA PERDANA": nama PT mengikuti NPWP resmi
        (PT Solusi Digital Manajemen Internasional), mode siang bebas hitam →
        tema ungu royal, footer upgrade, kode toko tersamakan dengan induk.
-       v6.5.0 — rilis bisnis nyata: tanpa mode demo, rekening resmi & marketplace. */
-    'app_version' => '6.5.0',
+       v6.5.0 — rilis bisnis nyata: tanpa mode demo, rekening resmi & marketplace.
+       v6.5.1 — verifikasi Google Search Console aktif (meta resmi semua halaman). */
+    'app_version' => '6.5.1',
 
     /* ---------- SUMBER DATA ----------
        'csv'   = default aman (600 premium dari data/numbers.csv, tanpa DB)
@@ -117,7 +118,10 @@ return [
        Isi dari Google Search Console / Bing Webmaster Tools / Yandex Webmaster;
        KOSONG = meta tidak dicetak (aman). Tim IT tinggal menempelkan kodenya. */
     'seo' => [
-        'google_site_verification' => '',
+        /* v6.5.1: KODE VERIFIKASI RESMI — diberikan langsung oleh pemilik dari
+           Google Search Console (properti semestaperdana.web.id). Meta
+           <meta name="google-site-verification"> otomatis tercetak di semua halaman. */
+        'google_site_verification' => 'DHT7aoEmLtKNJ1RwCZ8BcqE4Kqtt4Ph698Lo0Mpbyjs',
         'bing_site_verification'   => '',
         'yandex_site_verification' => '',
     ],
