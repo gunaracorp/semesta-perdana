@@ -513,4 +513,32 @@ Please check availability. Thank you!'],
         'rule5' => 'One theme, absolute contrast: light text ONLY on dark surfaces, dark text ONLY on light surfaces (amethyst buttons). White-on-white and dark-on-dark are forbidden — every pair is tested at WCAG 4.5:1.',
         'note' => 'This page is part of the v9 transparency commitment: design that is explained is design that can be judged, tested, and maintained.',
     ],
+    /* v11.1.0: NOMOR PASANGAN 4-8 DIGIT (psg) + STATISTIK BISNIS (heatx) + BERANDA PADAT (homex) */
+    'psg' => [
+        'menu' => 'Paired Numbers',
+        'kicker' => 'Paired Collection',
+        'n_tpl' => '{n}-Digit Pairs',
+        'sub' => 'Numbers with repetition strength of {n} digits — repeated identical blocks or long identical runs — computed live from the current catalog.',
+        'crumb' => 'Paired Numbers',
+        'about_t' => 'What are {n}-Digit Pairs?',
+        'about' => 'Numbers at this level contain a repeated {n}-digit block (e.g. ABCD·ABCD), a run of {n} identical digits (e.g. 1111), or both. Larger {n} means rarer — levels are exact, so each number appears on exactly one page.',
+        'empty' => 'No number at this pair level yet.',
+        'tabs' => 'Pair levels',
+        'note' => 'Pair level is computed automatically from the number pattern: repeated block (ABCD ABCD), identical run (1111), or a repeated block inside the number. Exact levels — every number appears in one level only.',
+    ],
+    'heatx' => [
+        'sum_k' => 'Market Summary',
+        'ktotal' => 'Total Numbers',
+        'kavail' => 'Available',
+        'kops' => 'Operators',
+        'kavgp' => 'Average Price',
+        'dist_t' => 'Price Range Spread (available numbers)',
+        'top_t' => 'Top Patterns (primary category, top 10)',
+    ],
+    'homex' => [
+        'best_k' => 'Best Picks',
+        'best_t' => 'Best Numbers per Category',
+        'best_s' => 'Most premium stock in each favorite category — highest prices first, all server-rendered.',
+    ],
+
 ];

@@ -54,6 +54,11 @@ function layout_footer($page) {
         <?php foreach ($footerCats as $fc): ?>
         <li><a href="<?= e(url('/kategori/' . $cats[$fc]['slug'])) ?>"><?= e(t('cats.' . $fc)) ?></a></li>
         <?php endforeach; ?>
+        <?php /* v11.1.0: direktori pasangan 4–8 digit — R9: setiap halaman baru
+           masuk nav footer, submenu header, dan sitemap-pages sekaligus */ ?>
+        <?php foreach ([4, 5, 6, 7, 8] as $spLv): ?>
+        <li><a href="<?= e(url('/pasangan/' . $spLv . '-digit')) ?>">🤝 <?= e(t('psg.n_tpl', ['n' => fmt_num($spLv)])) ?></a></li>
+        <?php endforeach; ?>
       </ul>
     </div>
     <div class="f-col">
@@ -110,7 +115,7 @@ function layout_footer($page) {
         <text x="32" y="40" font-family="Georgia,serif" font-size="24" fill="#4c1d95" text-anchor="middle">SP</text>
       </svg>
       <?php /* v9.0.0: nama rilis resmi — Super App Semesta Perdana v.9 "PRISMA NUSA" */ ?>
-      <p class="super-badge">Super App Semesta Perdana · v.10</p>
+      <p class="super-badge">Super App Semesta Perdana · v.<?= e(explode('.', (string)($CFG['app_version'] ?? '11.0.0'))[0]) ?></p>
       <p class="own-label"><?= e(t('footer.own')) ?></p>
       <p class="own-name">PT Solusi Digital Manajemen Internasional</p>
       <p class="own-sub">Tasikmalaya · <?= e(t('footer.since')) ?> 2015</p>
@@ -170,7 +175,7 @@ function layout_footer($page) {
   </a>
 </div>
 <script>window.SP_WAC={admin:<?= json_encode($CFG['wa_admin']) ?>,open:<?= json_encode(t('wac.open_hint'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,ctx:<?= json_encode(t('wac.ctx_tpl'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>};</script>
-<script src="<?= e((defined('SP_BASE_PATH') ? SP_BASE_PATH : '') . '/assets/js/main.js?v=35') ?>" defer></script>
+<script src="<?= e((defined('SP_BASE_PATH') ? SP_BASE_PATH : '') . '/assets/js/main.js?v=36') ?>" defer></script>
 </body>
 </html>
     <?php

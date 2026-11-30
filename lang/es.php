@@ -513,4 +513,32 @@ Por favor verifiquen disponibilidad. ¡Gracias!'],
         'rule5' => 'Un solo tema, contraste absoluto: texto claro SOLO sobre fondo oscuro, texto oscuro SOLO sobre fondo claro (botones amatista). Blanco sobre blanco y oscuro sobre oscuro están prohibidos — cada par se prueba a WCAG 4,5:1.',
         'note' => 'Esta página es parte del compromiso de transparencia de la v9: el diseño explicado es el diseño que puede evaluarse, probarse y mantenerse.',
     ],
+    /* v11.1.0: NOMOR PASANGAN 4-8 DIGIT (psg) + STATISTIK BISNIS (heatx) + BERANDA PADAT (homex) */
+    'psg' => [
+        'menu' => 'Números Pareja',
+        'kicker' => 'Colección Pareja',
+        'n_tpl' => 'Parejas de {n} dígitos',
+        'sub' => 'Números con fuerza de repetición de {n} dígitos — bloques idénticos repetidos o series de dígitos iguales — calculada en vivo del catálogo actual.',
+        'crumb' => 'Números Pareja',
+        'about_t' => '¿Qué son las parejas de {n} dígitos?',
+        'about' => 'Los números de este nivel contienen un bloque de {n} dígitos repetido (p. ej. ABCD·ABCD), {n} dígitos iguales seguidos (p. ej. 1111) o ambos. A mayor {n}, más raro — niveles exactos: cada número aparece en una sola página.',
+        'empty' => 'Aún no hay números en este nivel de pareja.',
+        'tabs' => 'Niveles de pareja',
+        'note' => 'El nivel se calcula automáticamente del patrón: bloque repetido (ABCD ABCD), serie igual (1111) o bloque repetido dentro del número. Niveles exactos — cada número en un solo nivel.',
+    ],
+    'heatx' => [
+        'sum_k' => 'Resumen del Mercado',
+        'ktotal' => 'Total de Números',
+        'kavail' => 'Disponibles',
+        'kops' => 'Operadores',
+        'kavgp' => 'Precio Promedio',
+        'dist_t' => 'Distribución por Rango (números disponibles)',
+        'top_t' => 'Patrones Populares (categoría principal, top 10)',
+    ],
+    'homex' => [
+        'best_k' => 'Mejores Selecciones',
+        'best_t' => 'Mejores Números por Categoría',
+        'best_s' => 'El stock más premium de cada categoría favorita — precios altos primero, todo renderizado en servidor.',
+    ],
+
 ];

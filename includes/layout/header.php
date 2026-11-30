@@ -69,8 +69,8 @@ function layout_header($page) {
 <?php /* v9.1.0 "SATU CAHAYA": sistem tema siang/malam DIHAPUS TOTAL (permintaan
    pemilik) — satu tema gelap kontras absolut; tidak ada lagi localStorage
    sp_theme, tombol 🌙, atau anti-flash script yang bisa membuat tombol mati. */ ?>
-<link rel="preload" as="style" fetchpriority="high" href="<?= e($basePath . '/assets/css/style.css?v=23') ?>">
-<link rel="stylesheet" href="<?= e($basePath . '/assets/css/style.css?v=23') ?>">
+<link rel="preload" as="style" fetchpriority="high" href="<?= e($basePath . '/assets/css/style.css?v=24') ?>">
+<link rel="stylesheet" href="<?= e($basePath . '/assets/css/style.css?v=24') ?>">
 <?php /* v10.0.0 CMS: override aksen brand dari CMS (config.brand_accent) —
    kosong = pakai bawaan tema AMETHIS IMPERIUM */ ?>
 <?php if (function_exists('sp_accent_vars') && !empty($CFG['brand_accent'])): ?><style><?= sp_accent_vars($CFG['brand_accent']) ?></style><?php endif; ?>
@@ -181,6 +181,17 @@ if (!empty($CFG['live']['checkout']) && is_file(SP_BASE_DIR . '/data/checkout-du
       <ul>
         <li><a href="<?= e(url('/')) ?>"<?= $nav === 'home' ? ' class="active"' : '' ?>><?= e(t('nav.home')) ?></a></li>
         <li><a href="<?= e(url('/katalog')) ?>"<?= $nav === 'catalog' ? ' class="active"' : '' ?>><?= e(t('nav.catalog')) ?></a></li>
+        <?php /* v11.1.0: submenu NOMOR PASANGAN 4–8 digit — paritas menu situs
+           induk. Desktop: dropdown hover/focus-within; mobile: selalu terlihat
+           di drawer (progressive enhancement — tidak butuh JS). */ ?>
+        <li class="has-sub<?= $nav === 'pasangan' ? ' active-parent' : '' ?>">
+          <a href="<?= e(url('/pasangan/4-digit')) ?>"<?= $nav === 'pasangan' ? ' class="active"' : '' ?>><?= e(t('psg.menu')) ?><svg class="sub-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+          <ul class="sub">
+            <?php foreach ([4, 5, 6, 7, 8] as $spLv): ?>
+            <li><a href="<?= e(url('/pasangan/' . $spLv . '-digit')) ?>"<?= $nav === 'pasangan' && isset($page['psg_level']) && $page['psg_level'] === $spLv ? ' class="sel"' : '' ?>><?= e(t('psg.n_tpl', ['n' => fmt_num($spLv)])) ?></a></li>
+            <?php endforeach; ?>
+          </ul>
+        </li>
         <li><a href="<?= e(url('/kategori/kembar')) ?>"<?= $nav === 'categories' ? ' class="active"' : '' ?>><?= e(t('nav.categories')) ?></a></li>
         <li><a href="<?= e(url('/cara-pembelian')) ?>"<?= $nav === 'buy' ? ' class="active"' : '' ?>><?= e(t('nav.buy')) ?></a></li>
         <li><a href="<?= e(url('/faq')) ?>"<?= $nav === 'faq' ? ' class="active"' : '' ?>><?= e(t('nav.faq')) ?></a></li>

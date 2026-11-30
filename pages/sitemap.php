@@ -109,7 +109,9 @@ if ($seg === 'pages') {
              /* v8.0.0: cek peruntukan — landing keyword numerologi */
              ['/peruntukan', '0.6', $today],
              /* v9.0.0: sistem warna PRISMA NUSA + direktori kode toko (semua 28 kode) */
-             ['/warna', '0.5', $today], ['/toko', '0.7', $today]];
+             ['/warna', '0.5', $today], ['/toko', '0.7', $today],
+             /* v11.1.0: NOMOR PASANGAN 4–8 digit — direktori baru (R9: wajib sitemap) */
+             ['/pasangan/4-digit', '0.8', $today], ['/pasangan/5-digit', '0.8', $today], ['/pasangan/6-digit', '0.8', $today], ['/pasangan/7-digit', '0.8', $today], ['/pasangan/8-digit', '0.8', $today]];
 } elseif ($seg === 'kategori') {
     foreach (sp_cat_meta() as $meta) $urls[] = ['/kategori/' . $meta['slug'], '0.8', $today];
 } elseif ($seg === 'operator') {

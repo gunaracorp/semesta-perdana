@@ -513,4 +513,32 @@ Mohon dicek ketersediaannya. Terima kasih!'],
         'rule5' => 'Satu tema, kontras absolut: teks terang HANYA di latar gelap, teks gelap HANYA di latar terang (tombol amethis). Teks putih di atas putih dan teks gelap di atas gelap dilarang keras — setiap pasangan diuji WCAG 4,5:1.',
         'note' => 'Halaman ini adalah bagian dari komitmen transparansi v9: desain yang dijelaskan adalah desain yang bisa dinilai, diuji, dan dijaga.',
     ],
+    /* v11.1.0: NOMOR PASANGAN 4-8 DIGIT (psg) + STATISTIK BISNIS (heatx) + BERANDA PADAT (homex) */
+    'psg' => [
+        'menu' => 'Nomor Pasangan',
+        'kicker' => 'Koleksi Pasangan',
+        'n_tpl' => 'Pasangan {n} Digit',
+        'sub' => 'Nomor dengan pengulangan kuat setara {n} digit — blok sama berulang atau kembaran berjalan — dihitung langsung dari stok data terkini.',
+        'crumb' => 'Nomor Pasangan',
+        'about_t' => 'Apa itu Pasangan {n} Digit?',
+        'about' => 'Nomor pada tingkat ini memuat blok {n} digit yang sama berulang (contoh ABCD·ABCD), kembaran {n} digit sama berjalan (contoh 1111), atau kombinasi keduanya. Semakin besar {n}, semakin langka — pembagian tingkat dibuat eksak sehingga nomor hanya tampil di satu halaman.',
+        'empty' => 'Belum ada nomor pada tingkat pasangan ini.',
+        'tabs' => 'Tingkat pasangan',
+        'note' => 'Tingkat pasangan dihitung otomatis dari pola nomor: blok berulang (ABCD ABCD), kembaran berjalan (1111), atau blok sama berulang di tengah nomor. Pembagian eksak — tiap nomor tampil di satu tingkat saja.',
+    ],
+    'heatx' => [
+        'sum_k' => 'Ringkasan Pasar',
+        'ktotal' => 'Total Nomor',
+        'kavail' => 'Tersedia',
+        'kops' => 'Operator',
+        'kavgp' => 'Harga Rata-rata',
+        'dist_t' => 'Sebaran Rentang Harga (nomor tersedia)',
+        'top_t' => 'Pola Terpopuler (kategori utama, top 10)',
+    ],
+    'homex' => [
+        'best_k' => 'Pilihan Terbaik',
+        'best_t' => 'Nomor Terbaik per Kategori',
+        'best_s' => 'Stok paling premium tiap kategori favorit — harga tertinggi lebih dulu, semua dirender server.',
+    ],
+
 ];

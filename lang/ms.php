@@ -513,4 +513,32 @@ Sila semak ketersediaan. Terima kasih!'],
         'rule5' => 'Satu tema, kontras mutlak: teks cerah HANYA di latar gelap, teks gelap HANYA di latar cerah (butang amethis). Putih atas putih & gelap atas gelap dilarang keras — setiap pasangan diuji WCAG 4.5:1.',
         'note' => 'Halaman ini sebahagian daripada komitmen ketelusan v9: reka bentuk yang dijelaskan ialah reka bentuk yang boleh dinilai, diuji, dan diselenggara.',
     ],
+    /* v11.1.0: NOMOR PASANGAN 4-8 DIGIT (psg) + STATISTIK BISNIS (heatx) + BERANDA PADAT (homex) */
+    'psg' => [
+        'menu' => 'Nombor Berpasangan',
+        'kicker' => 'Koleksi Berpasangan',
+        'n_tpl' => 'Pasangan {n} Digit',
+        'sub' => 'Nombor dengan pengulangan kuat setara {n} digit — blok sama berulang atau kembaran berjalan — dikira terus daripada stok semasa.',
+        'crumb' => 'Nombor Berpasangan',
+        'about_t' => 'Apakah Pasangan {n} Digit?',
+        'about' => 'Nombor pada tahap ini mengandungi blok {n} digit sama berulang (cth. ABCD·ABCD), kembaran {n} digit sama berturut (cth. 1111) atau kedua-duanya. Semakin besar {n}, semakin jarang — tahap dibahagikan secara eksak, setiap nombor hanya muncul di satu halaman.',
+        'empty' => 'Tiada nombor pada tahap pasangan ini lagi.',
+        'tabs' => 'Tahap pasangan',
+        'note' => 'Tahap pasangan dikira automatik daripada pola nombor: blok berulang (ABCD ABCD), kembaran berjalan (1111) atau blok berulang dalam nombor. Tahap eksak — setiap nombor hanya dalam satu tahap.',
+    ],
+    'heatx' => [
+        'sum_k' => 'Ringkasan Pasar',
+        'ktotal' => 'Jumlah Nombor',
+        'kavail' => 'Tersedia',
+        'kops' => 'Operator',
+        'kavgp' => 'Harga Purata',
+        'dist_t' => 'Taburan Julat Harga (nombor tersedia)',
+        'top_t' => 'Pola Popular (kategori utama, 10 teratas)',
+    ],
+    'homex' => [
+        'best_k' => 'Pilihan Terbaik',
+        'best_t' => 'Nombor Terbaik per Kategori',
+        'best_s' => 'Stok paling premium setiap kategori kegemaran — harga tertinggi dahulu, semua dirender pelayan.',
+    ],
+
 ];

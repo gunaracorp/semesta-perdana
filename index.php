@@ -125,6 +125,8 @@ if ($path === '/index.php') $path = '/';
 $ROUTES = [
     ['#^/$#',                    'home'],
     ['#^/katalog$#',             'catalog'],
+    /* v11.1.0: NOMOR PASANGAN 4–8 digit — paritas menu situs induk basmallahperdana.com */
+    ['#^/pasangan/([4-8])-digit$#', 'pasangan'],
     ['#^/nomor/(\d+)(?:/([a-z0-9\-]+))?$#', 'number'],
     ['#^/kategori/([a-z0-9\-]+)$#', 'category'],
     ['#^/operator/([a-z0-9\-]+)$#', 'operator'],

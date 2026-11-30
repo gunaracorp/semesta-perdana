@@ -23,6 +23,21 @@ usort($featured, function ($a, $b) { return $b['p'] <=> $a['p']; });
 $featured = array_slice($featured, 0, 8);
 usort($latest, function ($a, $b) { return $b['added'] <=> $a['added']; });
 $latest = array_slice($latest, 0, 8);
+/* v11.1.0: TERBAIK PER KATEGORI — kepadatan listing situs pusat, kualitas kartu v11.
+   3 kategori favorit × 8 nomor tersedia termahal, SEMUA dirender server (R2:
+   terlihat tanpa JS). Angka = stok tersedia nyata (R4, tanpa hardcode). */
+$bestCats = ['kembar', 'pasangan', 'ekor88'];
+$best = array_fill_keys($bestCats, []);
+foreach ($INDEX as $x) {
+    if ($x['s'] !== 'AVAILABLE') continue;
+    foreach ($bestCats as $bc) {
+        if (in_array($bc, $x['cats'], true)) $best[$bc][] = $x;
+    }
+}
+foreach ($bestCats as $bc) {
+    usort($best[$bc], function ($a, $b) { return $b['p'] <=> $a['p']; });
+    $best[$bc] = array_slice($best[$bc], 0, 8);
+}
 $artsList = tr('articles');
 $artMeta = [ ['apa-itu-nomor-cantik', 1767844800], ['memilih-nomor-untuk-bisnis', 1771046400], ['rahasia-ekor-88', 1772688000] ];
 ?>
@@ -103,6 +118,27 @@ $artMeta = [ ['apa-itu-nomor-cantik', 1767844800], ['memilih-nomor-untuk-bisnis'
     </div>
     <div class="grid"><?php foreach ($featured as $x) echo card_html($x); ?></div>
     <div class="load-wrap"><a class="btn btn-ghost" href="<?= e(url('/katalog?sort=desc')) ?>"><?= e(t('home.see_all')) ?></a></div>
+  </div>
+</section>
+
+<?php /* v11.1.0: TERBAIK PER KATEGORI — blok nomor langsung di beranda ala
+   kepadatan basmallahperdana.com (server-rendered, tanpa JS, harga + WA) */ ?>
+<section class="sec" id="terbaik" style="padding-top:0">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="sec-k"><?= e(t('homex.best_k')) ?></span>
+      <h2 class="sec-title"><?= e(t('homex.best_t')) ?></h2>
+      <p class="sec-sub"><?= e(t('homex.best_s')) ?></p>
+    </div>
+    <?php foreach ($bestCats as $bc): $spArr = $best[$bc]; if (!count($spArr)) continue; ?>
+    <div class="best-cat">
+      <div class="best-cat-head">
+        <h3 class="best-cat-title"><i class="cat-dot" aria-hidden="true"></i> <?= e(t('cats.' . $bc)) ?> <span class="best-cat-n"><?= e(fmt_num($stats['cats'][$bc] ?? 0)) ?></span></h3>
+        <a class="link-btn" href="<?= e(url('/kategori/' . $catMeta[$bc]['slug'])) ?>"><?= e(t('home.see_all')) ?> →</a>
+      </div>
+      <div class="grid"><?php foreach ($spArr as $x) echo card_html($x); ?></div>
+    </div>
+    <?php endforeach; ?>
   </div>
 </section>
 

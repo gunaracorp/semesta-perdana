@@ -339,6 +339,38 @@ function sp_ensure_a(&$x) {
     return $x['a'];
 }
 
+/* ---------- v11.1.0: KEKUATAN PASANGAN (pasangan 4–8 digit) ----------
+   Angka N terbesar sehingga nomor memuat pengulangan kuat setara N digit,
+   dari TIGA sumber pola (murni string nomor — identik utk SQLite/MySQL/CSV):
+     (1) RUN digit sama berjalan — kolom run_len sudah tersimpan di baris
+         DB/CSV (skema v9), nol biaya komputasi (contoh 1111 → N=4);
+     (2) BLOK EKOR berulang — N digit terakhir = N digit sebelumnya
+         (contoh ABCD ABCD → N=4; 900900 → N=3);
+     (3) BLOK BERULANG di mana pun, berdekatan — backreference (\d{k})\1
+         untuk k=8..5, k terbesar menang (contoh 12345 12345 → N=5).
+   Bucket halaman /pasangan/{n}-digit EKSAK (== n) — tiap nomor tampil di
+   TEPAT satu tingkat, tiap halaman konten unik (anti duplikat SEO). */
+function sp_pasangan_strength($x) {
+    $n = (string)$x['n'];
+    $len = strlen($n);
+    $stg = (int)($x['run_len'] ?? 1);
+    if ($stg >= 8) return 8; /* jembatan kecepatan: tak ada blok >8 di halaman */
+    /* (2) blok ekor berulang — k terbesar dulu, berhenti di kecocokan pertama */
+    $maxK = (int)floor($len / 2);
+    if ($maxK > 8) $maxK = 8;
+    for ($k = $maxK; $k >= 2; $k--) {
+        if (substr($n, -$k) === substr($n, -$k * 2, -$k)) { if ($k > $stg) $stg = $k; break; }
+    }
+    /* (3) blok berulang berdekatan di mana pun (hanya k besar — k≤4 pada ekor
+        sudah tercakup (2); di tengah nomor jarang & tetap dihitung) */
+    if ($stg < 8 && $len >= 10) {
+        for ($k = min(8, (int)floor($len / 2)); $k >= 5; $k--) {
+            if (preg_match('/(\d{' . $k . '})\1/', $n)) { if ($k > $stg) $stg = $k; break; }
+        }
+    }
+    return $stg < 4 ? 0 : $stg; /* tingkat 1–3 tidak berhalaman — normalisasi 0 */
+}
+
 /* ---------- v8.0.0: SKOR CANTIK — skor kemewahan pola 0–100 (deterministik)
    Komponen: kembaran (run), berurutan (±1), palindrom, ekor 88/kembar,
    kelangkaan digit, pola tahun lahir. Murni dari string nomor — bekerja
