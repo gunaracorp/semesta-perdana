@@ -1,4 +1,5 @@
--- Dibangun otomatis dari dataset scrape resmi + port engine aplikasi. (v8.5.0: + kode_toko)
+-- SEMESTA PERDANA — dump lengkap 177.855 nomor + kode_toko (v8.5.1)
+-- INSERT berbatch 1000 baris/statement agar lolos max_allowed_packet & anti timeout.
 SET NAMES utf8mb4;
 START TRANSACTION;
 
@@ -1002,7 +1003,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081211103033',300000,'AVAILABLE',8,'TELKOMSEL','kembar','kembar','1',3,2,NULL,'IN'),
 ('081211103088',500000,'AVAILABLE',9,'TELKOMSEL','ekor88','kembar|ekor88','1',3,2,'88','OK'),
 ('081211103133',300000,'AVAILABLE',10,'TELKOMSEL','kembar','kembar','1',3,2,NULL,'gx'),
-('081211103188',500000,'AVAILABLE',11,'TELKOMSEL','ekor88','kembar|ekor88','1',3,2,'88','AL'),
+('081211103188',500000,'AVAILABLE',11,'TELKOMSEL','ekor88','kembar|ekor88','1',3,2,'88','AL');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081211103223',300000,'AVAILABLE',12,'TELKOMSEL','abba','kembar|abba','1',3,2,NULL,'SL'),
 ('081211103232',1000000,'AVAILABLE',13,'TELKOMSEL','pasangan','kembar|pasangan|abab','1',3,2,NULL,'YB'),
 ('081211103288',500000,'AVAILABLE',14,'TELKOMSEL','ekor88','kembar|ekor88','1',3,2,'88','JP'),
@@ -2002,7 +2005,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081212125299',800000,'AVAILABLE',18,'TELKOMSEL','kembar','kembar','9',2,2,NULL,'NSM'),
 ('081212125305',200000,'AVAILABLE',19,'TELKOMSEL','','','0',1,2,NULL,'N2'),
 ('081212125330',300000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','3',2,2,NULL,'JOB'),
-('081212125332',300000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','3',2,2,NULL,'N2'),
+('081212125332',300000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','3',2,2,NULL,'N2');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081212125337',300000,'AVAILABLE',22,'TELKOMSEL','kembar','kembar','3',2,2,NULL,'afn'),
 ('081212125362',200000,'AVAILABLE',23,'TELKOMSEL','','','0',1,2,NULL,'OK'),
 ('081212125392',200000,'AVAILABLE',24,'TELKOMSEL','','','0',1,2,NULL,'IN'),
@@ -3002,7 +3007,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081213135936',122000,'AVAILABLE',28,'TELKOMSEL','','','0',1,1,NULL,'PEB'),
 ('081213135938',122000,'AVAILABLE',29,'TELKOMSEL','','','0',1,1,NULL,'JOB'),
 ('081213135953',100000,'AVAILABLE',30,'TELKOMSEL','','','0',1,1,NULL,'AL'),
-('081213135995',240000,'AVAILABLE',1,'TELKOMSEL','abba','kembar|abba','9',2,1,NULL,'bjkt'),
+('081213135995',240000,'AVAILABLE',1,'TELKOMSEL','abba','kembar|abba','9',2,1,NULL,'bjkt');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081213136188',301000,'AVAILABLE',2,'TELKOMSEL','ekor88','kembar|ekor88','8',2,1,'88','gx'),
 ('081213136190',182000,'AVAILABLE',3,'TELKOMSEL','','','0',1,1,NULL,'NCS'),
 ('081213136265',100000,'AVAILABLE',4,'TELKOMSEL','','','0',1,2,NULL,'Y1K1'),
@@ -4002,7 +4009,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081216168921',100000,'AVAILABLE',8,'TELKOMSEL','','','0',1,2,NULL,'JP'),
 ('081216168931',100000,'AVAILABLE',9,'TELKOMSEL','','','0',1,2,NULL,'YB'),
 ('081216168942',100000,'AVAILABLE',10,'TELKOMSEL','','','0',1,2,NULL,'BT'),
-('081216168943',100000,'AVAILABLE',11,'TELKOMSEL','','','0',1,2,NULL,'AK'),
+('081216168943',100000,'AVAILABLE',11,'TELKOMSEL','','','0',1,2,NULL,'AK');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('0812161777',10001,'AVAILABLE',12,'TELKOMSEL','kembar','kembar','7',3,2,NULL,'ag'),
 ('081216180588',201000,'AVAILABLE',13,'TELKOMSEL','ekor88','kembar|ekor88','8',2,1,'88','JP'),
 ('081216180700',201000,'AVAILABLE',14,'TELKOMSEL','ekor00','kembar|ekor00','0',2,1,'00','bjkt'),
@@ -5002,7 +5011,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081219991961',1000000,'AVAILABLE',18,'TELKOMSEL','tahun','kembar|tahun','9',3,1,NULL,'ag'),
 ('081219991963',1000000,'AVAILABLE',19,'TELKOMSEL','tahun','kembar|tahun','9',3,1,NULL,'N2'),
 ('081219991967',1000000,'AVAILABLE',20,'TELKOMSEL','tahun','kembar|tahun','9',3,2,NULL,'SN'),
-('081219991973',1000000,'AVAILABLE',21,'TELKOMSEL','tahun','kembar|tahun','9',3,1,NULL,'SN'),
+('081219991973',1000000,'AVAILABLE',21,'TELKOMSEL','tahun','kembar|tahun','9',3,1,NULL,'SN');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081219992019',1000000,'AVAILABLE',22,'TELKOMSEL','tahun','kembar|tahun','9',3,2,NULL,'NAB'),
 ('0812199977',6752000,'AVAILABLE',23,'TELKOMSEL','aabb','kembar|aabb','9',3,2,NULL,'n81'),
 ('081219998998',4501000,'AVAILABLE',24,'TELKOMSEL','pasangan','kembar|pasangan|abba','9',3,2,NULL,'AK'),
@@ -6002,7 +6013,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081221082003',3602000,'AVAILABLE',28,'TELKOMSEL','tahun','kembar|tahun','2',2,3,NULL,'JP'),
 ('0812210880',9002000,'AVAILABLE',29,'TELKOMSEL','abba','kembar|abba','2',2,3,NULL,'LB'),
 ('081221091976',3602000,'AVAILABLE',30,'TELKOMSEL','tahun','kembar|tahun','2',2,3,NULL,'DT'),
-('081221091984',3602000,'AVAILABLE',1,'TELKOMSEL','tahun','kembar|tahun','2',2,3,NULL,'NSM'),
+('081221091984',3602000,'AVAILABLE',1,'TELKOMSEL','tahun','kembar|tahun','2',2,3,NULL,'NSM');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081221091985',3602000,'AVAILABLE',2,'TELKOMSEL','tahun','kembar|tahun','2',2,3,NULL,'bjkt'),
 ('081221091993',3602000,'AVAILABLE',3,'TELKOMSEL','tahun','kembar|tahun','2',2,3,NULL,'PEB'),
 ('081221091994',3602000,'AVAILABLE',4,'TELKOMSEL','tahun','kembar|tahun','2',2,3,NULL,'ag'),
@@ -7002,7 +7015,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081225052007',902000,'AVAILABLE',8,'TELKOMSEL','tahun','kembar|tahun','2',2,1,NULL,'N2'),
 ('081225052009',902000,'AVAILABLE',9,'TELKOMSEL','tahun','kembar|tahun','2',2,1,NULL,'Y1K1'),
 ('081225052012',902000,'AVAILABLE',10,'TELKOMSEL','tahun','kembar|tahun','2',2,3,NULL,'PS'),
-('081225052016',902000,'AVAILABLE',11,'TELKOMSEL','tahun','kembar|tahun','2',2,2,NULL,'Y1K1'),
+('081225052016',902000,'AVAILABLE',11,'TELKOMSEL','tahun','kembar|tahun','2',2,2,NULL,'Y1K1');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081225052017',902000,'AVAILABLE',12,'TELKOMSEL','tahun','kembar|tahun','2',2,2,NULL,'AK'),
 ('081225052020',902000,'AVAILABLE',13,'TELKOMSEL','pasangan','kembar|pasangan|abab|tahun','2',2,1,NULL,'NSM'),
 ('081225052023',902000,'AVAILABLE',14,'TELKOMSEL','tahun','kembar|tahun','2',2,2,NULL,'JP'),
@@ -8002,7 +8017,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081230010859',160000,'AVAILABLE',18,'TELKOMSEL','kembar','kembar','0',2,2,NULL,'n81'),
 ('081230011332',250000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','0',2,2,NULL,'LB'),
 ('081230012066',120000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','0',2,3,NULL,'AK'),
-('081230012313',400000,'AVAILABLE',21,'TELKOMSEL','berurutan','kembar|berurutan','0',2,4,NULL,'GN'),
+('081230012313',400000,'AVAILABLE',21,'TELKOMSEL','berurutan','kembar|berurutan','0',2,4,NULL,'GN');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081230012331',400000,'AVAILABLE',22,'TELKOMSEL','berurutan','kembar|berurutan','0',2,4,NULL,'IN'),
 ('081230012335',300000,'AVAILABLE',23,'TELKOMSEL','berurutan','kembar|berurutan','0',2,4,NULL,'BT'),
 ('081230012339',300000,'AVAILABLE',24,'TELKOMSEL','berurutan','kembar|berurutan','0',2,4,NULL,'n81'),
@@ -9002,7 +9019,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('0812338686',15001,'AVAILABLE',28,'TELKOMSEL','pasangan','kembar|pasangan|abab','3',2,3,NULL,'SEB'),
 ('081233881001',651000,'AVAILABLE',29,'TELKOMSEL','abba','kembar|abba','3',2,2,NULL,'BT'),
 ('0812338811',10000000,'AVAILABLE',30,'TELKOMSEL','aabb','kembar|aabb','3',2,3,NULL,'Y1K1'),
-('081233881160',151000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','3',2,1,NULL,'n81'),
+('081233881160',151000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','3',2,1,NULL,'n81');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081233881165',151000,'AVAILABLE',2,'TELKOMSEL','kembar','kembar','3',2,2,NULL,'JP'),
 ('081233881172',151000,'AVAILABLE',3,'TELKOMSEL','kembar','kembar','3',2,1,NULL,'NSM'),
 ('081233881173',151000,'AVAILABLE',4,'TELKOMSEL','kembar','kembar','3',2,1,NULL,'afn'),
@@ -10002,7 +10021,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081234594554',200000,'AVAILABLE',8,'TELKOMSEL','abba','kembar|abba','5',2,3,NULL,'ag'),
 ('081234594556',200000,'AVAILABLE',9,'TELKOMSEL','kembar','kembar','5',2,3,NULL,'GN'),
 ('081234594558',100000,'AVAILABLE',10,'TELKOMSEL','kembar','kembar','5',2,3,NULL,'Y1K1'),
-('081234594560',100000,'AVAILABLE',11,'TELKOMSEL','','','0',1,3,NULL,'IN'),
+('081234594560',100000,'AVAILABLE',11,'TELKOMSEL','','','0',1,3,NULL,'IN');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081234594561',100000,'AVAILABLE',12,'TELKOMSEL','','','0',1,3,NULL,'JOB'),
 ('081234594562',100000,'AVAILABLE',13,'TELKOMSEL','','','0',1,3,NULL,'LB'),
 ('081234594563',100000,'AVAILABLE',14,'TELKOMSEL','','','0',1,3,NULL,'GN'),
@@ -11002,7 +11023,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081239777772',4502000,'AVAILABLE',18,'TELKOMSEL','kembar','kembar','7',5,1,NULL,'SN'),
 ('081239777775',4502000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','7',5,1,NULL,'LB'),
 ('081239777776',4502000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','7',5,2,NULL,'NAB'),
-('081239822988',151000,'AVAILABLE',21,'TELKOMSEL','ekor88','kembar|ekor88','2',2,2,'88','SL'),
+('081239822988',151000,'AVAILABLE',21,'TELKOMSEL','ekor88','kembar|ekor88','2',2,2,'88','SL');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081239881388',841000,'AVAILABLE',22,'TELKOMSEL','ekor88','kembar|ekor88','8',2,2,'88','JOB'),
 ('081239888828',500000,'AVAILABLE',23,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'NSM'),
 ('081239888878',1000000,'AVAILABLE',24,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'N2'),
@@ -12002,7 +12025,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081255555169',4501000,'AVAILABLE',28,'TELKOMSEL','kembar','kembar','5',5,1,NULL,'AK'),
 ('081255555178',4501000,'AVAILABLE',29,'TELKOMSEL','kembar','kembar','5',5,2,NULL,'IN'),
 ('081255555181',4501000,'AVAILABLE',30,'TELKOMSEL','kembar','kembar','5',5,1,NULL,'SL'),
-('081255555188',4501000,'AVAILABLE',1,'TELKOMSEL','ekor88','kembar|ekor88','5',5,1,'88','gx'),
+('081255555188',4501000,'AVAILABLE',1,'TELKOMSEL','ekor88','kembar|ekor88','5',5,1,'88','gx');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081255555198',4501000,'AVAILABLE',2,'TELKOMSEL','kembar','kembar','5',5,2,NULL,'N2'),
 ('081255555199',4501000,'AVAILABLE',3,'TELKOMSEL','kembar','kembar','5',5,1,NULL,'DT'),
 ('081255555200',5000000,'AVAILABLE',4,'TELKOMSEL','ekor00','kembar|ekor00','5',5,1,'00','PS'),
@@ -13002,7 +13027,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081260060080',4321000,'AVAILABLE',8,'TELKOMSEL','kembar','kembar','0',2,1,NULL,'NSM'),
 ('0812600606',15001,'AVAILABLE',9,'TELKOMSEL','pasangan','kembar|pasangan|abab','0',2,2,NULL,'SEB'),
 ('081260061700',721000,'AVAILABLE',10,'TELKOMSEL','ekor00','kembar|ekor00','0',2,1,'00','AK'),
-('081260061717',801000,'AVAILABLE',11,'TELKOMSEL','pasangan','kembar|pasangan|abab','0',2,1,NULL,'Y1K1'),
+('081260061717',801000,'AVAILABLE',11,'TELKOMSEL','pasangan','kembar|pasangan|abab','0',2,1,NULL,'Y1K1');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081260062010',1202000,'AVAILABLE',12,'TELKOMSEL','tahun','kembar|tahun','0',2,2,NULL,'Y1K1'),
 ('081260062015',1202000,'AVAILABLE',13,'TELKOMSEL','tahun','kembar|tahun','0',2,2,NULL,'n81'),
 ('081260062019',1202000,'AVAILABLE',14,'TELKOMSEL','tahun','kembar|tahun','0',2,2,NULL,'afn'),
@@ -14002,7 +14029,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08126666767',10000000,'AVAILABLE',18,'TELKOMSEL','pasangan','kembar|pasangan|abab','6',4,2,NULL,'SN'),
 ('0812666677',38,'AVAILABLE',19,'TELKOMSEL','aabb','kembar|aabb','6',4,2,NULL,'AL'),
 ('081266668668',8001000,'AVAILABLE',20,'TELKOMSEL','pasangan','kembar|pasangan|abba','6',4,1,NULL,'bjkt'),
-('0812666688',45,'AVAILABLE',21,'TELKOMSEL','aabb','kembar|aabb|ekor88','6',4,2,'88','n81'),
+('0812666688',45,'AVAILABLE',21,'TELKOMSEL','aabb','kembar|aabb|ekor88','6',4,2,'88','n81');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081266669000',25502,'AVAILABLE',22,'TELKOMSEL','ekor00','kembar|ekor00','6',4,1,'00','GN'),
 ('0812666699',20,'AVAILABLE',23,'TELKOMSEL','aabb','kembar|aabb','6',4,2,NULL,'Y1K1'),
 ('081266670033',1202000,'AVAILABLE',24,'TELKOMSEL','aabb','kembar|aabb','6',3,2,NULL,'Y1K1'),
@@ -15002,7 +15031,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081268891997',500000,'AVAILABLE',28,'TELKOMSEL','tahun','kembar|tahun','8',2,2,NULL,'YB'),
 ('081268892007',500000,'AVAILABLE',29,'TELKOMSEL','tahun','kembar|tahun','8',2,2,NULL,'DT'),
 ('081268892013',500000,'AVAILABLE',30,'TELKOMSEL','tahun','kembar|tahun','8',2,2,NULL,'IN'),
-('081268892015',500000,'AVAILABLE',1,'TELKOMSEL','tahun','kembar|tahun','8',2,2,NULL,'BT'),
+('081268892015',500000,'AVAILABLE',1,'TELKOMSEL','tahun','kembar|tahun','8',2,2,NULL,'BT');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081268892020',800000,'AVAILABLE',2,'TELKOMSEL','pasangan','kembar|pasangan|abab|tahun','8',2,2,NULL,'JP'),
 ('081268892299',801000,'AVAILABLE',3,'TELKOMSEL','aabb','kembar|aabb','8',2,2,NULL,'AL'),
 ('081268892929',1001000,'AVAILABLE',4,'TELKOMSEL','pasangan','kembar|pasangan|abab','8',2,2,NULL,'ag'),
@@ -16002,7 +16033,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081277222951',122000,'AVAILABLE',8,'TELKOMSEL','kembar','kembar','2',3,1,NULL,'bn1'),
 ('081277222953',122000,'AVAILABLE',9,'TELKOMSEL','kembar','kembar','2',3,1,NULL,'AK'),
 ('081277222963',122000,'AVAILABLE',10,'TELKOMSEL','kembar','kembar','2',3,1,NULL,'YB'),
-('081277222964',122000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','2',3,1,NULL,'gx'),
+('081277222964',122000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','2',3,1,NULL,'gx');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081277222965',122000,'AVAILABLE',12,'TELKOMSEL','kembar','kembar','2',3,2,NULL,'BT'),
 ('081277222973',122000,'AVAILABLE',13,'TELKOMSEL','kembar','kembar','2',3,1,NULL,'JP'),
 ('081277222975',122000,'AVAILABLE',14,'TELKOMSEL','kembar','kembar','2',3,1,NULL,'AL'),
@@ -17002,7 +17035,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081277775231',150000,'AVAILABLE',18,'TELKOMSEL','kembar','kembar','7',4,2,NULL,'N2'),
 ('081277775232',300000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','7',4,2,NULL,'LB'),
 ('081277775236',150000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','7',4,2,NULL,'bjkt'),
-('081277775238',150000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','7',4,2,NULL,'BA'),
+('081277775238',150000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','7',4,2,NULL,'BA');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081277775240',150000,'AVAILABLE',22,'TELKOMSEL','kembar','kembar','7',4,1,NULL,'gx'),
 ('081277775243',150000,'AVAILABLE',23,'TELKOMSEL','kembar','kembar','7',4,2,NULL,'bjkt'),
 ('081277775246',150000,'AVAILABLE',24,'TELKOMSEL','kembar','kembar','7',4,1,NULL,'JOB'),
@@ -18002,7 +18037,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081280225552',251000,'AVAILABLE',28,'TELKOMSEL','kembar','kembar','5',3,1,NULL,'ag'),
 ('081280225557',251000,'AVAILABLE',29,'TELKOMSEL','kembar','kembar','5',3,1,NULL,'BT'),
 ('081280225558',251000,'AVAILABLE',30,'TELKOMSEL','kembar','kembar','5',3,1,NULL,'AL'),
-('081280225959',401000,'AVAILABLE',1,'TELKOMSEL','pasangan','kembar|pasangan|abab','2',2,1,NULL,'n81'),
+('081280225959',401000,'AVAILABLE',1,'TELKOMSEL','pasangan','kembar|pasangan|abab','2',2,1,NULL,'n81');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081280226363',401000,'AVAILABLE',2,'TELKOMSEL','pasangan','kembar|pasangan|abab','2',2,1,NULL,'OK'),
 ('081280227676',401000,'AVAILABLE',3,'TELKOMSEL','pasangan','kembar|pasangan|abab','2',2,2,NULL,'OK'),
 ('081280228228',4321000,'AVAILABLE',4,'TELKOMSEL','pasangan','kembar|pasangan|abba','2',2,1,NULL,'gx'),
@@ -19002,7 +19039,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081283332014',650000,'AVAILABLE',8,'TELKOMSEL','tahun','kembar|tahun','3',3,2,NULL,'PEB'),
 ('081283332015',601000,'AVAILABLE',9,'TELKOMSEL','tahun','kembar|tahun','3',3,2,NULL,'AK'),
 ('081283332016',601000,'AVAILABLE',10,'TELKOMSEL','tahun','kembar|tahun','3',3,2,NULL,'PEB'),
-('081283332028',350000,'AVAILABLE',11,'TELKOMSEL','tahun','kembar|tahun','3',3,2,NULL,'afn'),
+('081283332028',350000,'AVAILABLE',11,'TELKOMSEL','tahun','kembar|tahun','3',3,2,NULL,'afn');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081283332055',350000,'AVAILABLE',12,'TELKOMSEL','kembar','kembar','3',3,2,NULL,'OK'),
 ('081283332066',80000,'AVAILABLE',13,'TELKOMSEL','kembar','kembar','3',3,2,NULL,'GN'),
 ('081283332088',350000,'AVAILABLE',14,'TELKOMSEL','ekor88','kembar|ekor88','3',3,2,'88','OK'),
@@ -20002,7 +20041,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081287777855',1000000,'AVAILABLE',18,'TELKOMSEL','kembar','kembar','7',4,2,NULL,'PS'),
 ('0812877878',22502,'AVAILABLE',19,'TELKOMSEL','pasangan','kembar|pasangan|abab','7',2,2,NULL,'GN'),
 ('081287788911',750000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','7',2,2,NULL,'SEB'),
-('081287788989',5041000,'AVAILABLE',21,'TELKOMSEL','pasangan','kembar|pasangan|abab','7',2,2,NULL,'JOB'),
+('081287788989',5041000,'AVAILABLE',21,'TELKOMSEL','pasangan','kembar|pasangan|abab','7',2,2,NULL,'JOB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081287789779',4501000,'AVAILABLE',22,'TELKOMSEL','abba','kembar|abba','7',2,3,NULL,'BA'),
 ('081287800066',291000,'AVAILABLE',23,'TELKOMSEL','aabb','kembar|aabb','0',3,2,NULL,'bjkt'),
 ('0812878178',11252,'AVAILABLE',24,'TELKOMSEL','','','0',1,2,NULL,'AK'),
@@ -21002,7 +21043,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081288889339',1001000,'AVAILABLE',28,'TELKOMSEL','abba','kembar|abba','8',4,2,NULL,'JOB'),
 ('081288889494',5001000,'AVAILABLE',29,'TELKOMSEL','pasangan','kembar|pasangan|abab','8',4,2,NULL,'YB'),
 ('0812888895',11252,'AVAILABLE',30,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'NAB'),
-('081288889567',1000000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','8',4,3,NULL,'NAB'),
+('081288889567',1000000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','8',4,3,NULL,'NAB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('0812888896',11252,'AVAILABLE',2,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'LB'),
 ('081288889688',4501000,'AVAILABLE',3,'TELKOMSEL','ekor88','kembar|ekor88','8',4,2,'88','IN'),
 ('081288889689',801000,'AVAILABLE',4,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'NAB'),
@@ -22002,7 +22045,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081293880808',800000,'AVAILABLE',8,'TELKOMSEL','pasangan','kembar|pasangan|abab','8',2,1,NULL,'PS'),
 ('081293881001',500000,'AVAILABLE',9,'TELKOMSEL','abba','kembar|abba','8',2,2,NULL,'bjkt'),
 ('081293888845',400000,'AVAILABLE',10,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'n81'),
-('081293888847',400000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','8',4,1,NULL,'NAB'),
+('081293888847',400000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','8',4,1,NULL,'NAB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081293888849',400000,'AVAILABLE',12,'TELKOMSEL','kembar','kembar','8',4,1,NULL,'SEB'),
 ('081293888864',400000,'AVAILABLE',13,'TELKOMSEL','kembar','kembar','8',4,1,NULL,'ag'),
 ('081293888871',400000,'AVAILABLE',14,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'PS'),
@@ -23002,7 +23047,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('0812999444',135002,'AVAILABLE',18,'TELKOMSEL','kembar','kembar','9',3,2,NULL,'SEB'),
 ('081299944429',947000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','9',3,1,NULL,'bjkt'),
 ('081299944457',947000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','9',3,2,NULL,'PEB'),
-('081299944475',947000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','9',3,1,NULL,'bn1'),
+('081299944475',947000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','9',3,1,NULL,'bn1');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081299944492',947000,'AVAILABLE',22,'TELKOMSEL','kembar','kembar','9',3,1,NULL,'NAB'),
 ('081299944493',947000,'AVAILABLE',23,'TELKOMSEL','kembar','kembar','9',3,1,NULL,'IN'),
 ('081299945511',752000,'AVAILABLE',24,'TELKOMSEL','aabb','kembar|aabb','9',3,2,NULL,'JOB'),
@@ -24002,7 +24049,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081299991083',400000,'AVAILABLE',28,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'ag'),
 ('081299991084',400000,'AVAILABLE',29,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'JP'),
 ('081299991086',600000,'AVAILABLE',30,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'JP'),
-('081299991087',400000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'bn1'),
+('081299991087',400000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'bn1');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081299991088',5000000,'AVAILABLE',2,'TELKOMSEL','ekor88','kembar|ekor88','9',4,2,'88','JOB'),
 ('081299991089',1000000,'AVAILABLE',3,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'AL'),
 ('081299991090',2000000,'AVAILABLE',4,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'JP'),
@@ -25002,7 +25051,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081299992647',300000,'AVAILABLE',8,'TELKOMSEL','kembar','kembar','9',4,1,NULL,'OK'),
 ('081299992648',400000,'AVAILABLE',9,'TELKOMSEL','kembar','kembar','9',4,1,NULL,'N2'),
 ('081299992649',400000,'AVAILABLE',10,'TELKOMSEL','kembar','kembar','9',4,1,NULL,'PS'),
-('081299992650',400000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'SEB'),
+('081299992650',400000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'SEB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081299992651',300000,'AVAILABLE',12,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'SN'),
 ('081299992652',300000,'AVAILABLE',13,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'bjkt'),
 ('081299992653',300000,'AVAILABLE',14,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'bn1'),
@@ -26002,7 +26053,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081299993895',300000,'AVAILABLE',18,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'afn'),
 ('081299993896',300000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'OK'),
 ('081299993897',300000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'JP'),
-('081299993898',2000000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'LB'),
+('081299993898',2000000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'LB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081299993900',2000000,'AVAILABLE',22,'TELKOMSEL','ekor00','kembar|ekor00','9',4,1,'00','NCS'),
 ('081299993901',400000,'AVAILABLE',23,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'BA'),
 ('081299993902',300000,'AVAILABLE',24,'TELKOMSEL','kembar','kembar','9',4,1,NULL,'YB'),
@@ -27002,7 +27055,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081299995106',300000,'AVAILABLE',28,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'BT'),
 ('081299995107',300000,'AVAILABLE',29,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'bn1'),
 ('081299995108',400000,'AVAILABLE',30,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'GN'),
-('081299995109',400000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'DT'),
+('081299995109',400000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'DT');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081299995110',600000,'AVAILABLE',2,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'SEB'),
 ('081299995112',600000,'AVAILABLE',3,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'BT'),
 ('081299995113',600000,'AVAILABLE',4,'TELKOMSEL','kembar','kembar','9',4,1,NULL,'SN'),
@@ -28002,7 +28057,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081299996238',400000,'AVAILABLE',8,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'N2'),
 ('081299996239',400000,'AVAILABLE',9,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'LB'),
 ('081299996240',400000,'AVAILABLE',10,'TELKOMSEL','kembar','kembar','9',4,1,NULL,'OK'),
-('081299996241',300000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','9',4,1,NULL,'JP'),
+('081299996241',300000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','9',4,1,NULL,'JP');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081299996242',400000,'AVAILABLE',12,'TELKOMSEL','kembar','kembar','9',4,1,NULL,'AK'),
 ('081299996243',300000,'AVAILABLE',13,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'SEB'),
 ('081299996244',400000,'AVAILABLE',14,'TELKOMSEL','kembar','kembar','9',4,1,NULL,'NAB'),
@@ -29002,7 +29059,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081299997470',400000,'AVAILABLE',18,'TELKOMSEL','kembar','kembar','9',4,1,NULL,'bn1'),
 ('081299997471',400000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','9',4,1,NULL,'Y1K1'),
 ('081299997472',400000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','9',4,1,NULL,'bn1'),
-('081299997473',400000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','9',4,1,NULL,'PEB'),
+('081299997473',400000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','9',4,1,NULL,'PEB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081299997474',5000000,'AVAILABLE',22,'TELKOMSEL','pasangan','kembar|pasangan|abab','9',4,1,NULL,'ag'),
 ('081299997475',600000,'AVAILABLE',23,'TELKOMSEL','kembar','kembar','9',4,1,NULL,'IN'),
 ('081299997476',400000,'AVAILABLE',24,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'N2'),
@@ -30002,7 +30061,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081299999585',1500000,'AVAILABLE',28,'TELKOMSEL','kembar','kembar','9',5,1,NULL,'SL'),
 ('081299999586',1000000,'AVAILABLE',29,'TELKOMSEL','kembar','kembar','9',5,1,NULL,'PEB'),
 ('081299999587',1000000,'AVAILABLE',30,'TELKOMSEL','kembar','kembar','9',5,2,NULL,'gx'),
-('081299999588',5000000,'AVAILABLE',1,'TELKOMSEL','ekor88','kembar|ekor88','9',5,1,'88','NAB'),
+('081299999588',5000000,'AVAILABLE',1,'TELKOMSEL','ekor88','kembar|ekor88','9',5,1,'88','NAB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081299999590',1200000,'AVAILABLE',2,'TELKOMSEL','kembar','kembar','9',5,1,NULL,'PEB'),
 ('081299999591',1000000,'AVAILABLE',3,'TELKOMSEL','kembar','kembar','9',5,1,NULL,'SN'),
 ('081299999592',1000000,'AVAILABLE',4,'TELKOMSEL','kembar','kembar','9',5,1,NULL,'BT'),
@@ -31002,7 +31063,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('0813090905',2000000,'AVAILABLE',8,'TELKOMSEL','','','0',1,1,NULL,'N2'),
 ('0813090906',2000000,'AVAILABLE',9,'TELKOMSEL','','','0',1,1,NULL,'DT'),
 ('0813090907',2000000,'AVAILABLE',10,'TELKOMSEL','','','0',1,1,NULL,'N2'),
-('0813090908',3000000,'AVAILABLE',11,'TELKOMSEL','','','0',1,1,NULL,'NSM'),
+('0813090908',3000000,'AVAILABLE',11,'TELKOMSEL','','','0',1,1,NULL,'NSM');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('0813090910',3000000,'AVAILABLE',12,'TELKOMSEL','','','0',1,2,NULL,'NCS'),
 ('0813090911',3000000,'AVAILABLE',13,'TELKOMSEL','kembar','kembar','1',2,1,NULL,'JOB'),
 ('0813090912',1500000,'AVAILABLE',14,'TELKOMSEL','','','0',1,2,NULL,'YB'),
@@ -32002,7 +32065,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08131000437',1802000,'AVAILABLE',18,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'N2'),
 ('08131000438',1802000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'SL'),
 ('08131000442',1802000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'GN'),
-('08131000443',1802000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'YB'),
+('08131000443',1802000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'YB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081310004444',20001,'AVAILABLE',22,'TELKOMSEL','pasangan','kembar|pasangan','4',4,2,NULL,'gx'),
 ('08131000446',1802000,'AVAILABLE',23,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'OK'),
 ('08131000447',1802000,'AVAILABLE',24,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'SEB'),
@@ -33002,7 +33067,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081310809099',250000,'AVAILABLE',28,'TELKOMSEL','kembar','kembar','9',2,2,NULL,'AK'),
 ('08131081922',3602000,'AVAILABLE',29,'TELKOMSEL','kembar','kembar','2',2,2,NULL,'gx'),
 ('08131081923',3602000,'AVAILABLE',30,'TELKOMSEL','','','0',1,2,NULL,'BT'),
-('08131081926',3602000,'AVAILABLE',1,'TELKOMSEL','','','0',1,2,NULL,'GN'),
+('08131081926',3602000,'AVAILABLE',1,'TELKOMSEL','','','0',1,2,NULL,'GN');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08131081927',3602000,'AVAILABLE',2,'TELKOMSEL','','','0',1,2,NULL,'AL'),
 ('08131081928',3602000,'AVAILABLE',3,'TELKOMSEL','','','0',1,2,NULL,'Y1K1'),
 ('08131081929',3602000,'AVAILABLE',4,'TELKOMSEL','','','0',1,2,NULL,'NSM'),
@@ -34002,7 +34069,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08131113616',200000,'AVAILABLE',8,'TELKOMSEL','kembar','kembar','1',3,1,NULL,'SN'),
 ('08131113622',200000,'AVAILABLE',9,'TELKOMSEL','kembar','kembar','1',3,1,NULL,'BT'),
 ('08131113828',800000,'AVAILABLE',10,'TELKOMSEL','kembar','kembar','1',3,1,NULL,'bjkt'),
-('08131113838',4800000,'AVAILABLE',11,'TELKOMSEL','pasangan','kembar|pasangan|abab','1',3,1,NULL,'DT'),
+('08131113838',4800000,'AVAILABLE',11,'TELKOMSEL','pasangan','kembar|pasangan|abab','1',3,1,NULL,'DT');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08131113839',1000000,'AVAILABLE',12,'TELKOMSEL','kembar','kembar','1',3,1,NULL,'NAB'),
 ('08131113848',1000000,'AVAILABLE',13,'TELKOMSEL','kembar','kembar','1',3,1,NULL,'OK'),
 ('08131113858',800000,'AVAILABLE',14,'TELKOMSEL','kembar','kembar','1',3,1,NULL,'BA'),
@@ -35002,7 +35071,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08131191972',3602000,'AVAILABLE',18,'TELKOMSEL','tahun','kembar|tahun','1',2,1,NULL,'bn1'),
 ('08131191973',3602000,'AVAILABLE',19,'TELKOMSEL','tahun','kembar|tahun','1',2,1,NULL,'BT'),
 ('08131191975',3602000,'AVAILABLE',20,'TELKOMSEL','tahun','kembar|tahun','1',2,1,NULL,'PS'),
-('08131191976',3602000,'AVAILABLE',21,'TELKOMSEL','tahun','kembar|tahun','1',2,2,NULL,'BA'),
+('08131191976',3602000,'AVAILABLE',21,'TELKOMSEL','tahun','kembar|tahun','1',2,2,NULL,'BA');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08131191979',3602000,'AVAILABLE',22,'TELKOMSEL','tahun','kembar|tahun','1',2,1,NULL,'NSM'),
 ('08131191987',3602000,'AVAILABLE',23,'TELKOMSEL','tahun','kembar|tahun','1',2,3,NULL,'OK'),
 ('08131191995',3602000,'AVAILABLE',24,'TELKOMSEL','tahun','kembar|tahun','1',2,1,NULL,'NAB'),
@@ -36002,7 +36073,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081313051986',902000,'AVAILABLE',28,'TELKOMSEL','tahun','tahun','0',1,2,NULL,'AK'),
 ('081313051993',902000,'AVAILABLE',29,'TELKOMSEL','tahun','kembar|tahun','9',2,1,NULL,'JP'),
 ('081313051994',902000,'AVAILABLE',30,'TELKOMSEL','tahun','kembar|tahun','9',2,1,NULL,'ag'),
-('081313051996',902000,'AVAILABLE',1,'TELKOMSEL','tahun','kembar|tahun','9',2,1,NULL,'NAB'),
+('081313051996',902000,'AVAILABLE',1,'TELKOMSEL','tahun','kembar|tahun','9',2,1,NULL,'NAB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081313051997',902000,'AVAILABLE',2,'TELKOMSEL','tahun','kembar|tahun','9',2,1,NULL,'DT'),
 ('081313052011',902000,'AVAILABLE',3,'TELKOMSEL','tahun','kembar|tahun','1',2,2,NULL,'LB'),
 ('081313052012',902000,'AVAILABLE',4,'TELKOMSEL','tahun','tahun','0',1,3,NULL,'n81'),
@@ -37002,7 +37075,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081313580088',700000,'AVAILABLE',8,'TELKOMSEL','aabb','kembar|aabb|ekor88','0',2,1,'88','YB'),
 ('081313585757',1000000,'AVAILABLE',9,'TELKOMSEL','pasangan','pasangan|abab','0',1,1,NULL,'AK'),
 ('081313588484',500000,'AVAILABLE',10,'TELKOMSEL','pasangan','kembar|pasangan|abab','8',2,1,NULL,'AL'),
-('081313588500',151000,'AVAILABLE',11,'TELKOMSEL','ekor00','kembar|ekor00','8',2,1,'00','ag'),
+('081313588500',151000,'AVAILABLE',11,'TELKOMSEL','ekor00','kembar|ekor00','8',2,1,'00','ag');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081313588787',500000,'AVAILABLE',12,'TELKOMSEL','pasangan','kembar|pasangan|abab','8',2,2,NULL,'SL'),
 ('081313589168',800000,'AVAILABLE',13,'TELKOMSEL','','','0',1,2,NULL,'bn1'),
 ('081313589900',400000,'AVAILABLE',14,'TELKOMSEL','aabb','kembar|aabb|ekor00','9',2,2,'00','SN'),
@@ -38002,7 +38077,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081314157985',145000,'AVAILABLE',18,'TELKOMSEL','','','0',1,2,NULL,'n81'),
 ('081314157992',217000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','9',2,1,NULL,'YB'),
 ('081314157994',217000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','9',2,1,NULL,'JP'),
-('081314157995',217000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','9',2,1,NULL,'SN'),
+('081314157995',217000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','9',2,1,NULL,'SN');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081314158003',217000,'AVAILABLE',22,'TELKOMSEL','kembar','kembar','0',2,1,NULL,'ag'),
 ('081314158006',217000,'AVAILABLE',23,'TELKOMSEL','kembar','kembar','0',2,1,NULL,'SEB'),
 ('081314158012',145000,'AVAILABLE',24,'TELKOMSEL','','','0',1,3,NULL,'JP'),
@@ -39002,7 +39079,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081317171737',2161000,'AVAILABLE',28,'TELKOMSEL','','','0',1,1,NULL,'JOB'),
 ('081317171744',1153000,'AVAILABLE',29,'TELKOMSEL','kembar','kembar','4',2,1,NULL,'SL'),
 ('081317171745',1153000,'AVAILABLE',30,'TELKOMSEL','','','0',1,2,NULL,'BT'),
-('081317171754',1153000,'AVAILABLE',1,'TELKOMSEL','','','0',1,2,NULL,'n81'),
+('081317171754',1153000,'AVAILABLE',1,'TELKOMSEL','','','0',1,2,NULL,'n81');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08131717177',7500000,'AVAILABLE',2,'TELKOMSEL','kembar','kembar','7',2,1,NULL,'PS'),
 ('081317171787',1201000,'AVAILABLE',3,'TELKOMSEL','','','0',1,2,NULL,'JP'),
 ('081317171800',865000,'AVAILABLE',4,'TELKOMSEL','ekor00','kembar|ekor00','0',2,1,'00','SN'),
@@ -40002,7 +40081,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081318667711',400000,'AVAILABLE',8,'TELKOMSEL','aabb','kembar|aabb','6',2,2,NULL,'DT'),
 ('081318667722',400000,'AVAILABLE',9,'TELKOMSEL','aabb','kembar|aabb','6',2,2,NULL,'BT'),
 ('081318667755',400000,'AVAILABLE',10,'TELKOMSEL','aabb','kembar|aabb','6',2,2,NULL,'BT'),
-('081318668844',200000,'AVAILABLE',11,'TELKOMSEL','aabb','kembar|aabb','6',2,1,NULL,'Y1K1'),
+('081318668844',200000,'AVAILABLE',11,'TELKOMSEL','aabb','kembar|aabb','6',2,1,NULL,'Y1K1');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081318668877',400000,'AVAILABLE',12,'TELKOMSEL','aabb','kembar|aabb','6',2,2,NULL,'YB'),
 ('081318669900',400000,'AVAILABLE',13,'TELKOMSEL','aabb','kembar|aabb|ekor00','6',2,1,'00','n81'),
 ('081318669911',400000,'AVAILABLE',14,'TELKOMSEL','aabb','kembar|aabb','6',2,1,NULL,'BT'),
@@ -41002,7 +41083,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08131942001',3602000,'AVAILABLE',18,'TELKOMSEL','tahun','kembar|tahun','0',2,2,NULL,'AK'),
 ('08131942002',3602000,'AVAILABLE',19,'TELKOMSEL','abba','kembar|abba|tahun','0',2,1,NULL,'Y1K1'),
 ('08131942003',3602000,'AVAILABLE',20,'TELKOMSEL','tahun','kembar|tahun','0',2,1,NULL,'SL'),
-('08131942004',3602000,'AVAILABLE',21,'TELKOMSEL','tahun','kembar|tahun','0',2,1,NULL,'YB'),
+('08131942004',3602000,'AVAILABLE',21,'TELKOMSEL','tahun','kembar|tahun','0',2,1,NULL,'YB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08131942005',3602000,'AVAILABLE',22,'TELKOMSEL','tahun','kembar|tahun','0',2,1,NULL,'BA'),
 ('08131942006',3602000,'AVAILABLE',23,'TELKOMSEL','tahun','kembar|tahun','0',2,1,NULL,'IN'),
 ('08131942007',3602000,'AVAILABLE',24,'TELKOMSEL','tahun','kembar|tahun','0',2,1,NULL,'n81'),
@@ -42002,7 +42085,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08132000233',1000000,'AVAILABLE',28,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'LB'),
 ('08132000234',5000000,'AVAILABLE',29,'TELKOMSEL','kembar','kembar','0',3,3,NULL,'OK'),
 ('08132000235',1000000,'AVAILABLE',30,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'bjkt'),
-('08132000236',1000000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'gx'),
+('08132000236',1000000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'gx');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08132000237',1000000,'AVAILABLE',2,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'bjkt'),
 ('08132000238',1000000,'AVAILABLE',3,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'PS'),
 ('08132000239',1000000,'AVAILABLE',4,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'NAB'),
@@ -43002,7 +43087,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081320007878',3000000,'AVAILABLE',8,'TELKOMSEL','pasangan','kembar|pasangan|abab','0',3,2,NULL,'JOB'),
 ('08132000788',2000000,'AVAILABLE',9,'TELKOMSEL','ekor88','kembar|ekor88','0',3,2,'88','LB'),
 ('081320007887',1000000,'AVAILABLE',10,'TELKOMSEL','abba','kembar|abba','0',3,2,NULL,'AL'),
-('08132000789',6000000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','0',3,3,NULL,'NAB'),
+('08132000789',6000000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','0',3,3,NULL,'NAB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081320007890',1000000,'AVAILABLE',12,'TELKOMSEL','kembar','kembar','0',3,3,NULL,'BA'),
 ('081320007895',120000,'AVAILABLE',13,'TELKOMSEL','kembar','kembar','0',3,3,NULL,'PEB'),
 ('08132000790',700000,'AVAILABLE',14,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'OK'),
@@ -44002,7 +44089,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08132020821',1202000,'AVAILABLE',18,'TELKOMSEL','','','0',1,2,NULL,'OK'),
 ('08132020823',1202000,'AVAILABLE',19,'TELKOMSEL','','','0',1,2,NULL,'NSM'),
 ('08132020825',902000,'AVAILABLE',20,'TELKOMSEL','','','0',1,2,NULL,'JOB'),
-('08132020826',902000,'AVAILABLE',21,'TELKOMSEL','','','0',1,2,NULL,'IN'),
+('08132020826',902000,'AVAILABLE',21,'TELKOMSEL','','','0',1,2,NULL,'IN');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08132020827',902000,'AVAILABLE',22,'TELKOMSEL','','','0',1,2,NULL,'JOB'),
 ('08132020832',902000,'AVAILABLE',23,'TELKOMSEL','','','0',1,2,NULL,'NCS'),
 ('08132020834',902000,'AVAILABLE',24,'TELKOMSEL','','','0',1,2,NULL,'PEB'),
@@ -45002,7 +45091,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081322200938',80000,'AVAILABLE',28,'TELKOMSEL','kembar','kembar','2',3,1,NULL,'BA'),
 ('081322200939',250000,'AVAILABLE',29,'TELKOMSEL','kembar','kembar','2',3,1,NULL,'LB'),
 ('08132220094',902000,'AVAILABLE',30,'TELKOMSEL','kembar','kembar','2',3,2,NULL,'LB'),
-('081322200940',80000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','2',3,1,NULL,'OK'),
+('081322200940',80000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','2',3,1,NULL,'OK');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081322200947',80000,'AVAILABLE',2,'TELKOMSEL','kembar','kembar','2',3,1,NULL,'DT'),
 ('08132220095',902000,'AVAILABLE',3,'TELKOMSEL','kembar','kembar','2',3,2,NULL,'n81'),
 ('081322200952',80000,'AVAILABLE',4,'TELKOMSEL','kembar','kembar','2',3,1,NULL,'n81'),
@@ -46002,7 +46093,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081322266658',500000,'AVAILABLE',8,'TELKOMSEL','kembar','kembar','2',3,2,NULL,'Y1K1'),
 ('081322266659',500000,'AVAILABLE',9,'TELKOMSEL','kembar','kembar','2',3,2,NULL,'NSM'),
 ('08132226667',9002000,'AVAILABLE',10,'TELKOMSEL','kembar','kembar','2',3,2,NULL,'SN'),
-('081322266670',700000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','2',3,2,NULL,'SEB'),
+('081322266670',700000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','2',3,2,NULL,'SEB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081322266671',600000,'AVAILABLE',12,'TELKOMSEL','kembar','kembar','2',3,2,NULL,'SL'),
 ('081322266673',600000,'AVAILABLE',13,'TELKOMSEL','kembar','kembar','2',3,2,NULL,'NSM'),
 ('08132226668',9002000,'AVAILABLE',14,'TELKOMSEL','kembar','kembar','2',3,2,NULL,'NAB'),
@@ -47002,7 +47095,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081323456314',300000,'AVAILABLE',18,'TELKOMSEL','berurutan','berurutan','0',1,5,NULL,'PS'),
 ('081323456316',300000,'AVAILABLE',19,'TELKOMSEL','berurutan','berurutan','0',1,5,NULL,'NCS'),
 ('081323456317',300000,'AVAILABLE',20,'TELKOMSEL','berurutan','berurutan','0',1,5,NULL,'ag'),
-('081323456318',600000,'AVAILABLE',21,'TELKOMSEL','berurutan','berurutan','0',1,5,NULL,'gx'),
+('081323456318',600000,'AVAILABLE',21,'TELKOMSEL','berurutan','berurutan','0',1,5,NULL,'gx');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081323456319',300000,'AVAILABLE',22,'TELKOMSEL','berurutan','berurutan','0',1,5,NULL,'BT'),
 ('081323456320',300000,'AVAILABLE',23,'TELKOMSEL','berurutan','berurutan','0',1,5,NULL,'GN'),
 ('081323456324',300000,'AVAILABLE',24,'TELKOMSEL','berurutan','berurutan','0',1,5,NULL,'SN'),
@@ -48002,7 +48097,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08132754477',1127000,'AVAILABLE',28,'TELKOMSEL','aabb','kembar|aabb','4',2,2,NULL,'NCS'),
 ('08132754499',1127000,'AVAILABLE',29,'TELKOMSEL','aabb','kembar|aabb','4',2,2,NULL,'SEB'),
 ('08132755656',1127000,'AVAILABLE',30,'TELKOMSEL','pasangan','kembar|pasangan|abab','5',2,2,NULL,'OK'),
-('08132756060',1127000,'AVAILABLE',1,'TELKOMSEL','pasangan','pasangan|abab','0',1,2,NULL,'afn'),
+('08132756060',1127000,'AVAILABLE',1,'TELKOMSEL','pasangan','pasangan|abab','0',1,2,NULL,'afn');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08132757171',1127000,'AVAILABLE',2,'TELKOMSEL','pasangan','pasangan|abab','0',1,2,NULL,'IN'),
 ('081327616616',1000000,'AVAILABLE',3,'TELKOMSEL','pasangan','kembar|pasangan','6',2,2,NULL,'SL'),
 ('081327722882',1000000,'AVAILABLE',4,'TELKOMSEL','abba','kembar|abba','7',2,1,NULL,'NSM'),
@@ -49002,7 +49099,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08133000496',1352000,'AVAILABLE',8,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'SL'),
 ('08133000497',1352000,'AVAILABLE',9,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'BT'),
 ('08133000498',1352000,'AVAILABLE',10,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'LB'),
-('08133000499',2252000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'N2'),
+('08133000499',2252000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'N2');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08133000500',15002,'AVAILABLE',12,'TELKOMSEL','ekor00','kembar|ekor00','0',3,1,'00','NCS'),
 ('08133000501',1352000,'AVAILABLE',13,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'ag'),
 ('08133000502',1352000,'AVAILABLE',14,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'IN'),
@@ -50002,7 +50101,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08133008842',1052000,'AVAILABLE',18,'TELKOMSEL','kembar','kembar','3',2,1,NULL,'AL'),
 ('08133008843',1052000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','3',2,2,NULL,'NAB'),
 ('08133008845',1052000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','3',2,2,NULL,'SN'),
-('08133008846',1052000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','3',2,1,NULL,'Y1K1'),
+('08133008846',1052000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','3',2,1,NULL,'Y1K1');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08133008847',1052000,'AVAILABLE',22,'TELKOMSEL','kembar','kembar','3',2,1,NULL,'bn1'),
 ('08133008848',1802000,'AVAILABLE',23,'TELKOMSEL','kembar','kembar','3',2,1,NULL,'n81'),
 ('08133008849',1052000,'AVAILABLE',24,'TELKOMSEL','kembar','kembar','3',2,1,NULL,'IN'),
@@ -51002,7 +51103,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081333303246',160000,'AVAILABLE',28,'TELKOMSEL','kembar','kembar','3',4,2,NULL,'BA'),
 ('081333303248',200000,'AVAILABLE',29,'TELKOMSEL','kembar','kembar','3',4,2,NULL,'SEB'),
 ('081333303254',200000,'AVAILABLE',30,'TELKOMSEL','kembar','kembar','3',4,2,NULL,'SN'),
-('081333303255',200000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','3',4,2,NULL,'JP'),
+('081333303255',200000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','3',4,2,NULL,'JP');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081333303257',160000,'AVAILABLE',2,'TELKOMSEL','kembar','kembar','3',4,2,NULL,'afn'),
 ('081333303258',160000,'AVAILABLE',3,'TELKOMSEL','kembar','kembar','3',4,2,NULL,'DT'),
 ('081333303265',160000,'AVAILABLE',4,'TELKOMSEL','kembar','kembar','3',4,2,NULL,'ag'),
@@ -52002,7 +52105,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081333388411',500000,'AVAILABLE',8,'TELKOMSEL','kembar','kembar','3',4,1,NULL,'ag'),
 ('081333388455',500000,'AVAILABLE',9,'TELKOMSEL','kembar','kembar','3',4,2,NULL,'SN'),
 ('081333388611',1000000,'AVAILABLE',10,'TELKOMSEL','kembar','kembar','3',4,1,NULL,'PS'),
-('081333388711',1000000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','3',4,2,NULL,'SL'),
+('081333388711',1000000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','3',4,2,NULL,'SL');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081333388722',1000000,'AVAILABLE',12,'TELKOMSEL','kembar','kembar','3',4,2,NULL,'ag'),
 ('081333388744',500000,'AVAILABLE',13,'TELKOMSEL','kembar','kembar','3',4,2,NULL,'SEB'),
 ('081333388766',1000000,'AVAILABLE',14,'TELKOMSEL','kembar','kembar','3',4,3,NULL,'NSM'),
@@ -53002,7 +53107,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081338888282',701000,'AVAILABLE',18,'TELKOMSEL','pasangan','kembar|pasangan|abab','8',4,1,NULL,'NAB'),
 ('081338888383',4501000,'AVAILABLE',19,'TELKOMSEL','pasangan','kembar|pasangan|abab','8',4,1,NULL,'OK'),
 ('081338889595',1000000,'AVAILABLE',20,'TELKOMSEL','pasangan','kembar|pasangan|abab','8',3,2,NULL,'AL'),
-('081338889998',4501000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','8',3,2,NULL,'SEB'),
+('081338889998',4501000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','8',3,2,NULL,'SEB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081339098989',500000,'AVAILABLE',22,'TELKOMSEL','pasangan','kembar|pasangan|abab','3',2,2,NULL,'n81'),
 ('081339393333',5001000,'AVAILABLE',23,'TELKOMSEL','pasangan','kembar|pasangan','3',4,1,NULL,'n81'),
 ('08133939898',1352000,'AVAILABLE',24,'TELKOMSEL','pasangan','kembar|pasangan|abab','3',2,2,NULL,'JOB'),
@@ -54002,7 +54109,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081355555710',600000,'AVAILABLE',28,'TELKOMSEL','kembar','kembar','5',5,2,NULL,'bjkt'),
 ('081355555722',1000000,'AVAILABLE',29,'TELKOMSEL','kembar','kembar','5',5,1,NULL,'BA'),
 ('081355555725',600000,'AVAILABLE',30,'TELKOMSEL','kembar','kembar','5',5,1,NULL,'Y1K1'),
-('081355555727',1000000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','5',5,1,NULL,'afn'),
+('081355555727',1000000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','5',5,1,NULL,'afn');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081355555740',400000,'AVAILABLE',2,'TELKOMSEL','kembar','kembar','5',5,1,NULL,'NCS'),
 ('081355555762',400000,'AVAILABLE',3,'TELKOMSEL','kembar','kembar','5',5,2,NULL,'ag'),
 ('081355555766',1000000,'AVAILABLE',4,'TELKOMSEL','kembar','kembar','5',5,2,NULL,'NSM'),
@@ -55002,7 +55111,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081360001906',301000,'AVAILABLE',8,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'OK'),
 ('081360001927',801000,'AVAILABLE',9,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'AK'),
 ('081360001928',801000,'AVAILABLE',10,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'ag'),
-('081360001945',3000000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'BT'),
+('081360001945',3000000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'BT');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081360001960',401000,'AVAILABLE',12,'TELKOMSEL','tahun','kembar|tahun','0',3,2,NULL,'PS'),
 ('081360001991',4501000,'AVAILABLE',13,'TELKOMSEL','abba','kembar|abba|tahun','0',3,2,NULL,'SEB'),
 ('081360001996',2001000,'AVAILABLE',14,'TELKOMSEL','tahun','kembar|tahun','0',3,2,NULL,'BA'),
@@ -56002,7 +56113,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081362880813',501000,'AVAILABLE',18,'TELKOMSEL','kembar','kembar','8',2,1,NULL,'NAB'),
 ('081362880900',151000,'AVAILABLE',19,'TELKOMSEL','ekor00','kembar|ekor00','8',2,1,'00','BA'),
 ('081362880909',401000,'AVAILABLE',20,'TELKOMSEL','pasangan','kembar|pasangan|abab','8',2,1,NULL,'N2'),
-('081362881110',301000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','1',3,2,NULL,'NAB'),
+('081362881110',301000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','1',3,2,NULL,'NAB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081362881113',501000,'AVAILABLE',22,'TELKOMSEL','kembar','kembar','1',3,1,NULL,'YB'),
 ('081362881117',301000,'AVAILABLE',23,'TELKOMSEL','kembar','kembar','1',3,1,NULL,'afn'),
 ('081362881313',801000,'AVAILABLE',24,'TELKOMSEL','pasangan','kembar|pasangan|abab','8',2,1,NULL,'JOB'),
@@ -57002,7 +57115,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081366666853',800000,'AVAILABLE',28,'TELKOMSEL','kembar','kembar','6',5,1,NULL,'PS'),
 ('081366666857',800000,'AVAILABLE',29,'TELKOMSEL','kembar','kembar','6',5,1,NULL,'afn'),
 ('08136666686',12002,'AVAILABLE',30,'TELKOMSEL','kembar','kembar','6',5,1,NULL,'JOB'),
-('081366666862',800000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','6',5,1,NULL,'BT'),
+('081366666862',800000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','6',5,1,NULL,'BT');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081366666863',800000,'AVAILABLE',2,'TELKOMSEL','kembar','kembar','6',5,1,NULL,'gx'),
 ('081366666865',800000,'AVAILABLE',3,'TELKOMSEL','kembar','kembar','6',5,2,NULL,'NAB'),
 ('081366666868',20001,'AVAILABLE',4,'TELKOMSEL','pasangan','kembar|pasangan|abab','6',5,1,NULL,'bn1'),
@@ -58002,7 +58117,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08137000900',15,'AVAILABLE',8,'TELKOMSEL','ekor00','kembar|ekor00','0',3,1,'00','NSM'),
 ('08137000901',500000,'AVAILABLE',9,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'JP'),
 ('08137000902',250000,'AVAILABLE',10,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'SN'),
-('081370009025',180000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'afn'),
+('081370009025',180000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'afn');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08137000903',500000,'AVAILABLE',12,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'SEB'),
 ('08137000904',150000,'AVAILABLE',13,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'GN'),
 ('08137000905',350000,'AVAILABLE',14,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'LB'),
@@ -59002,7 +59119,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08137289797',500000,'AVAILABLE',18,'TELKOMSEL','pasangan','pasangan|abab','0',1,2,NULL,'AK'),
 ('08137289799',500000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','9',2,2,NULL,'IN'),
 ('081372999888',7501000,'AVAILABLE',20,'TELKOMSEL','ekor88','kembar|ekor88','9',3,2,'88','n81'),
-('081373026666',4052000,'AVAILABLE',21,'TELKOMSEL','pasangan','kembar|pasangan','6',4,1,NULL,'ag'),
+('081373026666',4052000,'AVAILABLE',21,'TELKOMSEL','pasangan','kembar|pasangan','6',4,1,NULL,'ag');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081373373333',24002,'AVAILABLE',22,'TELKOMSEL','pasangan','kembar|pasangan','3',4,1,NULL,'SN'),
 ('081373374444',4502000,'AVAILABLE',23,'TELKOMSEL','pasangan','kembar|pasangan','4',4,1,NULL,'NSM'),
 ('081373375500',1127000,'AVAILABLE',24,'TELKOMSEL','aabb','kembar|aabb|ekor00','3',2,1,'00','IN'),
@@ -60002,7 +60121,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08137770391',150000,'AVAILABLE',28,'TELKOMSEL','kembar','kembar','7',3,1,NULL,'BA'),
 ('08137770394',150000,'AVAILABLE',29,'TELKOMSEL','kembar','kembar','7',3,1,NULL,'SEB'),
 ('08137770395',150000,'AVAILABLE',30,'TELKOMSEL','kembar','kembar','7',3,1,NULL,'bn1'),
-('08137770396',150000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','7',3,1,NULL,'BT'),
+('08137770396',150000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','7',3,1,NULL,'BT');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08137770397',150000,'AVAILABLE',2,'TELKOMSEL','kembar','kembar','7',3,1,NULL,'bn1'),
 ('08137770398',200000,'AVAILABLE',3,'TELKOMSEL','kembar','kembar','7',3,2,NULL,'n81'),
 ('08137770414',200000,'AVAILABLE',4,'TELKOMSEL','kembar','kembar','7',3,1,NULL,'AL'),
@@ -61002,7 +61123,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08137777108',2001000,'AVAILABLE',8,'TELKOMSEL','kembar','kembar','7',4,2,NULL,'LB'),
 ('081377771168',4000000,'AVAILABLE',9,'TELKOMSEL','kembar','kembar','7',4,1,NULL,'JOB'),
 ('08137777118',2001000,'AVAILABLE',10,'TELKOMSEL','kembar','kembar','7',4,1,NULL,'SEB'),
-('08137777132',2252000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','7',4,2,NULL,'PEB'),
+('08137777132',2252000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','7',4,2,NULL,'PEB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08137777140',2252000,'AVAILABLE',12,'TELKOMSEL','kembar','kembar','7',4,1,NULL,'NAB'),
 ('08137777148',2252000,'AVAILABLE',13,'TELKOMSEL','kembar','kembar','7',4,1,NULL,'LB'),
 ('08137777149',2252000,'AVAILABLE',14,'TELKOMSEL','kembar','kembar','7',4,1,NULL,'ag'),
@@ -62002,7 +62125,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08138000196',1802000,'AVAILABLE',18,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'n81'),
 ('081380001964',501000,'AVAILABLE',19,'TELKOMSEL','tahun','kembar|tahun','0',3,2,NULL,'OK'),
 ('081380001969',501000,'AVAILABLE',20,'TELKOMSEL','tahun','kembar|tahun','0',3,2,NULL,'GN'),
-('08138000197',1802000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'NCS'),
+('08138000197',1802000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'NCS');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081380001973',501000,'AVAILABLE',22,'TELKOMSEL','tahun','kembar|tahun','0',3,2,NULL,'PEB'),
 ('08138000198',2252000,'AVAILABLE',23,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'BT'),
 ('081380001981',1001000,'AVAILABLE',24,'TELKOMSEL','tahun','kembar|tahun','0',3,2,NULL,'ag'),
@@ -63002,7 +63127,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08138008049',1502000,'AVAILABLE',28,'TELKOMSEL','kembar','kembar','0',2,1,NULL,'JOB'),
 ('08138008050',2402000,'AVAILABLE',29,'TELKOMSEL','kembar','kembar','0',2,1,NULL,'gx'),
 ('08138008051',2252000,'AVAILABLE',30,'TELKOMSEL','kembar','kembar','0',2,1,NULL,'SEB'),
-('08138008052',2252000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','0',2,1,NULL,'SL'),
+('08138008052',2252000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','0',2,1,NULL,'SL');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08138008053',2252000,'AVAILABLE',2,'TELKOMSEL','kembar','kembar','0',2,1,NULL,'bjkt'),
 ('08138008054',2252000,'AVAILABLE',3,'TELKOMSEL','kembar','kembar','0',2,2,NULL,'ag'),
 ('08138008055',7502000,'AVAILABLE',4,'TELKOMSEL','kembar','kembar','0',2,1,NULL,'AL'),
@@ -64002,7 +64129,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08138055697',1352000,'AVAILABLE',8,'TELKOMSEL','kembar','kembar','5',2,2,NULL,'SL'),
 ('08138055698',1352000,'AVAILABLE',9,'TELKOMSEL','kembar','kembar','5',2,2,NULL,'BA'),
 ('08138055699',750000,'AVAILABLE',10,'TELKOMSEL','kembar','kembar','5',2,2,NULL,'NCS'),
-('08138055700',2500000,'AVAILABLE',11,'TELKOMSEL','ekor00','kembar|ekor00','5',2,1,'00','n81'),
+('08138055700',2500000,'AVAILABLE',11,'TELKOMSEL','ekor00','kembar|ekor00','5',2,1,'00','n81');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08138055701',1000000,'AVAILABLE',12,'TELKOMSEL','kembar','kembar','5',2,2,NULL,'NCS'),
 ('08138055702',150000,'AVAILABLE',13,'TELKOMSEL','kembar','kembar','5',2,1,NULL,'GN'),
 ('08138055708',500000,'AVAILABLE',14,'TELKOMSEL','kembar','kembar','5',2,1,NULL,'NCS'),
@@ -65002,7 +65131,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081381111184',1000000,'AVAILABLE',18,'TELKOMSEL','kembar','kembar','1',5,1,NULL,'NCS'),
 ('081381111198',1000000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','1',5,2,NULL,'N2'),
 ('081381111200',600000,'AVAILABLE',20,'TELKOMSEL','ekor00','kembar|ekor00','1',4,2,'00','YB'),
-('081381111376',100000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','1',4,2,NULL,'PEB'),
+('081381111376',100000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','1',4,2,NULL,'PEB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08138111138',3602000,'AVAILABLE',22,'TELKOMSEL','kembar','kembar','1',4,1,NULL,'OK'),
 ('081381111390',100000,'AVAILABLE',23,'TELKOMSEL','kembar','kembar','1',4,1,NULL,'ag'),
 ('081381111469',200000,'AVAILABLE',24,'TELKOMSEL','kembar','kembar','1',4,1,NULL,'LB'),
@@ -66002,7 +66133,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08138306611',1952000,'AVAILABLE',28,'TELKOMSEL','aabb','kembar|aabb','6',2,1,NULL,'NAB'),
 ('08138306622',1952000,'AVAILABLE',29,'TELKOMSEL','aabb','kembar|aabb','6',2,1,NULL,'AK'),
 ('08138306630',1202000,'AVAILABLE',30,'TELKOMSEL','kembar','kembar','6',2,1,NULL,'BA'),
-('08138306633',1952000,'AVAILABLE',1,'TELKOMSEL','aabb','kembar|aabb','6',2,1,NULL,'LB'),
+('08138306633',1952000,'AVAILABLE',1,'TELKOMSEL','aabb','kembar|aabb','6',2,1,NULL,'LB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08138306644',1952000,'AVAILABLE',2,'TELKOMSEL','aabb','kembar|aabb','6',2,1,NULL,'NCS'),
 ('08138306655',1952000,'AVAILABLE',3,'TELKOMSEL','aabb','kembar|aabb','6',2,2,NULL,'OK'),
 ('08138306660',1202000,'AVAILABLE',4,'TELKOMSEL','kembar','kembar','6',3,1,NULL,'gx'),
@@ -67002,7 +67135,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081387783394',80000,'AVAILABLE',8,'TELKOMSEL','kembar','kembar','7',2,2,NULL,'N2'),
 ('081387783434',220000,'AVAILABLE',9,'TELKOMSEL','pasangan','kembar|pasangan|abab','7',2,2,NULL,'BT'),
 ('081387783455',200000,'AVAILABLE',10,'TELKOMSEL','kembar','kembar','7',2,3,NULL,'PEB'),
-('081387784242',220000,'AVAILABLE',11,'TELKOMSEL','pasangan','kembar|pasangan|abab','7',2,2,NULL,'YB'),
+('081387784242',220000,'AVAILABLE',11,'TELKOMSEL','pasangan','kembar|pasangan|abab','7',2,2,NULL,'YB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081387784411',220000,'AVAILABLE',12,'TELKOMSEL','aabb','kembar|aabb','7',2,2,NULL,'PEB'),
 ('081387784440',180000,'AVAILABLE',13,'TELKOMSEL','kembar','kembar','4',3,2,NULL,'JOB'),
 ('081387784441',180000,'AVAILABLE',14,'TELKOMSEL','kembar','kembar','4',3,2,NULL,'YB'),
@@ -68002,7 +68137,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08138828858',2000000,'AVAILABLE',18,'TELKOMSEL','kembar','kembar','8',2,1,NULL,'NCS'),
 ('08138828859',291000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','8',2,1,NULL,'ag'),
 ('08138828861',211000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','8',2,1,NULL,'gx'),
-('08138828863',211000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','8',2,1,NULL,'SN'),
+('08138828863',211000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','8',2,1,NULL,'SN');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08138828866',801000,'AVAILABLE',22,'TELKOMSEL','aabb','kembar|aabb','8',2,1,NULL,'AL'),
 ('08138828868',2000000,'AVAILABLE',23,'TELKOMSEL','kembar','kembar','8',2,1,NULL,'AK'),
 ('08138828871',211000,'AVAILABLE',24,'TELKOMSEL','kembar','kembar','8',2,2,NULL,'N2'),
@@ -69002,7 +69139,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08138881932',500000,'AVAILABLE',28,'TELKOMSEL','kembar','kembar','8',3,2,NULL,'DT'),
 ('08138881933',2000000,'AVAILABLE',29,'TELKOMSEL','kembar','kembar','8',3,1,NULL,'GN'),
 ('08138881934',500000,'AVAILABLE',30,'TELKOMSEL','kembar','kembar','8',3,2,NULL,'BT'),
-('08138881935',500000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','8',3,1,NULL,'gx'),
+('08138881935',500000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','8',3,1,NULL,'gx');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08138881936',500000,'AVAILABLE',2,'TELKOMSEL','kembar','kembar','8',3,1,NULL,'SEB'),
 ('08138881937',500000,'AVAILABLE',3,'TELKOMSEL','kembar','kembar','8',3,1,NULL,'SN'),
 ('08138881938',500000,'AVAILABLE',4,'TELKOMSEL','kembar','kembar','8',3,1,NULL,'BA'),
@@ -70002,7 +70141,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08138885972',300000,'AVAILABLE',8,'TELKOMSEL','kembar','kembar','8',3,1,NULL,'OK'),
 ('08138885973',300000,'AVAILABLE',9,'TELKOMSEL','kembar','kembar','8',3,1,NULL,'SEB'),
 ('08138885974',300000,'AVAILABLE',10,'TELKOMSEL','kembar','kembar','8',3,1,NULL,'N2'),
-('08138885975',300000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','8',3,1,NULL,'LB'),
+('08138885975',300000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','8',3,1,NULL,'LB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08138885976',300000,'AVAILABLE',12,'TELKOMSEL','kembar','kembar','8',3,2,NULL,'NAB'),
 ('08138885977',500000,'AVAILABLE',13,'TELKOMSEL','kembar','kembar','8',3,1,NULL,'PS'),
 ('08138885978',400000,'AVAILABLE',14,'TELKOMSEL','kembar','kembar','8',3,2,NULL,'afn'),
@@ -71002,7 +71143,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081388887777',50001,'AVAILABLE',18,'TELKOMSEL','pasangan','kembar|pasangan','8',4,2,NULL,'afn'),
 ('08138888778',10000000,'AVAILABLE',19,'TELKOMSEL','abba','kembar|abba','8',4,2,NULL,'GN'),
 ('08138888779',2500000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'PS'),
-('08138888780',2500000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'SN'),
+('08138888780',2500000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'SN');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08138888781',1500000,'AVAILABLE',22,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'SEB'),
 ('08138888782',1000000,'AVAILABLE',23,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'SL'),
 ('08138888783',1500000,'AVAILABLE',24,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'BT'),
@@ -72002,7 +72145,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081389218989',250000,'AVAILABLE',28,'TELKOMSEL','pasangan','pasangan|abab','0',1,2,NULL,'GN'),
 ('08138922121',300000,'AVAILABLE',29,'TELKOMSEL','pasangan','kembar|pasangan|abab','2',2,2,NULL,'PEB'),
 ('081389223344',3500000,'AVAILABLE',30,'TELKOMSEL','aabb','kembar|aabb','2',2,2,NULL,'AL'),
-('081389228899',2500000,'AVAILABLE',1,'TELKOMSEL','aabb','kembar|aabb','2',2,2,NULL,'DT'),
+('081389228899',2500000,'AVAILABLE',1,'TELKOMSEL','aabb','kembar|aabb','2',2,2,NULL,'DT');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081389229988',2000000,'AVAILABLE',2,'TELKOMSEL','aabb','kembar|aabb|ekor88','2',2,2,'88','bjkt'),
 ('08138926688',801000,'AVAILABLE',3,'TELKOMSEL','aabb','kembar|aabb|ekor88','6',2,2,'88','afn'),
 ('081389268268',2500000,'AVAILABLE',4,'TELKOMSEL','pasangan','pasangan','0',1,2,NULL,'OK'),
@@ -73002,7 +73147,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081389892013',5001000,'AVAILABLE',8,'TELKOMSEL','tahun','tahun','0',1,2,NULL,'BT'),
 ('081389892014',5001000,'AVAILABLE',9,'TELKOMSEL','tahun','tahun','0',1,2,NULL,'N2'),
 ('081389892015',5001000,'AVAILABLE',10,'TELKOMSEL','tahun','tahun','0',1,2,NULL,'AL'),
-('081389892016',5001000,'AVAILABLE',11,'TELKOMSEL','tahun','tahun','0',1,2,NULL,'JOB'),
+('081389892016',5001000,'AVAILABLE',11,'TELKOMSEL','tahun','tahun','0',1,2,NULL,'JOB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081389892017',5001000,'AVAILABLE',12,'TELKOMSEL','tahun','tahun','0',1,2,NULL,'NCS'),
 ('081389892018',5001000,'AVAILABLE',13,'TELKOMSEL','tahun','tahun','0',1,2,NULL,'bjkt'),
 ('081389892020',5001000,'AVAILABLE',14,'TELKOMSEL','pasangan','pasangan|abab|tahun','0',1,2,NULL,'DT'),
@@ -74002,7 +74149,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081390275275',500000,'AVAILABLE',18,'TELKOMSEL','pasangan','pasangan','0',1,1,NULL,'gx'),
 ('081390283456',500000,'AVAILABLE',19,'TELKOMSEL','berurutan','berurutan','0',1,4,NULL,'AL'),
 ('081390285550',125000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','5',3,1,NULL,'N2'),
-('081390285552',125000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','5',3,1,NULL,'JOB'),
+('081390285552',125000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','5',3,1,NULL,'JOB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081390285556',125000,'AVAILABLE',22,'TELKOMSEL','kembar','kembar','5',3,2,NULL,'AK'),
 ('081390286655',125000,'AVAILABLE',23,'TELKOMSEL','aabb','kembar|aabb','6',2,2,NULL,'N2'),
 ('081390286667',125000,'AVAILABLE',24,'TELKOMSEL','kembar','kembar','6',3,2,NULL,'PEB'),
@@ -75002,7 +75151,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08139837711',300000,'AVAILABLE',28,'TELKOMSEL','aabb','kembar|aabb','7',2,2,NULL,'OK'),
 ('08139837722',300000,'AVAILABLE',29,'TELKOMSEL','aabb','kembar|aabb','7',2,2,NULL,'JOB'),
 ('08139837733',300000,'AVAILABLE',30,'TELKOMSEL','aabb','kembar|aabb','7',2,2,NULL,'PEB'),
-('08139837755',300000,'AVAILABLE',1,'TELKOMSEL','aabb','kembar|aabb','7',2,2,NULL,'JOB'),
+('08139837755',300000,'AVAILABLE',1,'TELKOMSEL','aabb','kembar|aabb','7',2,2,NULL,'JOB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081398383383',600000,'AVAILABLE',2,'TELKOMSEL','pasangan','kembar|pasangan','3',2,2,NULL,'JP'),
 ('08139838369',1352000,'AVAILABLE',3,'TELKOMSEL','','','0',1,2,NULL,'LB'),
 ('08139838838',9002000,'AVAILABLE',4,'TELKOMSEL','pasangan','kembar|pasangan','8',2,2,NULL,'BA'),
@@ -76002,7 +76153,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081398998899',20001,'AVAILABLE',8,'TELKOMSEL','aabb','kembar|aabb|simetris','9',2,2,NULL,'IN'),
 ('0813989989',70001,'AVAILABLE',9,'TELKOMSEL','pasangan','kembar|pasangan','9',2,2,NULL,'bn1'),
 ('081398998989',10001,'AVAILABLE',10,'TELKOMSEL','pasangan','kembar|pasangan|abab','9',2,2,NULL,'n81'),
-('081398998998',8001000,'AVAILABLE',11,'TELKOMSEL','pasangan','kembar|pasangan|abba','9',2,2,NULL,'BT'),
+('081398998998',8001000,'AVAILABLE',11,'TELKOMSEL','pasangan','kembar|pasangan|abba','9',2,2,NULL,'BT');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081398998999',27002,'AVAILABLE',12,'TELKOMSEL','kembar','kembar','9',3,2,NULL,'AK'),
 ('08139899900',5252000,'AVAILABLE',13,'TELKOMSEL','aabb','kembar|aabb|ekor00','9',3,2,'00','YB'),
 ('081398999000',18002,'AVAILABLE',14,'TELKOMSEL','ekor00','kembar|ekor00','9',3,2,'00','NCS'),
@@ -77002,7 +77155,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08139991708',300000,'AVAILABLE',18,'TELKOMSEL','kembar','kembar','9',3,1,NULL,'N2'),
 ('08139991709',300000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','9',3,1,NULL,'YB'),
 ('08139991717',5000000,'AVAILABLE',20,'TELKOMSEL','pasangan','kembar|pasangan|abab','9',3,1,NULL,'GN'),
-('08139991811',750000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','9',3,1,NULL,'GN'),
+('08139991811',750000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','9',3,1,NULL,'GN');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08139991812',500000,'AVAILABLE',22,'TELKOMSEL','kembar','kembar','9',3,2,NULL,'IN'),
 ('08139991814',500000,'AVAILABLE',23,'TELKOMSEL','kembar','kembar','9',3,1,NULL,'SEB'),
 ('08139991815',500000,'AVAILABLE',24,'TELKOMSEL','kembar','kembar','9',3,1,NULL,'SN'),
@@ -78002,7 +78157,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081399990505',10001,'AVAILABLE',28,'TELKOMSEL','pasangan','kembar|pasangan|abab','9',4,1,NULL,'ag'),
 ('08139999051',2402000,'AVAILABLE',29,'TELKOMSEL','kembar','kembar','9',4,1,NULL,'bjkt'),
 ('08139999052',2402000,'AVAILABLE',30,'TELKOMSEL','kembar','kembar','9',4,1,NULL,'gx'),
-('08139999053',2402000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','9',4,1,NULL,'PEB'),
+('08139999053',2402000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','9',4,1,NULL,'PEB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08139999054',2402000,'AVAILABLE',2,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'BA'),
 ('08139999055',3602000,'AVAILABLE',3,'TELKOMSEL','kembar','kembar','9',4,1,NULL,'AL'),
 ('08139999056',2402000,'AVAILABLE',4,'TELKOMSEL','kembar','kembar','9',4,2,NULL,'NAB'),
@@ -79002,7 +79159,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081515343464',1202000,'AVAILABLE',8,'INDOSAT','','','0',1,2,NULL,'NSM'),
 ('081515343465',1202000,'AVAILABLE',9,'INDOSAT','','','0',1,2,NULL,'JP'),
 ('081515353507',1202000,'AVAILABLE',10,'INDOSAT','','','0',1,1,NULL,'YB'),
-('081515353582',1202000,'AVAILABLE',11,'INDOSAT','','','0',1,1,NULL,'NSM'),
+('081515353582',1202000,'AVAILABLE',11,'INDOSAT','','','0',1,1,NULL,'NSM');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081515363609',1202000,'AVAILABLE',12,'INDOSAT','','','0',1,1,NULL,'NAB'),
 ('081515363644',1202000,'AVAILABLE',13,'INDOSAT','kembar','kembar','4',2,1,NULL,'SL'),
 ('081515363653',1202000,'AVAILABLE',14,'INDOSAT','','','0',1,2,NULL,'PEB'),
@@ -80002,7 +80161,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08170001949',501000,'AVAILABLE',18,'XL','kembar','kembar','0',3,2,NULL,'ag'),
 ('08170007999',8000000,'AVAILABLE',19,'XL','kembar','kembar','0',3,1,NULL,'NSM'),
 ('08170080888',8000000,'AVAILABLE',20,'XL','ekor88','kembar|ekor88','8',3,1,'88','SN'),
-('08170084645',500000,'AVAILABLE',21,'XL','kembar','kembar','0',2,2,NULL,'bn1'),
+('08170084645',500000,'AVAILABLE',21,'XL','kembar','kembar','0',2,2,NULL,'bn1');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08170098370',1000000,'AVAILABLE',22,'XL','kembar','kembar','0',2,2,NULL,'NCS'),
 ('08170101108',801000,'AVAILABLE',23,'XL','kembar','kembar','1',2,2,NULL,'JP'),
 ('08170103060',500000,'AVAILABLE',24,'XL','','','0',1,2,NULL,'SEB'),
@@ -81002,7 +81163,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081776611688',400000,'AVAILABLE',28,'XL','ekor88','kembar|ekor88','7',2,2,'88','PS'),
 ('081776612233',400000,'AVAILABLE',29,'XL','aabb','kembar|aabb','7',2,2,NULL,'BT'),
 ('081776612288',400000,'AVAILABLE',30,'XL','aabb','kembar|aabb|ekor88','7',2,2,'88','N2'),
-('0817766128',750000,'AVAILABLE',1,'XL','kembar','kembar','7',2,2,NULL,'AK'),
+('0817766128',750000,'AVAILABLE',1,'XL','kembar','kembar','7',2,2,NULL,'AK');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('0817766132',600000,'AVAILABLE',2,'XL','kembar','kembar','7',2,2,NULL,'IN'),
 ('081776613388',400000,'AVAILABLE',3,'XL','aabb','kembar|aabb|ekor88','7',2,2,'88','IN'),
 ('0817766136',600000,'AVAILABLE',4,'XL','kembar','kembar','7',2,2,NULL,'afn'),
@@ -82002,7 +82165,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081918055888',3000000,'AVAILABLE',8,'XL','ekor88','kembar|ekor88','8',3,1,'88','AL'),
 ('081918055900',1000000,'AVAILABLE',9,'XL','ekor00','kembar|ekor00','5',2,1,'00','Y1K1'),
 ('081918058054',300000,'AVAILABLE',10,'XL','','','0',1,2,NULL,'OK'),
-('081918161001',501000,'AVAILABLE',11,'XL','abba','kembar|abba','0',2,2,NULL,'JOB'),
+('081918161001',501000,'AVAILABLE',11,'XL','abba','kembar|abba','0',2,2,NULL,'JOB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081918182828',20001,'AVAILABLE',12,'XL','pasangan','pasangan|abab','0',1,1,NULL,'gx'),
 ('081918182888',3001000,'AVAILABLE',13,'XL','ekor88','kembar|ekor88','8',3,1,'88','JP'),
 ('081918183838',1501000,'AVAILABLE',14,'XL','pasangan','pasangan|abab','0',1,1,NULL,'AK'),
@@ -83002,7 +83167,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081958884777',600000,'AVAILABLE',18,'XL','kembar','kembar','8',3,1,NULL,'PS'),
 ('081958884898',80000,'AVAILABLE',19,'XL','kembar','kembar','8',3,2,NULL,'NAB'),
 ('081958884922',60000,'AVAILABLE',20,'XL','kembar','kembar','8',3,1,NULL,'YB'),
-('081958884929',60000,'AVAILABLE',21,'XL','kembar','kembar','8',3,1,NULL,'IN'),
+('081958884929',60000,'AVAILABLE',21,'XL','kembar','kembar','8',3,1,NULL,'IN');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081958884933',60000,'AVAILABLE',22,'XL','kembar','kembar','8',3,1,NULL,'NSM'),
 ('081958884941',60000,'AVAILABLE',23,'XL','kembar','kembar','8',3,1,NULL,'DT'),
 ('081958884944',80000,'AVAILABLE',24,'XL','kembar','kembar','8',3,1,NULL,'gx'),
@@ -84002,7 +84169,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('081998989988',5000000,'AVAILABLE',28,'XL','aabb','kembar|aabb|ekor88','9',2,2,'88','SL'),
 ('081998998989',3001000,'AVAILABLE',29,'XL','pasangan','kembar|pasangan|abab','9',2,2,NULL,'AL'),
 ('081998999889',3001000,'AVAILABLE',30,'XL','abba','kembar|abba','9',3,2,NULL,'N2'),
-('081999090809',841000,'AVAILABLE',1,'XL','kembar','kembar','9',3,1,NULL,'PS'),
+('081999090809',841000,'AVAILABLE',1,'XL','kembar','kembar','9',3,1,NULL,'PS');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('081999898989',25,'AVAILABLE',2,'XL','pasangan','kembar|pasangan|abab','9',3,2,NULL,'bjkt'),
 ('081999899788',500000,'AVAILABLE',3,'XL','ekor88','kembar|ekor88','9',3,2,'88','DT'),
 ('081999899855',500000,'AVAILABLE',4,'XL','kembar','kembar','9',3,2,NULL,'JP'),
@@ -85002,7 +85171,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082111881288',3001000,'AVAILABLE',8,'TELKOMSEL','ekor88','kembar|ekor88','1',3,2,'88','JP'),
 ('082111881389',961000,'AVAILABLE',9,'TELKOMSEL','kembar','kembar','1',3,2,NULL,'YB'),
 ('082111881418',481000,'AVAILABLE',10,'TELKOMSEL','kembar','kembar','1',3,1,NULL,'N2'),
-('082111881441',481000,'AVAILABLE',11,'TELKOMSEL','abba','kembar|abba','1',3,1,NULL,'bn1'),
+('082111881441',481000,'AVAILABLE',11,'TELKOMSEL','abba','kembar|abba','1',3,1,NULL,'bn1');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082111881477',481000,'AVAILABLE',12,'TELKOMSEL','kembar','kembar','1',3,1,NULL,'PEB'),
 ('082111881481',361000,'AVAILABLE',13,'TELKOMSEL','kembar','kembar','1',3,1,NULL,'OK'),
 ('082111881499',481000,'AVAILABLE',14,'TELKOMSEL','kembar','kembar','1',3,1,NULL,'DT'),
@@ -86002,7 +86173,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082113288234',181000,'AVAILABLE',18,'TELKOMSEL','kembar','kembar','1',2,3,NULL,'YB'),
 ('082113288244',241000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','1',2,2,NULL,'OK'),
 ('082113288266',241000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','1',2,2,NULL,'PEB'),
-('082113288277',241000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','1',2,2,NULL,'GN'),
+('082113288277',241000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','1',2,2,NULL,'GN');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082113288300',181000,'AVAILABLE',22,'TELKOMSEL','ekor00','kembar|ekor00','1',2,2,'00','Y1K1'),
 ('082113288686',241000,'AVAILABLE',23,'TELKOMSEL','pasangan','kembar|pasangan|abab','1',2,2,NULL,'bn1'),
 ('082113288881',601000,'AVAILABLE',24,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'ag'),
@@ -87002,7 +87175,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08211688132',602000,'AVAILABLE',28,'TELKOMSEL','kembar','kembar','1',2,2,NULL,'bjkt'),
 ('08211688139',602000,'AVAILABLE',29,'TELKOMSEL','kembar','kembar','1',2,1,NULL,'Y1K1'),
 ('08211688140',602000,'AVAILABLE',30,'TELKOMSEL','kembar','kembar','1',2,1,NULL,'GN'),
-('08211688142',602000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','1',2,1,NULL,'NAB'),
+('08211688142',602000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','1',2,1,NULL,'NAB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08211688143',602000,'AVAILABLE',2,'TELKOMSEL','kembar','kembar','1',2,2,NULL,'PS'),
 ('08211688149',602000,'AVAILABLE',3,'TELKOMSEL','kembar','kembar','1',2,1,NULL,'ag'),
 ('08211688152',602000,'AVAILABLE',4,'TELKOMSEL','kembar','kembar','1',2,1,NULL,'AK'),
@@ -88002,7 +88177,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082118934567',3000000,'AVAILABLE',8,'TELKOMSEL','berurutan','kembar|berurutan','1',2,5,NULL,'n81'),
 ('08211894566',200000,'AVAILABLE',9,'TELKOMSEL','kembar','kembar','1',2,3,NULL,'bjkt'),
 ('082118945678',3000000,'AVAILABLE',10,'TELKOMSEL','berurutan','kembar|berurutan','1',2,5,NULL,'ag'),
-('08211895189',500000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','1',2,2,NULL,'bn1'),
+('08211895189',500000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','1',2,2,NULL,'bn1');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08211895500',400000,'AVAILABLE',12,'TELKOMSEL','aabb','kembar|aabb|ekor00','1',2,2,'00','SN'),
 ('08211895567',300000,'AVAILABLE',13,'TELKOMSEL','kembar','kembar','1',2,3,NULL,'n81'),
 ('08211895588',400000,'AVAILABLE',14,'TELKOMSEL','aabb','kembar|aabb|ekor88','1',2,2,'88','BT'),
@@ -89002,7 +89179,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08212001399',291000,'AVAILABLE',18,'TELKOMSEL','kembar','kembar','0',2,2,NULL,'BA'),
 ('08212001933',2500000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','0',2,2,NULL,'LB'),
 ('08212001945',2500000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','0',2,2,NULL,'N2'),
-('08212001968',2500000,'AVAILABLE',21,'TELKOMSEL','tahun','kembar|tahun','0',2,2,NULL,'PEB'),
+('08212001968',2500000,'AVAILABLE',21,'TELKOMSEL','tahun','kembar|tahun','0',2,2,NULL,'PEB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08212001969',2500000,'AVAILABLE',22,'TELKOMSEL','tahun','kembar|tahun','0',2,2,NULL,'NSM'),
 ('08212001970',2500000,'AVAILABLE',23,'TELKOMSEL','tahun','kembar|tahun','0',2,2,NULL,'NAB'),
 ('08212001971',2500000,'AVAILABLE',24,'TELKOMSEL','tahun','kembar|tahun','0',2,2,NULL,'YB'),
@@ -90002,7 +90181,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08212121565',2252000,'AVAILABLE',28,'TELKOMSEL','','','0',1,2,NULL,'JP'),
 ('08212121568',1502000,'AVAILABLE',29,'TELKOMSEL','','','0',1,2,NULL,'IN'),
 ('08212121569',1502000,'AVAILABLE',30,'TELKOMSEL','','','0',1,2,NULL,'BA'),
-('08212121570',1502000,'AVAILABLE',1,'TELKOMSEL','','','0',1,2,NULL,'bn1'),
+('08212121570',1502000,'AVAILABLE',1,'TELKOMSEL','','','0',1,2,NULL,'bn1');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08212121571',1502000,'AVAILABLE',2,'TELKOMSEL','','','0',1,2,NULL,'afn'),
 ('08212121572',1502000,'AVAILABLE',3,'TELKOMSEL','','','0',1,2,NULL,'gx'),
 ('08212121573',1502000,'AVAILABLE',4,'TELKOMSEL','','','0',1,2,NULL,'Y1K1'),
@@ -91002,7 +91183,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08212227957',120000,'AVAILABLE',8,'TELKOMSEL','kembar','kembar','2',3,2,NULL,'PS'),
 ('08212227960',120000,'AVAILABLE',9,'TELKOMSEL','kembar','kembar','2',3,2,NULL,'LB'),
 ('08212227961',120000,'AVAILABLE',10,'TELKOMSEL','kembar','kembar','2',3,2,NULL,'N2'),
-('08212227962',120000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','2',3,2,NULL,'IN'),
+('08212227962',120000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','2',3,2,NULL,'IN');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08212227963',120000,'AVAILABLE',12,'TELKOMSEL','kembar','kembar','2',3,2,NULL,'n81'),
 ('08212227965',120000,'AVAILABLE',13,'TELKOMSEL','kembar','kembar','2',3,2,NULL,'SN'),
 ('08212227970',150000,'AVAILABLE',14,'TELKOMSEL','kembar','kembar','2',3,2,NULL,'afn'),
@@ -92002,7 +92185,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08212342019',6752000,'AVAILABLE',18,'TELKOMSEL','berurutan','berurutan|tahun','0',1,4,NULL,'SN'),
 ('08212342020',6752000,'AVAILABLE',19,'TELKOMSEL','pasangan','pasangan|abab|berurutan|tahun','0',1,4,NULL,'PS'),
 ('082123420202',902000,'AVAILABLE',20,'TELKOMSEL','pasangan','pasangan|abab','0',1,3,NULL,'N2'),
-('08212342021',6752000,'AVAILABLE',21,'TELKOMSEL','berurutan','berurutan|tahun','0',1,4,NULL,'BA'),
+('08212342021',6752000,'AVAILABLE',21,'TELKOMSEL','berurutan','berurutan|tahun','0',1,4,NULL,'BA');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08212342022',6752000,'AVAILABLE',22,'TELKOMSEL','berurutan','kembar|berurutan|tahun','2',2,4,NULL,'YB'),
 ('08212342023',6752000,'AVAILABLE',23,'TELKOMSEL','berurutan','berurutan|tahun','0',1,4,NULL,'GN'),
 ('082123423234',2500000,'AVAILABLE',24,'TELKOMSEL','','','0',1,3,NULL,'JOB'),
@@ -93002,7 +93187,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082124012005',400000,'AVAILABLE',28,'TELKOMSEL','tahun','kembar|tahun','0',2,3,NULL,'DT'),
 ('082124012008',400000,'AVAILABLE',29,'TELKOMSEL','tahun','kembar|tahun','0',2,3,NULL,'bjkt'),
 ('082124012016',400000,'AVAILABLE',30,'TELKOMSEL','tahun','tahun','0',1,3,NULL,'OK'),
-('082124021980',722000,'AVAILABLE',1,'TELKOMSEL','tahun','tahun','0',1,2,NULL,'JOB'),
+('082124021980',722000,'AVAILABLE',1,'TELKOMSEL','tahun','tahun','0',1,2,NULL,'JOB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082124021981',722000,'AVAILABLE',2,'TELKOMSEL','tahun','tahun','0',1,2,NULL,'PS'),
 ('082124021982',722000,'AVAILABLE',3,'TELKOMSEL','tahun','tahun','0',1,2,NULL,'NAB'),
 ('082124021987',722000,'AVAILABLE',4,'TELKOMSEL','tahun','tahun','0',1,3,NULL,'BT'),
@@ -94002,7 +94189,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08212805148',1652000,'AVAILABLE',8,'TELKOMSEL','','','0',1,2,NULL,'BT'),
 ('08212805149',1652000,'AVAILABLE',9,'TELKOMSEL','','','0',1,2,NULL,'NSM'),
 ('08212805150',1802000,'AVAILABLE',10,'TELKOMSEL','','','0',1,2,NULL,'NAB'),
-('08212805151',2522000,'AVAILABLE',11,'TELKOMSEL','pasangan','pasangan|abab','0',1,2,NULL,'PS'),
+('08212805151',2522000,'AVAILABLE',11,'TELKOMSEL','pasangan','pasangan|abab','0',1,2,NULL,'PS');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08212805152',1652000,'AVAILABLE',12,'TELKOMSEL','','','0',1,2,NULL,'JOB'),
 ('08212805153',1802000,'AVAILABLE',13,'TELKOMSEL','','','0',1,2,NULL,'NCS'),
 ('08212805154',1802000,'AVAILABLE',14,'TELKOMSEL','','','0',1,2,NULL,'OK'),
@@ -95002,7 +95191,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082130009942',240000,'AVAILABLE',18,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'NCS'),
 ('082130009943',240000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'NAB'),
 ('082130009946',240000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'Y1K1'),
-('082130009956',240000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'IN'),
+('082130009956',240000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'IN');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082130009960',240000,'AVAILABLE',22,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'NAB'),
 ('082130009961',240000,'AVAILABLE',23,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'LB'),
 ('082130009962',240000,'AVAILABLE',24,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'JOB'),
@@ -96002,7 +96193,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08213333697',500000,'AVAILABLE',28,'TELKOMSEL','kembar','kembar','3',4,1,NULL,'gx'),
 ('08213333707',700000,'AVAILABLE',29,'TELKOMSEL','kembar','kembar','3',4,1,NULL,'Y1K1'),
 ('082133337099',351000,'AVAILABLE',30,'TELKOMSEL','kembar','kembar','3',4,1,NULL,'JOB'),
-('082133337122',301000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','3',4,2,NULL,'JOB'),
+('082133337122',301000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','3',4,2,NULL,'JOB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08213333713',500000,'AVAILABLE',2,'TELKOMSEL','kembar','kembar','3',4,1,NULL,'PEB'),
 ('08213333714',400000,'AVAILABLE',3,'TELKOMSEL','kembar','kembar','3',4,1,NULL,'ag'),
 ('08213333715',500000,'AVAILABLE',4,'TELKOMSEL','kembar','kembar','3',4,1,NULL,'IN'),
@@ -97002,7 +97195,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082143688868',251000,'AVAILABLE',8,'TELKOMSEL','kembar','kembar','8',3,2,NULL,'N2'),
 ('082143688988',251000,'AVAILABLE',9,'TELKOMSEL','ekor88','kembar|ekor88','8',2,2,'88','SL'),
 ('082143844384',2162000,'AVAILABLE',10,'TELKOMSEL','pasangan','kembar|pasangan','4',2,2,NULL,'bn1'),
-('082143934393',1500000,'AVAILABLE',11,'TELKOMSEL','pasangan','pasangan','0',1,2,NULL,'DT'),
+('082143934393',1500000,'AVAILABLE',11,'TELKOMSEL','pasangan','pasangan','0',1,2,NULL,'DT');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082143995995',812000,'AVAILABLE',12,'TELKOMSEL','pasangan','kembar|pasangan|abba','9',2,2,NULL,'bn1'),
 ('082144005188',200000,'AVAILABLE',13,'TELKOMSEL','ekor88','kembar|ekor88','4',2,1,'88','LB'),
 ('082144005288',200000,'AVAILABLE',14,'TELKOMSEL','ekor88','kembar|ekor88','4',2,1,'88','PEB'),
@@ -98002,7 +98197,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08216000030',5000000,'AVAILABLE',18,'TELKOMSEL','kembar','kembar','0',4,1,NULL,'AK'),
 ('08216000031',3000000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','0',4,1,NULL,'PEB'),
 ('08216000032',3000000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','0',4,2,NULL,'SN'),
-('08216000033',6000000,'AVAILABLE',21,'TELKOMSEL','aabb','kembar|aabb','0',4,1,NULL,'bjkt'),
+('08216000033',6000000,'AVAILABLE',21,'TELKOMSEL','aabb','kembar|aabb','0',4,1,NULL,'bjkt');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08216000034',3000000,'AVAILABLE',22,'TELKOMSEL','kembar','kembar','0',4,2,NULL,'NAB'),
 ('08216000035',3000000,'AVAILABLE',23,'TELKOMSEL','kembar','kembar','0',4,1,NULL,'NCS'),
 ('08216000036',4000000,'AVAILABLE',24,'TELKOMSEL','kembar','kembar','0',4,1,NULL,'JOB'),
@@ -99002,7 +99199,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082160042015',302000,'AVAILABLE',28,'TELKOMSEL','tahun','kembar|tahun','0',2,2,NULL,'LB'),
 ('082160042018',302000,'AVAILABLE',29,'TELKOMSEL','tahun','kembar|tahun','0',2,2,NULL,'SEB'),
 ('082160042019',302000,'AVAILABLE',30,'TELKOMSEL','tahun','kembar|tahun','0',2,2,NULL,'NSM'),
-('082160042021',302000,'AVAILABLE',1,'TELKOMSEL','tahun','kembar|tahun','0',2,2,NULL,'N2'),
+('082160042021',302000,'AVAILABLE',1,'TELKOMSEL','tahun','kembar|tahun','0',2,2,NULL,'N2');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082160042023',302000,'AVAILABLE',2,'TELKOMSEL','tahun','kembar|tahun','0',2,2,NULL,'JOB'),
 ('082160051972',602000,'AVAILABLE',3,'TELKOMSEL','tahun','kembar|tahun','0',2,1,NULL,'LB'),
 ('082160051974',602000,'AVAILABLE',4,'TELKOMSEL','tahun','kembar|tahun','0',2,1,NULL,'SEB'),
@@ -100002,7 +100201,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08216881973',1500000,'AVAILABLE',8,'TELKOMSEL','tahun','kembar|tahun','8',2,1,NULL,'SL'),
 ('08216881974',1500000,'AVAILABLE',9,'TELKOMSEL','tahun','kembar|tahun','8',2,1,NULL,'PS'),
 ('08216881975',1500000,'AVAILABLE',10,'TELKOMSEL','tahun','kembar|tahun','8',2,1,NULL,'ag'),
-('08216881976',1500000,'AVAILABLE',11,'TELKOMSEL','tahun','kembar|tahun','8',2,2,NULL,'YB'),
+('08216881976',1500000,'AVAILABLE',11,'TELKOMSEL','tahun','kembar|tahun','8',2,2,NULL,'YB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08216881977',1500000,'AVAILABLE',12,'TELKOMSEL','tahun','kembar|tahun','8',2,1,NULL,'BA'),
 ('08216881978',1500000,'AVAILABLE',13,'TELKOMSEL','tahun','kembar|tahun','8',2,2,NULL,'AK'),
 ('08216881979',1500000,'AVAILABLE',14,'TELKOMSEL','tahun','kembar|tahun','8',2,1,NULL,'PEB'),
@@ -101002,7 +101203,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082170001515',1500000,'AVAILABLE',18,'TELKOMSEL','pasangan','kembar|pasangan|abab','0',3,2,NULL,'NSM'),
 ('082170001525',150000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'DT'),
 ('082170001536',100000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'NSM'),
-('082170001543',100000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','0',3,3,NULL,'NSM'),
+('082170001543',100000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','0',3,3,NULL,'NSM');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082170001552',120000,'AVAILABLE',22,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'LB'),
 ('082170001553',120000,'AVAILABLE',23,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'N2'),
 ('082170001556',120000,'AVAILABLE',24,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'SEB'),
@@ -102002,7 +102205,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082170007365',100000,'AVAILABLE',28,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'JOB'),
 ('082170007368',200000,'AVAILABLE',29,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'SL'),
 ('082170007370',200000,'AVAILABLE',30,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'PS'),
-('082170007378',200000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'JOB'),
+('082170007378',200000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'JOB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082170007386',100000,'AVAILABLE',2,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'ag'),
 ('082170007388',500000,'AVAILABLE',3,'TELKOMSEL','ekor88','kembar|ekor88','0',3,1,'88','BT'),
 ('082170007390',100000,'AVAILABLE',4,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'GN'),
@@ -103002,7 +103207,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082171111976',1202000,'AVAILABLE',8,'TELKOMSEL','tahun','kembar|tahun','1',4,2,NULL,'NAB'),
 ('082171156788',400000,'AVAILABLE',9,'TELKOMSEL','berurutan','kembar|berurutan|ekor88','1',2,4,'88','PEB'),
 ('082171157157',500000,'AVAILABLE',10,'TELKOMSEL','pasangan','kembar|pasangan','1',2,1,NULL,'GN'),
-('082171171178',501000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','1',2,2,NULL,'bjkt'),
+('082171171178',501000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','1',2,2,NULL,'bjkt');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082171171970',1277000,'AVAILABLE',12,'TELKOMSEL','tahun','kembar|tahun','1',2,1,NULL,'NSM'),
 ('082171171971',1277000,'AVAILABLE',13,'TELKOMSEL','tahun','kembar|tahun','1',2,1,NULL,'Y1K1'),
 ('082171171972',1277000,'AVAILABLE',14,'TELKOMSEL','tahun','kembar|tahun','1',2,1,NULL,'SN'),
@@ -104002,7 +104209,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08217778838',3302000,'AVAILABLE',18,'TELKOMSEL','kembar','kembar','7',3,2,NULL,'BA'),
 ('08217778839',1202000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','7',3,2,NULL,'PS'),
 ('08217778840',1202000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','7',3,2,NULL,'AK'),
-('08217778841',1202000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','7',3,2,NULL,'BT'),
+('08217778841',1202000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','7',3,2,NULL,'BT');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08217778842',1202000,'AVAILABLE',22,'TELKOMSEL','kembar','kembar','7',3,2,NULL,'NSM'),
 ('08217778843',1202000,'AVAILABLE',23,'TELKOMSEL','kembar','kembar','7',3,2,NULL,'Y1K1'),
 ('08217778845',1202000,'AVAILABLE',24,'TELKOMSEL','kembar','kembar','7',3,2,NULL,'AL'),
@@ -105002,7 +105211,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08218002005',2500000,'AVAILABLE',28,'TELKOMSEL','tahun','kembar|tahun','0',2,1,NULL,'bjkt'),
 ('08218002006',2500000,'AVAILABLE',29,'TELKOMSEL','tahun','kembar|tahun','0',2,1,NULL,'gx'),
 ('08218002007',2500000,'AVAILABLE',30,'TELKOMSEL','tahun','kembar|tahun','0',2,1,NULL,'PEB'),
-('08218002008',2500000,'AVAILABLE',1,'TELKOMSEL','tahun','kembar|tahun','0',2,1,NULL,'IN'),
+('08218002008',2500000,'AVAILABLE',1,'TELKOMSEL','tahun','kembar|tahun','0',2,1,NULL,'IN');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08218002009',2500000,'AVAILABLE',2,'TELKOMSEL','tahun','kembar|tahun','0',2,1,NULL,'JOB'),
 ('08218002010',2500000,'AVAILABLE',3,'TELKOMSEL','tahun','kembar|tahun','0',2,2,NULL,'bn1'),
 ('08218002011',2500000,'AVAILABLE',4,'TELKOMSEL','tahun','kembar|tahun','0',2,2,NULL,'Y1K1'),
@@ -106002,7 +106213,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082188252252',1000000,'AVAILABLE',8,'TELKOMSEL','pasangan','kembar|pasangan','8',2,1,NULL,'OK'),
 ('082188262388',201000,'AVAILABLE',9,'TELKOMSEL','ekor88','kembar|ekor88','8',2,2,'88','bn1'),
 ('082188262788',301000,'AVAILABLE',10,'TELKOMSEL','ekor88','kembar|ekor88','8',2,2,'88','SL'),
-('082188263288',201000,'AVAILABLE',11,'TELKOMSEL','ekor88','kembar|ekor88','8',2,2,'88','afn'),
+('082188263288',201000,'AVAILABLE',11,'TELKOMSEL','ekor88','kembar|ekor88','8',2,2,'88','afn');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082188263688',301000,'AVAILABLE',12,'TELKOMSEL','ekor88','kembar|ekor88','8',2,1,'88','JP'),
 ('082188265688',201000,'AVAILABLE',13,'TELKOMSEL','ekor88','kembar|ekor88','8',2,2,'88','SEB'),
 ('082188265788',201000,'AVAILABLE',14,'TELKOMSEL','ekor88','kembar|ekor88','8',2,2,'88','n81'),
@@ -107002,7 +107215,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082188886975',150000,'AVAILABLE',18,'TELKOMSEL','kembar','kembar','8',4,1,NULL,'SN'),
 ('082188886984',150000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'BA'),
 ('082188886992',300000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','8',4,1,NULL,'n81'),
-('082188887034',150000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'SN'),
+('082188887034',150000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'SN');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082188887042',150000,'AVAILABLE',22,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'Y1K1'),
 ('082188887043',150000,'AVAILABLE',23,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'bn1'),
 ('082188887054',150000,'AVAILABLE',24,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'afn'),
@@ -108002,7 +108217,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082190903399',1000000,'AVAILABLE',28,'TELKOMSEL','aabb','kembar|aabb','3',2,1,NULL,'OK'),
 ('082190909011',2702000,'AVAILABLE',29,'TELKOMSEL','kembar','kembar','1',2,2,NULL,'YB'),
 ('082190909032',1802000,'AVAILABLE',30,'TELKOMSEL','','','0',1,2,NULL,'LB'),
-('082190909043',1802000,'AVAILABLE',1,'TELKOMSEL','','','0',1,2,NULL,'JP'),
+('082190909043',1802000,'AVAILABLE',1,'TELKOMSEL','','','0',1,2,NULL,'JP');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082190909044',2702000,'AVAILABLE',2,'TELKOMSEL','kembar','kembar','4',2,1,NULL,'n81'),
 ('082190909047',1802000,'AVAILABLE',3,'TELKOMSEL','','','0',1,1,NULL,'NCS'),
 ('082190909048',1802000,'AVAILABLE',4,'TELKOMSEL','','','0',1,1,NULL,'afn'),
@@ -109002,7 +109219,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082210000313',4501000,'AVAILABLE',8,'TELKOMSEL','kembar','kembar','0',4,2,NULL,'bn1'),
 ('082210000315',600000,'AVAILABLE',9,'TELKOMSEL','kembar','kembar','0',4,2,NULL,'NAB'),
 ('082210000317',600000,'AVAILABLE',10,'TELKOMSEL','kembar','kembar','0',4,2,NULL,'ag'),
-('082210000318',1000000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','0',4,2,NULL,'bn1'),
+('082210000318',1000000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','0',4,2,NULL,'bn1');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082210000319',600000,'AVAILABLE',12,'TELKOMSEL','kembar','kembar','0',4,2,NULL,'PEB'),
 ('082210000323',4501000,'AVAILABLE',13,'TELKOMSEL','kembar','kembar','0',4,2,NULL,'IN'),
 ('082210000334',1501000,'AVAILABLE',14,'TELKOMSEL','kembar','kembar','0',4,2,NULL,'n81'),
@@ -110002,7 +110221,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082210007171',5001000,'AVAILABLE',18,'TELKOMSEL','pasangan','kembar|pasangan|abab','0',3,2,NULL,'N2'),
 ('082210007176',200000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'SEB'),
 ('082210007178',601000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'JOB'),
-('082210007181',1501000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'PEB'),
+('082210007181',1501000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'PEB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082210007188',1501000,'AVAILABLE',22,'TELKOMSEL','ekor88','kembar|ekor88','0',3,2,'88','BT'),
 ('082210007189',601000,'AVAILABLE',23,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'SN'),
 ('082210007199',500000,'AVAILABLE',24,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'GN'),
@@ -111002,7 +111223,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082211117684',100000,'AVAILABLE',28,'TELKOMSEL','kembar','kembar','1',4,2,NULL,'NAB'),
 ('082211117688',1000000,'AVAILABLE',29,'TELKOMSEL','ekor88','kembar|ekor88','1',4,2,'88','BT'),
 ('082211117707',1000000,'AVAILABLE',30,'TELKOMSEL','kembar','kembar','1',4,1,NULL,'OK'),
-('082211117708',400000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','1',4,1,NULL,'N2'),
+('082211117708',400000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','1',4,1,NULL,'N2');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082211117718',301000,'AVAILABLE',2,'TELKOMSEL','kembar','kembar','1',4,1,NULL,'bn1'),
 ('082211117734',400000,'AVAILABLE',3,'TELKOMSEL','kembar','kembar','1',4,2,NULL,'n81'),
 ('082211117739',251000,'AVAILABLE',4,'TELKOMSEL','kembar','kembar','1',4,1,NULL,'NSM'),
@@ -112002,7 +112225,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082215678932',150000,'AVAILABLE',8,'TELKOMSEL','berurutan','kembar|berurutan','2',2,5,NULL,'AL'),
 ('082215678953',150000,'AVAILABLE',9,'TELKOMSEL','berurutan','kembar|berurutan','2',2,5,NULL,'IN'),
 ('082215678982',150000,'AVAILABLE',10,'TELKOMSEL','berurutan','kembar|berurutan','2',2,5,NULL,'NSM'),
-('082215680004',182000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'AK'),
+('082215680004',182000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'AK');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082215680006',182000,'AVAILABLE',12,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'bn1'),
 ('082215681985',182000,'AVAILABLE',13,'TELKOMSEL','tahun','kembar|tahun','2',2,2,NULL,'gx'),
 ('082215681989',182000,'AVAILABLE',14,'TELKOMSEL','tahun','kembar|tahun','2',2,2,NULL,'YB'),
@@ -113002,7 +113227,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082221188178',150000,'AVAILABLE',18,'TELKOMSEL','kembar','kembar','2',3,2,NULL,'gx'),
 ('082221188180',150000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','2',3,2,NULL,'NAB'),
 ('082221188187',250000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','2',3,2,NULL,'Y1K1'),
-('082221188189',350000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','2',3,2,NULL,'JOB'),
+('082221188189',350000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','2',3,2,NULL,'JOB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082221188198',100000,'AVAILABLE',22,'TELKOMSEL','kembar','kembar','2',3,2,NULL,'Y1K1'),
 ('082221188199',500000,'AVAILABLE',23,'TELKOMSEL','kembar','kembar','2',3,2,NULL,'gx'),
 ('082221188223',100000,'AVAILABLE',24,'TELKOMSEL','kembar','kembar','2',3,2,NULL,'SN'),
@@ -114002,7 +114229,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082227121978',3602000,'AVAILABLE',28,'TELKOMSEL','tahun','kembar|tahun','2',3,2,NULL,'ag'),
 ('082227121980',3602000,'AVAILABLE',29,'TELKOMSEL','tahun','kembar|tahun','2',3,2,NULL,'SN'),
 ('082227121981',3602000,'AVAILABLE',30,'TELKOMSEL','tahun','kembar|tahun','2',3,2,NULL,'JP'),
-('082227121982',3602000,'AVAILABLE',1,'TELKOMSEL','tahun','kembar|tahun','2',3,2,NULL,'OK'),
+('082227121982',3602000,'AVAILABLE',1,'TELKOMSEL','tahun','kembar|tahun','2',3,2,NULL,'OK');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082227121983',3602000,'AVAILABLE',2,'TELKOMSEL','tahun','kembar|tahun','2',3,2,NULL,'Y1K1'),
 ('082227121984',3602000,'AVAILABLE',3,'TELKOMSEL','tahun','kembar|tahun','2',3,2,NULL,'BA'),
 ('082227121985',3602000,'AVAILABLE',4,'TELKOMSEL','tahun','kembar|tahun','2',3,2,NULL,'YB'),
@@ -115002,7 +115231,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082232325511',600000,'AVAILABLE',8,'TELKOMSEL','aabb','kembar|aabb','2',2,2,NULL,'BT'),
 ('082232325566',600000,'AVAILABLE',9,'TELKOMSEL','aabb','kembar|aabb','2',2,2,NULL,'SEB'),
 ('082232325599',600000,'AVAILABLE',10,'TELKOMSEL','aabb','kembar|aabb','2',2,2,NULL,'AK'),
-('082232327070',1000000,'AVAILABLE',11,'TELKOMSEL','pasangan','kembar|pasangan|abab','2',2,2,NULL,'afn'),
+('082232327070',1000000,'AVAILABLE',11,'TELKOMSEL','pasangan','kembar|pasangan|abab','2',2,2,NULL,'afn');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082232328811',600000,'AVAILABLE',12,'TELKOMSEL','aabb','kembar|aabb','2',2,2,NULL,'SL'),
 ('082232328833',600000,'AVAILABLE',13,'TELKOMSEL','aabb','kembar|aabb','2',2,2,NULL,'PEB'),
 ('082232328866',600000,'AVAILABLE',14,'TELKOMSEL','aabb','kembar|aabb','2',2,2,NULL,'NSM'),
@@ -116002,7 +116233,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082233230283',182000,'AVAILABLE',18,'TELKOMSEL','kembar','kembar','2',2,2,NULL,'NAB'),
 ('082233230284',182000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','2',2,2,NULL,'JP'),
 ('082233230294',182000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','2',2,2,NULL,'AL'),
-('082233230295',182000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','2',2,2,NULL,'ag'),
+('082233230295',182000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','2',2,2,NULL,'ag');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082233230296',182000,'AVAILABLE',22,'TELKOMSEL','kembar','kembar','2',2,2,NULL,'LB'),
 ('082233230297',182000,'AVAILABLE',23,'TELKOMSEL','kembar','kembar','2',2,2,NULL,'n81'),
 ('082233230304',182000,'AVAILABLE',24,'TELKOMSEL','kembar','kembar','2',2,2,NULL,'GN'),
@@ -117002,7 +117235,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082234568987',300000,'AVAILABLE',28,'TELKOMSEL','berurutan','kembar|berurutan','2',2,4,NULL,'AK'),
 ('082234568989',6000000,'AVAILABLE',29,'TELKOMSEL','pasangan','kembar|pasangan|abab|berurutan','2',2,4,NULL,'YB'),
 ('082234568990',1000000,'AVAILABLE',30,'TELKOMSEL','berurutan','kembar|berurutan','2',2,4,NULL,'PEB'),
-('082234568992',200000,'AVAILABLE',1,'TELKOMSEL','berurutan','kembar|berurutan','2',2,4,NULL,'bjkt'),
+('082234568992',200000,'AVAILABLE',1,'TELKOMSEL','berurutan','kembar|berurutan','2',2,4,NULL,'bjkt');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082234568994',200000,'AVAILABLE',2,'TELKOMSEL','berurutan','kembar|berurutan','2',2,4,NULL,'YB'),
 ('082234568998',2500000,'AVAILABLE',3,'TELKOMSEL','abba','kembar|abba|berurutan','2',2,4,NULL,'SL'),
 ('082234569008',300000,'AVAILABLE',4,'TELKOMSEL','berurutan','kembar|berurutan','2',2,4,NULL,'NCS'),
@@ -118002,7 +118237,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082245672023',1802000,'AVAILABLE',8,'TELKOMSEL','berurutan','kembar|berurutan|tahun','2',2,4,NULL,'IN'),
 ('082245677000',9002000,'AVAILABLE',9,'TELKOMSEL','berurutan','kembar|berurutan|ekor00','0',3,4,'00','JOB'),
 ('082245678000',16502,'AVAILABLE',10,'TELKOMSEL','berurutan','kembar|berurutan|ekor00','0',3,5,'00','AL'),
-('082245678861',122000,'AVAILABLE',11,'TELKOMSEL','berurutan','kembar|berurutan','2',2,5,NULL,'YB'),
+('082245678861',122000,'AVAILABLE',11,'TELKOMSEL','berurutan','kembar|berurutan','2',2,5,NULL,'YB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082245678918',2500000,'AVAILABLE',12,'TELKOMSEL','berurutan','kembar|berurutan','2',2,6,NULL,'LB'),
 ('082245678933',2501000,'AVAILABLE',13,'TELKOMSEL','berurutan','kembar|berurutan','2',2,6,NULL,'n81'),
 ('082245678957',2402000,'AVAILABLE',14,'TELKOMSEL','berurutan','kembar|berurutan','2',2,6,NULL,'bjkt'),
@@ -119002,7 +119239,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082260005220',120000,'AVAILABLE',18,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'NAB'),
 ('082260005227',120000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'afn'),
 ('082260005259',120000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'PEB'),
-('082260005262',150000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'N2'),
+('082260005262',150000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'N2');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082260005263',100000,'AVAILABLE',22,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'YB'),
 ('082260005269',100000,'AVAILABLE',23,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'JOB'),
 ('082260005272',120000,'AVAILABLE',24,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'OK'),
@@ -120002,7 +120241,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082260886097',86000,'AVAILABLE',28,'TELKOMSEL','kembar','kembar','2',2,1,NULL,'BA'),
 ('082260886098',122000,'AVAILABLE',29,'TELKOMSEL','kembar','kembar','2',2,2,NULL,'bn1'),
 ('082260886099',1001000,'AVAILABLE',30,'TELKOMSEL','kembar','kembar','2',2,1,NULL,'SEB'),
-('082260886122',122000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','2',2,2,NULL,'bjkt'),
+('082260886122',122000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','2',2,2,NULL,'bjkt');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082260886198',122000,'AVAILABLE',2,'TELKOMSEL','kembar','kembar','2',2,2,NULL,'YB'),
 ('082260886277',122000,'AVAILABLE',3,'TELKOMSEL','kembar','kembar','2',2,1,NULL,'N2'),
 ('082260886567',122000,'AVAILABLE',4,'TELKOMSEL','kembar','kembar','2',2,3,NULL,'n81'),
@@ -121002,7 +121243,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082268999537',122000,'AVAILABLE',8,'TELKOMSEL','kembar','kembar','9',3,2,NULL,'OK'),
 ('082268999542',122000,'AVAILABLE',9,'TELKOMSEL','kembar','kembar','9',3,2,NULL,'SN'),
 ('082268999561',122000,'AVAILABLE',10,'TELKOMSEL','kembar','kembar','9',3,2,NULL,'OK'),
-('082268999563',122000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','9',3,2,NULL,'bn1'),
+('082268999563',122000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','9',3,2,NULL,'bn1');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082268999572',122000,'AVAILABLE',12,'TELKOMSEL','kembar','kembar','9',3,2,NULL,'YB'),
 ('082268999574',122000,'AVAILABLE',13,'TELKOMSEL','kembar','kembar','9',3,2,NULL,'BT'),
 ('082268999581',122000,'AVAILABLE',14,'TELKOMSEL','kembar','kembar','9',3,2,NULL,'Y1K1'),
@@ -122002,7 +122245,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082277776546',752000,'AVAILABLE',18,'TELKOMSEL','berurutan','kembar|berurutan','7',4,4,NULL,'N2'),
 ('082277776553',752000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','7',4,3,NULL,'NCS'),
 ('082277776561',752000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','7',4,3,NULL,'SN'),
-('082277776564',1352000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','7',4,3,NULL,'NCS'),
+('082277776564',1352000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','7',4,3,NULL,'NCS');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082277776567',1802000,'AVAILABLE',22,'TELKOMSEL','kembar','kembar','7',4,3,NULL,'ag'),
 ('082277776568',301000,'AVAILABLE',23,'TELKOMSEL','kembar','kembar','7',4,3,NULL,'SN'),
 ('082277776574',752000,'AVAILABLE',24,'TELKOMSEL','kembar','kembar','7',4,3,NULL,'BT'),
@@ -123002,7 +123247,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082287008700',30001,'AVAILABLE',28,'TELKOMSEL','pasangan','kembar|pasangan|ekor00','2',2,2,'00','JOB'),
 ('082287078707',5001000,'AVAILABLE',29,'TELKOMSEL','pasangan','kembar|pasangan','2',2,2,NULL,'BT'),
 ('0822870870',9002000,'AVAILABLE',30,'TELKOMSEL','pasangan','kembar|pasangan','2',2,2,NULL,'JOB'),
-('082287088088',5001000,'AVAILABLE',1,'TELKOMSEL','pasangan','kembar|pasangan|ekor88','2',2,2,'88','YB'),
+('082287088088',5001000,'AVAILABLE',1,'TELKOMSEL','pasangan','kembar|pasangan|ekor88','2',2,2,'88','YB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('0822871871',9002000,'AVAILABLE',2,'TELKOMSEL','pasangan','kembar|pasangan','2',2,2,NULL,'JP'),
 ('0822872872',9002000,'AVAILABLE',3,'TELKOMSEL','pasangan','kembar|pasangan','2',2,2,NULL,'SEB'),
 ('082287373337',351000,'AVAILABLE',4,'TELKOMSEL','kembar','kembar','3',3,2,NULL,'PEB'),
@@ -124002,7 +124249,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082289877222',1802000,'AVAILABLE',8,'TELKOMSEL','kembar','kembar','2',3,3,NULL,'PEB'),
 ('082289877333',1802000,'AVAILABLE',9,'TELKOMSEL','kembar','kembar','3',3,3,NULL,'afn'),
 ('082289877444',1802000,'AVAILABLE',10,'TELKOMSEL','kembar','kembar','4',3,3,NULL,'AL'),
-('082289880000',8001000,'AVAILABLE',11,'TELKOMSEL','pasangan','kembar|pasangan|ekor00','0',4,2,'00','SEB'),
+('082289880000',8001000,'AVAILABLE',11,'TELKOMSEL','pasangan','kembar|pasangan|ekor00','0',4,2,'00','SEB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082289880011',500000,'AVAILABLE',12,'TELKOMSEL','aabb','kembar|aabb','2',2,2,NULL,'NAB'),
 ('082289880033',500000,'AVAILABLE',13,'TELKOMSEL','aabb','kembar|aabb','2',2,2,NULL,'IN'),
 ('082289880077',500000,'AVAILABLE',14,'TELKOMSEL','aabb','kembar|aabb','2',2,2,NULL,'JP'),
@@ -125002,7 +125251,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082298888372',200000,'AVAILABLE',18,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'GN'),
 ('082298888378',500000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'IN'),
 ('082298888381',200000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'SN'),
-('082298888390',200000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'LB'),
+('082298888390',200000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'LB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082298888399',1000000,'AVAILABLE',22,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'PS'),
 ('082298888407',150000,'AVAILABLE',23,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'SL'),
 ('082298888409',150000,'AVAILABLE',24,'TELKOMSEL','kembar','kembar','8',4,2,NULL,'YB'),
@@ -126002,7 +126253,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082299942022',1802000,'AVAILABLE',28,'TELKOMSEL','tahun','kembar|tahun','9',3,1,NULL,'JOB'),
 ('082299943335',1202000,'AVAILABLE',29,'TELKOMSEL','kembar','kembar','9',3,2,NULL,'DT'),
 ('082299943336',1202000,'AVAILABLE',30,'TELKOMSEL','kembar','kembar','9',3,2,NULL,'JOB'),
-('082299943337',1352000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','9',3,2,NULL,'DT'),
+('082299943337',1352000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','9',3,2,NULL,'DT');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082299943338',1352000,'AVAILABLE',2,'TELKOMSEL','kembar','kembar','9',3,2,NULL,'afn'),
 ('082299943339',1352000,'AVAILABLE',3,'TELKOMSEL','kembar','kembar','9',3,2,NULL,'AK'),
 ('0822999449',4502000,'AVAILABLE',4,'TELKOMSEL','abba','kembar|abba','9',3,1,NULL,'SN'),
@@ -127002,7 +127255,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082299999106',1000000,'AVAILABLE',8,'TELKOMSEL','kembar','kembar','9',5,2,NULL,'GN'),
 ('082299999114',1001000,'AVAILABLE',9,'TELKOMSEL','kembar','kembar','9',5,1,NULL,'AK'),
 ('082299999115',1500000,'AVAILABLE',10,'TELKOMSEL','kembar','kembar','9',5,1,NULL,'bjkt'),
-('082299999117',4501000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','9',5,1,NULL,'Y1K1'),
+('082299999117',4501000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','9',5,1,NULL,'Y1K1');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082299999120',1000000,'AVAILABLE',12,'TELKOMSEL','kembar','kembar','9',5,2,NULL,'bjkt'),
 ('082299999126',1500000,'AVAILABLE',13,'TELKOMSEL','kembar','kembar','9',5,2,NULL,'DT'),
 ('082299999130',1000000,'AVAILABLE',14,'TELKOMSEL','kembar','kembar','9',5,1,NULL,'LB'),
@@ -128002,7 +128257,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082310101991',3602000,'AVAILABLE',18,'TELKOMSEL','abba','kembar|abba|tahun','9',2,2,NULL,'n81'),
 ('082310101994',3602000,'AVAILABLE',19,'TELKOMSEL','tahun','kembar|tahun','9',2,2,NULL,'SEB'),
 ('082310101997',3602000,'AVAILABLE',20,'TELKOMSEL','tahun','kembar|tahun','9',2,2,NULL,'SN'),
-('082310102003',3602000,'AVAILABLE',21,'TELKOMSEL','tahun','kembar|tahun','0',2,2,NULL,'NAB'),
+('082310102003',3602000,'AVAILABLE',21,'TELKOMSEL','tahun','kembar|tahun','0',2,2,NULL,'NAB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082310102014',3602000,'AVAILABLE',22,'TELKOMSEL','tahun','tahun','0',1,2,NULL,'LB'),
 ('082310102021',3602000,'AVAILABLE',23,'TELKOMSEL','tahun','tahun','0',1,2,NULL,'NCS'),
 ('082310102026',3602000,'AVAILABLE',24,'TELKOMSEL','tahun','tahun','0',1,2,NULL,'NSM'),
@@ -129002,7 +129259,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082312345792',300000,'AVAILABLE',28,'TELKOMSEL','berurutan','berurutan','0',1,5,NULL,'OK'),
 ('082312345794',200000,'AVAILABLE',29,'TELKOMSEL','berurutan','berurutan','0',1,5,NULL,'NAB'),
 ('082312345804',200000,'AVAILABLE',30,'TELKOMSEL','berurutan','berurutan','0',1,5,NULL,'JOB'),
-('082312345808',600000,'AVAILABLE',1,'TELKOMSEL','berurutan','berurutan','0',1,5,NULL,'BT'),
+('082312345808',600000,'AVAILABLE',1,'TELKOMSEL','berurutan','berurutan','0',1,5,NULL,'BT');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082312345822',400000,'AVAILABLE',2,'TELKOMSEL','berurutan','kembar|berurutan','2',2,5,NULL,'afn'),
 ('082312345828',600000,'AVAILABLE',3,'TELKOMSEL','berurutan','berurutan','0',1,5,NULL,'bn1'),
 ('082312345829',300000,'AVAILABLE',4,'TELKOMSEL','berurutan','berurutan','0',1,5,NULL,'PEB'),
@@ -130002,7 +130261,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082319852015',1502000,'AVAILABLE',8,'TELKOMSEL','tahun','tahun','0',1,2,NULL,'SEB'),
 ('082319852018',1502000,'AVAILABLE',9,'TELKOMSEL','tahun','tahun','0',1,2,NULL,'IN'),
 ('082319852019',1502000,'AVAILABLE',10,'TELKOMSEL','tahun','tahun','0',1,2,NULL,'n81'),
-('082319910550',902000,'AVAILABLE',11,'TELKOMSEL','abba','kembar|abba','9',2,2,NULL,'SL'),
+('082319910550',902000,'AVAILABLE',11,'TELKOMSEL','abba','kembar|abba','9',2,2,NULL,'SL');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082319910808',1352000,'AVAILABLE',12,'TELKOMSEL','pasangan','kembar|pasangan|abab','9',2,2,NULL,'OK'),
 ('082319911313',1352000,'AVAILABLE',13,'TELKOMSEL','pasangan','kembar|pasangan|abab','9',2,1,NULL,'GN'),
 ('082319911515',1352000,'AVAILABLE',14,'TELKOMSEL','pasangan','kembar|pasangan|abab','9',2,1,NULL,'PEB'),
@@ -131002,7 +131263,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082334561970',3002000,'AVAILABLE',18,'TELKOMSEL','berurutan','kembar|berurutan|tahun','3',2,4,NULL,'BA'),
 ('082334561975',3002000,'AVAILABLE',19,'TELKOMSEL','berurutan','kembar|berurutan|tahun','3',2,4,NULL,'SEB'),
 ('082334561976',3002000,'AVAILABLE',20,'TELKOMSEL','berurutan','kembar|berurutan|tahun','3',2,4,NULL,'SL'),
-('082334562005',3002000,'AVAILABLE',21,'TELKOMSEL','berurutan','kembar|berurutan|tahun','3',2,4,NULL,'OK'),
+('082334562005',3002000,'AVAILABLE',21,'TELKOMSEL','berurutan','kembar|berurutan|tahun','3',2,4,NULL,'OK');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082334562014',3002000,'AVAILABLE',22,'TELKOMSEL','berurutan','kembar|berurutan|tahun','3',2,4,NULL,'IN'),
 ('082334562015',3002000,'AVAILABLE',23,'TELKOMSEL','berurutan','kembar|berurutan|tahun','3',2,4,NULL,'ag'),
 ('082334562016',3002000,'AVAILABLE',24,'TELKOMSEL','berurutan','kembar|berurutan|tahun','3',2,4,NULL,'IN'),
@@ -132002,7 +132265,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('082361003009',752000,'AVAILABLE',28,'TELKOMSEL','kembar','kembar','0',2,2,NULL,'PEB'),
 ('082361120823',100000,'AVAILABLE',29,'TELKOMSEL','kembar','kembar','1',2,2,NULL,'n81'),
 ('082361122345',600000,'AVAILABLE',30,'TELKOMSEL','berurutan','kembar|berurutan','1',2,4,NULL,'gx'),
-('082361128889',300000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','8',3,2,NULL,'SEB'),
+('082361128889',300000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','8',3,2,NULL,'SEB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('082361129988',200000,'AVAILABLE',2,'TELKOMSEL','aabb','kembar|aabb|ekor88','1',2,2,'88','Y1K1'),
 ('082361130123',200000,'AVAILABLE',3,'TELKOMSEL','berurutan','kembar|berurutan','1',2,4,NULL,'PEB'),
 ('082361131388',100000,'AVAILABLE',4,'TELKOMSEL','ekor88','kembar|ekor88','1',2,1,'88','AL'),
@@ -133002,7 +133267,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('083128780011',70000,'AVAILABLE',8,'AXIS','aabb','kembar|aabb','0',2,2,NULL,'PS'),
 ('083128780022',70000,'AVAILABLE',9,'AXIS','aabb','kembar|aabb','0',2,2,NULL,'SEB'),
 ('083128780033',70000,'AVAILABLE',10,'AXIS','aabb','kembar|aabb','0',2,2,NULL,'NAB'),
-('083128780055',70000,'AVAILABLE',11,'AXIS','aabb','kembar|aabb','0',2,2,NULL,'BT'),
+('083128780055',70000,'AVAILABLE',11,'AXIS','aabb','kembar|aabb','0',2,2,NULL,'BT');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('083128780088',90000,'AVAILABLE',12,'AXIS','aabb','kembar|aabb|ekor88','0',2,2,'88','JP'),
 ('083128780099',90000,'AVAILABLE',13,'AXIS','aabb','kembar|aabb','0',2,2,NULL,'NAB'),
 ('083128780101',70000,'AVAILABLE',14,'AXIS','pasangan','pasangan|abab','0',1,2,NULL,'N2'),
@@ -134002,7 +134269,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('083171736868',80000,'AVAILABLE',18,'AXIS','pasangan','pasangan|abab','0',1,1,NULL,'Y1K1'),
 ('083171737111',80000,'AVAILABLE',19,'AXIS','kembar','kembar','1',3,1,NULL,'YB'),
 ('083171737333',150000,'AVAILABLE',20,'AXIS','kembar','kembar','3',3,1,NULL,'DT'),
-('083171737337',60000,'AVAILABLE',21,'AXIS','abba','kembar|abba','3',2,1,NULL,'BT'),
+('083171737337',60000,'AVAILABLE',21,'AXIS','abba','kembar|abba','3',2,1,NULL,'BT');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('083171737388',80000,'AVAILABLE',22,'AXIS','ekor88','kembar|ekor88','8',2,1,'88','gx'),
 ('083171737474',80000,'AVAILABLE',23,'AXIS','pasangan','pasangan|abab','0',1,1,NULL,'JOB'),
 ('083171737676',100000,'AVAILABLE',24,'AXIS','pasangan','pasangan|abab','0',1,2,NULL,'AL'),
@@ -135002,7 +135271,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('083192505222',80000,'AVAILABLE',28,'AXIS','kembar','kembar','2',3,1,NULL,'gx'),
 ('083192505252',60000,'AVAILABLE',29,'AXIS','pasangan','pasangan|abab','0',1,1,NULL,'NCS'),
 ('083192505333',80000,'AVAILABLE',30,'AXIS','kembar','kembar','3',3,1,NULL,'bn1'),
-('083192505353',60000,'AVAILABLE',1,'AXIS','pasangan','pasangan|abab','0',1,1,NULL,'afn'),
+('083192505353',60000,'AVAILABLE',1,'AXIS','pasangan','pasangan|abab','0',1,1,NULL,'afn');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('083192505500',80000,'AVAILABLE',2,'AXIS','aabb','kembar|aabb|ekor00','5',2,1,'00','DT'),
 ('083192505511',60000,'AVAILABLE',3,'AXIS','aabb','kembar|aabb','5',2,1,NULL,'SL'),
 ('083192505566',60000,'AVAILABLE',4,'AXIS','aabb','kembar|aabb','5',2,2,NULL,'bn1'),
@@ -136002,7 +136273,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('083807766111',170000,'AVAILABLE',8,'AXIS','kembar','kembar','1',3,2,NULL,'SEB'),
 ('083807766777',190000,'AVAILABLE',9,'AXIS','kembar','kembar','7',3,2,NULL,'DT'),
 ('083807766999',170000,'AVAILABLE',10,'AXIS','kembar','kembar','9',3,2,NULL,'NSM'),
-('083807771980',199000,'AVAILABLE',11,'AXIS','tahun','kembar|tahun','7',3,2,NULL,'SL'),
+('083807771980',199000,'AVAILABLE',11,'AXIS','tahun','kembar|tahun','7',3,2,NULL,'SL');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('083807771990',199000,'AVAILABLE',12,'AXIS','tahun','kembar|tahun','7',3,1,NULL,'BA'),
 ('083807772005',199000,'AVAILABLE',13,'AXIS','tahun','kembar|tahun','7',3,1,NULL,'afn'),
 ('083807772008',199000,'AVAILABLE',14,'AXIS','tahun','kembar|tahun','7',3,1,NULL,'IN'),
@@ -137002,7 +137275,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('083825556111',500000,'AVAILABLE',18,'AXIS','kembar','kembar','5',3,2,NULL,'N2'),
 ('083825556222',500000,'AVAILABLE',19,'AXIS','kembar','kembar','5',3,2,NULL,'BA'),
 ('083825556288',100000,'AVAILABLE',20,'AXIS','ekor88','kembar|ekor88','5',3,2,'88','n81'),
-('083825556565',300000,'AVAILABLE',21,'AXIS','pasangan','kembar|pasangan|abab','5',3,2,NULL,'YB'),
+('083825556565',300000,'AVAILABLE',21,'AXIS','pasangan','kembar|pasangan|abab','5',3,2,NULL,'YB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('083825556566',100000,'AVAILABLE',22,'AXIS','kembar','kembar','5',3,2,NULL,'NAB'),
 ('083825556777',600000,'AVAILABLE',23,'AXIS','kembar','kembar','5',3,3,NULL,'AK'),
 ('083825556788',300000,'AVAILABLE',24,'AXIS','berurutan','kembar|berurutan|ekor88','5',3,4,'88','bjkt'),
@@ -138002,7 +138277,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('083856723232',90000,'AVAILABLE',28,'AXIS','pasangan','pasangan|abab','0',1,3,NULL,'n81'),
 ('083856723444',90000,'AVAILABLE',29,'AXIS','kembar','kembar','4',3,3,NULL,'JOB'),
 ('083856723666',80000,'AVAILABLE',30,'AXIS','kembar','kembar','6',3,3,NULL,'NAB'),
-('083856723737',60000,'AVAILABLE',1,'AXIS','pasangan','pasangan|abab','0',1,3,NULL,'ag'),
+('083856723737',60000,'AVAILABLE',1,'AXIS','pasangan','pasangan|abab','0',1,3,NULL,'ag');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('083856724222',70000,'AVAILABLE',2,'AXIS','kembar','kembar','2',3,3,NULL,'JOB'),
 ('083856724242',70000,'AVAILABLE',3,'AXIS','pasangan','pasangan|abab','0',1,3,NULL,'AL'),
 ('083856724333',70000,'AVAILABLE',4,'AXIS','kembar','kembar','3',3,3,NULL,'BA'),
@@ -139002,7 +139279,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('083870345666',300000,'AVAILABLE',8,'AXIS','berurutan','kembar|berurutan','6',3,4,NULL,'AK'),
 ('083870350355',100000,'AVAILABLE',9,'AXIS','kembar','kembar','5',2,1,NULL,'gx'),
 ('083870353777',100000,'AVAILABLE',10,'AXIS','kembar','kembar','7',3,1,NULL,'gx'),
-('083870361000',200000,'AVAILABLE',11,'AXIS','ekor00','kembar|ekor00','0',3,2,'00','bjkt'),
+('083870361000',200000,'AVAILABLE',11,'AXIS','ekor00','kembar|ekor00','0',3,2,'00','bjkt');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('083870444444',5500000,'AVAILABLE',12,'AXIS','pasangan','kembar|pasangan','4',6,1,NULL,'JOB'),
 ('083870506888',250000,'AVAILABLE',13,'AXIS','ekor88','kembar|ekor88','8',3,1,'88','gx'),
 ('083870507000',400000,'AVAILABLE',14,'AXIS','ekor00','kembar|ekor00','0',3,1,'00','AL'),
@@ -140002,7 +140281,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('083876666692',200000,'AVAILABLE',18,'AXIS','kembar','kembar','6',5,2,NULL,'GN'),
 ('083876667070',400000,'AVAILABLE',19,'AXIS','pasangan','kembar|pasangan|abab','6',3,2,NULL,'bn1'),
 ('083876667222',1000000,'AVAILABLE',20,'AXIS','kembar','kembar','6',3,2,NULL,'LB'),
-('083876667373',400000,'AVAILABLE',21,'AXIS','pasangan','kembar|pasangan|abab','6',3,2,NULL,'NCS'),
+('083876667373',400000,'AVAILABLE',21,'AXIS','pasangan','kembar|pasangan|abab','6',3,2,NULL,'NCS');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('083876667444',500000,'AVAILABLE',22,'AXIS','kembar','kembar','6',3,2,NULL,'JP'),
 ('083876667474',300000,'AVAILABLE',23,'AXIS','pasangan','kembar|pasangan|abab','6',3,2,NULL,'GN'),
 ('083876667575',400000,'AVAILABLE',24,'AXIS','pasangan','kembar|pasangan|abab','6',3,2,NULL,'AK'),
@@ -141002,7 +141283,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('083893960999',150000,'AVAILABLE',28,'AXIS','kembar','kembar','9',3,1,NULL,'bn1'),
 ('083893962888',200000,'AVAILABLE',29,'AXIS','ekor88','kembar|ekor88','8',3,1,'88','IN'),
 ('083893962999',150000,'AVAILABLE',30,'AXIS','kembar','kembar','9',3,1,NULL,'LB'),
-('083894080111',70000,'AVAILABLE',1,'AXIS','kembar','kembar','1',3,2,NULL,'BA'),
+('083894080111',70000,'AVAILABLE',1,'AXIS','kembar','kembar','1',3,2,NULL,'BA');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('083894080222',70000,'AVAILABLE',2,'AXIS','kembar','kembar','2',3,1,NULL,'JOB'),
 ('083894080303',60000,'AVAILABLE',3,'AXIS','pasangan','pasangan|abab','0',1,1,NULL,'JP'),
 ('083894080505',60000,'AVAILABLE',4,'AXIS','pasangan','pasangan|abab','0',1,1,NULL,'ag'),
@@ -142002,7 +142285,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('085113131929',2252000,'AVAILABLE',8,'TELKOMSEL','kembar','kembar','1',2,1,NULL,'PEB'),
 ('085113131930',2252000,'AVAILABLE',9,'TELKOMSEL','kembar','kembar','1',2,1,NULL,'YB'),
 ('085113131931',2252000,'AVAILABLE',10,'TELKOMSEL','kembar','kembar','1',2,1,NULL,'ag'),
-('085113131932',2252000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','1',2,2,NULL,'YB'),
+('085113131932',2252000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','1',2,2,NULL,'YB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('085113131933',2252000,'AVAILABLE',12,'TELKOMSEL','kembar','kembar','1',2,1,NULL,'ag'),
 ('085113131934',2252000,'AVAILABLE',13,'TELKOMSEL','kembar','kembar','1',2,2,NULL,'afn'),
 ('085113131935',2252000,'AVAILABLE',14,'TELKOMSEL','kembar','kembar','1',2,1,NULL,'AK'),
@@ -143002,7 +143287,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('085188333311',962000,'AVAILABLE',18,'TELKOMSEL','aabb','kembar|aabb','3',4,1,NULL,'NSM'),
 ('085188333312',302000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','3',4,2,NULL,'PEB'),
 ('085188333313',962000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','3',4,1,NULL,'bn1'),
-('085188333314',302000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','3',4,1,NULL,'NCS'),
+('085188333314',302000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','3',4,1,NULL,'NCS');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('085188333316',302000,'AVAILABLE',22,'TELKOMSEL','kembar','kembar','3',4,1,NULL,'PS'),
 ('085188333318',362000,'AVAILABLE',23,'TELKOMSEL','kembar','kembar','3',4,1,NULL,'gx'),
 ('085188333319',302000,'AVAILABLE',24,'TELKOMSEL','kembar','kembar','3',4,1,NULL,'JP'),
@@ -144002,7 +144289,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('085210103868',250000,'AVAILABLE',28,'TELKOMSEL','','','0',1,2,NULL,'OK'),
 ('085210104050',433000,'AVAILABLE',29,'TELKOMSEL','','','0',1,2,NULL,'SL'),
 ('085210104060',433000,'AVAILABLE',30,'TELKOMSEL','','','0',1,2,NULL,'LB'),
-('085210104114',577000,'AVAILABLE',1,'TELKOMSEL','abba','kembar|abba','1',2,2,NULL,'PEB'),
+('085210104114',577000,'AVAILABLE',1,'TELKOMSEL','abba','kembar|abba','1',2,2,NULL,'PEB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('085210105688',250000,'AVAILABLE',2,'TELKOMSEL','ekor88','kembar|ekor88','8',2,2,'88','OK'),
 ('085210108802',250000,'AVAILABLE',3,'TELKOMSEL','kembar','kembar','8',2,2,NULL,'n81'),
 ('085210108809',250000,'AVAILABLE',4,'TELKOMSEL','kembar','kembar','8',2,2,NULL,'GN'),
@@ -145002,7 +145291,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('085213092018',3602000,'AVAILABLE',8,'TELKOMSEL','tahun','tahun','0',1,2,NULL,'PS'),
 ('085213092019',3602000,'AVAILABLE',9,'TELKOMSEL','tahun','tahun','0',1,2,NULL,'ag'),
 ('085213092020',3602000,'AVAILABLE',10,'TELKOMSEL','pasangan','pasangan|abab|tahun','0',1,1,NULL,'afn'),
-('085213092022',3602000,'AVAILABLE',11,'TELKOMSEL','tahun','kembar|tahun','2',2,1,NULL,'BT'),
+('085213092022',3602000,'AVAILABLE',11,'TELKOMSEL','tahun','kembar|tahun','2',2,1,NULL,'BT');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('085213092024',3602000,'AVAILABLE',12,'TELKOMSEL','tahun','tahun','0',1,1,NULL,'DT'),
 ('085213101971',3602000,'AVAILABLE',13,'TELKOMSEL','tahun','tahun','0',1,2,NULL,'OK'),
 ('085213101973',3602000,'AVAILABLE',14,'TELKOMSEL','tahun','tahun','0',1,2,NULL,'NSM'),
@@ -146002,7 +146293,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('085219993886',122000,'AVAILABLE',18,'TELKOMSEL','kembar','kembar','9',3,1,NULL,'Y1K1'),
 ('085219993944',122000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','9',3,1,NULL,'ag'),
 ('085219993966',122000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','9',3,1,NULL,'DT'),
-('085219994006',122000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','9',3,1,NULL,'PS'),
+('085219994006',122000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','9',3,1,NULL,'PS');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('085219994033',122000,'AVAILABLE',22,'TELKOMSEL','kembar','kembar','9',3,1,NULL,'IN'),
 ('085219994037',98000,'AVAILABLE',23,'TELKOMSEL','kembar','kembar','9',3,1,NULL,'JP'),
 ('085219994151',182000,'AVAILABLE',24,'TELKOMSEL','kembar','kembar','9',3,1,NULL,'bjkt'),
@@ -147002,7 +147295,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('085245678240',433000,'AVAILABLE',28,'TELKOMSEL','berurutan','berurutan','0',1,5,NULL,'AK'),
 ('085245678261',433000,'AVAILABLE',29,'TELKOMSEL','berurutan','berurutan','0',1,5,NULL,'SL'),
 ('085245678264',433000,'AVAILABLE',30,'TELKOMSEL','berurutan','berurutan','0',1,5,NULL,'IN'),
-('085245678292',433000,'AVAILABLE',1,'TELKOMSEL','berurutan','berurutan','0',1,5,NULL,'NAB'),
+('085245678292',433000,'AVAILABLE',1,'TELKOMSEL','berurutan','berurutan','0',1,5,NULL,'NAB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('085245678299',505000,'AVAILABLE',2,'TELKOMSEL','berurutan','kembar|berurutan','9',2,5,NULL,'N2'),
 ('085245678310',433000,'AVAILABLE',3,'TELKOMSEL','berurutan','berurutan','0',1,5,NULL,'JP'),
 ('085245678311',505000,'AVAILABLE',4,'TELKOMSEL','berurutan','kembar|berurutan','1',2,5,NULL,'SN'),
@@ -148002,7 +148297,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('085280003853',100000,'AVAILABLE',8,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'NAB'),
 ('085280003856',100000,'AVAILABLE',9,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'afn'),
 ('085280003864',80000,'AVAILABLE',10,'TELKOMSEL','kembar','kembar','0',3,1,NULL,'n81'),
-('085280003871',100000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'LB'),
+('085280003871',100000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'LB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('085280003873',100000,'AVAILABLE',12,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'YB'),
 ('085280003877',120000,'AVAILABLE',13,'TELKOMSEL','kembar','kembar','0',3,2,NULL,'BT'),
 ('085280003883',400000,'AVAILABLE',14,'TELKOMSEL','abba','kembar|abba','0',3,1,NULL,'AK'),
@@ -149002,7 +149299,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('085280052002',2702000,'AVAILABLE',18,'TELKOMSEL','abba','kembar|abba|tahun','0',2,1,NULL,'DT'),
 ('085280052003',2702000,'AVAILABLE',19,'TELKOMSEL','tahun','kembar|tahun','0',2,1,NULL,'BA'),
 ('085280052005',2702000,'AVAILABLE',20,'TELKOMSEL','tahun','kembar|tahun','0',2,1,NULL,'OK'),
-('085280052006',2702000,'AVAILABLE',21,'TELKOMSEL','tahun','kembar|tahun','0',2,1,NULL,'afn'),
+('085280052006',2702000,'AVAILABLE',21,'TELKOMSEL','tahun','kembar|tahun','0',2,1,NULL,'afn');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('085280052009',2702000,'AVAILABLE',22,'TELKOMSEL','tahun','kembar|tahun','0',2,1,NULL,'DT'),
 ('085280052011',2702000,'AVAILABLE',23,'TELKOMSEL','tahun','kembar|tahun','0',2,2,NULL,'NSM'),
 ('085280052016',2702000,'AVAILABLE',24,'TELKOMSEL','tahun','kembar|tahun','0',2,2,NULL,'IN'),
@@ -150002,7 +150301,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('085285555191',150000,'AVAILABLE',28,'TELKOMSEL','kembar','kembar','5',4,1,NULL,'JP'),
 ('085285555193',120000,'AVAILABLE',29,'TELKOMSEL','kembar','kembar','5',4,1,NULL,'afn'),
 ('085285555195',120000,'AVAILABLE',30,'TELKOMSEL','kembar','kembar','5',4,1,NULL,'LB'),
-('085285555196',120000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','5',4,1,NULL,'NAB'),
+('085285555196',120000,'AVAILABLE',1,'TELKOMSEL','kembar','kembar','5',4,1,NULL,'NAB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('085285555197',120000,'AVAILABLE',2,'TELKOMSEL','kembar','kembar','5',4,1,NULL,'YB'),
 ('085285555199',400000,'AVAILABLE',3,'TELKOMSEL','kembar','kembar','5',4,1,NULL,'bn1'),
 ('085285555200',500000,'AVAILABLE',4,'TELKOMSEL','ekor00','kembar|ekor00','5',4,1,'00','NSM'),
@@ -151002,7 +151303,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('085290000631',250000,'AVAILABLE',8,'TELKOMSEL','kembar','kembar','0',4,1,NULL,'NAB'),
 ('085290000646',250000,'AVAILABLE',9,'TELKOMSEL','kembar','kembar','0',4,1,NULL,'JOB'),
 ('085290000649',200000,'AVAILABLE',10,'TELKOMSEL','kembar','kembar','0',4,1,NULL,'bn1'),
-('085290000650',300000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','0',4,2,NULL,'BA'),
+('085290000650',300000,'AVAILABLE',11,'TELKOMSEL','kembar','kembar','0',4,2,NULL,'BA');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('085290000652',250000,'AVAILABLE',12,'TELKOMSEL','kembar','kembar','0',4,2,NULL,'N2'),
 ('085290000655',300000,'AVAILABLE',13,'TELKOMSEL','kembar','kembar','0',4,2,NULL,'BT'),
 ('085290000659',250000,'AVAILABLE',14,'TELKOMSEL','kembar','kembar','0',4,2,NULL,'BA'),
@@ -152002,7 +152305,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('085322229625',98000,'AVAILABLE',18,'TELKOMSEL','kembar','kembar','2',4,1,NULL,'AK'),
 ('085322229680',122000,'AVAILABLE',19,'TELKOMSEL','kembar','kembar','2',4,1,NULL,'ag'),
 ('085322229750',122000,'AVAILABLE',20,'TELKOMSEL','kembar','kembar','2',4,1,NULL,'DT'),
-('085322448884',752000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','8',3,1,NULL,'SEB'),
+('085322448884',752000,'AVAILABLE',21,'TELKOMSEL','kembar','kembar','8',3,1,NULL,'SEB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('085322828828',2000000,'AVAILABLE',22,'TELKOMSEL','pasangan','kembar|pasangan','2',2,1,NULL,'SL'),
 ('085322878878',1500000,'AVAILABLE',23,'TELKOMSEL','pasangan','kembar|pasangan','2',2,2,NULL,'NAB'),
 ('085323456314',902000,'AVAILABLE',24,'TELKOMSEL','berurutan','berurutan','0',1,5,NULL,'JOB'),
@@ -153002,7 +153307,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('085371711515',3602000,'AVAILABLE',28,'TELKOMSEL','pasangan','kembar|pasangan|abab','1',2,1,NULL,'IN'),
 ('085371711616',3602000,'AVAILABLE',29,'TELKOMSEL','pasangan','kembar|pasangan|abab','1',2,1,NULL,'gx'),
 ('085371711818',6752000,'AVAILABLE',30,'TELKOMSEL','pasangan','kembar|pasangan|abab','1',2,1,NULL,'n81'),
-('085371711919',6002000,'AVAILABLE',1,'TELKOMSEL','pasangan','kembar|pasangan|abab','1',2,1,NULL,'AK'),
+('085371711919',6002000,'AVAILABLE',1,'TELKOMSEL','pasangan','kembar|pasangan|abab','1',2,1,NULL,'AK');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('085371712121',4952000,'AVAILABLE',2,'TELKOMSEL','pasangan','pasangan|abab','0',1,2,NULL,'DT'),
 ('085371715151',6002000,'AVAILABLE',3,'TELKOMSEL','pasangan','pasangan|abab','0',1,1,NULL,'BA'),
 ('085371717103',1802000,'AVAILABLE',4,'TELKOMSEL','','','0',1,2,NULL,'NCS'),
@@ -154002,7 +154309,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08561119688',400000,'AVAILABLE',8,'INDOSAT','ekor88','kembar|ekor88','1',3,1,'88','afn'),
 ('08561119700',500000,'AVAILABLE',9,'INDOSAT','ekor00','kembar|ekor00','1',3,1,'00','YB'),
 ('08561119788',400000,'AVAILABLE',10,'INDOSAT','ekor88','kembar|ekor88','1',3,2,'88','JOB'),
-('08561119799',600000,'AVAILABLE',11,'INDOSAT','kembar','kembar','1',3,1,NULL,'bjkt'),
+('08561119799',600000,'AVAILABLE',11,'INDOSAT','kembar','kembar','1',3,1,NULL,'bjkt');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08561119876',600000,'AVAILABLE',12,'INDOSAT','berurutan','kembar|berurutan','1',3,4,NULL,'OK'),
 ('08561119910',400000,'AVAILABLE',13,'INDOSAT','kembar','kembar','1',3,2,NULL,'AK'),
 ('08561119939',500000,'AVAILABLE',14,'INDOSAT','kembar','kembar','1',3,1,NULL,'afn'),
@@ -155002,7 +155311,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('085715277272',150000,'AVAILABLE',18,'INDOSAT','pasangan','kembar|pasangan|abab','7',2,1,NULL,'gx'),
 ('085715278181',100000,'AVAILABLE',19,'INDOSAT','pasangan','pasangan|abab','0',1,2,NULL,'afn'),
 ('085715278555',100000,'AVAILABLE',20,'INDOSAT','kembar','kembar','5',3,2,NULL,'BT'),
-('085715279222',100000,'AVAILABLE',21,'INDOSAT','kembar','kembar','2',3,1,NULL,'Y1K1'),
+('085715279222',100000,'AVAILABLE',21,'INDOSAT','kembar','kembar','2',3,1,NULL,'Y1K1');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('085715286666',500000,'AVAILABLE',22,'INDOSAT','pasangan','kembar|pasangan','6',4,1,NULL,'AK'),
 ('085715303030',2252000,'AVAILABLE',23,'INDOSAT','pasangan','pasangan|abab','0',1,1,NULL,'NSM'),
 ('085715357777',601000,'AVAILABLE',24,'INDOSAT','pasangan','kembar|pasangan','7',4,1,NULL,'GN'),
@@ -156002,7 +156313,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('085771317131',1500000,'AVAILABLE',28,'INDOSAT','pasangan','kembar|pasangan','7',2,1,NULL,'Y1K1'),
 ('085771333330',300000,'AVAILABLE',29,'INDOSAT','kembar','kembar','3',5,1,NULL,'N2'),
 ('085771417141',800000,'AVAILABLE',30,'INDOSAT','pasangan','kembar|pasangan','7',2,1,NULL,'NAB'),
-('085771430430',200000,'AVAILABLE',1,'INDOSAT','pasangan','kembar|pasangan','7',2,2,NULL,'afn'),
+('085771430430',200000,'AVAILABLE',1,'INDOSAT','pasangan','kembar|pasangan','7',2,2,NULL,'afn');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('085771666222',800000,'AVAILABLE',2,'INDOSAT','kembar','kembar','6',3,1,NULL,'bjkt'),
 ('085771789567',400000,'AVAILABLE',3,'INDOSAT','kembar','kembar','7',2,3,NULL,'JP'),
 ('085771929292',1500000,'AVAILABLE',4,'INDOSAT','pasangan','kembar|pasangan|abab','7',2,1,NULL,'JP'),
@@ -157002,7 +157315,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('085800178888',2000000,'AVAILABLE',8,'INDOSAT','pasangan','kembar|pasangan|ekor88','8',4,2,'88','IN'),
 ('085800179999',1500000,'AVAILABLE',9,'INDOSAT','pasangan','kembar|pasangan','9',4,2,NULL,'BT'),
 ('085800288288',2000000,'AVAILABLE',10,'INDOSAT','pasangan','kembar|pasangan|ekor88','0',2,1,'88','Y1K1'),
-('085800335555',751000,'AVAILABLE',11,'INDOSAT','pasangan','kembar|pasangan','5',4,1,NULL,'BT'),
+('085800335555',751000,'AVAILABLE',11,'INDOSAT','pasangan','kembar|pasangan','5',4,1,NULL,'BT');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('085800338899',1200000,'AVAILABLE',12,'INDOSAT','aabb','kembar|aabb','0',2,2,NULL,'LB'),
 ('085800388388',2000000,'AVAILABLE',13,'INDOSAT','pasangan','kembar|pasangan|ekor88','0',2,1,'88','bn1'),
 ('085800528888',2000000,'AVAILABLE',14,'INDOSAT','pasangan','kembar|pasangan|ekor88','8',4,1,'88','NAB'),
@@ -158002,7 +158317,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('085811860888',400000,'AVAILABLE',18,'INDOSAT','ekor88','kembar|ekor88','8',3,1,'88','afn'),
 ('085811860999',400000,'AVAILABLE',19,'INDOSAT','kembar','kembar','9',3,1,NULL,'JP'),
 ('085811861000',400000,'AVAILABLE',20,'INDOSAT','ekor00','kembar|ekor00','0',3,2,'00','N2'),
-('085811861133',100000,'AVAILABLE',21,'INDOSAT','aabb','kembar|aabb','1',2,1,NULL,'LB'),
+('085811861133',100000,'AVAILABLE',21,'INDOSAT','aabb','kembar|aabb','1',2,1,NULL,'LB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('085811861199',150000,'AVAILABLE',22,'INDOSAT','aabb','kembar|aabb','1',2,1,NULL,'IN'),
 ('085811861222',200000,'AVAILABLE',23,'INDOSAT','kembar','kembar','2',3,2,NULL,'N2'),
 ('085811861333',200000,'AVAILABLE',24,'INDOSAT','kembar','kembar','3',3,1,NULL,'ag'),
@@ -159002,7 +159319,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('085828284789',242000,'AVAILABLE',28,'INDOSAT','','','0',1,3,NULL,'n81'),
 ('085828284884',302000,'AVAILABLE',29,'INDOSAT','abba','kembar|abba','8',2,1,NULL,'NAB'),
 ('085828284949',302000,'AVAILABLE',30,'INDOSAT','pasangan','pasangan|abab','0',1,1,NULL,'NCS'),
-('085828284994',242000,'AVAILABLE',1,'INDOSAT','abba','kembar|abba','9',2,1,NULL,'NCS'),
+('085828284994',242000,'AVAILABLE',1,'INDOSAT','abba','kembar|abba','9',2,1,NULL,'NCS');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('085828284999',482000,'AVAILABLE',2,'INDOSAT','kembar','kembar','9',3,1,NULL,'BT'),
 ('085828285005',242000,'AVAILABLE',3,'INDOSAT','abba','kembar|abba','0',2,1,NULL,'PEB'),
 ('085828285050',362000,'AVAILABLE',4,'INDOSAT','pasangan','pasangan|abab','0',1,1,NULL,'gx'),
@@ -160002,7 +160321,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('085828322288',242000,'AVAILABLE',8,'INDOSAT','aabb','kembar|aabb|ekor88','2',3,2,'88','SL'),
 ('085828322299',182000,'AVAILABLE',9,'INDOSAT','aabb','kembar|aabb','2',3,2,NULL,'AL'),
 ('085828322323',182000,'AVAILABLE',10,'INDOSAT','pasangan','kembar|pasangan|abab','2',2,2,NULL,'BA'),
-('085828322332',122000,'AVAILABLE',11,'INDOSAT','abba','kembar|abba','2',2,2,NULL,'BT'),
+('085828322332',122000,'AVAILABLE',11,'INDOSAT','abba','kembar|abba','2',2,2,NULL,'BT');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('085828322333',242000,'AVAILABLE',12,'INDOSAT','kembar','kembar','3',3,2,NULL,'SL'),
 ('085828322422',122000,'AVAILABLE',13,'INDOSAT','kembar','kembar','2',2,2,NULL,'SEB'),
 ('085828322424',122000,'AVAILABLE',14,'INDOSAT','pasangan','kembar|pasangan|abab','2',2,2,NULL,'DT'),
@@ -161002,7 +161323,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('085866696333',600000,'AVAILABLE',18,'INDOSAT','kembar','kembar','6',3,1,NULL,'bjkt'),
 ('085866697000',1000000,'AVAILABLE',19,'INDOSAT','ekor00','kembar|ekor00','6',3,1,'00','YB'),
 ('085866697222',600000,'AVAILABLE',20,'INDOSAT','kembar','kembar','6',3,1,NULL,'PS'),
-('085866697333',600000,'AVAILABLE',21,'INDOSAT','kembar','kembar','6',3,1,NULL,'DT'),
+('085866697333',600000,'AVAILABLE',21,'INDOSAT','kembar','kembar','6',3,1,NULL,'DT');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('085866697555',600000,'AVAILABLE',22,'INDOSAT','kembar','kembar','6',3,1,NULL,'SEB'),
 ('085866698000',1000000,'AVAILABLE',23,'INDOSAT','ekor00','kembar|ekor00','6',3,2,'00','n81'),
 ('085866698222',600000,'AVAILABLE',24,'INDOSAT','kembar','kembar','6',3,2,NULL,'n81'),
@@ -162002,7 +162325,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('085899589898',500000,'AVAILABLE',28,'INDOSAT','pasangan','kembar|pasangan|abab','9',2,2,NULL,'OK'),
 ('085899589988',500000,'AVAILABLE',29,'INDOSAT','aabb','kembar|aabb|ekor88','9',2,2,'88','SEB'),
 ('085899595595',501000,'AVAILABLE',30,'INDOSAT','pasangan','kembar|pasangan','9',2,1,NULL,'BT'),
-('085899595959',2500000,'AVAILABLE',1,'INDOSAT','pasangan','kembar|pasangan|abab','9',2,1,NULL,'n81'),
+('085899595959',2500000,'AVAILABLE',1,'INDOSAT','pasangan','kembar|pasangan|abab','9',2,1,NULL,'n81');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('085899599989',350000,'AVAILABLE',2,'INDOSAT','kembar','kembar','9',3,2,NULL,'NSM'),
 ('085899660066',1001000,'AVAILABLE',3,'INDOSAT','aabb','kembar|aabb|simetris','9',2,1,NULL,'GN'),
 ('085899737737',501000,'AVAILABLE',4,'INDOSAT','pasangan','kembar|pasangan','9',2,1,NULL,'NCS'),
@@ -163002,7 +163327,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('085900013777',500000,'AVAILABLE',8,'XL','kembar','kembar','0',3,2,NULL,'DT'),
 ('085900013838',500000,'AVAILABLE',9,'XL','pasangan','kembar|pasangan|abab','0',3,2,NULL,'NCS'),
 ('085900013999',500000,'AVAILABLE',10,'XL','kembar','kembar','0',3,2,NULL,'OK'),
-('085900017333',400000,'AVAILABLE',11,'XL','kembar','kembar','0',3,2,NULL,'n81'),
+('085900017333',400000,'AVAILABLE',11,'XL','kembar','kembar','0',3,2,NULL,'n81');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('085900017474',150000,'AVAILABLE',12,'XL','pasangan','kembar|pasangan|abab','0',3,2,NULL,'AL'),
 ('085900017555',400000,'AVAILABLE',13,'XL','kembar','kembar','0',3,2,NULL,'OK'),
 ('085900017575',200000,'AVAILABLE',14,'XL','pasangan','kembar|pasangan|abab','0',3,2,NULL,'afn'),
@@ -164002,7 +164329,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('085942277333',100000,'AVAILABLE',18,'XL','kembar','kembar','3',3,1,NULL,'BA'),
 ('085942277373',100000,'AVAILABLE',19,'XL','pasangan','kembar|pasangan|abab','2',2,1,NULL,'GN'),
 ('085942277575',100000,'AVAILABLE',20,'XL','pasangan','kembar|pasangan|abab','2',2,1,NULL,'PEB'),
-('085942277979',100000,'AVAILABLE',21,'XL','pasangan','kembar|pasangan|abab','2',2,1,NULL,'NAB'),
+('085942277979',100000,'AVAILABLE',21,'XL','pasangan','kembar|pasangan|abab','2',2,1,NULL,'NAB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('085942345639',182000,'AVAILABLE',22,'XL','berurutan','berurutan','0',1,5,NULL,'JP'),
 ('085943029888',150000,'AVAILABLE',23,'XL','ekor88','kembar|ekor88','8',3,2,'88','DT'),
 ('085943210111',400000,'AVAILABLE',24,'XL','berurutan','kembar|berurutan','1',3,5,NULL,'NSM'),
@@ -165002,7 +165331,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('087718058300',250000,'AVAILABLE',28,'XL','ekor00','kembar|ekor00','7',2,1,'00','NSM'),
 ('087718058333',300000,'AVAILABLE',29,'XL','kembar','kembar','3',3,1,NULL,'N2'),
 ('087718058444',200000,'AVAILABLE',30,'XL','kembar','kembar','4',3,1,NULL,'NSM'),
-('087718058484',200000,'AVAILABLE',1,'XL','pasangan','kembar|pasangan|abab','7',2,1,NULL,'NSM'),
+('087718058484',200000,'AVAILABLE',1,'XL','pasangan','kembar|pasangan|abab','7',2,1,NULL,'NSM');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('087718058555',300000,'AVAILABLE',2,'XL','kembar','kembar','5',3,1,NULL,'gx'),
 ('087718058585',250000,'AVAILABLE',3,'XL','pasangan','kembar|pasangan|abab','7',2,1,NULL,'JOB'),
 ('087718058600',250000,'AVAILABLE',4,'XL','ekor00','kembar|ekor00','7',2,1,'00','PS'),
@@ -166002,7 +166333,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('087722665500',500000,'AVAILABLE',8,'XL','aabb','kembar|aabb|ekor00','7',2,2,'00','PS'),
 ('087722665550',300000,'AVAILABLE',9,'XL','kembar','kembar','5',3,2,NULL,'Y1K1'),
 ('087722665551',300000,'AVAILABLE',10,'XL','kembar','kembar','5',3,2,NULL,'SL'),
-('087722665552',300000,'AVAILABLE',11,'XL','kembar','kembar','5',3,2,NULL,'PEB'),
+('087722665552',300000,'AVAILABLE',11,'XL','kembar','kembar','5',3,2,NULL,'PEB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('087722665553',300000,'AVAILABLE',12,'XL','kembar','kembar','5',3,2,NULL,'gx'),
 ('087722665565',150000,'AVAILABLE',13,'XL','kembar','kembar','7',2,2,NULL,'afn'),
 ('087722665566',700000,'AVAILABLE',14,'XL','aabb','kembar|aabb|simetris','7',2,2,NULL,'AK'),
@@ -167002,7 +167335,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('087739999922',1000000,'AVAILABLE',18,'XL','aabb','kembar|aabb','9',5,1,NULL,'BA'),
 ('087739999923',600000,'AVAILABLE',19,'XL','kembar','kembar','9',5,2,NULL,'NCS'),
 ('087739999926',600000,'AVAILABLE',20,'XL','kembar','kembar','9',5,1,NULL,'bn1'),
-('087739999927',600000,'AVAILABLE',21,'XL','kembar','kembar','9',5,1,NULL,'BT'),
+('087739999927',600000,'AVAILABLE',21,'XL','kembar','kembar','9',5,1,NULL,'BT');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('087739999928',600000,'AVAILABLE',22,'XL','kembar','kembar','9',5,1,NULL,'LB'),
 ('087739999929',1000000,'AVAILABLE',23,'XL','kembar','kembar','9',5,1,NULL,'n81'),
 ('087739999931',600000,'AVAILABLE',24,'XL','kembar','kembar','9',5,1,NULL,'PEB'),
@@ -168002,7 +168337,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('087768091115',100000,'AVAILABLE',28,'XL','kembar','kembar','1',3,1,NULL,'BT'),
 ('087768091116',100000,'AVAILABLE',29,'XL','kembar','kembar','1',3,1,NULL,'gx'),
 ('087768091118',100000,'AVAILABLE',30,'XL','kembar','kembar','1',3,1,NULL,'IN'),
-('087768091122',100000,'AVAILABLE',1,'XL','aabb','kembar|aabb','7',2,2,NULL,'SEB'),
+('087768091122',100000,'AVAILABLE',1,'XL','aabb','kembar|aabb','7',2,2,NULL,'SEB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('087768091123',100000,'AVAILABLE',2,'XL','kembar','kembar','7',2,3,NULL,'SL'),
 ('087768091515',100000,'AVAILABLE',3,'XL','pasangan','kembar|pasangan|abab','7',2,1,NULL,'afn'),
 ('087768091555',100000,'AVAILABLE',4,'XL','kembar','kembar','5',3,1,NULL,'PEB'),
@@ -169002,7 +169339,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('087782818088',351000,'AVAILABLE',8,'XL','ekor88','kembar|ekor88','7',2,1,'88','IN'),
 ('087782818222',301000,'AVAILABLE',9,'XL','kembar','kembar','2',3,1,NULL,'BA'),
 ('087782818388',351000,'AVAILABLE',10,'XL','ekor88','kembar|ekor88','7',2,1,'88','afn'),
-('087782818555',301000,'AVAILABLE',11,'XL','kembar','kembar','5',3,1,NULL,'OK'),
+('087782818555',301000,'AVAILABLE',11,'XL','kembar','kembar','5',3,1,NULL,'OK');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('087782818585',401000,'AVAILABLE',12,'XL','pasangan','kembar|pasangan|abab','7',2,1,NULL,'JOB'),
 ('087782818588',351000,'AVAILABLE',13,'XL','ekor88','kembar|ekor88','7',2,1,'88','gx'),
 ('087782818666',301000,'AVAILABLE',14,'XL','kembar','kembar','6',3,1,NULL,'bn1'),
@@ -170002,7 +170341,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('087790001946',1000000,'AVAILABLE',18,'XL','kembar','kembar','0',3,2,NULL,'IN'),
 ('087790001947',1000000,'AVAILABLE',19,'XL','kembar','kembar','0',3,2,NULL,'N2'),
 ('087790001948',1000000,'AVAILABLE',20,'XL','kembar','kembar','0',3,2,NULL,'OK'),
-('087790001949',1000000,'AVAILABLE',21,'XL','kembar','kembar','0',3,2,NULL,'PEB'),
+('087790001949',1000000,'AVAILABLE',21,'XL','kembar','kembar','0',3,2,NULL,'PEB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('087790001950',1000000,'AVAILABLE',22,'XL','tahun','kembar|tahun','0',3,2,NULL,'DT'),
 ('087790001951',1000000,'AVAILABLE',23,'XL','tahun','kembar|tahun','0',3,2,NULL,'n81'),
 ('087790001952',1000000,'AVAILABLE',24,'XL','tahun','kembar|tahun','0',3,2,NULL,'LB'),
@@ -171002,7 +171343,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('087825862555',90000,'AVAILABLE',28,'XL','kembar','kembar','5',3,1,NULL,'LB'),
 ('087825862666',90000,'AVAILABLE',29,'XL','kembar','kembar','6',3,1,NULL,'DT'),
 ('087825862777',150000,'AVAILABLE',30,'XL','kembar','kembar','7',3,1,NULL,'LB'),
-('087825862888',200000,'AVAILABLE',1,'XL','ekor88','kembar|ekor88','8',3,1,'88','bn1'),
+('087825862888',200000,'AVAILABLE',1,'XL','ekor88','kembar|ekor88','8',3,1,'88','bn1');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('087825862999',200000,'AVAILABLE',2,'XL','kembar','kembar','9',3,1,NULL,'SN'),
 ('087825863111',90000,'AVAILABLE',3,'XL','kembar','kembar','1',3,1,NULL,'LB'),
 ('087825863222',90000,'AVAILABLE',4,'XL','kembar','kembar','2',3,2,NULL,'PS'),
@@ -172002,7 +172345,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('087852525246',300000,'AVAILABLE',8,'XL','','','0',1,1,NULL,'NAB'),
 ('087852525247',300000,'AVAILABLE',9,'XL','','','0',1,1,NULL,'IN'),
 ('087852525248',300000,'AVAILABLE',10,'XL','','','0',1,1,NULL,'PEB'),
-('087852525249',300000,'AVAILABLE',11,'XL','','','0',1,1,NULL,'SL'),
+('087852525249',300000,'AVAILABLE',11,'XL','','','0',1,1,NULL,'SL');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('087852525250',600000,'AVAILABLE',12,'XL','','','0',1,1,NULL,'N2'),
 ('087852525254',600000,'AVAILABLE',13,'XL','','','0',1,2,NULL,'SL'),
 ('087852525255',1500000,'AVAILABLE',14,'XL','kembar','kembar','5',2,1,NULL,'SEB'),
@@ -173002,7 +173347,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('087870706854',86000,'AVAILABLE',18,'XL','','','0',1,2,NULL,'IN'),
 ('087870706857',86000,'AVAILABLE',19,'XL','','','0',1,1,NULL,'JOB'),
 ('087870706865',86000,'AVAILABLE',20,'XL','','','0',1,2,NULL,'JP'),
-('087870706868',1500000,'AVAILABLE',21,'XL','pasangan','pasangan|abab','0',1,1,NULL,'YB'),
+('087870706868',1500000,'AVAILABLE',21,'XL','pasangan','pasangan|abab','0',1,1,NULL,'YB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('087870706873',86000,'AVAILABLE',22,'XL','','','0',1,2,NULL,'Y1K1'),
 ('087870706874',86000,'AVAILABLE',23,'XL','','','0',1,2,NULL,'JOB'),
 ('087870706875',86000,'AVAILABLE',24,'XL','','','0',1,2,NULL,'YB'),
@@ -174002,7 +174349,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('087882688777',300000,'AVAILABLE',28,'XL','kembar','kembar','7',3,2,NULL,'SL'),
 ('087882688899',1500000,'AVAILABLE',29,'XL','aabb','kembar|aabb','8',3,2,NULL,'OK'),
 ('087882730999',200000,'AVAILABLE',30,'XL','kembar','kembar','9',3,1,NULL,'SL'),
-('087882796999',250000,'AVAILABLE',1,'XL','kembar','kembar','9',3,1,NULL,'NAB'),
+('087882796999',250000,'AVAILABLE',1,'XL','kembar','kembar','9',3,1,NULL,'NAB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('087882797222',100000,'AVAILABLE',2,'XL','kembar','kembar','2',3,1,NULL,'SEB'),
 ('087882797555',100000,'AVAILABLE',3,'XL','kembar','kembar','5',3,1,NULL,'YB'),
 ('087882806111',150000,'AVAILABLE',4,'XL','kembar','kembar','1',3,1,NULL,'LB'),
@@ -175002,7 +175351,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08812122020',1999000,'AVAILABLE',8,'SMARTFREN','pasangan','kembar|pasangan|abab|tahun','8',2,2,NULL,'BT'),
 ('08812122777',440000,'AVAILABLE',9,'SMARTFREN','kembar','kembar','7',3,2,NULL,'NAB'),
 ('08812122888',840000,'AVAILABLE',10,'SMARTFREN','ekor88','kembar|ekor88','8',3,2,'88','SEB'),
-('08812123344',390000,'AVAILABLE',11,'SMARTFREN','aabb','kembar|aabb','8',2,3,NULL,'NAB'),
+('08812123344',390000,'AVAILABLE',11,'SMARTFREN','aabb','kembar|aabb','8',2,3,NULL,'NAB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('08812123434',840000,'AVAILABLE',12,'SMARTFREN','pasangan','kembar|pasangan|abab|berurutan','8',2,4,NULL,'PS'),
 ('08812123888',840000,'AVAILABLE',13,'SMARTFREN','ekor88','kembar|ekor88','8',3,3,'88','AL'),
 ('08812124040',440000,'AVAILABLE',14,'SMARTFREN','pasangan','kembar|pasangan|abab','8',2,2,NULL,'gx'),
@@ -176002,7 +176353,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('088218788788',890000,'AVAILABLE',18,'SMARTFREN','pasangan','kembar|pasangan|ekor88','8',2,2,'88','JOB'),
 ('088218818188',1250000,'AVAILABLE',19,'SMARTFREN','ekor88','kembar|ekor88','8',2,1,'88','AL'),
 ('088218818888',5500000,'AVAILABLE',20,'SMARTFREN','pasangan','kembar|pasangan|ekor88','8',4,1,'88','NSM'),
-('088218830000',890000,'AVAILABLE',21,'SMARTFREN','pasangan','kembar|pasangan|ekor00','0',4,1,'00','JOB'),
+('088218830000',890000,'AVAILABLE',21,'SMARTFREN','pasangan','kembar|pasangan|ekor00','0',4,1,'00','JOB');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('088218850000',1400000,'AVAILABLE',22,'SMARTFREN','pasangan','kembar|pasangan|ekor00','0',4,1,'00','BA'),
 ('088218860000',890000,'AVAILABLE',23,'SMARTFREN','pasangan','kembar|pasangan|ekor00','0',4,1,'00','BA'),
 ('088218870000',990000,'AVAILABLE',24,'SMARTFREN','pasangan','kembar|pasangan|ekor00','0',4,2,'00','JOB'),
@@ -177002,7 +177355,9 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('089665000805',200000,'AVAILABLE',28,'TRI','kembar','kembar','0',3,2,NULL,'SN'),
 ('089665000900',400000,'AVAILABLE',29,'TRI','ekor00','kembar|ekor00','0',3,2,'00','SN'),
 ('089665000907',100000,'AVAILABLE',30,'TRI','kembar','kembar','0',3,2,NULL,'LB'),
-('089665001000',500000,'AVAILABLE',1,'TRI','ekor00','kembar|ekor00','0',3,2,'00','bjkt'),
+('089665001000',500000,'AVAILABLE',1,'TRI','ekor00','kembar|ekor00','0',3,2,'00','bjkt');
+
+INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES
 ('089665001200',200000,'AVAILABLE',2,'TRI','ekor00','kembar|ekor00','6',2,3,'00','SL'),
 ('089665001300',200000,'AVAILABLE',3,'TRI','ekor00','kembar|ekor00','6',2,2,'00','DT'),
 ('089665001515',150000,'AVAILABLE',4,'TRI','pasangan','kembar|pasangan|abab','6',2,2,NULL,'PS'),
@@ -177857,5 +178212,6 @@ INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_prim
 ('08999991963',501000,'AVAILABLE',13,'TRI','tahun','kembar|tahun','9',5,1,NULL,'JOB'),
 ('08999991965',501000,'AVAILABLE',14,'TRI','tahun','kembar|tahun','9',5,2,NULL,'NSM'),
 ('08999993434',1500000,'AVAILABLE',15,'TRI','pasangan','kembar|pasangan|abab','9',5,2,NULL,'AL'),
-('08999999112',1900000,'AVAILABLE',16,'TRI','kembar','kembar','9',6,2,NULL,'YB'));
+('08999999112',1900000,'AVAILABLE',16,'TRI','kembar','kembar','9',6,2,NULL,'YB');
+
 COMMIT;

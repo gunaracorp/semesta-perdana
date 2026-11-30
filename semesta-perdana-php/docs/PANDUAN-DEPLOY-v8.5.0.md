@@ -30,10 +30,13 @@
 ```
 (`'storage' => 'mysql'` sudah benar — jangan diubah.)
 
-**A3. Impor 2 file via phpMyAdmin** (pilih database baru → tab **Import**):
-   1. `database/schema.sql` — membuat tabel `numbers` (v8.5: sudah ada kolom `kode_toko` + index).
-   2. `database/numbers-mysql-full.sql.gz` — 177.855 nomor **dengan kode toko**.
-   Bila upload ditolak karena ukuran: pakai versi `.gz` (1,6 MB) atau naikkan *upload_max_filesize* di MultiPHP INI.
+**A3. Impor via phpMyAdmin** — **PENTING: klik NAMA DATABASE barunya dulu di panel kiri** (bukan ikon rumah/phpMyAdmin), baru tab **Import**. Tanpa ini muncul error `1046 No database selected` — penyebab gagal import paling umum.
+
+Pilih SALAH SATU cara:
+- **Cara 1 (paling mudah — 1 file):** impor **`database/impor-semua-v8.5.0.sql.gz`** — sudah berisi schema.sql + 177.855 nomor + kode_toko sekaligus. Selesai sekali klik Go.
+- **Cara 2 (2 file):** impor `database/schema.sql` dulu, lalu `database/numbers-mysql-full.sql.gz` (format v8.5.1: INSERT berbatch 1.000 baris — lolos batas `max_allowed_packet` host mana pun).
+
+Jangan impor dump ke database lama yang sudah berisi 177.855 nomor — akan gagal `Duplicate entry 1062`; database lama cukup di-upgrade (Jalur B).
 
 **A4. Upload kode v8.5.0** — File Manager → `public_html`:
    - Backup lama (seleksi → Compress), hapus file PHP lama, upload `semesta-perdana-v8.5.0.zip`, Extract, pastikan `index.php` & `sw.js` langsung di root.
@@ -70,6 +73,22 @@
 | 11 | Sitemap | `/sitemap-nomor.xml` | **9 chunk** |
 | 12 | PWA | Buka `/sw.js` | File JS (bukan HTML) |
 | 13 | MySQL aktif | `/admin` → blok Penyimpanan | MySQL 177.855, bukan CSV |
+
+## 🚑 Tabel arti error import phpMyAdmin (baca pesan merahnya, cocokkan di sini)
+
+| Pesan error | Artinya | Solusi |
+|---|---|---|
+| `1046 No database selected` | Belum pilih database sebelum Import | Klik NAMA database di panel kiri → tab Import lagi |
+| `1153 Got a packet bigger than max_allowed_packet` / `2006 MySQL server has gone away` | Dump lama 1 statement 17MB terlalu besar | Pakai dump **v8.5.1** (berbatch, sudah diperbaiki) |
+| `1049 Unknown database` | Nama DB salah/berbeda prefix | Cek persis nama berprefix di MySQL Databases |
+| `1062 Duplicate entry ... for key 'uq_nomor'` | Impor ke database lama yang sudah berisi data | Jangan impor ulang — pakai **Jalur B** (upgrade SQL) |
+| Upload ditolak / progres berhenti | `upload_max_filesize` kecil | Impor file `.gz` (1,6 MB); bila masih, naikkan via MultiPHP INI |
+| `Script timeout passed` | Eksekusi melebihi 300 detik | Pakai `.gz` + dump berbatch v8.5.1 (±178 statement kecil, cepat) |
+| `1044/1045 Access denied` | User tak berhak / password salah | Add User To Database → ALL PRIVILEGES; cek password |
+| `1146 Table doesn't exist` saat situs jalan | schema.sql belum diimpor | Impor schema (atau impor-semua) dulu |
+| Situs tetap 600 setelah impor sukses | Kredensial config.php ≠ cPanel / pdo_mysql mati | Cek A2 persis + Select PHP Version → centang pdo_mysql |
+
+Kalau phpMyAdmin tetap menolak upload file (bukan error SQL): upload file `.gz` itu via File Manager ke folder mana pun, lalu catat lokasinya — atau pakai **Cara 1** yang hanya 1 file. Bila semua gagal juga, kirimkan TEPAT teks pesan merahnya ke saya.
 
 ## 🚑 Kalau ada yang tidak kedeteksi
 

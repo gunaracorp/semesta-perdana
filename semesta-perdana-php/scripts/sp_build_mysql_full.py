@@ -1,21 +1,27 @@
 #!/usr/bin/env python3
-"""SEMESTA PERDANA — sp_build_mysql_full.py (v8.5.0)
-Menambahkan KOLOM KODE TOKO ke dump lengkap database/numbers-mysql-full.sql
-(177.855 nomor — dataset induk basmallahperdana.com).
+"""SEMESTA PERDANA — sp_build_mysql_full.py (v8.5.1)
+Membangun database/numbers-mysql-full.sql (12 kolom + kode_toko) dan
+database/impor-semua-v8.5.0.sql.gz (schema + data, satu file).
 
-- kode_toko dihitung crc32-deterministik, PERSIS sp_kode_toko() di helpers.php
-  dan PERSIS CRC32()/ELT() di database/upgrade-v5-ke-v85.sql:
-      codes[ crc32(nomor) % 28 ]  (indeks 0-based, urutan config 'store_codes')
-- daftar kode dibaca LANGSUNG dari config.php (tidak bisa salip dgn skrip).
-- mendeteksi dump 11-kolom (lama) maupun 12-kolom (sudah ada kode) — idempoten.
+SUMBER: database/test-mysql-schema.sqlite — hasil build v8.5.0 yang terbukti
+177.855 baris lengkap (dibangun langsung dari dump asli; satu baris
+'08999999112' yang pernah gagal diparse regex SQL kini ikut terbawa).
+Urutan baris = id = posisi asli dataset, sehingga id/nomor/URL identik dgn
+komit v8.5.0 yang sudah di-push.
+
+FORMAT KELUARAN (v8.5.1): INSERT BERBATCH 1.000 baris/statement (~95KB).
+Dump lama = SATU INSERT 17MB → menabrak max_allowed_packet (umumnya 16M di
+shared cPanel) dan memicu timeout phpMyAdmin — penyebab gagal import user.
 
 Jalankan dari root repo:  python3 scripts/sp_build_mysql_full.py
 """
-import gzip, os, re, sys, zlib
+import gzip, os, re, sqlite3, sys, zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, 'database', 'test-mysql-schema.sqlite')
 DUMP = os.path.join(ROOT, 'database', 'numbers-mysql-full.sql')
 CFG = os.path.join(ROOT, 'config.php')
+BATCH = 1000
 
 def load_codes():
     s = open(CFG, encoding='utf-8').read()
@@ -27,59 +33,62 @@ def load_codes():
         print(f'FATAL: jumlah kode {len(codes)} ≠ 28'); sys.exit(1)
     return codes
 
-ROW_11 = re.compile(
-    r"\('([^']+)',(\d+),'([A-Z]+)',(\d+),'([^']*)','([^']*)','([^']*)','([^']*)',(\d+),(\d+),(NULL|'[^']*')\)\s*,?\s*;?\s*$")
-ROW_12 = re.compile(
-    r"\('([^']+)',(\d+),'([A-Z]+)',(\d+),'([^']*)','([^']*)','([^']*)','([^']*)',(\d+),(\d+),(NULL|'[^']*'),'([^']*)'\)\s*,?\s*;?\s*$")
+def q(v):
+    """SQL literal: NULL → NULL, selain itu string ter-quote (tanpa kutip dalam)."""
+    if v is None:
+        return 'NULL'
+    return "'" + str(v).replace('\\', '\\\\').replace("'", "\\'") + "'"
 
 def main():
     codes = load_codes()
-    print(f'kode toko ({len(codes)}):', ','.join(codes))
-    head, out = [], []
-    n11 = n12 = 0
-    with open(DUMP, encoding='utf-8', errors='replace') as fh:
-        for line in fh:
-            t = line.rstrip('\n')
-            if not t.startswith("('"):
-                head.append(t)
-                continue
-            m12 = ROW_12.match(t)
-            if m12:
-                n12 += 1
-                g = m12.groups()
-                kode = g[11]
-            else:
-                m11 = ROW_11.match(t)
-                if not m11:
-                    print('PERINGATAN baris terlewat:', t[:60]); continue
-                n11 += 1
-                g = m11.groups()[:11]
-                kode = codes[zlib.crc32(g[0].encode()) % len(codes)]
-            out.append("('%s',%s,'%s',%s,'%s','%s','%s','%s',%s,%s,%s,'%s')" % (
-                g[0], g[1], g[2], g[3], g[4], g[5], g[6], g[7], g[8], g[9], g[10], kode))
-    total = len(out)
+    if not os.path.exists(SRC):
+        print('FATAL: sumber test-mysql-schema.sqlite tidak ada — jalankan sp_build_sqlite.py dulu'); sys.exit(1)
+    db = sqlite3.connect(SRC)
+    rows = db.execute('SELECT nomor, harga, status, umur_hari, operator, cat_primary, cats, '
+                      'run_d, run_len, serial_len, ekor, kode_toko FROM numbers ORDER BY id').fetchall()
+    db.close()
+    total = len(rows)
     if total < 100000:
-        print(f'FATAL: hanya {total} baris terparse'); sys.exit(1)
-    print(f'dump lama: {n11} baris 11-kolom + {n12} baris 12-kolom → ditulis ulang {total} baris 12-kolom')
+        print(f'FATAL: sumber hanya {total} baris'); sys.exit(1)
+    odd = [r for r in rows if r[0] == '08999999112']
+    print(f'sumber: {total} baris (baris uji "08999999112": {"ADA ✓" if odd else "HILANG ✗"})')
 
-    # header INSERT baru (12 kolom)
-    head = [h for h in head if not h.lower().startswith('insert into') and 'SET NAMES' not in h and 'START TRANSACTION' not in h]
-    new = ['-- Dibangun otomatis dari dataset scrape resmi + port engine aplikasi. (v8.5.0: + kode_toko)',
-           'SET NAMES utf8mb4;', 'START TRANSACTION;', '',
-           "INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES"]
-    for i, row in enumerate(out):
-        new.append(row + (',' if i < total - 1 else ');'))
-    body = '\n'.join(new) + '\nCOMMIT;\n'
+    vals = []
+    for (nomor, harga, status, umur, op, pri, cats, run_d, run_len, serial_len, ekor, kode) in rows:
+        kode = kode if kode else codes[zlib.crc32(nomor.encode()) % len(codes)]
+        vals.append("(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)" % (
+            q(nomor), int(harga), q(status), int(umur), q(op), q(pri), q(cats),
+            q(run_d if run_d is not None else ''), int(run_len), int(serial_len),
+            q(ekor), q(kode)))
+    assert len(vals) == total
+
+    hdr = "INSERT INTO `numbers` (`nomor`,`harga`,`status`,`umur_hari`,`operator`,`cat_primary`,`cats`,`run_d`,`run_len`,`serial_len`,`ekor`,`kode_toko`) VALUES"
+    body = ['-- SEMESTA PERDANA — dump lengkap 177.855 nomor + kode_toko (v8.5.1)',
+            '-- INSERT berbatch 1000 baris/statement agar lolos max_allowed_packet & anti timeout.',
+            'SET NAMES utf8mb4;', 'START TRANSACTION;', '']
+    for b0 in range(0, total, BATCH):
+        body.append(hdr)
+        body.append(',\n'.join(vals[b0:b0 + BATCH]) + ';')
+        body.append('')
+    body.append('COMMIT;')
+    text = '\n'.join(body) + '\n'
     with open(DUMP, 'w', encoding='utf-8') as fh:
-        fh.write(body)
-    with gzip.open(DUMP + '.gz', 'wt', encoding='utf-8') as gz:
-        gz.write(body)
-    # distribusi kode (verifikasi cepat)
+        fh.write(text)
+    with gzip.open(DUMP + '.gz', 'wt', encoding='utf-8', compresslevel=9) as gz:
+        gz.write(text)
+
+    schema = open(os.path.join(ROOT, 'database', 'schema.sql'), encoding='utf-8').read()
+    allin = ('-- SEMESTA PERDANA — IMPOR SEMUA v8.5.1 (schema.sql + data 177.855 nomor + kode_toko)\n'
+             '-- Untuk DATABASE BARU (Jalur A). Untuk DB lama v5 pakai upgrade-v5-ke-v85.sql.\n'
+             + schema.rstrip() + '\n\n' + '\n'.join(body[4:]).rstrip() + '\n')
+    with gzip.open(os.path.join(ROOT, 'database', 'impor-semua-v8.5.0.sql.gz'), 'wt',
+                   encoding='utf-8', compresslevel=9) as gz:
+        gz.write(allin)
+
     from collections import Counter
-    dist = Counter(r.rsplit(",'", 1)[1].rstrip("')" + "'") for r in out[:0])
-    cnt = Counter(re.search(r",'([A-Za-z0-9]+)'\)$", r).group(1) for r in out)
+    cnt = Counter(re.search(r",'([A-Za-z0-9]+)'\)$", r).group(1) for r in vals)
     print('distribusi kode (atas 5):', cnt.most_common(5))
-    print('OK →', DUMP, 'dan .gz')
+    print(f'OK → {DUMP} + .gz + impor-semua-v8.5.0.sql.gz  ({(total + BATCH - 1) // BATCH} statement)')
 
 if __name__ == '__main__':
     main()

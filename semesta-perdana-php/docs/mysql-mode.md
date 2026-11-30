@@ -40,6 +40,18 @@ Untuk mod_php, `.htaccess` v8.2.0 sudah menyetel otomatis.
 | Halaman 500 / kosong | memory_limit rendah | 512M (MultiPHP INI) |
 | Pencarian instan masih 600 | cache aset lama | Aset memakai `?v=` — SW v8.2.0 network-first; Ctrl+F5 |
 
+## Import selalu gagal di phpMyAdmin? (v8.5.1 dump berbatch)
+
+Dump lama menyimpan 177.855 baris sebagai SATU statement INSERT ~17 MB — di
+banyak shared cPanel melebihi `max_allowed_packet` (umumnya 16M) dan memicu
+`1153 packet bigger` / `2006 gone away` / timeout. Dump v8.5.1 ditulis ulang
+menjadi **178 statement × 1.000 baris (max ±95 KB)** — lolos di host mana pun:
+- `database/numbers-mysql-full.sql.gz` — data saja (impor setelah schema.sql).
+- `database/impor-semua-v8.5.0.sql.gz` — schema + data, SEKALI impor (database baru).
+- Penyebab gagal lain + arti tiap pesan error: PANDUAN-DEPLOY-v8.5.0.md bagian
+  "Tabel arti error import phpMyAdmin" (termasuk 1046 "No database selected":
+  klik nama database dulu sebelum Import).
+
 ## Sudah punya database versi 5? Upgrade tanpa re-import
 
 Jalankan `database/upgrade-v5-ke-v85.sql` di phpMyAdmin (pilih database → tab
