@@ -10,10 +10,10 @@ if (!sp_rate_limit('spin', 30, 60)) {
     header('Content-Type: text/html; charset=UTF-8');
     header('Retry-After: 60');
     echo '<!doctype html><meta charset="utf-8"><title>429</title>'
-        . '<body style="font-family:sans-serif;background:#060a18;color:#f3d98b;display:grid;place-items:center;height:100vh;margin:0">'
+        . '<body style="font-family:sans-serif;background:#0a0616;color:#cbaaff;display:grid;place-items:center;height:100vh;margin:0">'
         . '<div style="text-align:center"><p style="font-size:2rem">🎰</p>'
         . '<p>' . e(t('ratelim.msg')) . '</p>'
-        . '<p><a href="' . e(url('/katalog')) . '" style="color:#f3d98b">' . e(t('nav.catalog')) . '</a></p></div>';
+        . '<p><a href="' . e(url('/katalog')) . '" style="color:#cbaaff">' . e(t('nav.catalog')) . '</a></p></div>';
     exit;
 }
 

@@ -152,6 +152,8 @@ $ROUTES = [
     ['#^/sw\.js$#',              'sw'],
     ['#^/offline$#',             'offline'],
     ['#^/admin$#',               'admin'],
+    /* v10.0.0: CMS PERDANA — panel kelola pemilik (login session + CSRF) */
+    ['#^/cms(?:/([a-z0-9\-]+))?$#', 'cms'],
     ['#^/sitemap(?:-([a-z]+)(?:-(\d+))?)?\.xml$#', 'sitemap'],
     ['#^/robots\.txt$#',         'robots'],
 ];

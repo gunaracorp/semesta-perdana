@@ -6,6 +6,7 @@ Disallow: /data/
 Disallow: /pages/
 Disallow: /database/
 Disallow: /admin
+Disallow: /cms
 Disallow: /out/
 Disallow: /api/
 
@@ -44,14 +45,16 @@ Allow: /
 Disallow: /admin
 Disallow: /out/
 
-# AI crawler: konten produk publik dibaca, panel admin tetap terlarang
+# AI crawler: konten produk publik dibaca, panel admin/CMS tetap terlarang
 User-agent: GPTBot
 Allow: /
 Disallow: /admin
+Disallow: /cms
 
 User-agent: CCBot
 Allow: /
 Disallow: /admin
+Disallow: /cms
 
 # Crawler agresif yang tak menghormati biaya server
 User-agent: AhrefsBot

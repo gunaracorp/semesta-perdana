@@ -1,10 +1,10 @@
-/* SEMESTA PERDANA — Service Worker v9.1.0 "SATU CAHAYA"
+/* SEMESTA PERDANA — Service Worker v10.0.0 "AMETHIS IMPERIUM"
    Prinsip: halaman (HTML) SELALU network-first → deploy baru langsung tampil,
    tidak ada lagi halaman basi yang membuat toggle tema / widget WA / fitur
    baru "tidak jalan" di browser lama. Aset berversi (?v=N) → stale-while-
    revalidate. Cache lama dihapus saat activate. Tidak pernah cache: /admin,
    /api, sitemap, dan apa pun dengan query selain ?v=. */
-const BUILD = 'sp-v9.1.2';
+const BUILD = 'sp-v10.0.0';
 const SHELL = [BUILD + '-pages', BUILD + '-assets', BUILD + '-offline'];
 
 self.addEventListener('install', function (e) {
@@ -27,7 +27,7 @@ self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   const p = url.pathname;
   /* jalur yang TIDAK PERNAH diintersepsi */
-  if (p.startsWith('/admin') || p.startsWith('/api/') || p.includes('sitemap') ||
+  if (p.startsWith('/admin') || p.startsWith('/cms') || p.startsWith('/api/') || p.includes('sitemap') ||
       p === '/robots.txt' || p.startsWith('/database/')) return;
 
   /* halaman & navigasi → network-first, fallback cache, lalu offline.html */

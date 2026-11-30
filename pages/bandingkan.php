@@ -25,7 +25,7 @@ $minP = count($items) >= 2 ? min(array_map(function ($v) { return $v['p']; }, $i
   <div class="cmp-table-wrap"><table class="cmp-table">
     <thead><tr>
       <th></th>
-      <?php foreach ($items as $v): ?><th><a href="<?= e(url($v['path'])) ?>" style="color:var(--gold2)"><?= e(fnum($v['n'])) ?></a></th><?php endforeach; ?>
+      <?php foreach ($items as $v): ?><th><a href="<?= e(url($v['path'])) ?>" style="color:var(--acc2)"><?= e(fnum($v['n'])) ?></a></th><?php endforeach; ?>
     </tr></thead>
     <tbody>
       <tr><td class="cmp-lbl"><?= e(t('number_page.m_operator')) ?></td>
@@ -35,7 +35,7 @@ $minP = count($items) >= 2 ? min(array_map(function ($v) { return $v['p']; }, $i
       <tr><td class="cmp-lbl"><?= e(t('fields.cat')) ?> (lengkap)</td>
         <?php foreach ($items as $v): ?><td><?php foreach (chip_labels($v) as $c): ?><span class="p-chip"><?= e($c) ?></span><?php endforeach; ?></td><?php endforeach; ?></tr>
       <tr><td class="cmp-lbl"><?= e(t('card.price')) ?></td>
-        <?php foreach ($items as $v): ?><td><b style="color:var(--gold2)"><?= e(fmt_idr($v['p'])) ?></b><?= $minP !== null && $v['p'] === $minP ? ' <span class="drop-chip">★ ' . e(t('cmp.best')) . '</span>' : '' ?></td><?php endforeach; ?></tr>
+        <?php foreach ($items as $v): ?><td><b style="color:var(--acc2)"><?= e(fmt_idr($v['p'])) ?></b><?= $minP !== null && $v['p'] === $minP ? ' <span class="drop-chip">★ ' . e(t('cmp.best')) . '</span>' : '' ?></td><?php endforeach; ?></tr>
       <tr><td class="cmp-lbl"><?= e(t('fields.status')) ?></td>
         <?php foreach ($items as $v): ?><td><span class="status-chip <?= status_class($v['s']) ?>"><?= e(status_label($v['s'])) ?></span></td><?php endforeach; ?></tr>
       <tr><td class="cmp-lbl">WhatsApp</td>

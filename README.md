@@ -1,11 +1,34 @@
-# SEMESTA PERDANA — v9.1.2 ✅ SEMUA BISA DIKLIK
+# SEMESTA PERDANA — v10.0.0 FINAL 💜 AMETHIS IMPERIUM
+
+**Dunia Nomor Cantik dalam Satu Semesta.**
+Marketplace nomor cantik premium Indonesia — PHP murni, tanpa database wajib,
+tanpa Composer, tanpa build step. Upload ke shared hosting Indonesia dan
+langsung jalan — kini lengkap dengan **CMS Perdana** untuk pemilik.
 
 **Dunia Nomor Cantik dalam Satu Semesta.**
 Marketplace nomor cantik premium Indonesia — PHP murni, tanpa database wajib,
 tanpa Composer, tanpa build step. Upload ke shared hosting Indonesia dan
 langsung jalan.
 
-> Status: **produksi v9.1.2 "SEMUA BISA DIKLIK"** — laporan pemilik v9.0: tombol malam
+> Status: **produksi v10.0.0 FINAL "AMETHIS IMPERIUM"** — permintaan pemilik terpenuhi:
+> warna branding diganti TOTAL (emas → amethis imperium, tetap satu tema gelap tanpa
+> mode siang/malam), semua bug diperburu, dan **CMS Perdana (/cms)** menghadirkan
+> panel kelola ala WordPress. Bug "600 nomor" dimusnahkan DUA LAPIS:
+>
+> 1. **JARING PENGAMAN CSV PENUH (BARU v10)** — `data/numbers-full.csv` (177.855 baris,
+>    skema 13 kolom v9) ikut repo dan menjadi SUMBER 3 rantai 'auto':
+>    **SQLite → MySQL → CSV PENUH → CSV 600**. Jatuh ke 600 kini butuh 4 kegagalan
+>    sekaligus — diuji nyata: SQLite dihilangkan + MySQL mati → situs tetap PENUH 177.855.
+> 2. **CMS PERDANA (/cms)** — login session + CSRF + bcrypt; 7 tab: Dashboard
+>    kesehatan data, Pengaturan (config.php aman via backup+validasi), Nomor & Harga
+>    (edit langsung DB), Artikel (CRUD JSON), Warna Aksen (ganti aksen seluruh situs),
+>    Sandi, Log. Semua simpanan dibackup otomatis.
+> 3. **CI SEJAK AWAL DIPERBAIKI** — `deploy.yml` memuat `branches: ain]` (korup sejak
+>    lahir → semua run failure 0-job); kini `branches: [main]` + verifikasi CSV penuh.
+> 4. **REBRAND AMETHIS IMPERIUM** — token warna, aurora, ikon PWA, kartu OG, favicon,
+>    offline, manifest, /warna (kontras dihitung ulang ≥ 4,5:1), 10 bahasa;
+>    31 warna kategori Prisma Nusa dipertahankan sebagai kode warna data.
+> — Riwayat v9.1: status produksi sebelumnya "SEMUA BISA DIKLIK" — laporan pemilik v9.0: tombol malam
 > 🌙 tidak bisa diklik, widget WhatsApp tidak terlihat, FAQ tidak bisa diklik, situs live masih
 > menampilkan "600 nomor". v9.1.0 → v9.1.2 menghabiskan semuanya dari AKAR:
 >
@@ -17,7 +40,7 @@ langsung jalan.
 > 2. **SATU TEMA, KONTRAS ABSOLUT** — mode siang/malam DIHAPUS TOTAL
 >    (permintaan pemilik): tombol 🌙, localStorage, dan 97 blok CSS light
 >    dibuang. Hukum warna: **teks terang HANYA di latar gelap, teks gelap
->    HANYA di latar terang (tombol emas)** — teks putih di atas putih dan
+>    HANYA di latar terang (tombol amethis)** — teks putih di atas putih dan
 >    teks gelap di atas gelap mustahil lagi, diuji WCAG per pasangan.
 > 3. **WIDGET WHATSAPP SELALU TERLIHAT & AKTIF** — FAB berlogo WhatsApp z-index
 >    9999 + di atas bottom-nav mobile (bottom 84px; panel chat 150px); panel
@@ -47,8 +70,8 @@ langsung jalan.
 | | |
 |---|---|
 | Stack | PHP 7.4+ murni (tanpa framework), CSS & JS vanilla, PWA |
-| Data | **Rantai AUTO v9: SQLite penuh 177.855 nomor** (`database/numbers.sqlite` skema v9 — ikut repo, TANPA setup) → MySQL opsional (`database/numbers-mysql-full.sql.gz` skema v9 13 kolom) → CSV 600 premium jaring aman; keputusan sumber tampil keras di `/status` |
-| Tema | **SATU tema gelap AURUM kontras absolut** — tanpa mode siang/malam (v9.1.0) |
+| Data | **Rantai AUTO v10 (4 lapis): SQLite penuh 177.855** (`database/numbers.sqlite` skema v9, ikut repo, TANPA setup) → MySQL opsional (`database/numbers-mysql-full.sql.gz` skema v9) → **CSV PENUH 177.855 (`data/numbers-full.csv`, BARU v10 — anti bug "600")** → CSV 600 premium; keputusan sumber tampil keras di `/status` + CMS Dashboard |
+| Tema | **SATU tema gelap AMETHIS IMPERIUM kontras absolut** — tanpa mode siang/malam; aksen dapat diganti dari CMS tanpa sentuh CSS |
 | Bahasa | 10: Indonesia, Inggris, 中文, 日本語, 한국어, Melayu, العربية (RTL), हिन्दी, Español, ไทย |
 | Kategori | **31 kategori pola** (semua kategori induk + eksklusif v9) — masing-masing berwarna + halaman SEO sendiri |
 | Halaman | 23 rute halaman (incl. `/toko`, `/warna`) + 28 halaman kode toko + sitemap berchunk + API mini |
@@ -59,6 +82,15 @@ langsung jalan.
 ---
 
 ## ✨ Fitur lengkap
+
+### 💜 v10.0.0 FINAL "AMETHIS IMPERIUM" — rebrand total + CMS + anti-600
+
+- **Rebrand warna total** (emas → amethis imperium) di seluruh situs + aset gambar (ikon PWA, kartu OG, favicon) — 31 warna kategori & warna WhatsApp tetap.
+- **CMS Perdana `/cms`** — panel pemilik ala WordPress (login, CSRF, bcrypt cost 12, backup+validasi otomatis untuk setiap simpanan).
+- **Rantai data 4 lapis anti "600"** + panel /status 4 baris + CMS Dashboard kesehatan data.
+- **Fix CI sejak lahir** (`branches: [main]`) + verifikasi CSV penuh di CI.
+- **Fix klik "Salin"** (ReferenceError spToast di main.js).
+- CSS v22 · JS v33 · SW sp-v10.0.0 · config 10.0.0.
 
 ### ✅ v9.1.2 "SEMUA BISA DIKLIK II" — resolver i18n, Rp Rp, backtop
 - **Resolver tr() paham kunci literal ber-titik** — `'toko' => ['one.title' => …]`
@@ -142,7 +174,7 @@ langsung jalan.
 - **Riwayat versi** publik — changelog lengkap aplikasi.
 
 ### PWA & UX
-- Manifest + **service worker sp-v9.1.2** (`sw.js`): halaman **network-first** (deploy baru langsung tampil — tak ada lagi fitur "tidak jalan" karena cache basi), aset berversi stale-while-revalidate, `offline.html` berbranding, cache lama dihapus otomatis.
+- Manifest + **service worker sp-v10.0.0** (`sw.js`): halaman **network-first** (deploy baru langsung tampil — tak ada lagi fitur "tidak jalan" karena cache basi), aset berversi stale-while-revalidate, `offline.html` berbranding, cache lama dihapus otomatis.
 - 10 bahasa (menu selector), bottom-nav mobile (tap target ≥44px), back-to-top, breadcrumb, RTL penuh untuk العربية.
 - Tabel & panel responsif; widget chat panel full-width di ponsel.
 

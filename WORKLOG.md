@@ -11,6 +11,7 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 
 | Versi | Tanggal | Judul Upgrade | Status |
 |---|---|---|---|
+| v10.0.0 FINAL | 2026-11-30 | AMETHIS IMPERIUM — rebrand warna total + CMS Perdana (/cms) + jaring data anti-'600' + fix CI | ✅ Rilis |
 | v1.0.0 | awal Nov 2026 | Pratinjau statis 824 halaman | ✅ Rilis |
 | v2.0.0 | pertengahan Nov 2026 | Aplikasi PHP penuh + katalog real-time | ✅ Rilis |
 | v3.0.0 | pertengahan Nov 2026 | Multibahasa 10 bahasa + RTL | ✅ Rilis |
@@ -145,6 +146,40 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 ## 🛠️ Infra CI — deploy.yml "Invalid workflow file" diperbaiki (2026-11-30)
 
 Perbaikan infrastruktur CI murni — **tanpa perubahan aplikasi, tanpa bump `app_version`** (chip footer tetap `v9.1.2`).
+
+## v10.0.0 FINAL — "AMETHIS IMPERIUM" (2026-11-30)
+
+**Permintaan pemilik:** ganti SEMUA warna branding secara total, tanpa mode siang/malam, perbaiki semua bug (keluhan: banyak klik tidak terbuka, banyak kategori tidak terbuka, database SQLite tetap tidak terbuka, katalog cuma tampil 600 nomor padahal total 160rb+), naikkan ke v10 FINAL, update ke GitHub, dan buatkan CMS ala WordPress supaya bisa edit sendiri.
+
+### 1) Rebrand total "AMETHIS IMPERIUM"
+- Emas imperial → amethis imperium: token `--gold/--gold2/--gold-deep` → `--acc/--acc2/--acc-deep` (70 pemakaian di seluruh CSS + inline PHP/JS), kosmos `#04060f→#0a0616`, panel/garis/aurora/scrollbar/bintang semuanya violet-magenta.
+- Header/footer/favicon (inline SVG) di-rebrand; offline.html, manifest, halaman /warna (swatch + kontras WCAG dihitung ulang), token teks netral diberi nuansa lavender.
+- 31 warna kategori Prisma NUSA **dipertahankan** sebagai kode warna data (keputusan pemilik), warna WhatsApp asli tetap.
+- Ikon PWA 192/512 + 31 kartu OG (home/katalog/promo/artikel/operator/og-num-*) diregenerasi dengan palet baru (scripts/sp_gen_assets_v10.py, Pillow).
+- 10 file bahasa: chip rilis "v10.0.0 FINAL — AMETHIS IMPERIUM" + token /warna (core_*, rule1/4/5) diterjemahkan ulang ke tema amethis.
+- Hukum kontras tetap: teks terang hanya di latar gelap — diuji ulang semua pasangan ≥ 4,5:1 (scripts/sp_kontras_v10.py).
+
+### 2) CMS PERDANA (/cms) — ala WordPress
+- Login: session HttpOnly + SameSite=Lax + regenerate id, rate limit 5 percobaan/10 menit, CSRF token di semua form, kredensial bcrypt cost 12 di `data/cms_auth.php` (password asli tidak pernah disimpan; bisa diganti dari CMS).
+- 7 tab: Dashboard (kesehatan data real-time + sumber aktif), Pengaturan Situs (config.php ditulis lewat backup otomatis + validasi include — gagal validasi = tidak pernah menimpa), Nomor & Harga (edit harga/status/kode toko langsung ke SQLite, MySQL ikut bila aktif), Artikel (CRUD JSON + reindex index.json otomatis), Warna Aksen (satu hex mengubah aksen seluruh situs via turunan HSL), Sandi & Akses, Log & Pemeliharaan.
+- Semua simpanan dibackup ke data/tmp/backups/; robots Disallow /cms; SW skip /cms; tautan CMS di /status.
+
+### 3) Bug "600 nomor" dimusnahkan (dua lapis)
+- LAPIS 1 — jaring pengaman baru: `data/numbers-full.csv` (177.855 baris, skema 13 kolom v9, ikut repo) jadi SUMBER 3 rantai 'auto': **SQLite → MySQL → CSV PENUH → CSV 600**. Jatuh ke 600 kini butuh 4 kegagalan sekaligus. Diuji: numbers.sqlite dihilangkan + MySQL tanpa server → situs tetap PENUH 177.855 (CSV penuh aktif), /status hijau.
+- LAPIS 2 — transparansi: /status menampilkan 4 baris sumber + alasan manusiawi; CMS Dashboard menampilkan sumber aktif; `sp_map_db_rows` kini satu mesin untuk PDOStatement & array (paritas SQLite/MySQL/CSV terjamin); cache-bust ikut mtime CSV penuh.
+
+### 4) Bug lain yang ditemukan & diperbaiki
+- CI SEJAK AWAL RUSAK: `.github/workflows/deploy.yml` memuat `branches: ain]` → SEMUA run GitHub Actions failure 0-job sejak repo lahir (v9.1.2 hanya memperbaiki blok `run:`; trigger tetap korup). Kini `branches: [main]` (PyYAML valid) + langkah baru verifikasi CSV penuh (177.855) & cms_auth.
+- `main.js` klik tombol "Salin" (share) memanggil `spToast()` yang tidak pernah ada → ReferenceError di konsol setiap klik; kini toast benar tampil.
+- Validasi CMS dua-mode (PHP include / JSON decode) setelah temuan awal JSON tervalidasi sebagai PHP.
+
+### 5) Versi & dokumentasi
+- config 10.0.0, CSS v22, JS v33, SW sp-v10.0.0, footer Super App v.10, chip 10 bahasa, /riwayat-versi entri v10, llms.txt, .cpanel.yml echo, README, deploy.yml.
+- QA: lint PHP seluruh file OK · node --check OK · YAML valid · kurung CSS 860/860 · CMS login/7 tab/aksen/artikel CRUD/edit nomor teruji curl · uji SQLite-hilang → CSV penuh hijau · home/katalog/status/toko/warna/faq 200.
+
+---
+
+## Infra CI (2026-11-30, sebelum v10)
 
 **Gejala:** email GitHub "Run failed: .github/workflows/deploy.yml - main (f613015)". Diverifikasi via GitHub API: **SEMUA run sejak repo lahir berstatus `failure` dengan 0 job dan 0 check-run** — GitHub tidak pernah berhasil mem-parse workflow ini; tidak ada satu pun langkah (lint PHP 70 file, `node --check`, verifikasi 177.855) yang pernah benar-benar dijalankan.
 

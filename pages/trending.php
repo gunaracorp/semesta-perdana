@@ -22,7 +22,7 @@ if (!$top) {
             if ($x['s'] === 'AVAILABLE' && strpos($x['n'], $q) !== false) { $best = $x; break; }
         }
         echo '<li style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line2)">'
-            . '<span><b style="color:var(--gold2)">#' . $rank . '</b> · <a style="color:var(--ink)" href="' . e(url('/katalog?q=' . rawurlencode($q))) . '"><code>' . e($q) . '</code></a></span>'
+            . '<span><b style="color:var(--acc2)">#' . $rank . '</b> · <a style="color:var(--ink)" href="' . e(url('/katalog?q=' . rawurlencode($q))) . '"><code>' . e($q) . '</code></a></span>'
             . '<span class="m-note">' . number_format($n, 0, ',', '.') . '× · '
             . ($best ? '<a href="' . e(url($best['path'])) . '">' . e(fnum($best['n'])) . ' →</a>' : e(t('tr.no_match'))) . '</span></li>';
     }

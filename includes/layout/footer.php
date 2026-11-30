@@ -26,7 +26,7 @@ function layout_footer($page) {
   <div class="container f-grid">
     <div class="f-col f-brand">
       <a class="brand" href="<?= e(url('/')) ?>">
-        <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="rgba(217,180,91,.08)" stroke="rgba(217,180,91,.5)"/><circle cx="32" cy="32" r="24" fill="none" stroke="#d9b45b" stroke-width="1.7"/><text x="32" y="41" font-family="Georgia,serif" font-size="26" fill="#f3d98b" text-anchor="middle">S</text></svg>
+        <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="rgba(169,139,247,.08)" stroke="rgba(169,139,247,.5)"/><circle cx="32" cy="32" r="24" fill="none" stroke="#a98bf7" stroke-width="1.7"/><text x="32" y="41" font-family="Georgia,serif" font-size="26" fill="#cbaaff" text-anchor="middle">S</text></svg>
         <span class="brand-txt"><span class="brand-name"><?= e($CFG['site_name']) ?></span></span>
       </a>
       <p class="f-about"><?= e(t('footer.about')) ?></p>
@@ -105,12 +105,12 @@ function layout_footer($page) {
     </div>
     <div class="f-own">
       <svg class="own-crest" viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M32 4l22 8v16c0 15-9.5 25.5-22 32C19.5 53.5 10 43 10 28V12l22-8z" fill="rgba(217,180,91,.08)" stroke="#d9b45b" stroke-width="2"/>
-        <path d="M32 12l14 5v11c0 10-6 17-14 21-8-4-14-11-14-21V17l14-5z" fill="none" stroke="rgba(217,180,91,.45)" stroke-width="1.2"/>
-        <text x="32" y="40" font-family="Georgia,serif" font-size="24" fill="#f3d98b" text-anchor="middle">SP</text>
+        <path d="M32 4l22 8v16c0 15-9.5 25.5-22 32C19.5 53.5 10 43 10 28V12l22-8z" fill="rgba(169,139,247,.08)" stroke="#a98bf7" stroke-width="2"/>
+        <path d="M32 12l14 5v11c0 10-6 17-14 21-8-4-14-11-14-21V17l14-5z" fill="none" stroke="rgba(169,139,247,.45)" stroke-width="1.2"/>
+        <text x="32" y="40" font-family="Georgia,serif" font-size="24" fill="#cbaaff" text-anchor="middle">SP</text>
       </svg>
       <?php /* v9.0.0: nama rilis resmi — Super App Semesta Perdana v.9 "PRISMA NUSA" */ ?>
-      <p class="super-badge">Super App Semesta Perdana · v.9</p>
+      <p class="super-badge">Super App Semesta Perdana · v.10</p>
       <p class="own-label"><?= e(t('footer.own')) ?></p>
       <p class="own-name">PT Solusi Digital Manajemen Internasional</p>
       <p class="own-sub">Tasikmalaya · <?= e(t('footer.since')) ?> 2015</p>
@@ -170,7 +170,7 @@ function layout_footer($page) {
   </a>
 </div>
 <script>window.SP_WAC={admin:<?= json_encode($CFG['wa_admin']) ?>,open:<?= json_encode(t('wac.open_hint'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,ctx:<?= json_encode(t('wac.ctx_tpl'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>};</script>
-<script src="<?= e((defined('SP_BASE_PATH') ? SP_BASE_PATH : '') . '/assets/js/main.js?v=32') ?>" defer></script>
+<script src="<?= e((defined('SP_BASE_PATH') ? SP_BASE_PATH : '') . '/assets/js/main.js?v=34') ?>" defer></script>
 </body>
 </html>
     <?php

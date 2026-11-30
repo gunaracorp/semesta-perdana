@@ -96,7 +96,7 @@ ksort($perOp);
     ?></b></div>
   </div>
   <div class="reveal" style="margin-top:22px">
-    <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px">Kesehatan log (<?= e(date('d-m-Y')) ?>)</h4>
+    <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--acc);margin-bottom:12px">Kesehatan log (<?= e(date('d-m-Y')) ?>)</h4>
     <?php $logTail = sp_log_tail(5); ?>
     <p class="m-note"><?= count(sp_log_tail(200)) === 0 ? 'Log error kosong — tidak ada kejadian.' : count(sp_log_tail(200)) . ' entri terakhir (maks 200, tanpa data pribadi):' ?></p>
     <?php foreach ($logTail as $ln): ?>
@@ -105,7 +105,7 @@ ksort($perOp);
   </div>
 
   <div class="reveal" style="margin-top:22px">
-    <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px"><?= e(t('ana.title')) ?> (<?= e(t('ana.privacy')) ?>)</h4>
+    <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--acc);margin-bottom:12px"><?= e(t('ana.title')) ?> (<?= e(t('ana.privacy')) ?>)</h4>
     <?php $vws = sp_views(); arsort($vws); $vws = array_slice($vws, 0, 8, true); $cls = sp_clicks(); arsort($cls); $clsTop = array_slice($cls, 0, 5, true); ?>
     <div class="cat-quick" style="margin-bottom:10px"><?php foreach ($vws as $p => $n): ?>
       <span class="h-chip"><?= e($p) ?> · <?= (int)$n ?></span>
@@ -121,13 +121,13 @@ ksort($perOp);
   </div>
 
   <div class="reveal" style="margin-top:22px">
-    <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px"><?= e(t('admin.per_op')) ?></h4>
+    <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--acc);margin-bottom:12px"><?= e(t('admin.per_op')) ?></h4>
     <div class="cat-quick"><?php foreach ($perOp as $op => $c): ?>
       <span class="h-chip cur"><?= e($op) ?> · <?= (int)$c ?></span>
     <?php endforeach; ?></div>
   </div>
   <div class="reveal" style="margin-top:22px">
-    <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px"><?= e(t('admin.per_status')) ?></h4>
+    <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--acc);margin-bottom:12px"><?= e(t('admin.per_status')) ?></h4>
     <div class="cat-quick"><?php foreach ($perSt as $st => $c): ?>
       <span class="p-chip"><?= e($st) ?> · <?= (int)$c ?></span>
     <?php endforeach; ?></div>
@@ -139,7 +139,7 @@ ksort($perOp);
   $bkAktifN = count(sp_bookings_active());
   ?>
   <div class="reveal" style="margin-top:22px">
-    <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px">Ringkasan komersial hari ini (<?= e(date('d-m-Y')) ?>)</h4>
+    <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--acc);margin-bottom:12px">Ringkasan komersial hari ini (<?= e(date('d-m-Y')) ?>)</h4>
     <div class="m-meta">
       <div>Booking dibuat hari ini<b><?= (int)$bkHariIni ?></b></div>
       <div>Booking aktif (hold berjalan)<b><?= (int)$bkAktifN ?></b></div>
@@ -150,7 +150,7 @@ ksort($perOp);
   </div>
 
   <div class="reveal" style="margin-top:22px">
-    <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px">Stok per kategori</h4>
+    <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--acc);margin-bottom:12px">Stok per kategori</h4>
     <div class="st-rows">
     <?php foreach ($perCat as $cc => $row): ?>
       <div class="st-row">
@@ -162,7 +162,7 @@ ksort($perOp);
     </div>
   </div>
   <div class="reveal" style="margin-top:22px">
-    <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px">Klik per kode referral (<?= e(date('d-m-Y')) ?>)</h4>
+    <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--acc);margin-bottom:12px">Klik per kode referral (<?= e(date('d-m-Y')) ?>)</h4>
     <?php $refC = sp_ref_counts(); if (!$refC): ?><p class="m-note">Belum ada klik referral.</p><?php endif; ?>
     <div class="cat-quick">
       <?php foreach ($refC as $code => $n): ?>
@@ -176,7 +176,7 @@ ksort($perOp);
   $bkBekas = max(0, count(sp_bookings_all()) - count($bkAktif));
   ?>
   <div class="reveal" style="margin-top:26px" id="booking">
-    <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px">Booking aktif (hold 24–48 jam)</h4>
+    <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--acc);margin-bottom:12px">Booking aktif (hold 24–48 jam)</h4>
     <form method="post" action="<?= e(url('/admin')) ?>" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
       <input type="hidden" name="bk_action" value="add">
       <input class="select" type="text" name="bk_num" placeholder="Nomor (62…)" maxlength="16" required style="max-width:200px">

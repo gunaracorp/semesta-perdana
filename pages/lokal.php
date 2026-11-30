@@ -29,7 +29,7 @@ layout_header($page);
       <a class="btn btn-ghost" href="<?= e(url('/korporat')) ?>"><?= e(t('kor.title')) ?> →</a>
     </div>
     <div style="margin-top:22px">
-      <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold)"><?= e(t('lok.faq_title')) ?></h4>
+      <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--acc)"><?= e(t('lok.faq_title')) ?></h4>
       <p style="margin-top:10px"><b><?= e(t('lok.q1')) ?></b></p>
       <p class="m-note"><?= e(t('lok.a1')) ?></p>
       <p style="margin-top:10px"><b><?= e(t('lok.q2')) ?></b></p>

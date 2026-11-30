@@ -1,0 +1,573 @@
+<?php
+/* ============================================================
+   SEMESTA PERDANA — CMS PERDANA (/cms) — v10.0.0 "AMETHIS IMPERIUM"
+   Panel kelola ala WordPress untuk pemilik: edit pengaturan situs,
+   harga & status nomor, artikel JSON, warna aksen, sandi, log.
+   Keamanan:
+   - Login session (cookie HttpOnly, SameSite=Lax) + regenerate id saat login
+   - Password bcrypt di data/cms_auth.php (password_verify; asli tak pernah disimpan)
+   - Rate limit login 5 percobaan / 10 menit (sp_rate_limit)
+   - Token CSRF di SEMUA form (hash_equals)
+   - Semua tulisan config/artikel lewat backup + validasi (include uji) —
+     gagal validasi = tidak pernah menimpa berkas asli
+   - Fail-closed: kredensial tidak ada / salah → form login saja
+   Tab: dashboard | pengaturan | nomor | artikel | tampilan | sandi | log
+   UI internal pemilik — bahasa Indonesia (tidak masuk switcher 10 bahasa).
+   ============================================================ */
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_name('SPCMS');
+    @session_start([
+        'cookie_httponly' => '1',
+        'cookie_samesite' => 'Lax',
+        'use_strict_mode' => '1',
+    ]);
+}
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+
+/* ---------- primitif keamanan ---------- */
+function sp_cms_csrf() {
+    if (empty($_SESSION['cms_csrf'])) $_SESSION['cms_csrf'] = bin2hex(random_bytes(16));
+    return $_SESSION['cms_csrf'];
+}
+function sp_cms_csrf_ok($t) { return is_string($t) && !empty($_SESSION['cms_csrf']) && hash_equals($_SESSION['cms_csrf'], $t); }
+function sp_cms_auth_file() { return SP_BASE_DIR . '/data/cms_auth.php'; }
+function sp_cms_logged() { return !empty($_SESSION['cms_ok']); }
+function sp_cms_h($s) { return e($s); }
+
+/* backup + tulis berkas dengan validasi (PHP include / JSON decode);
+   balik [ok, pesan]. Gagal validasi = berkas asli TIDAK pernah tersentuh. */
+function sp_cms_write_php($path, $content, $label, $kind = 'php') {
+    $dir = SP_BASE_DIR . '/data/tmp/backups';
+    if (!is_dir($dir)) @mkdir($dir, 0775, true);
+    $ext = $kind === 'json' ? '.new.json' : '.new.php';
+    $tmp = SP_BASE_DIR . '/data/tmp/' . basename($path) . $ext;
+    if (@file_put_contents($tmp, $content) === false) return [false, 'Gagal menulis berkas sementara (izin folder data/tmp?)'];
+    if ($kind === 'json') {
+        $chk = json_decode((string)@file_get_contents($tmp), true);
+        if (!is_array($chk)) { @unlink($tmp); return [false, 'Validasi JSON gagal — berkas asli TIDAK diubah.']; }
+    } else {
+        $chk = @include $tmp;
+        if (!is_array($chk)) { @unlink($tmp); return [false, 'Validasi PHP gagal — berkas asli TIDAK diubah.']; }
+    }
+    if (is_file($path)) @copy($path, $dir . '/' . basename($path) . '-' . date('Ymd-His') . '.bak');
+    if (!@rename($tmp, $path)) { @unlink($tmp); return [false, 'Gagal menimpa berkas (izin?) — berkas asli aman.']; }
+    @chmod($path, 0644);
+    if (function_exists('sp_log_error')) sp_log_error('cms: ' . $label . ' disimpan');
+    return [true, $label . ' tersimpan.'];
+}
+
+/* ---------- PROSES AKSI POST (dulu, sebelum output apa pun) ---------- */
+$msg = ''; $err = '';
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['cms_action'])) {
+    $act = (string)$_POST['cms_action'];
+    if ($act === 'login') {
+        if (!sp_cms_csrf_ok($_POST['csrf'] ?? '')) { $err = 'Sesi kedaluwarsa — coba lagi.'; }
+        elseif (!sp_rate_limit('cms-login', 5, 600)) { $err = 'Terlalu banyak percobaan — tunggu 10 menit.'; }
+        else {
+            $auth = is_file(sp_cms_auth_file()) ? @include sp_cms_auth_file() : null;
+            $u = (string)($_POST['cms_user'] ?? ''); $p = (string)($_POST['cms_pass'] ?? '');
+            if (is_array($auth) && !empty($auth['user']) && !empty($auth['hash'])
+                && hash_equals((string)$auth['user'], $u) && password_verify($p, (string)$auth['hash'])) {
+                session_regenerate_id(true);
+                $_SESSION['cms_ok'] = 1; $_SESSION['cms_at'] = time();
+                unset($_SESSION['cms_csrf']);
+                header('Location: ' . url('/cms/dashboard')); exit;
+            }
+            $err = 'Username atau password salah.';
+            if (function_exists('sp_log_error')) sp_log_error('cms: login gagal (' . strlen($p) . ' kar)');
+        }
+    } elseif (!sp_cms_logged()) {
+        $err = 'Sesi habis — silakan login lagi.';
+    } elseif (!sp_cms_csrf_ok($_POST['csrf'] ?? '')) {
+        $err = 'Token form tidak sah — muat ulang halaman.';
+    } elseif ($act === 'logout') {
+        $_SESSION = []; @session_destroy();
+        header('Location: ' . url('/cms')); exit;
+    } elseif ($act === 'clear_cache') {
+        $n = 0;
+        foreach ((glob(SP_BASE_DIR . '/data/tmp/cache/*.html') ?: []) as $f) { @unlink($f); $n++; }
+        $msg = 'Cache halaman dibersihkan (' . $n . ' berkas).';
+    } elseif ($act === 'clear_log') {
+        @unlink(SP_BASE_DIR . '/data/tmp/logs/errors.log');
+        $msg = 'Log error dibersihkan.';
+    } elseif ($act === 'save_config') {
+        $new = $GLOBALS['CFG'];
+        $t = function ($k, $def = '') { $v = trim((string)($_POST[$k] ?? $def)); return $v; };
+        $i = function ($k, $def = 0, $min = 0, $max = 99999) { $v = (int)($_POST[$k] ?? $def); return max($min, min($max, $v)); };
+        $new['site_name'] = mb_substr($t('site_name'), 0, 60) ?: 'SEMESTA PERDANA';
+        $new['tagline'] = mb_substr($t('tagline'), 0, 120);
+        $wa = preg_replace('/\D/', '', $t('wa_admin'));
+        if (strlen($wa) < 9) { $err = 'Nomor WhatsApp admin tidak sah (pakai format 62…).'; }
+        else $new['wa_admin'] = $wa;
+        $cb = $t('canonical_base');
+        if ($cb !== '' && !preg_match('#^https?://[a-z0-9.\-]+#i', $cb)) { $err = 'Canonical base harus berbentuk https://domain'; }
+        else $new['canonical_base'] = rtrim($cb, '/');
+        if ($err === '') {
+            $new['per_page'] = $i('per_page', 12, 4, 48);
+            $new['live']['enabled'] = isset($_POST['live_enabled']);
+            $new['live']['checkout'] = isset($_POST['live_checkout']);
+            $new['live']['floor'] = $i('live_floor', 0, 0, 999);
+            $new['seo']['google_site_verification'] = $t('seo_google');
+            $new['seo']['bing_site_verification'] = $t('seo_bing');
+            $new['seo']['yandex_site_verification'] = $t('seo_yandex');
+            $new['seo']['indexnow_key'] = preg_replace('/[^a-z0-9\-]/i', '', $t('seo_indexnow'));
+            $ak = $t('admin_key');
+            if ($ak !== '' && strlen($ak) < 12) { $err = 'Kunci /admin minimal 12 karakter (atau kosongkan untuk mematikan /admin).'; }
+            else $new['admin_key'] = $ak;
+        }
+        if ($err === '') {
+            $new['markup']['default'] = $i('markup_default', 0, 0, 50);
+            $mc = [];
+            foreach (['ekor88', 'kembar', 'pasangan', 'berurutan', 'tahun'] as $ck) $mc[$ck] = $i('markup_' . $ck, 0, 0, 90);
+            $new['markup']['cats'] = $mc;
+            $cps = [];
+            foreach (preg_split('/\r?\n/', (string)($_POST['coupons'] ?? '')) as $ln) {
+                $ln = trim($ln); if ($ln === '') continue;
+                $x = array_map('trim', explode('|', $ln));
+                if (count($x) >= 2 && preg_match('/^[A-Z0-9]{3,32}$/i', $x[0]) && is_numeric($x[1])) {
+                    $cps[] = ['code' => strtoupper($x[0]), 'pct' => (int)$x[1],
+                              'until' => isset($x[2]) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $x[2]) ? $x[2] : '2027-12-31',
+                              'min' => isset($x[3]) && is_numeric($x[3]) ? (int)$x[3] : 0,
+                              'note' => isset($x[4]) ? mb_substr($x[4], 0, 80) : ''];
+                }
+            }
+            $new['coupons'] = $cps;
+            $refs = [];
+            foreach (preg_split('/\r?\n/', (string)($_POST['referrals'] ?? '')) as $ln) {
+                $ln = trim($ln); if ($ln === '') continue;
+                $x = array_map('trim', explode('|', $ln));
+                if (count($x) >= 2 && preg_match('/^[A-Za-z0-9]{2,32}$/', $x[0])) $refs[] = ['code' => strtoupper($x[0]), 'label' => mb_substr($x[1], 0, 80)];
+            }
+            $new['referrals'] = $refs;
+            $sc = preg_split('/[\s,;]+/', $t('store_codes'));
+            $scClean = [];
+            foreach ($sc as $c) { $c = preg_replace('/[^A-Za-z0-9]/', '', $c); if ($c !== '') $scClean[] = $c; }
+            if (count($scClean) >= 5) $new['store_codes'] = array_values($scClean);
+            $bk = [];
+            foreach (preg_split('/\r?\n/', (string)($_POST['bank_accounts'] ?? '')) as $ln) {
+                $ln = trim($ln); if ($ln === '') continue;
+                $x = array_map('trim', explode('|', $ln));
+                if (count($x) >= 2) $bk[] = ['number' => mb_substr($x[0], 0, 30), 'holder' => mb_substr($x[1], 0, 40), 'primary' => (isset($x[2]) && $x[2] === '1')];
+            }
+            if ($bk) $new['bank_accounts'] = $bk;
+            foreach (['tiktokshop', 'shopee', 'tokopedia', 'lazada'] as $mk) {
+                $u2 = trim((string)($_POST['mk_' . $mk] ?? ''));
+                if ($u2 !== '' && !preg_match('#^https://#i', $u2)) $u2 = '';
+                if (isset($new['marketplace'][$mk])) $new['marketplace'][$mk]['url'] = $u2;
+            }
+            $acc = strtolower(ltrim($t('brand_accent'), '#'));
+            $new['brand_accent'] = preg_match('/^[0-9a-f]{6}$/', $acc) ? '#' . $acc : '';
+            $content = "<?php\n/** SEMESTA PERDANA — konfigurasi situs\n * v10.0.0 — diedit lewat CMS pada " . date('d-m-Y H:i') . ".\n * Komentar lengkap & dokumentasi setiap kunci: lihat config.php di repositori\n * (https://github.com/gunaracorp/semesta-perdana). Tipe & struktur kunci\n * dipertahankan persis — aplikasi membaca kunci-kunci ini di seluruh situs.\n */\nreturn " . var_export($new, true) . ";\n";
+            [$ok, $pesan] = sp_cms_write_php(SP_BASE_DIR . '/config.php', $content, 'Pengaturan situs');
+            $ok ? $msg = $pesan : $err = $pesan;
+            if ($ok) { header('Location: ' . url('/cms/pengaturan') . (empty($err) ? '&saved=1' : '')); exit; }
+        }
+    } elseif ($act === 'save_number') {
+        $id = (int)($_POST['num_id'] ?? 0);
+        $harga = (int)($_POST['num_harga'] ?? -1);
+        $st = strtoupper(trim((string)($_POST['num_status'] ?? '')));
+        $kt = preg_replace('/[^A-Za-z0-9]/', '', (string)($_POST['num_kode'] ?? ''));
+        if ($id <= 0 || $harga < 0 || !in_array($st, ['AVAILABLE', 'RESERVED', 'SOLD', 'HIDDEN'], true)) {
+            $err = 'Data nomor tidak sah.';
+        } else {
+            $done = [];
+            $cfgSrc = (string)($GLOBALS['CFG']['storage'] ?? 'auto');
+            if (class_exists('PDO') && in_array('sqlite', PDO::getAvailableDrivers(), true) && is_file(SP_BASE_DIR . '/database/numbers.sqlite')) {
+                try {
+                    $pdo = new PDO('sqlite:' . SP_BASE_DIR . '/database/numbers.sqlite', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+                    if (in_array($cfgSrc, ['auto', 'sqlite'], true)) @$pdo->exec('PRAGMA query_only = 0');
+                    else @$pdo->exec('PRAGMA query_only = 1');
+                    $q = $pdo->prepare('UPDATE numbers SET harga=?, status=?, kode_toko=? WHERE id=?');
+                    $q->execute([$harga, $st, $kt, $id]);
+                    $done[] = 'SQLite (' . $q->rowCount() . ' baris)';
+                } catch (Throwable $e2) { $err = 'SQLite gagal: ' . $e2->getMessage(); }
+            }
+            if ($err === '' && ($cfgSrc === 'mysql' || $cfgSrc === 'auto') && function_exists('sp_mysql_pdo') && ($pdoM = sp_mysql_pdo()) !== null) {
+                try {
+                    $q = $pdoM->prepare('UPDATE numbers SET harga=?, status=?, kode_toko=? WHERE id=?');
+                    $q->execute([$harga, $st, $kt, $id]);
+                    $done[] = 'MySQL (' . $q->rowCount() . ' baris)';
+                } catch (Throwable $e3) { $done[] = 'MySQL dilewati: ' . $e3->getMessage(); }
+            }
+            if ($err === '' && $done) {
+                foreach ((glob(SP_BASE_DIR . '/data/tmp/cache/*.html') ?: []) as $f) @unlink($f);
+                $msg = 'Nomor #' . $id . ' diperbarui di ' . implode(' + ', $done) . '. Cache dibersihkan.';
+                if (function_exists('sp_log_error')) sp_log_error('cms: nomor #' . $id . ' -> ' . $st . ' Rp' . $harga);
+            } elseif ($err === '') {
+                $err = 'Tidak ada sumber DB aktif yang bisa ditulis (mode csv hanya-baca). Nyalakan SQLite/MySQL untuk mengedit nomor.';
+            }
+        }
+    } elseif ($act === 'save_article') {
+        $judul = trim((string)($_POST['art_judul'] ?? ''));
+        $slugRaw = trim((string)($_POST['art_slug'] ?? ''));
+        $slug = preg_replace('/[^a-z0-9\-]/', '', strtolower($slugRaw !== '' ? $slugRaw : $judul));
+        $slug = trim(preg_replace('/-+/', '-', $slug), '-');
+        $tgl = (string)($_POST['art_tgl'] ?? date('Y-m-d'));
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $tgl)) $tgl = date('Y-m-d');
+        $ringkas = trim((string)($_POST['art_ringkas'] ?? ''));
+        $par = [];
+        foreach (preg_split('/\r?\n\s*\r?\n/', (string)($_POST['art_paragraf'] ?? '')) as $pgh) {
+            $pgh = trim(preg_replace('/\s+/', ' ', $pgh));
+            if ($pgh !== '') $par[] = mb_substr($pgh, 0, 4000);
+        }
+        $kk = trim((string)($_POST['art_kata'] ?? ''));
+        if ($judul === '' || $slug === '' || count($par) === 0) {
+            $err = 'Judul, slug, dan minimal 1 paragraf wajib diisi.';
+        } else {
+            $j = ['slug' => $slug, 'judul' => mb_substr($judul, 0, 120), 'tgl' => $tgl,
+                  'ringkas' => mb_substr($ringkas, 0, 300),
+                  'paragraf' => array_slice($par, 0, 40),
+                  'kata_kunci' => array_values(array_filter(array_map('trim', explode(',', mb_substr($kk, 0, 300))))),
+                  'data' => null, 'dibuat' => date('Y-m-d'), 'oleh' => 'CMS v10'];
+            $fpath = SP_BASE_DIR . '/data/artikel/' . $slug . '.json';
+            [$ok, $pesan] = sp_cms_write_php($fpath, json_encode($j, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n", 'Artikel "' . $slug . '"', 'json');
+            if ($ok) {
+                sp_cms_reindex_artikel();
+                $msg = 'Artikel tersimpan: ' . $slug;
+                header('Location: ' . url('/cms/artikel') . '&saved=' . rawurlencode($slug)); exit;
+            } else $err = $pesan;
+        }
+    } elseif ($act === 'delete_article') {
+        $slug = preg_replace('/[^a-z0-9\-]/', '', (string)($_POST['art_slug_del'] ?? ''));
+        $f = SP_BASE_DIR . '/data/artikel/' . $slug . '.json';
+        if ($slug !== '' && is_file($f)) {
+            @copy($f, SP_BASE_DIR . '/data/tmp/backups/' . $slug . '-' . date('Ymd-His') . '.json.bak');
+            @unlink($f);
+            sp_cms_reindex_artikel();
+            $msg = 'Artikel dihapus: ' . $slug;
+        } else $err = 'Artikel tidak ditemukan.';
+    } elseif ($act === 'save_accent') {
+        $acc = strtolower(ltrim(trim((string)($_POST['accent'] ?? '')), '#'));
+        $new = $GLOBALS['CFG'];
+        $new['brand_accent'] = preg_match('/^[0-9a-f]{6}$/', $acc) ? '#' . $acc : '';
+        $content = "<?php\n/** SEMESTA PERDANA — konfigurasi situs\n * v10.0.0 — diedit lewat CMS pada " . date('d-m-Y H:i') . ".\n * Komentar lengkap & dokumentasi setiap kunci: lihat config.php di repositori.\n */\nreturn " . var_export($new, true) . ";\n";
+        [$ok, $pesan] = sp_cms_write_php(SP_BASE_DIR . '/config.php', $content, 'Warna aksen');
+        $ok ? $msg = $pesan : $err = $pesan;
+        if ($ok) { header('Location: ' . url('/cms/tampilan') . '&saved=1'); exit; }
+    } elseif ($act === 'save_pass') {
+        $old = (string)($_POST['pass_old'] ?? '');
+        $n1 = (string)($_POST['pass_new'] ?? '');
+        $n2 = (string)($_POST['pass_new2'] ?? '');
+        $auth = is_file(sp_cms_auth_file()) ? @include sp_cms_auth_file() : null;
+        $uNew = trim((string)($_POST['cms_user_new'] ?? ''));
+        if (!is_array($auth) || !password_verify($old, (string)($auth['hash'] ?? ''))) {
+            $err = 'Password lama salah.';
+        } elseif (strlen($n1) < 8) {
+            $err = 'Password baru minimal 8 karakter.';
+        } elseif ($n1 !== $n2) {
+            $err = 'Konfirmasi password tidak sama.';
+        } else {
+            $t2 = ['user' => ($uNew !== '' ? mb_substr($uNew, 0, 40) : (string)$auth['user']), 'hash' => password_hash($n1, PASSWORD_DEFAULT)];
+            [$ok, $pesan] = sp_cms_write_php(sp_cms_auth_file(), "<?php\n/* SEMESTA PERDANA — kredensial CMS — diganti lewat CMS pada " . date('d-m-Y H:i') . " */\nreturn " . var_export($t2, true) . ";\n", 'Kredensial CMS');
+            $ok ? $msg = $pesan : $err = $pesan;
+        }
+    }
+}
+
+function sp_cms_reindex_artikel() {
+    $dir = SP_BASE_DIR . '/data/artikel';
+    $items = [];
+    foreach ((glob($dir . '/*.json') ?: []) as $f) {
+        $j = json_decode((string)file_get_contents($f), true);
+        if (is_array($j) && !empty($j['slug'])) $items[] = ['slug' => $j['slug'], 'judul' => (string)($j['judul'] ?? $j['slug']), 'tgl' => (string)($j['tgl'] ?? ''), 'ringkas' => (string)($j['ringkas'] ?? '')];
+    }
+    usort($items, function ($a, $b) { return strcmp($b['tgl'], $a['tgl']); });
+    @file_put_contents($dir . '/index.json', json_encode(['artikel' => $items], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n");
+}
+
+/* ---------- RENDER ---------- */
+$spTab = isset($GLOBALS['matches'][1]) ? (string)$GLOBALS['matches'][1] : 'dashboard';
+if (!sp_cms_logged()) $spTab = 'login';
+$spTabs = [
+    'dashboard' => ['Dashboard', '⌂'],
+    'pengaturan' => ['Pengaturan Situs', '⚙'],
+    'nomor' => ['Nomor & Harga', '☰'],
+    'artikel' => ['Artikel', '✎'],
+    'tampilan' => ['Warna Aksen', '◍'],
+    'sandi' => ['Sandi & Akses', '★'],
+    'log' => ['Log & Pemeliharaan', '❢'],
+];
+if (!isset($spTabs[$spTab]) && $spTab !== 'login') $spTab = 'dashboard';
+
+$page = ['title' => 'CMS — ' . $CFG['site_name'], 'desc' => 'Panel kelola konten & data', 'path' => '/cms', 'nav' => '', 'body_class' => 'page-cms', 'noindex' => true];
+layout_header($page);
+?>
+<style>
+  .cms-wrap{max-width:1060px;margin:0 auto}
+  .cms-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
+  .cms-tab{display:inline-flex;gap:7px;align-items:center;padding:9px 16px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);font-weight:600;font-size:.86rem;background:var(--glass)}
+  .cms-tab.cur{color:var(--acc-ink);background:linear-gradient(135deg,var(--acc-hi),var(--acc) 55%,var(--acc-deep));border-color:transparent}
+  .cms-card{background:var(--panel);border:1px solid var(--line2);border-radius:var(--r-lg);padding:22px;margin-bottom:18px}
+  .cms-card h3{font-family:var(--font-d);font-size:1.05rem;color:var(--acc2);margin-bottom:4px}
+  .cms-card .hint{font-size:.78rem;color:var(--dim);margin-bottom:14px}
+  .cms-form{display:grid;gap:12px}
+  .cms-row{display:grid;grid-template-columns:230px 1fr;gap:12px;align-items:start}
+  .cms-row>label{font-size:.84rem;color:var(--muted);padding-top:9px;font-weight:600}
+  .cms-row .inp,.cms-row textarea,.cms-row select{width:100%;max-width:640px;background:rgba(9,6,24,.6);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:9px 12px;font-size:.9rem;font-family:inherit}
+  .cms-row textarea{min-height:88px;font-family:ui-monospace,monospace;font-size:.82rem}
+  .cms-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .cms-msg{border-radius:12px;padding:11px 16px;font-size:.88rem;font-weight:600;margin-bottom:16px;border:1px solid}
+  .cms-msg.ok{color:#4ade80;border-color:rgba(74,222,128,.4);background:rgba(74,222,128,.08)}
+  .cms-msg.bad{color:#f87171;border-color:rgba(248,113,113,.4);background:rgba(248,113,113,.08)}
+  .cms-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:6px 0 4px}
+  .cms-kv>div{background:rgba(9,6,24,.5);border:1px solid var(--line2);border-radius:14px;padding:12px 14px}
+  .cms-kv b{display:block;font-size:1.25rem;color:var(--acc2);font-family:var(--font-d)}
+  .cms-kv span{font-size:.72rem;color:var(--dim);letter-spacing:.5px;text-transform:uppercase}
+  .cms-table{width:100%;border-collapse:collapse;font-size:.85rem}
+  .cms-table th,.cms-table td{border-bottom:1px solid var(--line2);padding:8px 10px;text-align:start}
+  .cms-table th{color:var(--acc2);font-size:.72rem;text-transform:uppercase;letter-spacing:1px}
+  .cms-login{max-width:420px;margin:4vh auto 0}
+  @media(max-width:700px){.cms-row{grid-template-columns:1fr}.cms-row>label{padding-top:0}}
+</style>
+<div class="container"><div class="cms-wrap">
+<?php if (!sp_cms_logged()): ?>
+  <div class="cms-login cms-card" style="margin-top:9vh">
+    <h3 style="font-size:1.3rem">CMS Perdana</h3>
+    <p class="hint">Panel kelola situs — khusus pemilik. <?= e($CFG['site_name']) ?> · v<?= e($CFG['app_version'] ?? '10.0.0') ?></p>
+    <?php if ($err !== ''): ?><div class="cms-msg bad"><?= e($err) ?></div><?php endif; ?>
+    <form method="post" action="<?= e(url('/cms')) ?>" class="cms-form">
+      <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+      <input type="hidden" name="cms_action" value="login">
+      <div class="cms-row"><label>Username</label><input class="inp" type="text" name="cms_user" required autocomplete="username" autofocus></div>
+      <div class="cms-row"><label>Password</label><input class="inp" type="password" name="cms_pass" required autocomplete="current-password"></div>
+      <div class="cms-acts"><button class="btn btn-gold" type="submit">Masuk CMS</button>
+      <a class="btn btn-ghost" href="<?= e(url('/')) ?>">Kembali ke situs</a></div>
+    </form>
+  </div>
+<?php else: ?>
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px">
+    <h1 class="sec-title" style="font-size:1.5rem">CMS Perdana</h1>
+    <form method="post" action="<?= e(url('/cms')) ?>"><input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>"><input type="hidden" name="cms_action" value="logout"><button class="btn btn-ghost btn-sm" type="submit">Keluar</button></form>
+  </div>
+  <div class="cms-tabs">
+    <?php foreach ($spTabs as $tk => $tv): ?>
+    <a class="cms-tab<?= $spTab === $tk ? ' cur' : '' ?>" href="<?= e(url('/cms/' . $tk)) ?>"><?= $tv[1] ?> <?= e($tv[0]) ?></a>
+    <?php endforeach; ?>
+  </div>
+  <?php if ($msg !== ''): ?><div class="cms-msg ok"><?= e($msg) ?></div><?php endif; ?>
+  <?php if ($err !== ''): ?><div class="cms-msg bad"><?= e($err) ?></div><?php endif; ?>
+  <?php if (isset($_GET['saved'])): ?><div class="cms-msg ok">Tersimpan.</div><?php endif; ?>
+
+<?php if ($spTab === 'dashboard'): ?>
+  <?php
+    $idxAll = $GLOBALS['INDEX']; $total = count($idxAll);
+    $src = $GLOBALS['SP_SRC'] ?? 'csv';
+    $srcLbl = ['sqlite' => 'SQLite (utama)', 'mysql' => 'MySQL', 'csv-full' => 'CSV Penuh (jaring pengaman)', 'csv' => 'CSV 600 (FALLBACK!)'][$src] ?? $src;
+    $srcBad = ($src === 'csv');
+    $avail = 0; foreach ($idxAll as $x) if ($x['s'] === 'AVAILABLE') $avail++;
+    $bkAktif = count(sp_bookings_active());
+    $sqAda = is_file(SP_BASE_DIR . '/database/numbers.sqlite');
+    $cfAda = is_file(SP_BASE_DIR . '/data/numbers-full.csv');
+    $logN = count(sp_log_tail(200));
+  ?>
+  <div class="cms-card">
+    <h3>Kesehatan situs — kondisi nyata saat ini</h3>
+    <p class="hint">Angka diambil langsung dari aplikasi (bukan klaim). Bila baris Sumber Data merah, buka <a href="<?= e(url('/status')) ?>" style="color:var(--acc2)">/status</a> untuk langkah perbaikan.</p>
+    <div class="cms-kv">
+      <div><b><?= fmt_num($total) ?></b><span>Total nomor</span></div>
+      <div><b><?= fmt_num($avail) ?></b><span>Tersedia</span></div>
+      <div><b style="color:<?= $srcBad ? '#f87171' : '#4ade80' ?>"><?= e($srcLbl) ?></b><span>Sumber data aktif</span></div>
+      <div><b><?= $sqAda ? 'ADA' : 'HILANG' ?></b><span>numbers.sqlite</span></div>
+      <div><b><?= $cfAda ? 'ADA' : 'HILANG' ?></b><span>numbers-full.csv (anti-600)</span></div>
+      <div><b><?= (int)$bkAktif ?></b><span>Booking aktif</span></div>
+      <div><b><?= (int)$logN ?></b><span>Entri log error</span></div>
+      <div><b>v<?= e($CFG['app_version'] ?? '10.0.0') ?></b><span>Versi aplikasi</span></div>
+    </div>
+    <div class="cms-acts">
+      <form method="post" action="<?= e(url('/cms/dashboard')) ?>"><input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>"><input type="hidden" name="cms_action" value="clear_cache"><button class="btn btn-ghost btn-sm" type="submit">Bersihkan cache halaman</button></form>
+      <a class="btn btn-ghost btn-sm" href="<?= e(url('/status')) ?>">Buka /status</a>
+      <a class="btn btn-ghost btn-sm" href="<?= e(url('/katalog')) ?>">Buka katalog</a>
+    </div>
+    <p class="hint" style="margin-top:14px">Rantai sumber v10: SQLite → MySQL → <b>CSV penuh 177.855 (baru — anti bug "600")</b> → CSV 600. Situs hanya bisa turun ke 600 kalau EMPAT lapis gagal sekaligus.</p>
+  </div>
+
+<?php elseif ($spTab === 'pengaturan'): $C = $GLOBALS['CFG']; ?>
+  <div class="cms-card">
+    <h3>Pengaturan umum</h3>
+    <p class="hint">Tersimpan ke config.php dengan cadangan otomatis + validasi (gagal = tak berubah). Cache halaman dibersihkan otomatis setelah simpan.</p>
+    <form method="post" action="<?= e(url('/cms/pengaturan')) ?>" class="cms-form">
+      <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+      <input type="hidden" name="cms_action" value="save_config">
+      <div class="cms-row"><label>Nama situs</label><input class="inp" type="text" name="site_name" value="<?= e($C['site_name']) ?>" maxlength="60"></div>
+      <div class="cms-row"><label>Tagline</label><input class="inp" type="text" name="tagline" value="<?= e($C['tagline']) ?>" maxlength="120"></div>
+      <div class="cms-row"><label>WA admin (62…)</label><input class="inp" type="text" name="wa_admin" value="<?= e($C['wa_admin']) ?>" maxlength="16"></div>
+      <div class="cms-row"><label>Domain kanonik</label><input class="inp" type="text" name="canonical_base" value="<?= e($C['canonical_base']) ?>" placeholder="https://domain"></div>
+      <div class="cms-row"><label>Nomor per halaman</label><input class="inp" type="number" name="per_page" value="<?= (int)$C['per_page'] ?>" min="4" max="48"></div>
+      <div class="cms-row"><label>Widget pengunjung live</label>
+        <span style="display:flex;gap:18px;align-items:center;padding-top:8px;flex-wrap:wrap">
+          <label style="display:inline-flex;gap:7px;align-items:center"><input type="checkbox" name="live_enabled" <?= !empty($C['live']['enabled']) ? 'checked' : '' ?>> aktif</label>
+          <label style="display:inline-flex;gap:7px;align-items:center"><input type="checkbox" name="live_checkout" <?= !empty($C['live']['checkout']) ? 'checked' : '' ?>> notifikasi checkout</label>
+          <span>Floor: <input type="number" name="live_floor" value="<?= (int)($C['live']['floor'] ?? 0) ?>" min="0" max="999" style="width:80px;background:rgba(9,6,24,.6);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:6px 10px"></span>
+        </span></div>
+      <div class="cms-row"><label>Markup harga (%)</label>
+        <span style="display:flex;gap:10px;flex-wrap:wrap;padding-top:6px">
+          <?php foreach (array_merge(['default' => 'Default'], array_map(function ($k) { return t('cats.' . $k); }, array_keys($C['markup']['cats']))) as $mk => $ml): ?>
+          <span style="font-size:.8rem;color:var(--muted)"><?= e(is_string($ml) ? $ml : $ml) ?>: <input type="number" name="markup_<?= e($mk) ?>" value="<?= (int)($mk === 'default' ? $C['markup']['default'] : ($C['markup']['cats'][$mk] ?? 0)) ?>" min="0" max="90" style="width:70px;background:rgba(9,6,24,.6);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:6px 8px"></span>
+          <?php endforeach; ?>
+        </span></div>
+      <div class="cms-row"><label>Kupon<br><span style="font-weight:400;font-size:.72rem">kode|persen|sd-YYYY-MM-DD|min|catatan</span></label>
+        <textarea name="coupons"><?php foreach (($C['coupons'] ?? []) as $cp) echo e($cp['code'] . '|' . $cp['pct'] . '|' . $cp['until'] . '|' . $cp['min'] . '|' . ($cp['note'] ?? '')) . "\n"; ?></textarea></div>
+      <div class="cms-row"><label>Kode referral<br><span style="font-weight:400;font-size:.72rem">kode|label</span></label>
+        <textarea name="referrals"><?php foreach (($C['referrals'] ?? []) as $rf) echo e($rf['code'] . '|' . $rf['label']) . "\n"; ?></textarea></div>
+      <div class="cms-row"><label>Kode toko<br><span style="font-weight:400;font-size:.72rem">pisah koma (min. 5)</span></label>
+        <input class="inp" type="text" name="store_codes" value="<?= e(implode(',', (array)($C['store_codes'] ?? []))) ?>"></div>
+      <div class="cms-row"><label>Rekening resmi<br><span style="font-weight:400;font-size:.72rem">nomor|pemilik|1 utk utama</span></label>
+        <textarea name="bank_accounts"><?php foreach (($C['bank_accounts'] ?? []) as $ba) echo e($ba['number'] . '|' . $ba['holder'] . '|' . (!empty($ba['primary']) ? '1' : '0')) . "\n"; ?></textarea></div>
+      <div class="cms-row"><label>Marketplace URL<br><span style="font-weight:400;font-size:.72rem">kosong = chip "Segera"</span></label>
+        <span class="cms-form" style="gap:8px">
+          <?php foreach (['tiktokshop' => 'TikTok Shop', 'shopee' => 'Shopee', 'tokopedia' => 'Tokopedia', 'lazada' => 'Lazada'] as $mk => $ml): ?>
+          <input class="inp" type="url" name="mk_<?= e($mk) ?>" placeholder="<?= e($ml) ?> — https://…" value="<?= e($C['marketplace'][$mk]['url'] ?? '') ?>" style="max-width:640px">
+          <?php endforeach; ?>
+        </span></div>
+      <div class="cms-row"><label>SEO verifikasi</label>
+        <span class="cms-form" style="gap:8px">
+          <input class="inp" type="text" name="seo_google" placeholder="Google Search Console" value="<?= e($C['seo']['google_site_verification'] ?? '') ?>">
+          <input class="inp" type="text" name="seo_bing" placeholder="Bing Webmaster" value="<?= e($C['seo']['bing_site_verification'] ?? '') ?>">
+          <input class="inp" type="text" name="seo_yandex" placeholder="Yandex Webmaster" value="<?= e($C['seo']['yandex_site_verification'] ?? '') ?>">
+          <input class="inp" type="text" name="seo_indexnow" placeholder="Kunci IndexNow" value="<?= e($C['seo']['indexnow_key'] ?? '') ?>">
+        </span></div>
+      <div class="cms-row"><label>Kunci /admin<br><span style="font-weight:400;font-size:.72rem">min. 12 kar; kosong = /admin mati</span></label>
+        <input class="inp" type="text" name="admin_key" value="<?= e($C['admin_key'] ?? '') ?>" autocomplete="off"></div>
+      <div class="cms-acts"><button class="btn btn-gold" type="submit">Simpan Pengaturan</button></div>
+    </form>
+  </div>
+
+<?php elseif ($spTab === 'nomor'): ?>
+  <?php
+    $q = preg_replace('/\D/', '', (string)($_GET['q'] ?? ''));
+    $res = [];
+    if (class_exists('PDO') && in_array('sqlite', PDO::getAvailableDrivers(), true) && is_file(SP_BASE_DIR . '/database/numbers.sqlite')) {
+      try {
+        $pdo = new PDO('sqlite:' . SP_BASE_DIR . '/database/numbers.sqlite', null, null, [PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
+        if ($q !== '') { $stq = $pdo->prepare('SELECT id, nomor, harga, status, kode_toko FROM numbers WHERE nomor LIKE ? ORDER BY nomor LIMIT 15'); $stq->execute(['%' . $q . '%']); }
+        else { $stq = $pdo->query('SELECT id, nomor, harga, status, kode_toko FROM numbers WHERE status = "AVAILABLE" ORDER BY id DESC LIMIT 15'); }
+        $res = $stq ? $stq->fetchAll() : [];
+      } catch (Throwable $e5) { $res = []; }
+    }
+  ?>
+  <div class="cms-card">
+    <h3>Cari & edit nomor</h3>
+    <p class="hint">Ubah harga (Rp, angka), status, dan kode toko. Tersimpan langsung ke SQLite (dan MySQL bila aktif); cache halaman otomatis dibersihkan. Mode CSV 600 hanya-baca.</p>
+    <form method="get" action="<?= e(url('/cms/nomor')) ?>" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+      <input class="inp" type="text" name="q" value="<?= e($q) ?>" placeholder="Cari potongan nomor, mis. 8881" style="max-width:280px;background:rgba(9,6,24,.6);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:9px 12px">
+      <button class="btn btn-ghost btn-sm" type="submit">Cari</button>
+    </form>
+    <?php if ($res): ?>
+    <div style="overflow-x:auto"><table class="cms-table">
+      <tr><th>Nomor</th><th>Status</th><th>Harga</th><th>Toko</th><th>Aksi</th></tr>
+      <?php foreach ($res as $r): ?>
+      <tr>
+        <form method="post" action="<?= e(url('/cms/nomor')) ?>">
+        <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+        <input type="hidden" name="cms_action" value="save_number">
+        <input type="hidden" name="num_id" value="<?= (int)$r['id'] ?>">
+        <td style="direction:ltr"><b><?= e(fnum($r['nomor'])) ?></b> <span style="color:var(--dim);font-size:.72rem">#<?= (int)$r['id'] ?></span></td>
+        <td><select name="num_status" style="background:rgba(9,6,24,.6);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:6px 8px">
+          <?php foreach (['AVAILABLE', 'RESERVED', 'SOLD', 'HIDDEN'] as $opt): ?>
+          <option value="<?= $opt ?>" <?= $r['status'] === $opt ? 'selected' : '' ?>><?= $opt ?></option>
+          <?php endforeach; ?>
+        </select></td>
+        <td><input type="number" name="num_harga" value="<?= (int)$r['harga'] ?>" min="0" step="1000" style="width:130px;background:rgba(9,6,24,.6);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:6px 8px"></td>
+        <td><input type="text" name="num_kode" value="<?= e($r['kode_toko']) ?>" maxlength="8" style="width:80px;background:rgba(9,6,24,.6);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:6px 8px"></td>
+        <td><button class="btn btn-gold btn-sm" type="submit">Simpan</button></td>
+        </form>
+      </tr>
+      <?php endforeach; ?>
+    </table></div>
+    <?php else: ?><p class="m-note">Tidak ada hasil / SQLite tidak aktif.</p><?php endif; ?>
+  </div>
+
+<?php elseif ($spTab === 'artikel'): ?>
+  <?php
+    $editSlug = preg_replace('/[^a-z0-9\-]/', '', (string)($_GET['edit'] ?? ''));
+    $art = null;
+    if ($editSlug !== '' && is_file(SP_BASE_DIR . '/data/artikel/' . $editSlug . '.json')) $art = json_decode((string)file_get_contents(SP_BASE_DIR . '/data/artikel/' . $editSlug . '.json'), true);
+  ?>
+  <div class="cms-card">
+    <h3><?= $art ? 'Edit artikel' : 'Tulis artikel baru' ?></h3>
+    <p class="hint">Artikel JSON tampil otomatis di /artikel dan feed situs. Paragraf dipisahkan BARIS KOSONG. Slug jadi URL: /artikel/<?= e($art ? $editSlug : 'slug-artikel') ?></p>
+    <form method="post" action="<?= e(url('/cms/artikel')) ?>" class="cms-form">
+      <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+      <input type="hidden" name="cms_action" value="save_article">
+      <div class="cms-row"><label>Judul</label><input class="inp" type="text" name="art_judul" value="<?= e($art['judul'] ?? '') ?>" maxlength="120" required></div>
+      <div class="cms-row"><label>Slug URL</label><input class="inp" type="text" name="art_slug" value="<?= e($art['slug'] ?? '') ?>" placeholder="kosongkan = dari judul"></div>
+      <div class="cms-row"><label>Tanggal</label><input class="inp" type="date" name="art_tgl" value="<?= e($art['tgl'] ?? date('Y-m-d')) ?>"></div>
+      <div class="cms-row"><label>Ringkasan</label><textarea name="art_ringkas" style="min-height:64px"><?= e($art['ringkas'] ?? '') ?></textarea></div>
+      <div class="cms-row"><label>Paragraf<br><span style="font-weight:400;font-size:.72rem">pisahkan dengan baris kosong</span></label>
+        <textarea name="art_paragraf" style="min-height:200px"><?= e(implode("\n\n", (array)($art['paragraf'] ?? []))) ?></textarea></div>
+      <div class="cms-row"><label>Kata kunci<br><span style="font-weight:400;font-size:.72rem">pisah koma</span></label><input class="inp" type="text" name="art_kata" value="<?= e(implode(', ', (array)($art['kata_kunci'] ?? []))) ?>"></div>
+      <div class="cms-acts"><button class="btn btn-gold" type="submit"><?= $art ? 'Simpan Perubahan' : 'Terbitkan Artikel' ?></button>
+        <?php if ($art): ?><a class="btn btn-ghost btn-sm" href="<?= e(url('/cms/artikel')) ?>">Batal (tulis baru)</a><?php endif; ?></div>
+    </form>
+  </div>
+  <div class="cms-card">
+    <h3>Artikel terbit</h3>
+    <table class="cms-table">
+      <tr><th>Judul</th><th>Tanggal</th><th>Aksi</th></tr>
+      <?php foreach (sp_article_auto() as $s => $a): ?>
+      <tr>
+        <td><b><?= e($a['title']) ?></b><br><span style="color:var(--dim);font-size:.72rem"><?= e($s) ?></span></td>
+        <td><?= e(date('d-m-Y', $a['ts'])) ?></td>
+        <td style="white-space:nowrap">
+          <a class="btn btn-ghost btn-sm" href="<?= e(url('/artikel/' . $s)) ?>">Lihat</a>
+          <a class="btn btn-ghost btn-sm" href="<?= e(url('/cms/artikel') . '&edit=' . rawurlencode($s)) ?>">Edit</a>
+          <form method="post" action="<?= e(url('/cms/artikel')) ?>" style="display:inline" onsubmit="return confirm('Hapus artikel <?= e($s) ?>?')">
+            <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>"><input type="hidden" name="cms_action" value="delete_article"><input type="hidden" name="art_slug_del" value="<?= e($s) ?>">
+            <button class="btn btn-ghost btn-sm" type="submit">Hapus</button>
+          </form>
+        </td>
+      </tr>
+      <?php endforeach; ?>
+    </table>
+  </div>
+
+<?php elseif ($spTab === 'tampilan'): $accCur = (string)($GLOBALS['CFG']['brand_accent'] ?? ''); ?>
+  <div class="cms-card">
+    <h3>Warna aksen situs</h3>
+    <p class="hint">Mengganti aksen brand (tombol, chip, judul gradient, glow) di SELURUH situs tanpa sentuh CSS. Bawaan v10: <b>#c39bff</b> (Amethis Imperium). Kosongkan lalu simpan untuk kembali ke bawaan.</p>
+    <form method="post" action="<?= e(url('/cms/tampilan')) ?>" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+      <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+      <input type="hidden" name="cms_action" value="save_accent">
+      <input type="color" name="accent" value="<?= e($accCur !== '' ? $accCur : '#c39bff') ?>" style="width:70px;height:44px;border-radius:12px;border:1px solid var(--line2);background:rgba(9,6,24,.6);padding:4px">
+      <span style="color:var(--muted);font-size:.84rem">Hex: <code style="color:var(--acc2)"><?= e($accCur !== '' ? $accCur : 'bawaan (#c39bff)') ?></code></span>
+      <button class="btn btn-gold btn-sm" type="submit">Simpan Warna</button>
+    </form>
+  </div>
+
+<?php elseif ($spTab === 'sandi'): $authCur = is_file(sp_cms_auth_file()) ? @include sp_cms_auth_file() : []; ?>
+  <div class="cms-card">
+    <h3>Username & password CMS</h3>
+    <p class="hint">Password disimpan sebagai HASH bcrypt — password asli tidak pernah tersimpan. Password baru minimal 8 karakter.</p>
+    <form method="post" action="<?= e(url('/cms/sandi')) ?>" class="cms-form">
+      <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+      <input type="hidden" name="cms_action" value="save_pass">
+      <div class="cms-row"><label>Password lama</label><input class="inp" type="password" name="pass_old" required autocomplete="current-password"></div>
+      <div class="cms-row"><label>Username baru<br><span style="font-weight:400;font-size:.72rem">kosongkan = tetap "<?= e($authCur['user'] ?? '-') ?>"</span></label><input class="inp" type="text" name="cms_user_new" autocomplete="username"></div>
+      <div class="cms-row"><label>Password baru</label><input class="inp" type="password" name="pass_new" minlength="8" required autocomplete="new-password"></div>
+      <div class="cms-row"><label>Ulangi password baru</label><input class="inp" type="password" name="pass_new2" minlength="8" required autocomplete="new-password"></div>
+      <div class="cms-acts"><button class="btn btn-gold" type="submit">Ganti Kredensial</button></div>
+    </form>
+  </div>
+
+<?php elseif ($spTab === 'log'): ?>
+  <div class="cms-card">
+    <h3>Log error (tanpa data pribadi)</h3>
+    <p class="hint">Maks 200 baris terakhir. Kosong = situs sehat.</p>
+    <?php $tail = sp_log_tail(50); ?>
+    <?php if (!$tail): ?><p class="m-note">Log kosong — tidak ada kejadian.</p><?php else: ?>
+    <div style="background:rgba(9,6,24,.55);border:1px solid var(--line2);border-radius:12px;padding:12px;max-height:340px;overflow:auto">
+      <?php foreach ($tail as $ln): ?><div style="font-family:ui-monospace,monospace;font-size:.74rem;color:var(--muted);padding:2px 0"><?= e($ln) ?></div><?php endforeach; ?>
+    </div>
+    <?php endif; ?>
+    <div class="cms-acts">
+      <form method="post" action="<?= e(url('/cms/log')) ?>"><input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>"><input type="hidden" name="cms_action" value="clear_log"><button class="btn btn-ghost btn-sm" type="submit">Bersihkan log</button></form>
+      <form method="post" action="<?= e(url('/cms/log')) ?>"><input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>"><input type="hidden" name="cms_action" value="clear_cache"><button class="btn btn-ghost btn-sm" type="submit">Bersihkan cache halaman</button></form>
+    </div>
+  </div>
+<?php endif; ?>
+
+  <p class="m-note" style="margin:10px 0 30px">CMS Perdana v10.0.0 — bagian dari SEMESTA PERDANA. Aksi berbahaya tidak ada di panel ini: semua simpanan dibackup otomatis di data/tmp/backups/.</p>
+<?php endif; ?>
+</div></div>
+<?php layout_footer($page); ?>

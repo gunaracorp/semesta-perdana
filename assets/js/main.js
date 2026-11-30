@@ -152,7 +152,7 @@
         var a = 0.25 + 0.55 * Math.abs(Math.sin(ts * 0.012 * st.s + st.p));
         ctx.beginPath();
         ctx.arc(st.x, st.y, st.r, 0, 7);
-        ctx.fillStyle = st.g ? 'rgba(246,223,158,' + a + ')' : (st.v ? 'rgba(167,139,250,' + (a * 0.85) + ')' : 'rgba(214,222,246,' + (a * 0.9) + ')');
+        ctx.fillStyle = st.g ? 'rgba(230,217,255,' + a + ')' : (st.v ? 'rgba(167,139,250,' + (a * 0.85) + ')' : 'rgba(214,222,246,' + (a * 0.9) + ')');
         ctx.fill();
       }
       if (met) {
@@ -160,7 +160,7 @@
         ctx.beginPath();
         ctx.moveTo(met.x, met.y);
         ctx.lineTo(met.x - met.vx * 6, met.y - met.vy * 6);
-        ctx.strokeStyle = 'rgba(246,223,158,.6)';
+        ctx.strokeStyle = 'rgba(230,217,255,.6)';
         ctx.lineWidth = 1.2;
         ctx.stroke();
         if (met.life <= 0 || met.x > w + 40) met = null;
@@ -654,8 +654,16 @@ document.addEventListener('click', function (ev) {
     navigator.share({ title: document.title, url: url }).catch(function () {});
     return;
   }
+  var toastEl = document.getElementById('toast');
   (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
-    .then(function () { spToast && spToast(btn.getAttribute('data-copied') || '✓'); })
+    .then(function () {
+      if (toastEl) {
+        toastEl.textContent = btn.getAttribute('data-copied') || '✓';
+        toastEl.classList.add('show');
+        clearTimeout(toastEl._t);
+        toastEl._t = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+      }
+    })
     .catch(function () { /* tanpa clipboard: biarkan tombol diam */ });
 });
 
@@ -707,7 +715,7 @@ document.addEventListener('click', function (ev) {
         + '<div style="font-size:2rem;line-height:1">' + (d[1] ? '🏅' : '🔒') + '</div>'
         + '<h3 style="font-size:.95rem;margin:8px 0 4px">' + ((BD[d[0]] || {}).n || d[0]) + '</h3>'
         + '<p class="m-note" style="font-size:.72rem">' + ((BD[d[0]] || {}).d || '') + '</p>'
-        + '<div class="price-row"><b style="color:var(--gold2)">' + d[2] + '</b></div></article>';
+        + '<div class="price-row"><b style="color:var(--acc2)">' + d[2] + '</b></div></article>';
     }).join('');
     document.getElementById('bdCount').textContent = String(n);
     document.getElementById('bdUnlocked').textContent = got + '/' + defs.length;
@@ -1043,5 +1051,5 @@ document.addEventListener('click', function (ev) {
 /* ===== v8.2.0: banner versi di konsol — verifikasi deploy jadi mudah ===== */
 (function () {
   var ver = (document.querySelector('.v-chip') || {}).textContent || '';
-  try { console.log('%c👑 SEMESTA PERDANA ' + ver + ' — DB 177.855 nomor · 10 bahasa · PWA', 'color:#e6c268;font-weight:bold'); } catch (e) {}
+  try { console.log('%c👑 SEMESTA PERDANA ' + ver + ' — DB 177.855 nomor · 10 bahasa · PWA · v10', 'color:#c39bff;font-weight:bold'); } catch (e) {}
 })();

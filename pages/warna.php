@@ -1,10 +1,10 @@
 <?php
-/* Halaman: Sistem Warna PRISMA NUSA (/warna) — v9.1.0 "SATU CAHAYA"
+/* Halaman: Sistem Warna PRISMA NUSA (/warna) — v10.0.0 "AMETHIS IMPERIUM"
    Mahakarya warna Semesta Perdana: seluruh token warna situs ditampilkan
    hidup dengan hex, kontras WCAG 2.1 yang DIHITUNG NYATA (sp_contrast),
    dan prinsip pakai. v9.1.0: SATU tema gelap kontras absolut — setiap
    teks diuji terhadap latar TUNGGAL (#04060f); teks terang hanya di
-   latar gelap, teks gelap hanya di latar terang (tombol emas).
+   latar gelap, teks gelap hanya di latar terang (tombol amethis).
    Transparansi penuh ala design system publik — klik swatch = salin hex. */
 $page = [
     'title' => t('warna.title') . ' — ' . $CFG['site_name'],
@@ -13,8 +13,8 @@ $page = [
 ];
 layout_header($page);
 
-$DARK_BG  = '#04060f'; $DARK_INK = '#f3efe3';
-$BRAND = ['gold2' => '#f6df9e', 'gold' => '#e6c268', 'gold-deep' => '#b8912e'];
+$DARK_BG  = '#0a0616'; $DARK_INK = '#f1edfa';
+$BRAND = ['acc2' => '#e6d9ff', 'acc' => '#c39bff', 'acc-deep' => '#9b74ff'];
 $OPS = [
     'TELKOMSEL' => '#ff5c7a', 'XL' => '#4d9fff', 'AXIS' => '#c76bff',
     'INDOSAT' => '#ffc44d', 'TRI' => '#3fd6c8', 'SMARTFREN' => '#ff9d5c',
@@ -31,10 +31,10 @@ foreach ($GLOBALS['INDEX'] as $x) {
 
 /** kartu swatch v9.1.0: warna live pada latar gelap TUNGGAL + kontras dihitung nyata */
 function warna_swatch($name, $code, $hex, $count = null, $note = '') {
-    $dBg = '#04060f';
+    $dBg = '#0a0616';
     $c = sp_contrast($hex, $dBg);
     $wc = $c >= 4.5 ? 'AA' : ($c >= 3 ? 'AA-B' : 'LOW');
-    $onHex = sp_contrast('#04060f', $hex) >= 4.5 ? '#04060f' : '#120d04';
+    $onHex = sp_contrast('#0a0616', $hex) >= 4.5 ? '#0a0616' : '#1c1143';
     $h = '<div class="sw-card reveal" data-copy="' . e(strtoupper($hex)) . '" tabindex="0" role="button" aria-label="' . e($name . ' — salin hex ' . $hex) . '">'
         . '<div class="sw-view" style="background:' . e($hex) . '"><span class="sw-sample" style="color:' . e($onHex) . ';text-shadow:none">Aa 0812</span></div>'
         . '<div class="sw-body"><div class="sw-name">' . e($name) . ($code !== '' ? ' <span class="sw-code">' . e($code) . '</span>' : '') . '</div>'
@@ -58,9 +58,9 @@ echo page_hero(t('warna.kicker'), t('warna.title'), t('warna.sub'), true);
     <div class="grid cards">
       <?php
       $bgD = sp_contrast($DARK_INK, $DARK_BG);
-      echo '<div class="sw-card reveal"><div class="sw-view" style="background:linear-gradient(135deg,#04060f,#070b1a)"><span class="sw-sample" style="color:#f3efe3">Aa 0812</span></div><div class="sw-body"><div class="sw-name">' . e(t('warna.core_bg')) . ' <span class="sw-code">60%</span></div><div class="sw-hex"><span class="sw-hex-d">' . e($DARK_BG) . '</span></div><div class="sw-wc">WCAG ink ' . number_format($bgD, 1, ',', '.') . ':1 · teks ink di latar kosmos</div></div></div>';
+      echo '<div class="sw-card reveal"><div class="sw-view" style="background:linear-gradient(135deg,#0a0616,#110a22)"><span class="sw-sample" style="color:#f1edfa">Aa 0812</span></div><div class="sw-body"><div class="sw-name">' . e(t('warna.core_bg')) . ' <span class="sw-code">60%</span></div><div class="sw-hex"><span class="sw-hex-d">' . e($DARK_BG) . '</span></div><div class="sw-wc">WCAG ink ' . number_format($bgD, 1, ',', '.') . ':1 · teks ink di latar kosmos</div></div></div>';
       foreach ($BRAND as $k => $hex) {
-        $nm = ['gold2' => t('warna.core_gold2'), 'gold' => t('warna.core_gold'), 'gold-deep' => t('warna.core_golddeep')][$k];
+        $nm = ['acc2' => t('warna.core_gold2'), 'acc' => t('warna.core_gold'), 'acc-deep' => t('warna.core_golddeep')][$k];
         echo warna_swatch($nm, '30%', $hex);
       }
       echo '<div class="sw-card reveal"><div class="sw-view" style="background:linear-gradient(135deg,#5ee7d0,#ff8fc0,#82d4ff)"><span class="sw-sample" style="color:#04060f">Prisma</span></div><div class="sw-body"><div class="sw-name">' . e(t('warna.core_accent')) . ' <span class="sw-code">10%</span></div><div class="sw-hex"><span class="sw-hex-d">31 token</span></div><div class="sw-wc">' . e(t('warna.core_accent_s')) . '</div></div></div>';

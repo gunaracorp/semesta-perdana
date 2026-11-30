@@ -435,7 +435,16 @@ function sp_map_db_rows($st, $now) {
        buffer refcounted — bukan salinan per baris; memuat 177 ribu baris
        tetap dalam batas memori */
     $opBuf = []; $priBuf = []; $catsBuf = []; $sBuf = []; $rdBuf = []; $ekBuf = []; $ktBuf = [];
-    while ($r = $st->fetch(PDO::FETCH_ASSOC)) {
+    /* v10.0.0: terima PDOStatement ATAU array baris (dari CSV penuh) —
+       SATU mesin pemetaan untuk SQLite/MySQL/CSV-penuh, paritas terjamin */
+    if (is_array($st)) {
+        $it = $st;
+    } else {
+        $it = null;
+    }
+    while (true) {
+        if ($it === null) { $r = $st->fetch(PDO::FETCH_ASSOC); if ($r === false) break; }
+        else { $r = current($it); if ($r === false) break; next($it); }
         $spN = preg_replace('/\D/', '', (string)$r['nomor']);
         if ($spN === '') continue;
         $spOp = (string)$r['operator'];
@@ -477,6 +486,50 @@ function sp_map_db_rows($st, $now) {
         ];
     }
     return $rows;
+}
+/* ---------- v10.0.0: SUMBER 3 — CSV PENUH 13 KOLOM (anti-bug-600) ----------
+   data/numbers-full.csv (skema persis DB v9, ikut repo) menjadi lapisan baru
+   di rantai 'auto': bila SQLite TIDAK tersedia (pdo_sqlite dimatikan hosting,
+   berkas hilang, open_basedir) DAN MySQL belum diimpor — situs TETAP memuat
+   177.855 nomor dari CSV penuh. Jatuh ke CSV 600 kini butuh EMPAT kegagalan
+   sekaligus; mustahil lagi katalog menyusut diam-diam. */
+function sp_csv_full_rows($now) {
+    $f = SP_BASE_DIR . '/data/numbers-full.csv';
+    if (!is_file($f)) {
+        $GLOBALS['SP_CSVFULL_ERR'] = 'berkas data/numbers-full.csv tidak ada — bangun dengan: php scripts/sp_build_csv_full.php';
+        return [];
+    }
+    try {
+        $h = fopen($f, 'r');
+        if ($h === false) { $GLOBALS['SP_CSVFULL_ERR'] = 'CSV penuh tidak bisa dibuka (izin berkas?)'; return []; }
+        $head = fgetcsv($h);
+        if (!is_array($head) || count($head) < 13 || (string)$head[6] !== 'cat_primary') {
+            fclose($h);
+            $GLOBALS['SP_CSVFULL_ERR'] = 'header CSV penuh bukan skema 13 kolom v9 — jalankan ulang scripts/sp_build_csv_full.php';
+            return [];
+        }
+        $raw = [];
+        while ($r = fgetcsv($h)) {
+            if (count($r) < 13 || trim($r[1]) === '') continue;
+            $raw[] = [
+                'id' => $r[0], 'nomor' => $r[1], 'harga' => $r[2], 'status' => $r[3],
+                'umur_hari' => $r[4], 'operator' => $r[5], 'cat_primary' => $r[6],
+                'cats' => $r[7], 'run_d' => $r[8], 'run_len' => $r[9],
+                'serial_len' => $r[10], 'ekor' => $r[11], 'kode_toko' => $r[12],
+            ];
+        }
+        fclose($h);
+        $rows = sp_map_db_rows($raw, $now);
+        if (!$rows) {
+            $GLOBALS['SP_CSVFULL_ERR'] = 'CSV penuh ada tapi 0 baris valid — jalankan ulang scripts/sp_build_csv_full.php';
+            return [];
+        }
+        return $rows;
+    } catch (Throwable $e) {
+        $GLOBALS['SP_CSVFULL_ERR'] = 'CSV penuh gagal: ' . $e->getMessage();
+        if (function_exists('sp_log_error')) sp_log_error('csv full: ' . $e->getMessage());
+        return [];
+    }
 }
 function sp_load_numbers() {
     static $rows = null;
@@ -533,7 +586,18 @@ function sp_load_numbers() {
         }
     }
 
-    /* --- Sumber 3: CSV premium (fallback terakhir — SELALU hidup) --- */
+    /* --- Sumber 3 (v10.0.0): CSV PENUH 13 kolom — jaring pengaman anti "600" --- */
+    if ($rows === [] && ($mode === 'auto' || $mode === 'csv-full' || $mode === 'csv')) {
+        $GLOBALS['SP_CSVFULL_ERR'] = null;
+        $rows = sp_csv_full_rows($now);
+        if ($rows) {
+            $GLOBALS['SP_SRC'] = 'csv-full';
+            return $rows;
+        }
+        $rows = []; /* lanjut ke sumber terakhir */
+    }
+
+    /* --- Sumber 4: CSV premium 600 (fallback terakhir — SELALU hidup) --- */
     $file = SP_BASE_DIR . '/data/numbers.csv';
     if (($h = fopen($file, 'r')) !== false) {
         fgetcsv($h); // header
@@ -552,14 +616,16 @@ function sp_load_numbers() {
         }
         fclose($h);
     }
-    /* v9.0.0: sumber final + alasan (panel /status menampilkan keduanya) */
+    /* v10.0.0: sumber final + alasan (panel /status menampilkan keduanya) */
     if ($GLOBALS['SP_SRC'] === null) {
         $GLOBALS['SP_SRC'] = 'csv';
         if ($GLOBALS['SP_SRC_WHY'] === null) {
             $GLOBALS['SP_SRC_WHY'] = 'mode "auto": SQLite gagal '
                 . '(' . (string)($GLOBALS['SP_SQLITE_ERR'] ?? '-') . ')'
-                . ' dan MySQL tidak dipakai '
-                . '(' . (string)($GLOBALS['SP_MYSQL_ERR'] ?? 'opsional, dilewati') . ')';
+                . ', MySQL tidak dipakai '
+                . '(' . (string)($GLOBALS['SP_MYSQL_ERR'] ?? 'opsional, dilewati') . ')'
+                . ', dan CSV penuh gagal '
+                . '(' . (string)($GLOBALS['SP_CSVFULL_ERR'] ?? '-') . ')';
         }
         if (function_exists('sp_log_error')) sp_log_error('data fallback CSV — ' . $GLOBALS['SP_SRC_WHY']);
     }
@@ -963,10 +1029,10 @@ function sp_429_page() {
     header('Retry-After: 60');
     echo '<!doctype html><meta charset="utf-8"><title>429 — Terlalu banyak permintaan</title>'
         . '<meta name="robots" content="noindex">'
-        . '<body style="font-family:sans-serif;background:#060a18;color:#f3d98b;display:grid;place-items:center;height:100vh;margin:0">'
+        . '<body style="font-family:sans-serif;background:#0a0616;color:#cbaaff;display:grid;place-items:center;height:100vh;margin:0">'
         . '<div style="text-align:center"><p style="font-size:2rem">🚦</p>'
         . '<p>Terlalu banyak permintaan — coba lagi dalam 1 menit.</p>'
-        . '<p><a href="' . e(url('/katalog')) . '" style="color:#f3d98b">' . e(t('nav.catalog')) . '</a></p></div>';
+        . '<p><a href="' . e(url('/katalog')) . '" style="color:#cbaaff">' . e(t('nav.catalog')) . '</a></p></div>';
     exit;
 }
 function sp_bot_guard() {
@@ -975,6 +1041,34 @@ function sp_bot_guard() {
         header('Content-Type: application/json; charset=UTF-8');
         exit('{"error":"UA required"}');
     }
+}
+
+/* ---------- v10.0.0 CMS: turunkan var warna aksen dari satu hex ----------
+: turunkan var turunan dari satu hex ---------- */
+function sp_accent_vars($hex) {
+    $hex = ltrim((string)$hex, '#');
+    if (!preg_match('/^[0-9a-fA-F]{6}$/', $hex)) return '';
+    $r = hexdec(substr($hex, 0, 2)) / 255; $g = hexdec(substr($hex, 2, 2)) / 255; $b = hexdec(substr($hex, 4, 2)) / 255;
+    $mx = max($r, $g, $b); $mn = min($r, $g, $b); $l = ($mx + $mn) / 2;
+    $d = $mx - $mn;
+    $h = 0; $s = $d == 0 ? 0 : $d / (1 - abs(2 * $l - 1));
+    if ($d != 0) {
+        if ($mx === $r) $h = fmod((($g - $b) / $d), 6);
+        elseif ($mx === $g) $h = (($b - $r) / $d) + 2;
+        else $h = (($r - $g) / $d) + 4;
+        $h *= 60; if ($h < 0) $h += 360;
+    }
+    $out = function ($hh, $ss, $ll) {
+        $c = (1 - abs(2 * $ll - 1)) * $ss; $x = $c * (1 - abs(fmod($hh / 60, 2) - 1)); $m = $ll - $c / 2;
+        $rgb = [$c, $x, 0];
+        if ($hh < 60) $rgb = [$c, $x, 0]; elseif ($hh < 120) $rgb = [$x, $c, 0];
+        elseif ($hh < 180) $rgb = [0, $c, $x]; elseif ($hh < 240) $rgb = [0, $x, $c];
+        elseif ($hh < 300) $rgb = [$x, 0, $c]; else $rgb = [$c, 0, $x];
+        return sprintf('#%02x%02x%02x', (int)round(($rgb[0] + $m) * 255), (int)round(($rgb[1] + $m) * 255), (int)round(($rgb[2] + $m) * 255));
+    };
+    return ':root{--acc:' . $out($h, $s, max(0.62, $l)) . ';--acc2:' . $out($h, max(.3, $s * .8), .88)
+        . ';--acc-deep:' . $out($h, $s, .52) . ';--acc-hi:' . $out($h, max(.2, $s * .7), .95)
+        . ';--acc-ink:' . $out($h, .6, .12) . '}';
 }
 
 /* ---------- v4.64.0 (Hari 64): security headers + sanitasi input ----------
@@ -1031,6 +1125,9 @@ function sp_log_tail($n = 10) {
    tak pernah disajikan (invalidasi otomatis). TTL 10 menit, GET saja. */
 function sp_cache_bust() {
     $csv = @filemtime(SP_BASE_DIR . '/data/numbers.csv') ?: 0;
+    /* v10.0.0: CSV penuh ikut sidik jari — rebuild → cache halaman menyegarkan sendiri */
+    $csvFull = @filemtime(SP_BASE_DIR . '/data/numbers-full.csv') ?: 0;
+    $csv .= '|' . $csvFull;
     $bk = @filemtime(SP_BASE_DIR . '/data/tmp/bookings.json') ?: 0;
     /* v5.1.0: mode penyimpanan ikut jadi sidik jari — ganti CSV↔MySQL atau
        re-impor dataset (sig berubah) → cache lama kedaluwarsa otomatis

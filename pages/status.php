@@ -18,13 +18,15 @@ foreach ($GLOBALS['INDEX'] as $x) { if (isset($cnt[$x['s']])) $cnt[$x['s']]++; }
 <div class="container" style="padding-top:6px">
   <?= crumb_html([[t('nav.home'), '/'], [t('stat.title'), '']]) ?>
 
-  <?php /* v9.0.0: PANEL DIAGNOSIS RANTAI SUMBER — seluruh keputusan data
-     tampil keras: SQLite (utama) → MySQL (opsional) → CSV (jaring aman).
+  <?php /* v10.0.0: PANEL DIAGNOSIS RANTAI SUMBER 4 LAPIS — seluruh keputusan
+     data tampil keras: SQLite (utama) → MySQL (opsional) → CSV PENUH 13 kolom
+     (jaring pengaman anti-"600", ikut repo) → CSV 600 premium (terakhir).
      Hijau = sumber aktif penuh 177.855; Merah hanya saat CSV 600 final.
      Setiap sumber menampilkan status + alasan manusiawi tanpa kredensial. */
   $src   = $GLOBALS['SP_SRC'] ?? 'csv';
   $why   = $GLOBALS['SP_SRC_WHY'] ?? null;
   $sqErr = $GLOBALS['SP_SQLITE_ERR'] ?? null;
+  $cfErr = $GLOBALS['SP_CSVFULL_ERR'] ?? null;
   $myErr = function_exists('sp_mysql_last_error') ? sp_mysql_last_error() : null;
   $mc    = (array)($GLOBALS['CFG']['storage'] === 'mysql' || $GLOBALS['CFG']['storage'] === 'auto' ? ($GLOBALS['CFG']['mysql'] ?? []) : []);
   $total = count($GLOBALS['INDEX']);
@@ -43,7 +45,9 @@ foreach ($GLOBALS['INDEX'] as $x) { if (isset($cnt[$x['s']])) $cnt[$x['s']]++; }
   }
   $sqOk    = ($src === 'sqlite');
   $myOk    = ($src === 'mysql');
+  $cfOk    = ($src === 'csv-full');
   $csvLast = ($src === 'csv');
+  $srcName = ['sqlite' => 'SQLite', 'mysql' => 'MySQL', 'csv-full' => 'CSV Penuh (13 kolom)', 'csv' => 'CSV'][$src] ?? $src;
   $sqState = $sqOk ? 'AKTIF' : ($sqErr !== null ? 'DILEWATI' : ($GLOBALS['CFG']['storage'] === 'csv' ? 'DIKONFIGURASI MATI' : 'DILEWATI'));
   ?>
   <div class="st-rows reveal" style="margin-bottom:14px;border:1px solid <?= $full ? 'rgba(34,197,94,.45)' : 'rgba(239,68,68,.55)' ?>;border-radius:14px;padding:6px 0;background:<?= $full ? 'rgba(34,197,94,.06)' : 'rgba(239,68,68,.06)' ?>">
@@ -51,14 +55,14 @@ foreach ($GLOBALS['INDEX'] as $x) { if (isset($cnt[$x['s']])) $cnt[$x['s']]++; }
       <span class="st-comp" style="font-weight:800">SUMBER DATA BERANDA</span>
       <span class="st-val" style="font-weight:800;color:<?= $full ? $okC : $badC ?>">
         <?= $full
-          ? '✅ ' . ($src === 'sqlite' ? 'SQLite' : ($src === 'mysql' ? 'MySQL' : 'CSV')) . ' — SEMUA ' . fmt_num($total) . ' nomor (PENUH)'
+          ? '✅ ' . $srcName . ' — SEMUA ' . fmt_num($total) . ' nomor (PENUH)'
           : '❌ CSV ' . fmt_num($total) . ' (FALLBACK) — dataset penuh tidak terpakai' ?>
       </span>
       <span class="st-ok" style="color:<?= $full ? $okC : $badC ?>"><?= $full ? 'OK' : 'GAGAL' ?></span>
     </div>
     <div class="st-row" style="border:0">
       <span class="st-comp">Mode storage (config.php)</span>
-      <span class="st-val"><?= e((string)$GLOBALS['CFG']['storage']) ?> — rantai: SQLite → MySQL → CSV</span>
+      <span class="st-val"><?= e((string)$GLOBALS['CFG']['storage']) ?> — rantai: SQLite → MySQL → CSV penuh → CSV 600</span>
       <span class="st-ok"></span>
     </div>
     <?php /* --- baris 1: SQLite --- */ ?>
@@ -86,9 +90,21 @@ foreach ($GLOBALS['INDEX'] as $x) { if (isset($cnt[$x['s']])) $cnt[$x['s']]++; }
       </span>
       <span class="st-ok" style="color:<?= $myOk ? $okC : $dimC ?>"><?= $myOk ? 'OK' : 'SKIP' ?></span>
     </div>
-    <?php /* --- baris 3: CSV --- */ ?>
+    <?php /* --- baris 3 (v10): CSV penuh --- */ ?>
     <div class="st-row" style="border:0">
-      <span class="st-comp">③ CSV premium — data/numbers.csv (jaring aman)</span>
+      <span class="st-comp">③ CSV penuh 13 kolom — data/numbers-full.csv (jaring pengaman)</span>
+      <span class="st-val" style="color:<?= $cfOk ? $okC : ($cfErr ? $warnC : $dimC) ?>">
+        <?= $cfOk
+          ? '✅ AKTIF — ' . fmt_num($total) . ' baris · skema 13 kolom v9 (anti "600")'
+          : ($GLOBALS['CFG']['storage'] === 'sqlite' && $sqOk
+            ? 'siaga (tidak dipakai)'
+            : '⚠ ' . e((string)($cfErr ?? 'siaga — tidak dipakai'))) ?>
+      </span>
+      <span class="st-ok" style="color:<?= $cfOk ? $okC : $dimC ?>"><?= $cfOk ? 'OK' : 'SIAGA' ?></span>
+    </div>
+    <?php /* --- baris 4: CSV 600 --- */ ?>
+    <div class="st-row" style="border:0">
+      <span class="st-comp">④ CSV premium 600 — data/numbers.csv (fallback terakhir)</span>
       <span class="st-val" style="color:<?= $csvLast ? $badC : $dimC ?>">
         <?= $csvLast ? '❌ DIPAKAI — hanya ' . fmt_num($total) . ' nomor' : 'siaga (tidak dipakai)' ?>
       </span>
@@ -104,9 +120,9 @@ foreach ($GLOBALS['INDEX'] as $x) { if (isset($cnt[$x['s']])) $cnt[$x['s']]++; }
       <span class="st-comp">Cara memperbaiki (paling cepat dulu)</span>
       <span class="st-val" style="text-align:right">
         1) Pastikan database/numbers.sqlite ter-upload ke hosting (ada di repo) — tanpa setup apa pun ini sudah cukup<br>
-        2) Bila file hilang: jalankan php scripts/sp_build_sqlite_v9.php lalu upload ulang hasilnya<br>
+        2) Bila hosting mematikan pdo_sqlite: TIDAK APA-APA — v10 membawa data/numbers-full.csv (177.855 nomor, ikut repo); pastikan berkas itu ter-upload dan mode storage biarkan 'auto'<br>
         3) Bila ingin MySQL live: cPanel → MySQL Databases (user di-ADD ke DB) → impor numbers-mysql-full.sql.gz (skema v9) → isi config.php<br>
-        4) Muat ulang halaman ini — baris atas harus ✅ PENUH 177.855
+        4) Muat ulang halaman ini — baris atas harus ✅ PENUH 177.855. Panel CMS (/cms → Kesehatan) menunjukkan lapisan yang hidup secara real-time
       </span>
       <span class="st-ok"></span>
     </div>
@@ -132,5 +148,6 @@ foreach ($GLOBALS['INDEX'] as $x) { if (isset($cnt[$x['s']])) $cnt[$x['s']]++; }
   </div>
 
   <p class="m-note" style="margin-top:16px"><?= e(t('stat.note')) ?></p>
+  <p class="m-note" style="margin-top:6px">Kelola situs tanpa sentuh kode: <a href="<?= e(url('/cms')) ?>" style="color:var(--acc2)">Panel CMS Perdana</a> (login pemilik).</p>
 </div>
 <?php layout_footer($page); ?>
