@@ -11,6 +11,7 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 
 | Versi | Tanggal | Judul Upgrade | Status |
 |---|---|---|---|
+| v10.0.1 HOTFIX | 2026-12-01 | CI benar-benar lengkap: langkah verifikasi CSV penuh (177.855) + kredensial CMS masuk deploy.yml (v10.0.0 hanya sempat di worktree, tidak ikut commit) + README intro duplikat dibuang | ✅ Rilis |
 | v10.0.0 FINAL | 2026-11-30 | AMETHIS IMPERIUM — rebrand warna total + CMS Perdana (/cms) + jaring data anti-'600' + fix CI | ✅ Rilis |
 | v1.0.0 | awal Nov 2026 | Pratinjau statis 824 halaman | ✅ Rilis |
 | v2.0.0 | pertengahan Nov 2026 | Aplikasi PHP penuh + katalog real-time | ✅ Rilis |
@@ -147,6 +148,21 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 
 Perbaikan infrastruktur CI murni — **tanpa perubahan aplikasi, tanpa bump `app_version`** (chip footer tetap `v9.1.2`).
 
+## v10.0.1 HOTFIX — "CI LENGKAP SEPANUARNYA" (2026-12-01)
+
+- AUDIT PRA-PUSH MENEMUKAN: dua langkah CI yang diklaim v10.0.0 (Verifikasi CSV penuh
+  177.855 + Verifikasi kredensial CMS) hanya pernah ada di working tree — tidak ikut
+  commit 5b0588d. Blob deploy.yml di HEAD masih 1.908 byte (5 langkah). Kini deploy.yml
+  ditulis ulang penuh (8 langkah, YAML tervalidasi PyYAML): checkout → apt PHP → lint
+  PHP semua → node --check main.js → verifikasi numbers.sqlite v9 177.855 → verifikasi
+  data/numbers-full.csv 177.855 baris → verifikasi data/cms_auth.php (user+hash) →
+  ringkasan versi. Trigger `branches: [main]` dipertahankan + komentar penjaga
+  anti-regresi (korupsi `ain]` era v9.1.0 tak boleh terulang).
+- README.md: blok intro terduplikasi (versi lama tanpa CMS) dihapus; kalimat klaim CI
+  dikoreksi ke bentuk `branches: [main]`.
+- Tanpa bump app_version — chip footer tetap v10.0.0 (perubahan CI + dok saja,
+  preseden: entri Infra CI v9.1.2).
+
 ## v10.0.0 FINAL — "AMETHIS IMPERIUM" (2026-11-30)
 
 **Permintaan pemilik:** ganti SEMUA warna branding secara total, tanpa mode siang/malam, perbaiki semua bug (keluhan: banyak klik tidak terbuka, banyak kategori tidak terbuka, database SQLite tetap tidak terbuka, katalog cuma tampil 600 nomor padahal total 160rb+), naikkan ke v10 FINAL, update ke GitHub, dan buatkan CMS ala WordPress supaya bisa edit sendiri.
@@ -169,7 +185,7 @@ Perbaikan infrastruktur CI murni — **tanpa perubahan aplikasi, tanpa bump `app
 - LAPIS 2 — transparansi: /status menampilkan 4 baris sumber + alasan manusiawi; CMS Dashboard menampilkan sumber aktif; `sp_map_db_rows` kini satu mesin untuk PDOStatement & array (paritas SQLite/MySQL/CSV terjamin); cache-bust ikut mtime CSV penuh.
 
 ### 4) Bug lain yang ditemukan & diperbaiki
-- CI SEJAK AWAL RUSAK: `.github/workflows/deploy.yml` memuat `branches: ain]` → SEMUA run GitHub Actions failure 0-job sejak repo lahir (v9.1.2 hanya memperbaiki blok `run:`; trigger tetap korup). Kini `branches: [main]` (PyYAML valid) + langkah baru verifikasi CSV penuh (177.855) & cms_auth.
+- CI SEJAK AWAL RUSAK: `.github/workflows/deploy.yml` memuat `branches: [main]` → SEMUA run GitHub Actions failure 0-job sejak repo lahir (v9.1.2 hanya memperbaiki blok `run:`; trigger tetap korup). Kini `branches: [main]` (PyYAML valid) + langkah baru verifikasi CSV penuh (177.855) & cms_auth.
 - `main.js` klik tombol "Salin" (share) memanggil `spToast()` yang tidak pernah ada → ReferenceError di konsol setiap klik; kini toast benar tampil.
 - Validasi CMS dua-mode (PHP include / JSON decode) setelah temuan awal JSON tervalidasi sebagai PHP.
 

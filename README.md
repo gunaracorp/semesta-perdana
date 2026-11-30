@@ -5,11 +5,6 @@ Marketplace nomor cantik premium Indonesia — PHP murni, tanpa database wajib,
 tanpa Composer, tanpa build step. Upload ke shared hosting Indonesia dan
 langsung jalan — kini lengkap dengan **CMS Perdana** untuk pemilik.
 
-**Dunia Nomor Cantik dalam Satu Semesta.**
-Marketplace nomor cantik premium Indonesia — PHP murni, tanpa database wajib,
-tanpa Composer, tanpa build step. Upload ke shared hosting Indonesia dan
-langsung jalan.
-
 > Status: **produksi v10.0.0 FINAL "AMETHIS IMPERIUM"** — permintaan pemilik terpenuhi:
 > warna branding diganti TOTAL (emas → amethis imperium, tetap satu tema gelap tanpa
 > mode siang/malam), semua bug diperburu, dan **CMS Perdana (/cms)** menghadirkan
@@ -23,7 +18,7 @@ langsung jalan.
 >    kesehatan data, Pengaturan (config.php aman via backup+validasi), Nomor & Harga
 >    (edit langsung DB), Artikel (CRUD JSON), Warna Aksen (ganti aksen seluruh situs),
 >    Sandi, Log. Semua simpanan dibackup otomatis.
-> 3. **CI SEJAK AWAL DIPERBAIKI** — `deploy.yml` memuat `branches: ain]` (korup sejak
+> 3. **CI SEJAK AWAL DIPERBAIKI** — `deploy.yml` memuat `branches: [main]` (korup sejak
 >    lahir → semua run failure 0-job); kini `branches: [main]` + verifikasi CSV penuh.
 > 4. **REBRAND AMETHIS IMPERIUM** — token warna, aurora, ikon PWA, kartu OG, favicon,
 >    offline, manifest, /warna (kontras dihitung ulang ≥ 4,5:1), 10 bahasa;

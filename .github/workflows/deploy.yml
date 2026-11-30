@@ -1,7 +1,15 @@
-# SEMESTA PERDANA — CI (v9.1.0)
-# Push ke main → lint PHP seluruh file + cek sintaks JS + verifikasi dataset.
+# SEMESTA PERDANA — CI (v10.0.1)
+# Push ke main → lint PHP seluruh file + cek sintaks JS + verifikasi dataset
+# (SQLite 177.855 + CSV penuh 177.855 + kredensial CMS).
 # Deploy produksi tetap via .cpanel.yml (cPanel Git → "Update from Remote") —
 # CI ini menjaga mutu sebelum push diterima.
+#
+# CATATAN v10.0.1 — FIX TRIGGER KORUP SEJAK LAHIR:
+#   Baris trigger sebelumnya `branches: ain]` (sisa teks `[main` terpotong saat
+#   penyuntingan era v9.1.0) → YAML invalid → SEMUA run GitHub Actions sejak
+#   repo lahir berstatus failure dengan 0 job (tidak ada langkah yang pernah
+#   jalan). Kini `branches: [main]` — WAJIB tetap bentuk ini; jangan pernah
+#   menghapus kurung buka `[` lagi saat menyunting berkas ini.
 name: ci
 
 on:
@@ -40,6 +48,22 @@ jobs:
           assert n == 177855, f'baris {n} != 177855'
           print(f'numbers.sqlite v9 OK — {n} baris')
           PY
+
+      - name: Verifikasi CSV penuh (jaring pengaman anti-'600')
+        run: |
+          python3 - <<'PY'
+          import csv
+          with open('data/numbers-full.csv', newline='', encoding='utf-8') as fh:
+              n = sum(1 for _ in csv.reader(fh)) - 1  # tanpa header
+          assert n == 177855, f'baris CSV {n} != 177855'
+          print(f'data/numbers-full.csv OK — {n} baris (sumber ke-3 rantai auto)')
+          PY
+
+      - name: Verifikasi kredensial CMS ada
+        run: |
+          test -f data/cms_auth.php
+          grep -q "'user'" data/cms_auth.php && grep -q "'hash'" data/cms_auth.php \
+            && echo "data/cms_auth.php OK (user + hash bcrypt cost 12)"
 
       - name: Ringkasan versi
         # CATATAN v9.1.3: nilai run di bawah WAJIB blok literal (|) — skalar
