@@ -142,6 +142,22 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 
 ---
 
+## 🛠️ Infra CI — deploy.yml "Invalid workflow file" diperbaiki (2026-11-30)
+
+Perbaikan infrastruktur CI murni — **tanpa perubahan aplikasi, tanpa bump `app_version`** (chip footer tetap `v9.1.2`).
+
+**Gejala:** email GitHub "Run failed: .github/workflows/deploy.yml - main (f613015)". Diverifikasi via GitHub API: **SEMUA run sejak repo lahir berstatus `failure` dengan 0 job dan 0 check-run** — GitHub tidak pernah berhasil mem-parse workflow ini; tidak ada satu pun langkah (lint PHP 70 file, `node --check`, verifikasi 177.855) yang pernah benar-benar dijalankan.
+
+**Akar:** langkah "Ringkasan versi" menulis `run: echo "Versi aktif: $(grep ...)"` sebagai **skalar YAML polos**. Skalar polos yang memuat `: ` (titik-dua + spasi — di sini tepat setelah `Versi aktif`) dianggap awal mapping baru → parser gagal: *"mapping values are not allowed here"* (baris 45 kolom 31; dikonfirmasi PyYAML lokal sebelum push).
+
+**Perbaikan:** nilai `run:` diubah ke **blok literal** (`run: |`). YAML kini ter-parse penuh: `name: ci`, trigger push + workflow_dispatch, job `lint` dengan 6 langkah terbaca semua.
+
+**Validasi lokal sebelum push:** PyYAML OK · `node --check assets/js/main.js` OK · SQLite `meta version='9'` + `COUNT(*) = 177.855` OK · grep `app_version` → `9.1.2`.
+
+**File:** `.github/workflows/deploy.yml`.
+
+---
+
 ## ✅ v9.1.2 — SEMUA BISA DIKLIK II: Resolver i18n, "Rp Rp", Backtop Mobile, Kebersihan Repo (2026-11-30)
 
 **Laporan pemilik:** "lalu bagaimana dengan whatsapp widget yang harusnya aktif

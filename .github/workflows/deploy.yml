@@ -42,4 +42,9 @@ jobs:
           PY
 
       - name: Ringkasan versi
-        run: echo "Versi aktif: $(grep -o "'app_version' => '[^']*'" config.php | cut -d"'" -f4)"
+        # CATATAN v9.1.3: nilai run di bawah WAJIB blok literal (|) — skalar
+        # polos yang memuat ': ' (contoh: echo "Versi aktif: ...") membuat
+        # GitHub Actions gagal mem-parse YAML ini; SEMUA run sejak awal
+        # ditandai failure dengan 0 job (tidak ada langkah yang pernah jalan).
+        run: |
+          echo "Versi aktif: $(grep -o "'app_version' => '[^']*'" config.php | cut -d"'" -f4)"
