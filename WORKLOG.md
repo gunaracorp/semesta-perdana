@@ -12,6 +12,7 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | Versi | Tanggal | Judul Upgrade | Status |
 |---|---|---|---|
 | v10.0.1 HOTFIX | 2026-12-01 | CI benar-benar lengkap: langkah verifikasi CSV penuh (177.855) + kredensial CMS masuk deploy.yml (v10.0.0 hanya sempat di worktree, tidak ikut commit) + README intro duplikat dibuang | ✅ Rilis |
+| v10.0.1+ | 2026-12-01 | BUNDEL MYSQL IMPOR-SEKALI: database/numbers-mysql-bundle.sql(.gz) — 5 tabel skema + tabel baru `toko` (28 kode unik + statistik) + 177.855 baris dlm 1 transaksi; builder scripts/sp_build_mysql_bundle_v10.py masuk repo; diuji impor NYATA MySQL 8.0.44 portable (3,5 dtk, idempoten, SELECT 13 kolom + UPDATE CMS cocok); pesan /status & helpers + docs/mysql-mode.md + README diarahkan ke bundel | ✅ Rilis |
 | v10.0.0 FINAL | 2026-11-30 | AMETHIS IMPERIUM — rebrand warna total + CMS Perdana (/cms) + jaring data anti-'600' + fix CI | ✅ Rilis |
 | v1.0.0 | awal Nov 2026 | Pratinjau statis 824 halaman | ✅ Rilis |
 | v2.0.0 | pertengahan Nov 2026 | Aplikasi PHP penuh + katalog real-time | ✅ Rilis |
@@ -162,6 +163,31 @@ Perbaikan infrastruktur CI murni — **tanpa perubahan aplikasi, tanpa bump `app
   dikoreksi ke bentuk `branches: [main]`.
 - Tanpa bump app_version — chip footer tetap v10.0.0 (perubahan CI + dok saja,
   preseden: entri Infra CI v9.1.2).
+
+## v10.0.1 TAMBAHAN — BUNDEL MYSQL "IMPOR SEKALI" (2026-12-01)
+
+- PERMINTAAN PEMILIK: satu file MySQL untuk impor sekali jalan — berisi semua
+  tabel yang dibutuhkan + kode unik tiap toko + 177.855 data.
+- BARU `database/numbers-mysql-bundle.sql(.gz)` (20,7 MB / 2,2 MB): SET
+  penyiapan (utf8mb4, FK/unique off, NO_AUTO_VALUE_ON_ZERO) → DROP idempoten
+  6 tabel → CREATE 5 tabel schema.sql VERBATIM + tabel baru `toko` (kode PK;
+  jumlah_nomor; jumlah_available; harga_min/max; harga_min/max_available;
+  diperbarui) → 178 INSERT × 1.000 baris (13 kolom ber-id) + INSERT toko 28
+  baris dalam SATU transaksi → ALTER AUTO_INCREMENT=177856 → SET dipulihkan
+  → komentar verifikasi. TANPA `USE`/CREATE DATABASE (cPanel: pilih db di
+  phpMyAdmin lalu Import; blok opsional dikomentari untuk VPS).
+- BUILDER BARU `scripts/sp_build_mysql_bundle_v10.py` (BASE-relative,
+  assert dataset 1..177855 & 28 toko & 178 batch) — artefak reproducible.
+- UJI IMPOR NYATA (MySQL 8.0.44 portable, datadir sandbox, CLI asli):
+  impor SUKSES 3,5 detik; numbers 177.855 (id 1..177855 kontigu); toko 28
+  (ag 6.608, GN 6.478, BT 6.471…); SELECT 13 kolom persis helpers.php =
+  177.855; UPDATE ala CMS (harga/status/kode_toko) OK + rollback bersih;
+  impor ulang idempoten hasil identik; `.gz` byte-identik dengan `.sql`.
+- DOK DIARAHKAN KE BUNDEL: helpers.php (pesan tabel kosong), /status
+  (langkah 3), README (rantai data + tree + cara MySQL), docs/mysql-mode.md
+  (3 langkah impor utamakan bundel, bagian berbatch, upgrade v5, rebuild);
+  schema.sql komentar rujukan skrip dikoreksi (sp_make→sp_build).
+- Tanpa bump app_version — chip footer tetap v10.0.0.
 
 ## v10.0.0 FINAL — "AMETHIS IMPERIUM" (2026-11-30)
 

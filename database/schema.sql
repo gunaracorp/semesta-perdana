@@ -1,7 +1,8 @@
 -- SEMESTA PERDANA — skema MySQL
 -- v5.1.0: tabel `numbers` menyertakan KOLOM PRA-TERKOMPUTASI pola
 -- (operator, cat_primary, cats, run_d, run_len, serial_len, ekor) yang diisi
--- oleh database/numbers-mysql-full.sql (dibangun scripts/sp_make_mysql_full.py
+-- oleh database/numbers-mysql-full.sql (dibangun scripts/sp_build_mysql_full.py;
+-- bundel impor-sekali lengkap dgn tabel toko: scripts/sp_build_mysql_bundle_v10.py
 -- dari port engine yang sama dengan aplikasi) — aplikasi membaca tabel ini
 -- apa adanya, tanpa analisis pola per permintaan.
 -- v8.5.0: kolom `kode_toko` — kode reseller induk basmallahperdana.com

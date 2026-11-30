@@ -4,3 +4,6 @@ data/tmp/
 .DS_Store
 Thumbs.db
 *.swp
+
+# Bundel MySQL versi mentah (20 MB) tidak masuk repo — cukup .gz yang diimpor
+database/numbers-mysql-bundle.sql

@@ -65,7 +65,7 @@ langsung jalan — kini lengkap dengan **CMS Perdana** untuk pemilik.
 | | |
 |---|---|
 | Stack | PHP 7.4+ murni (tanpa framework), CSS & JS vanilla, PWA |
-| Data | **Rantai AUTO v10 (4 lapis): SQLite penuh 177.855** (`database/numbers.sqlite` skema v9, ikut repo, TANPA setup) → MySQL opsional (`database/numbers-mysql-full.sql.gz` skema v9) → **CSV PENUH 177.855 (`data/numbers-full.csv`, BARU v10 — anti bug "600")** → CSV 600 premium; keputusan sumber tampil keras di `/status` + CMS Dashboard |
+| Data | **Rantai AUTO v10 (4 lapis): SQLite penuh 177.855** (`database/numbers.sqlite` skema v9, ikut repo, TANPA setup) → MySQL opsional (`database/numbers-mysql-bundle.sql.gz` v10 — 1 file: skema + 177.855 baris + tabel `toko`) → **CSV PENUH 177.855 (`data/numbers-full.csv`, BARU v10 — anti bug "600")** → CSV 600 premium; keputusan sumber tampil keras di `/status` + CMS Dashboard |
 | Tema | **SATU tema gelap AMETHIS IMPERIUM kontras absolut** — tanpa mode siang/malam; aksen dapat diganti dari CMS tanpa sentuh CSS |
 | Bahasa | 10: Indonesia, Inggris, 中文, 日本語, 한국어, Melayu, العربية (RTL), हिन्दी, Español, ไทย |
 | Kategori | **31 kategori pola** (semua kategori induk + eksklusif v9) — masing-masing berwarna + halaman SEO sendiri |
@@ -215,7 +215,8 @@ langsung jalan — kini lengkap dengan **CMS Perdana** untuk pemilik.
 │   └── img/               # PWA icons, QRIS
 ├── database/
 │   ├── numbers.sqlite          # SATU dataset kanonik 177.855 nomor (runtime)
-│   ├── numbers-mysql-full.sql.gz  # impor MySQL sekali-jalan (skema v9 13 kolom)
+│   ├── numbers-mysql-full.sql.gz  # impor MySQL (skema + 177.855 baris v9)
+│   ├── numbers-mysql-bundle.sql.gz # IMPOR SEKALI v10 — utamakan ini (skema lengkap + data + tabel toko, idempoten)
 │   ├── schema.sql              # skema MySQL resmi
 │   ├── upgrade-v5-ke-v85.sql   # upgrade DB v5 lama (tambah kode_toko)
 │   └── .htaccess               # "Require all denied" — proteksi download
@@ -271,8 +272,8 @@ footer (widget chat + JS v=30). Sitemap berchunk streaming agar dataset
    (bawaan cPanel) untuk sumber 177.855. **Tanpa MySQL wajib.**
 3. `config.php`: sudah siap produksi — cukup cek `wa_admin`, domain kanonik,
    dan kunci admin panel. **MySQL opsional**: impor
-   `database/numbers-mysql-full.sql.gz` via phpMyAdmin (sekali impor = skema +
-   data), isi kredensial di `config['mysql']`, lalu `storage` boleh dibiarkan
+   `database/numbers-mysql-bundle.sql.gz` via phpMyAdmin (IMPOR SEKALI v10 =
+   skema lengkap + data + tabel `toko`), isi kredensial di `config['mysql']`, lalu `storage` boleh dibiarkan
    `'auto'` (SQLite dipakai lebih dulu).
 4. **Setelah deploy**: buka `https://domainmu/status` — wajib menampilkan
    `✅ SQLite — SEMUA 177.855 nomor`. Bila menampilkan CSV 600, berarti

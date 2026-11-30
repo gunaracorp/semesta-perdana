@@ -121,7 +121,7 @@ foreach ($GLOBALS['INDEX'] as $x) { if (isset($cnt[$x['s']])) $cnt[$x['s']]++; }
       <span class="st-val" style="text-align:right">
         1) Pastikan database/numbers.sqlite ter-upload ke hosting (ada di repo) — tanpa setup apa pun ini sudah cukup<br>
         2) Bila hosting mematikan pdo_sqlite: TIDAK APA-APA — v10 membawa data/numbers-full.csv (177.855 nomor, ikut repo); pastikan berkas itu ter-upload dan mode storage biarkan 'auto'<br>
-        3) Bila ingin MySQL live: cPanel → MySQL Databases (user di-ADD ke DB) → impor numbers-mysql-full.sql.gz (skema v9) → isi config.php<br>
+        3) Bila ingin MySQL live: cPanel → MySQL Databases (user di-ADD ke DB) → impor numbers-mysql-bundle.sql.gz (1 file lengkap v10: skema + 177.855 baris + tabel toko) → isi config.php<br>
         4) Muat ulang halaman ini — baris atas harus ✅ PENUH 177.855. Panel CMS (/cms → Kesehatan) menunjukkan lapisan yang hidup secara real-time
       </span>
       <span class="st-ok"></span>

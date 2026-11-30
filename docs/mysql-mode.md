@@ -29,10 +29,12 @@ dan langkah perbaikan bila fallback terjadi.
 
 1. Buat database + user (mis. `semestaperdana_webid`) dan beri ALL PRIVILEGES.
 2. Isi kredensial di `config.php` → blok `'mysql' => [...]` (host hampir selalu `localhost`).
-3. phpMyAdmin → pilih database → tab **Import**:
-   a. `database/schema.sql` (buat tabel `numbers`),
-   b. `database/numbers-mysql-full.sql` (isi 177.855 baris, ±15 MB —
-      gunakan `numbers-mysql-full.sql.gz` bila limit unggah 8 MB).
+3. phpMyAdmin → pilih database → tab **Import** → pilih SATU berkas:
+   a. **(UTAMAKAN, v10)** `database/numbers-mysql-bundle.sql.gz` — 1 file
+      lengkap: 5 tabel skema + tabel `toko` (28 kode unik + statistik) +
+      177.855 baris, transaksi tunggal, idempoten (aman diimpor ulang);
+   b. (alternatif lama) `database/schema.sql` lalu
+      `database/numbers-mysql-full.sql.gz` (±2 MB).
 4. Verifikasi: buka **/admin** → baris MySQL harus menampilkan 177.855; beranda
    memuat "Nomor Terdaftar 177.855"; sitemap nomor menjadi 9 chunk
    (`/sitemap-nomor.xml`).
@@ -59,6 +61,7 @@ Dump lama menyimpan 177.855 baris sebagai SATU statement INSERT ~17 MB — di
 banyak shared cPanel melebihi `max_allowed_packet` (umumnya 16M) dan memicu
 `1153 packet bigger` / `2006 gone away` / timeout. Dump v8.5.1 ditulis ulang
 menjadi **178 statement × 1.000 baris (max ±95 KB)** — lolos di host mana pun:
+- `database/numbers-mysql-bundle.sql.gz` — **IMPOR SEKALI v10 (UTAMAKAN)**: skema lengkap 5 tabel + tabel baru `toko` (28 kode unik + statistik nyata) + 177.855 baris dalam SATU transaksi; idempoten (drop dulu, aman diulang). Diuji impor nyata MySQL 8.0.44: sukses 3,5 detik; SELECT 13 kolom aplikasi & UPDATE ala CMS terverifikasi.
 - `database/numbers-mysql-full.sql.gz` — **SKEMA + DATA, SEKALI impor** (v9.1.0: satu file = schema.sql + 177.855 baris skema v9 13 kolom — ber-id, cat_primary 31 kategori, kode_toko).
 - Penyebab gagal lain + arti tiap pesan error: PANDUAN-DEPLOY-v8.5.0.md bagian
   "Tabel arti error import phpMyAdmin" (termasuk 1046 "No database selected":
@@ -70,8 +73,8 @@ Jalankan `database/upgrade-v5-ke-v85.sql` di phpMyAdmin (pilih database → tab
 SQL): menambah kolom `kode_toko` + index lalu mengisi 28 kode via
 `ELT(CRC32(nomor) % 28 + 1, …)` — hasil **identik** dengan perhitungan
 aplikasi. Data tidak disentuh, tidak ada re-import. Database masih versi 5
-dan ingin mulai bersih? Impor `numbers-mysql-full.sql.gz` di atas (sudah
-meyertakan skema v9 + kode_toko).
+dan ingin mulai bersih? Impor `numbers-mysql-bundle.sql.gz` di atas (sudah
+menyertakan seluruh skema v9 + kode_toko + tabel toko).
 
 ## Uji lokal tanpa MySQL (untuk pengembang)
 
@@ -91,7 +94,8 @@ lalu berjalan dengan 177.855 nomor identik produksi.
 ## Rebuild artefak data (jika dataset diperbarui)
 
 ```bash
-python3 scripts/sp_build_mysql_full.py   # dump MySQL v9 → database/numbers-mysql-full.sql.gz
+python3 scripts/sp_build_mysql_bundle_v10.py  # bundel impor-sekali v10 → database/numbers-mysql-bundle.sql(.gz)
+python3 scripts/sp_build_mysql_full.py   # dump MySQL v9 (data saja) → database/numbers-mysql-full.sql.gz
 python3 scripts/sp_build_search.py       # 89 chunk pencarian instan → assets/search/
 python3 scripts/sp_gen_css_v9.py         # chip CSS warna kategori dark-only
 ```
