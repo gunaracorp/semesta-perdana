@@ -78,6 +78,7 @@ Jangan impor dump ke database lama yang sudah berisi 177.855 nomor — akan gaga
 
 | Pesan error | Artinya | Solusi |
 |---|---|---|
+| `1064 ... near 'AFTER \`ekor\`'` saat impor schema/impor-semua LAMA | schema v8.5.0 lama salah sintaks (AFTER ilegal di CREATE TABLE) | Download ulang `schema.sql` / `impor-semua-v8.5.0.sql.gz` terbaru v8.5.2 — sudah diuji impor di MySQL 8.0.43 |
 | `1046 No database selected` | Belum pilih database sebelum Import | Klik NAMA database di panel kiri → tab Import lagi |
 | `1153 Got a packet bigger than max_allowed_packet` / `2006 MySQL server has gone away` | Dump lama 1 statement 17MB terlalu besar | Pakai dump **v8.5.1** (berbatch, sudah diperbaiki) |
 | `1049 Unknown database` | Nama DB salah/berbeda prefix | Cek persis nama berprefix di MySQL Databases |
