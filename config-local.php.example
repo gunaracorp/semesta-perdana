@@ -1,0 +1,48 @@
+<?php
+/**
+ * SEMESTA PERDANA — CONTOH config-local.php (ganti nama jadi config-local.php)
+ * ---------------------------------------------------------------------------
+ * Ini adalah TEMPLATE. Salin berkas ini menjadi `config-local.php` di
+ * public_html (atau root repo saat uji), isi nilainya, selesai.
+ *
+ * ATURAN MAIN (penting — baca sekali, hemat berjam-jam):
+ *  1. config-local.php TIDAK di-commit (sudah masuk .gitignore) dan TIDAK
+ *     pernah ditimpa deploy cPanel "Update from Remote". File ini adalah
+ *     tempat SATU-SATUNYA yang benar untuk sandi MySQL asli + URL marketplace.
+ *  2. Isi HANYA kunci yang ingin ditimpa — array ini di-merge ke config.php
+ *     secara rekursif (array_replace_recursive). Kunci yang tidak disebut
+ *     mengikuti config.php repositori.
+ *  3. Sandi TIDAK PERLU dikirim ke chat/AI mana pun (hukum kerja R7).
+ *  4. Berkas ini dilindungi .htaccess (Require all denied) — tidak bisa
+ *     dibaca langsung dari browser.
+ *  5. Bila CMS Perdana (/cms) menyimpan config.php, nilai di berkas ini
+ *     TETAP menang karena dimuat setelahnya — anggap ini "lantai terakhir".
+ *
+ * Contoh yang PALING SERING dibutuhkan (hapus tanda // di depan baris):
+ */
+
+return array(
+    /*
+    // Mode penyimpanan: 'auto' (SQLite dulu, MySQL cadangan) atau 'mysql'.
+    // 'auto' adalah rekomendasi — jaring 4 lapis tetap hidup.
+    'storage' => 'auto',
+
+    'mysql' => array(
+        'host' => 'localhost',
+        'port' => 3306,
+        'name' => 'semestaperdana_database',
+        'user' => 'semestaperdana_database',
+        'pass' => 'ISI_PASSWORD_MYSQL_ASLI_ANDA_DI_SINI',
+        'charset' => 'utf8mb4',
+    ),
+
+    // Marketplace — isi URL toko asli; footer otomatis berubah dari chip
+    // "Segera" menjadi tautan aktif tanpa sentuh kode.
+    'marketplace' => array(
+        'tokopedia' => array('url' => 'https://www.tokopedia.com/toko-anda'),
+        'lazada'    => array('url' => 'https://www.lazada.co.id/shop/toko-anda'),
+        'shopee'    => array('url' => 'https://shopee.co.id/toko-anda'),
+        'tiktokshop'=> array('url' => 'https://www.tiktok.com/@toko-anda'),
+    ),
+    */
+);

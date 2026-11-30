@@ -7,3 +7,6 @@ Thumbs.db
 
 # Bundel MySQL versi mentah (20 MB) tidak masuk repo — cukup .gz yang diimpor
 database/numbers-mysql-bundle.sql
+
+# v11.1.0: pengaturan produksi pemilik — TIDAK di-commit, SELAMAT dari deploy
+config-local.php

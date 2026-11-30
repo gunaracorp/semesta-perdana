@@ -13,6 +13,19 @@ define('SP_BASE_DIR', __DIR__);
 /* ---------- muat konfigurasi ---------- */
 $CFG = require SP_BASE_DIR . '/config.php';
 
+/* ---------- v11.1.0: config-local.php — pengaturan produksi PEMILIK ----------
+   config.php milik repositori (sandi MySQL = placeholder). Pengaturan asli
+   (pass MySQL, marketplace URL, dll.) pemilik isi di config-local.php yang
+   TIDAK di-commit dan TIDAK ikut deploy — sehingga "Update from Remote"
+   tidak pernah lagi menimpa pengaturan produksi (class bug "600 nomor":
+   lapisan deploy menghapus/menimpa state produksi diam-diam). */
+if (is_file(SP_BASE_DIR . '/config-local.php')) {
+    $spLocalCfg = require SP_BASE_DIR . '/config-local.php';
+    if (is_array($spLocalCfg)) {
+        $CFG = array_replace_recursive($CFG, $spLocalCfg);
+    }
+}
+
 /* v8.5.3: mode mysql/sqlite memuat 177.855 baris ke memori — naikkan limit bila PHP
    memakai default rendah (128M) supaya render tidak fatal di hosting ketat.
    v9.0.0: mode 'auto' (default) juga ikut — rantai auto memuat dataset penuh
