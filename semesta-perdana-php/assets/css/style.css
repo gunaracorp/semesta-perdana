@@ -975,7 +975,8 @@ html[dir="rtl"] .sp-ticker-inner{animation-direction:reverse}
 }
 
 /* ================= v8.1.0 — WIDGET WHATSAPP LIVE CHAT ================= */
-.wac-fab{position:fixed;right:18px;bottom:18px;z-index:100;width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(18,140,126,.45);transition:transform .3s var(--ease),box-shadow .3s}
+/* v8.5.3: FAB kini <a> (bukan button) — tambah text-decoration:none & -webkit-tap-highlight */
+.wac-fab{position:fixed;right:18px;bottom:18px;z-index:100;width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(18,140,126,.45);transition:transform .3s var(--ease),box-shadow .3s}
 .wac-fab svg{width:30px;height:30px}
 .wac-fab:hover{transform:scale(1.07);box-shadow:0 12px 30px rgba(18,140,126,.55)}
 .wac-fab::before{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(37,211,102,.55);animation:wacPulse 2.2s ease-out infinite;pointer-events:none}

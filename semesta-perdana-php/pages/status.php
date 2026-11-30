@@ -18,6 +18,50 @@ foreach ($GLOBALS['INDEX'] as $x) { if (isset($cnt[$x['s']])) $cnt[$x['s']]++; }
 <div class="container" style="padding-top:6px">
   <?= crumb_html([[t('nav.home'), '/'], [t('stat.title'), '']]) ?>
 
+  <?php /* v8.5.3: PANEL DIAGNOSIS SUMBER DATA — fallback tidak diam-diam lagi.
+     Hijau = semua nomor dari MySQL; Merah = CSV 600 + alasan persis + cara betul. */
+  $src = $GLOBALS['SP_SRC'] ?? 'csv';
+  $err = function_exists('sp_mysql_last_error') ? sp_mysql_last_error() : null;
+  $mc  = (array)($GLOBALS['CFG']['mysql'] ?? []);
+  $mysqlOk = ($src === 'mysql');
+  ?>
+  <div class="st-rows reveal" style="margin-bottom:14px;border:1px solid <?= $mysqlOk ? 'rgba(34,197,94,.45)' : 'rgba(239,68,68,.55)' ?>;border-radius:14px;padding:6px 0;background:<?= $mysqlOk ? 'rgba(34,197,94,.06)' : 'rgba(239,68,68,.06)' ?>">
+    <div class="st-row" style="border:0">
+      <span class="st-comp" style="font-weight:800">SUMBER DATA BERANDA</span>
+      <span class="st-val" style="font-weight:800;color:<?= $mysqlOk ? '#22c55e' : '#ef4444' ?>">
+        <?= $mysqlOk ? '✅ MySQL — SEMUA ' . fmt_num(count($GLOBALS['INDEX'])) . ' nomor' : '❌ CSV 600 (FALLBACK)' ?>
+      </span>
+      <span class="st-ok" style="color:<?= $mysqlOk ? '#22c55e' : '#ef4444' ?>"><?= $mysqlOk ? 'OK' : 'GAGAL' ?></span>
+    </div>
+    <div class="st-row" style="border:0">
+      <span class="st-comp">Mode storage (config.php)</span>
+      <span class="st-val"><?= e((string)$GLOBALS['CFG']['storage']) ?></span>
+      <span class="st-ok"></span>
+    </div>
+    <div class="st-row" style="border:0">
+      <span class="st-comp">Target database (tanpa password)</span>
+      <span class="st-val"><?= e(($mc['host'] ?? '') . ':' . (string)($mc['port'] ?? '') . ' · DB ' . ($mc['name'] ?? '') . ' · user ' . ($mc['user'] ?? '')) ?></span>
+      <span class="st-ok"></span>
+    </div>
+    <?php if (!$mysqlOk): ?>
+    <div class="st-row" style="border:0">
+      <span class="st-comp">Alasan gagal</span>
+      <span class="st-val" style="color:#ef4444"><?= e((string)($err ?? 'storage bukan "mysql" di config.php')) ?></span>
+      <span class="st-ok"></span>
+    </div>
+    <div class="st-row" style="border:0">
+      <span class="st-comp">Cara memperbaiki</span>
+      <span class="st-val" style="text-align:right">
+        1) cPanel → MySQL Databases: buat/cek DB + user + password (user WAJIB di-ADD ke DB)<br>
+        2) File Manager → config.php: isi 'name', 'user', 'pass' persis sama<br>
+        3) phpMyAdmin → impor impor-semua-v8.5.0.sql.gz bila tabel numbers masih 0<br>
+        4) Muat ulang halaman ini — harus jadi ✅ hijau
+      </span>
+      <span class="st-ok"></span>
+    </div>
+    <?php endif; ?>
+  </div>
+
   <div class="st-rows reveal">
     <?php foreach ([
         [t('stat.comp_web'), PHP_OS_FAMILY . ' · ' . phpversion()],

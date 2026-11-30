@@ -13,6 +13,14 @@ define('SP_BASE_DIR', __DIR__);
 /* ---------- muat konfigurasi ---------- */
 $CFG = require SP_BASE_DIR . '/config.php';
 
+/* v8.5.3: mode mysql memuat 177.855 baris ke memori — naikkan limit bila PHP
+   memakai default rendah (128M) supaya render tidak fatal di hosting ketat.
+   Ini_set diabaikan otomatis bila host melarang (Suhosin dsb.) — aman. */
+if (($CFG['storage'] ?? 'csv') === 'mysql') {
+    $ml = (int)ini_get('memory_limit');
+    if ($ml > 0 && $ml < 512) @ini_set('memory_limit', '512M');
+}
+
 /* ---------- dasar URL ---------- */
 /* v5.1.1 FIX: deteksi HTTPS sebelumnya TERBALIK — kondisi menuntut port != 443,
    sehingga di hosting cPanel sungguhan (HTTPS di port 443) $scheme selalu 'http'

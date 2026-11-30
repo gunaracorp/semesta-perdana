@@ -159,13 +159,16 @@ function layout_footer($page) {
     </div>
     <div class="wac-foot"><?= e(t('wac.powered')) ?></div>
   </div>
-  <button class="wac-fab" id="wacFab" type="button" aria-expanded="false" aria-controls="wacPanel" aria-label="<?= e(t('wac.aria')) ?>">
+  <?php /* v8.5.3: FAB = <a> wa.me (bukan button) — WALAU JavaScript gagal/mati,
+     tap tombol hijau tetap membuka WhatsApp admin (tidak pernah blank lagi).
+     Saat JS hidup, main.js mencegah navigasi default & membuka panel chat. */ ?>
+  <a class="wac-fab" id="wacFab" href="https://wa.me/<?= e($CFG['wa_admin']) ?>?text=<?= e(rawurlencode(t('wac.greet'))) ?>" target="_blank" rel="noopener" aria-expanded="false" aria-controls="wacPanel" aria-label="<?= e(t('wac.aria')) ?>">
     <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.04 4C9.5 4 4.2 9.3 4.2 15.83c0 2.06.54 4.06 1.56 5.83L4 28l6.5-1.7a11.9 11.9 0 0 0 5.53 1.4h.01c6.53 0 11.84-5.3 11.84-11.84C27.88 9.3 22.57 4 16.04 4zm0 21.5h-.01c-1.7 0-3.37-.46-4.83-1.32l-.35-.2-3.85 1 1.03-3.75-.23-.38a9.63 9.63 0 0 1-1.48-5.14c0-5.33 4.34-9.66 9.67-9.66 2.58 0 5.01 1 6.83 2.83a9.6 9.6 0 0 1 2.83 6.84c0 5.33-4.34 9.67-9.67 9.67zm5.3-7.24c-.29-.15-1.72-.85-1.98-.94-.27-.1-.46-.15-.66.14-.2.3-.77.95-.94 1.15-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47a8.95 8.95 0 0 1-1.65-2.06c-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.19.05-.37-.02-.52-.07-.14-.66-1.58-.9-2.17-.24-.57-.48-.5-.66-.5h-.56c-.2 0-.5.07-.77.37-.27.3-1.02 1-1.02 2.43s1.04 2.82 1.19 3.02c.15.19 2.06 3.14 4.98 4.4.7.3 1.24.48 1.66.62.7.22 1.34.19 1.84.12.56-.09 1.72-.7 1.96-1.38.25-.68.25-1.26.17-1.38-.07-.12-.26-.2-.55-.34z"/></svg>
     <span class="wac-badge" id="wacBadge" aria-hidden="true">1</span>
-  </button>
+  </a>
 </div>
 <script>window.SP_WAC={admin:<?= json_encode($CFG['wa_admin']) ?>,open:<?= json_encode(t('wac.open_hint'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,ctx:<?= json_encode(t('wac.ctx_tpl'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>};</script>
-<script src="<?= e((defined('SP_BASE_PATH') ? SP_BASE_PATH : '') . '/assets/js/main.js?v=27') ?>" defer></script>
+<script src="<?= e((defined('SP_BASE_PATH') ? SP_BASE_PATH : '') . '/assets/js/main.js?v=28') ?>" defer></script>
 </body>
 </html>
     <?php

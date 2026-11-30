@@ -328,9 +328,16 @@ function sp_load_numbers() {
                 }
                 unset($opBuf, $priBuf, $catsBuf, $sBuf, $rdBuf, $ekBuf);
                 $st->closeCursor();
-                if ($rows) return $rows;
+                if ($rows) {
+                    /* v8.5.3: catat sumber data sukses (tampil di /status) */
+                    $GLOBALS['SP_SRC'] = 'mysql';
+                    $GLOBALS['SP_MYSQL_ERR'] = null;
+                    return $rows;
+                }
+                $GLOBALS['SP_MYSQL_ERR'] = 'koneksi OK tapi tabel numbers KOSONG (0 baris) — data belum diimpor: jalankan impor-semua-v8.5.0.sql.gz di phpMyAdmin';
                 if (function_exists('sp_log_error')) sp_log_error('mysql load: tabel numbers kosong — fallback CSV');
             } catch (Throwable $e) {
+                $GLOBALS['SP_MYSQL_ERR'] = 'query numbers gagal: ' . $e->getMessage();
                 if (function_exists('sp_log_error')) sp_log_error('mysql load: ' . $e->getMessage());
             }
             $rows = []; /* jatuh ke CSV */
@@ -354,6 +361,8 @@ function sp_load_numbers() {
         }
         fclose($h);
     }
+    /* v8.5.3: sumber data final = CSV (dipakai panel diagnosis /status) */
+    $GLOBALS['SP_SRC'] = 'csv';
     return $rows;
 }
 /* v4.4.0 (Hari 4): penanda histori harga — nomor dengan harga terakhir turun */

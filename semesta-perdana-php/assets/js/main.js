@@ -1001,7 +1001,12 @@ document.addEventListener('click', function (ev) {
     fab.setAttribute('aria-expanded', 'false');
     fab.focus();
   };
-  fab.addEventListener('click', function () { panel.hidden ? openPanel() : closePanel(); });
+  /* v8.5.3: FAB kini <a href="wa.me/..."> — tanpa JS tetap berfungsi (fallback
+     langsung buka WhatsApp). Dengan JS, cegah navigasi & buka panel chat. */
+  fab.addEventListener('click', function (ev) {
+    ev.preventDefault();
+    panel.hidden ? openPanel() : closePanel();
+  });
   if (closeBtn) closeBtn.addEventListener('click', closePanel);
   d.addEventListener('keydown', function (ev) {
     if (ev.key === 'Escape' && !panel.hidden) closePanel();

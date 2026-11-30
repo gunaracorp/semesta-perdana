@@ -126,6 +126,7 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | **v6.0.0** | **29-11-2026** | **👑 SUPER APP SEMESTA PERDANA v.6 — nama PT sesuai NPWP resmi PT Solusi Digital Manajemen Internasional (03.989.768.1-425.000, KPP Pratama Tasikmalaya) di 23 file; mode siang BEBAS HITAM → ungu royal (header/footer/search-row/select/nav/scrollbar + ink violet) — audit kontras 28 pasangan SEMUA AA; footer upgrade (badge Super App + blok legal NPWP + grup induk & situs resmi); KODE TOKO 28 persis induk basmallahperdana.com (dropdown 'Semua Kode' '*') + i18n 10 bahasa; CSS v12** | ✅ **Rilis** |
 | **v6.5.0** | **29-11-2026** | **🚀 RILIS BISNIS NYATA — tanpa jejak demo; rekening resmi RAHMADINI (persis induk basmallahperdana.com) di /cara-pembelian & /kontak + anti-fraud; modul marketplace TikTok Shop/Shopee/Tokopedia/Lazada (chip 'Segera'); SEO FULL-ENGINE v6.5 konsilium 46 dewan pakar (robots meta Rich Results, hreflang self-referencing, og:locale:alternate, JSON-LD Organization diperkaya NPWP/kontak/grup/sameAs, verifikasi GSC/Bing/Yandex siap tempel, robots.txt per-bot, sitemap hreflang xhtml:link, CSS v13/JS v22)** | ✅ **Rilis** |
 | **v6.5.1** | **29-11-2026** | **🔐 VERIFIKASI GOOGLE SEARCH CONSOLE AKTIF — kode resmi pemilik DHT7aoEmLtKNJ1RwCZ8BcqE4Kqtt4Ph698Lo0Mpbyjs ditetapkan di config (seo.google_site_verification); meta <meta name="google-site-verification"> otomatis tercetak di SEMUA halaman via header.php; terverifikasi render PHP 8.2 wasm 4/4 rute (/, /faq, /tentang, /katalog) 200 OK; php-wasm renderer kini permanen di scripts/preview (package.json + node_modules) + patch storage CSV khusus wasm** | ✅ **Rilis** |
+| **v8.5.3** | **30-11-2026** | **🩺 AKAR "SELALU 600" DITEMUKAN & DIHABISI — config menunjuk DB lama (semestaperdana_webid) padahal DB nyata semestaperdana_database → fallback CSV diam-diam; kini fallback TIDAK DIAM lagi: /status panel hijau/merah + alasan persis + langkah perbaikan; widget WA FAB jadi <a> wa.me (tanpa JS pun jalan); memory_limit auto-512M saat mode mysql; uji E2E 2 jalur di MySQL 8.0.43: sukses 177.855 + gagal Access denied → /status merah, situs tetap aman** | ✅ **Rilis** |
 | **v8.5.2** | **30-11-2026** | **🛠️ schema.sql: AFTER ilegal di CREATE TABLE dihapus — semua file SQL diuji IMPOR NYATA di MySQL 8.0.43 (4 jalur + parity crc32 = 0 beda + aplikasi PHP di atas MySQL asli)** | ✅ **Rilis** |
 | **v8.5.1** | **30-11-2026** | **🛠️ Dump import-proof: INSERT berbatch 1000 baris (178 statement, paket max 95KB) + file sekali-import impor-semua-v8.5.0.sql.gz** | ✅ **Rilis** |
 | **v8.5.0** | **29-11-2026** | **🏪 Kode toko masuk database (kolom+index+chip UI), upgrade SQL utk DB v5, tutorial DB dari awal** | ✅ **Rilis** |
@@ -136,6 +137,44 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | **v7.0.0** | **29-11-2026** | **🌟 SEO FULL POWER + PENGUNJUNG LIVE — schema Store/LocalBusiness sitewide (NAP, jam buka, priceRange, paymentAccepted); protokol IndexNow aktif (kunci f3a9c1e7… + file publik root, robots mencatat); llms.txt untuk mesin jawaban era-AI; robots.txt Disallow /api/; WIDGET PENGUNJUNG LIVE: /api/live sesi anonim cookie acak (tanpa IP), window 180 dtk, file data/tmp/live.json, badge hijau kiri-bawah refresh 45 dtk, floor tampilan di config; NOTIFIKASI CHECKOUT TERBARU tiap 1 menit (kartu pertama ±18 dtk) dari data/checkout-dummy.php 100 pesanan (30 katalog asli + 70 pola bangkitan, nama ter-masking); i18n 10 bahasa (grup live & co); cache-buster CSS v14 / JS v23; footer Super App v.7; halaman /riwayat-versi entri v7.0.0** | ✅ **Rilis** |
 
 ---
+
+## 🩺 v8.5.3 — Akar "Selalu 600" + Widget WA Blank Ditemukan & Dihabisi (2026-11-30)
+
+Laporan user: beranda TETAP 600 nomor padahal database sudah diimpor (phpMyAdmin
+menunjukkan tabel jadi), dan widget WhatsApp masih blank. FTP-Deploy-Action yang
+gagal (ENOTFOUND) ternyata bekas workflow lain — bukan jalur deploy repo.
+
+**Akar 600:** config.php menunjuk DB LAMA `semestaperdana_webid` / user
+`semestaperdana_web-id` (warisan hosting lama; nama user ber-hyphen bahkan tidak
+sah di cPanel) — sedangkan DB nyata hasil impor user = `semestaperdana_database`.
+Koneksi gagal → `sp_mysql.php` jatuh ke CSV 600 SECARA DIAM (memang desain
+"tidak pernah patah"), dan /status selalu mencetak "✅ OK" → tidak ada sinyal.
+
+**Akar WA blank:** kode widget v8.1.0 lengkap & benar di repo (HTML/CSS/JS+i18n);
+hosting belum pernah menerima kode baru karena jalur deploy FTP gagal terus.
+
+**Perbaikan v8.5.3:**
+1. config.php: name/user → `semestaperdana_database` (+ komentar WAJIB cek
+   cPanel → MySQL Databases; pass placeholder GANTI_DENGAN_PASSWORD_DB);
+   app_version → 8.5.3.
+2. Fallback tidak diam lagi: sp_mysql.php mencatat alasan terakhir
+   (sp_mysql_last_error) dengan pesan berbahasa manusia (Access denied →
+   petunjuk ADD USER TO DATABASE; Unknown database → buat/betulkan 'name';
+   tabel kosong → jalankan impor-semua; pdo_mysql tidak ada → aktifkan
+   ekstensi); helpers.php mencatat sumber final (SP_SRC mysql/csv).
+3. /status: PANEL DIAGNOSIS — hijau "✅ MySQL — SEMUA 177.855 nomor" ATAU
+   merah "❌ CSV 600 (FALLBACK)" + target DB (tanpa password) + alasan gagal +
+   4 langkah perbaikan bernomor.
+4. Widget WA anti-blank permanen: FAB kini `<a href="https://wa.me/62858…?text=…">`
+   — TANPA JavaScript pun tap tombol hijau langsung membuka WhatsApp admin;
+   dengan JS, main.js preventDefault & buka panel chat seperti biasa
+   (cache-buster JS v27→v28, CSS text-decoration none + tap-highlight).
+5. Memory guard: mode mysql otomatis ini_set memory_limit 512M bila PHP di
+   host memakai default 128M (render 177.855 baris butuh ±150-190M; 192M
+   terbukti cukup, 128M fatal).
+6. Harness scripts/sp_test_v853.sh (MySQL 8.0.43 portable): jalur SUKSES —
+   beranda 177.855, /status hijau, wac-fab sebagai <a>, JS v=28; jalur GAGAL —
+   /status MERAH + "Access denied…" + situs tetap aman CSV 600. Semua lolos.
 
 ## 🛠️ v8.5.2 — Semua File SQL Diuji Impor Sungguhan di MySQL 8.0.43 (2026-11-30)
 

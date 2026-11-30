@@ -16,7 +16,7 @@ return [
        (Skor Cantik, /peruntukan, e-sertifikat, cicilan, tawar harga, ticker LIVE,
        pattern builder, urgensi stok nyata, ItemList JSON-LD, image sitemap)
        + animasi ringan CSS-first. v7.0.0 — SEO FULL POWER + pengunjung live. */
-    'app_version' => '8.5.0',
+    'app_version' => '8.5.3',
 
     /* v7.0.0: PENGUNJUNG LIVE + NOTIFIKASI CHECKOUT — sosial bukti di semua halaman.
        - /api/live  : hitungan pengunjung online (sesi anonim 3 menit terakhir,
@@ -40,12 +40,19 @@ return [
                  Bila koneksi/impornya gagal, situs OTOMATIS jatuh ke CSV —
                  tidak pernah patah. Lihat docs/panduan-deploy-cpanel-v6.pdf. */
     'storage' => 'mysql',
+    /* v8.5.3 — KREDENSIAL WAJIB SAMA dengan cPanel kamu (cPanel → MySQL Databases):
+       prefix di sini = "semestaperdana_" (sesuai cPanel + screenshot phpMyAdmin).
+       Database yang sudah diimpor 177.855 baris = semestaperdana_database.
+       Yang wajib KAMU cek/isi: 'user' (harus sudah diberi ALL PRIVILEGES ke DB itu)
+       dan 'pass' (password user MySQL yang kamu buat sendiri).
+       Salah satu salah → /status menampilkan MERAH + alasan persisnya (tidak
+       diam-diam lagi). Situs tetap aman: jatuh sementara ke CSV 600. */
     'mysql' => [
-        'host'    => 'localhost',   // di hampir semua cPanel tetap 'localhost'
+        'host'    => 'localhost',                 // di hampir semua cPanel tetap 'localhost'
         'port'    => 3306,
-        'name'    => 'semestaperdana_webid',
-        'user'    => 'semestaperdana_web-id',
-        'pass'    => 'B3rk@h165165',
+        'name'    => 'semestaperdana_database',   // ← persis seperti phpMyAdmin kamu
+        'user'    => 'semestaperdana_database',   // ← cek cPanel → MySQL Databases → Current Users
+        'pass'    => 'GANTI_DENGAN_PASSWORD_DB',  // ← WAJIB GANTI: password user MySQL kamu
         'charset' => 'utf8mb4',
     ],
 

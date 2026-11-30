@@ -17,12 +17,22 @@ function sp_mysql_mode() {
     return ($GLOBALS['CFG']['storage'] ?? 'csv') === 'mysql';
 }
 
+/* v8.5.3: alasan kegagalan terakhir (ditampilkan di /status — TIDAK diam lagi).
+   null = belum ada kegagalan. String = pesan berbahasa manusia tanpa kredensial. */
+function sp_mysql_last_error() {
+    return $GLOBALS['SP_MYSQL_ERR'] ?? null;
+}
+function sp_mysql_fail(string $why) {
+    $GLOBALS['SP_MYSQL_ERR'] = $why;
+    if (function_exists('sp_log_error')) sp_log_error('mysql: ' . $why);
+}
+
 /* koneksi PDO baca-saja (memo per permintaan); null = gagal → pemanggil fallback */
 function sp_mysql_pdo() {
     static $pdo = false; /* false = belum dicoba, null = gagal, objek = siap */
     if ($pdo !== false) return $pdo;
     if (!class_exists('PDO') || !in_array('mysql', PDO::getAvailableDrivers(), true)) {
-        if (function_exists('sp_log_error')) sp_log_error('mysql: ekstensi pdo_mysql tidak tersedia');
+        sp_mysql_fail('ekstensi pdo_mysql tidak tersedia di PHP hosting — aktifkan pdo_mysql di cPanel → Select PHP Version → Extensions');
         $pdo = null;
         return null;
     }
@@ -47,7 +57,17 @@ function sp_mysql_pdo() {
             ]);
         }
     } catch (Throwable $e) {
-        if (function_exists('sp_log_error')) sp_log_error('mysql: ' . $e->getMessage());
+        /* v8.5.3: terjemahkan pesan PDO umum jadi petunjuk yang bisa dieksekusi pemilik */
+        $m = $e->getMessage();
+        $why = $m;
+        if (str_contains($m, 'Access denied')) {
+            $why = 'Access denied — user/password MySQL di config.php salah (cek cPanel → MySQL Databases → Current Users, lalu ADD USER TO DATABASE bila user belum diberi akses)';
+        } elseif (str_contains($m, 'Unknown database')) {
+            $why = 'Database "' . ($c['name'] ?? '') . '" tidak ada di hosting — buat di cPanel → MySQL Databases atau betulkan \'name\' di config.php';
+        } elseif (str_contains($m, 'Connection refused') || str_contains($m, 'getaddrinfo')) {
+            $why = 'Server MySQL tidak bisa dihubungi — host harus "localhost" di hampir semua cPanel';
+        }
+        sp_mysql_fail($why);
         $pdo = null;
     }
     return $pdo;
