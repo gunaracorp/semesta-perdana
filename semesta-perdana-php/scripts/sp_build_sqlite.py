@@ -39,7 +39,12 @@ def fnum(n):
     return ' '.join(out)
 
 ROW_RE = re.compile(
-    r"\('([^']+)',(\d+),'([A-Z]+)',(\d+),'([^']*)','([^']*)','([^']*)','([^']*)',(\d+),(\d+),(NULL|'[^']*')\)")
+    r"\('([^']+)',(\d+),'([A-Z]+)',(\d+),'([^']*)','([^']*)','([^']*)','([^']*)',(\d+),(\d+),(NULL|'[^']*')(?:,'([^']*)')?\)")
+
+import zlib as _z
+with open(os.path.join(ROOT, 'config.php'), encoding='utf-8') as _c:
+    CODES = re.findall(r"'([^']+)'", re.search(
+        r"'store_codes'\s*=>\s*\[(.*?)\]", _c.read(), re.S).group(1))
 
 def parse_dump(path):
     with open(path, encoding='utf-8', errors='replace') as fh:
@@ -49,12 +54,13 @@ def parse_dump(path):
             m = ROW_RE.match(line.rstrip().rstrip(',').rstrip(';'))
             if not m:
                 continue
-            (nomor, harga, status, umur, op, pri, cats, run_d, run_len, serial_len, ekor) = m.groups()
+            (nomor, harga, status, umur, op, pri, cats, run_d, run_len, serial_len, ekor, kode) = m.groups()
             yield dict(
                 nomor=nomor, harga=int(harga), status=status, umur_hari=int(umur),
                 operator=op, cat_primary=pri, cats=cats.split('|') if cats else [],
                 run_d=run_d, run_len=int(run_len), serial_len=int(serial_len),
                 ekor=(ekor[1:-1] if ekor != 'NULL' else None),
+                kode=kode if kode else CODES[_z.crc32(nomor.encode()) % len(CODES)],
             )
 
 def main():
@@ -70,11 +76,11 @@ def main():
         os.remove(p1)
     db = sqlite3.connect(p1)
     db.execute('CREATE TABLE numbers (id INTEGER PRIMARY KEY, nomor TEXT, operator TEXT, '
-               'kategori TEXT, status TEXT, harga_sumber INTEGER, harga_jual INTEGER)')
+               'kategori TEXT, status TEXT, harga_sumber INTEGER, harga_jual INTEGER, kode_toko TEXT)')
     for i, r in enumerate(rows, start=1):
         hj = harga_jual(r['harga'], r['cats'])
-        db.execute('INSERT INTO numbers VALUES (?,?,?,?,?,?,?)',
-                   (i, r['nomor'], r['operator'], '|'.join(r['cats']), r['status'], r['harga'], hj))
+        db.execute('INSERT INTO numbers VALUES (?,?,?,?,?,?,?,?)',
+                   (i, r['nomor'], r['operator'], '|'.join(r['cats']), r['status'], r['harga'], hj, r['kode']))
     db.commit(); db.close()
     print(f'numbers.sqlite: {total} baris → {p1}')
 
@@ -87,12 +93,13 @@ def main():
                "harga INTEGER NOT NULL, status TEXT NOT NULL, umur_hari INTEGER NOT NULL, "
                "operator TEXT NOT NULL DEFAULT '', cat_primary TEXT NOT NULL DEFAULT '', "
                "cats TEXT NOT NULL DEFAULT '', run_d TEXT NOT NULL DEFAULT '', "
-               "run_len INTEGER NOT NULL DEFAULT 1, serial_len INTEGER NOT NULL DEFAULT 1, ekor TEXT)")
+               "run_len INTEGER NOT NULL DEFAULT 1, serial_len INTEGER NOT NULL DEFAULT 1, ekor TEXT, "
+               "kode_toko TEXT NOT NULL DEFAULT '')")
     for i, r in enumerate(rows, start=1):
-        db.execute('INSERT INTO numbers VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
+        db.execute('INSERT INTO numbers VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',
                    (i, r['nomor'], r['harga'], r['status'], r['umur_hari'], r['operator'],
                     r['cat_primary'], '|'.join(r['cats']), r['run_d'], r['run_len'],
-                    r['serial_len'], r['ekor']))
+                    r['serial_len'], r['ekor'], r['kode']))
     db.commit(); db.close()
     print(f'test-mysql-schema.sqlite: {total} baris → {p2}')
     print(f'contoh harga_jual row1: sumber {rows[0]["harga"]:,} → jual {harga_jual(rows[0]["harga"], rows[0]["cats"]):,}')

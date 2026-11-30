@@ -76,6 +76,7 @@ $ld = [
   <div class="num-hero reveal">
     <div class="nh-top">
       <span class="op-chip"><?= e($x['op']) ?></span>
+      <span class="kode-chip" title="Kode toko reseller induk">🏪 <?= e($x['kode'] ?? sp_kode_toko($x['n'])) ?></span>
       <span class="status-chip <?= status_class($x['s']) ?>"><?= e(status_label($x['s'])) ?></span>
       <?php if ($spinLucky): ?><span class="lucky-chip">✦ <?= e(t('spin.lucky')) ?></span><?php endif; ?>
     </div>

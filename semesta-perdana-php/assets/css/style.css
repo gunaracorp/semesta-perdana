@@ -1025,3 +1025,9 @@ html[data-theme="light"] .wac-badge{border-color:#fff}
   html[dir="rtl"] .wac-panel{right:12px;left:12px}
 }
 @media print{.wac-root{display:none!important}}
+
+/* v8.5.0: chip kode toko reseller induk (kartu katalog + halaman nomor + hasil instan) */
+.kode-chip{font-size:.68rem;font-weight:700;letter-spacing:.5px;padding:3px 10px;border-radius:999px;
+  border:1px solid rgba(63,214,154,.35);color:var(--ok,#3fd69a);background:rgba(63,214,154,.08);
+  white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+html[data-theme="light"] .kode-chip{color:#0f8a5f;border-color:rgba(15,138,95,.35);background:rgba(15,138,95,.07)}

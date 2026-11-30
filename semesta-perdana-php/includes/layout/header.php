@@ -70,8 +70,8 @@ function layout_header($page) {
    dimuat; menjamin toggle 🌙/☀️ selalu benar walau main.js tertunda/diblokir
    service worker basi (akar masalah "tema tidak jalan" di deploy lama). */ ?>
 <script>(function(){try{var m=localStorage.getItem('sp_theme')||((window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');document.documentElement.setAttribute('data-theme',m);}catch(e){}})();</script>
-<link rel="preload" as="style" fetchpriority="high" href="<?= e($basePath . '/assets/css/style.css?v=17') ?>">
-<link rel="stylesheet" href="<?= e($basePath . '/assets/css/style.css?v=17') ?>">
+<link rel="preload" as="style" fetchpriority="high" href="<?= e($basePath . '/assets/css/style.css?v=18') ?>">
+<link rel="stylesheet" href="<?= e($basePath . '/assets/css/style.css?v=18') ?>">
 <?php /* v4.59.0 (Hari 59): PWA dasar — manifest + theme-color; SW diregistrasi di main.js */ ?>
 <link rel="manifest" href="<?= e($basePath . '/assets/manifest.webmanifest') ?>">
 <meta name="theme-color" content="#04060f">

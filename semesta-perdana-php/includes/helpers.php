@@ -280,12 +280,12 @@ function sp_load_numbers() {
         $pdo = sp_mysql_pdo();
         if ($pdo !== null) {
             try {
-                $st = $pdo->query('SELECT id, nomor, harga, status, umur_hari, operator, cat_primary, cats, run_d, run_len, serial_len, ekor FROM numbers ORDER BY id');
+                $st = $pdo->query('SELECT id, nomor, harga, status, umur_hari, operator, cat_primary, cats, run_d, run_len, serial_len, ekor, kode_toko FROM numbers ORDER BY id');
                 $now = time();
                 /* v5.1.0: nilai berulang (operator, primary, kombinasi kategori,
                    status, dsb.) dibagi satu buffer refcounted — bukan salinan
                    per baris; memuat 177 ribu baris tetap dalam batas memori */
-                $opBuf = []; $priBuf = []; $catsBuf = []; $sBuf = []; $rdBuf = []; $ekBuf = [];
+                $opBuf = []; $priBuf = []; $catsBuf = []; $sBuf = []; $rdBuf = []; $ekBuf = []; $ktBuf = [];
                 while ($r = $st->fetch(PDO::FETCH_ASSOC)) {
                     $spN = preg_replace('/\D/', '', (string)$r['nomor']);
                     $spOp = (string)$r['operator'];
@@ -302,6 +302,11 @@ function sp_load_numbers() {
                     $spRd = $rdBuf[$spRd] ?? ($rdBuf[$spRd] = $spRd);
                     $spEk = (string)$r['ekor'];
                     $spEk = $spEk === '' ? null : ($ekBuf[$spEk] ?? ($ekBuf[$spEk] = $spEk));
+                    /* v8.5.0: kode toko TERSEDITA DI DATABASE (kolom kode_toko);
+                       bila kolom kosong/belum ada (DB lama v5) → crc32 deterministik */
+                    $spKt = trim((string)($r['kode_toko'] ?? ''));
+                    if ($spKt === '') $spKt = sp_kode_toko($spN);
+                    $spKt = $ktBuf[$spKt] ?? ($ktBuf[$spKt] = $spKt);
                     $rows[] = [
                         'id' => (int)$r['id'],
                         'n'  => $spN,
@@ -315,6 +320,7 @@ function sp_load_numbers() {
                         'run_len'  => (int)$r['run_len'],
                         'slen'     => (int)$r['serial_len'],
                         'ekor'     => $spEk,
+                        'kode'     => $spKt,
                         'a'        => null,
                         'added'    => $now - ((int)$r['umur_hari']) * 86400,
                         'path'     => '/nomor/' . (int)$r['id'] . '/' . number_slug($spN),
@@ -335,12 +341,15 @@ function sp_load_numbers() {
         fgetcsv($h); // header
         while ($r = fgetcsv($h)) {
             if (count($r) < 5 || trim($r[0]) === '') continue;
+            $spN = preg_replace('/\D/', '', $r[1]);
             $rows[] = [
                 'id' => (int)$r[0],
-                'n'  => preg_replace('/\D/', '', $r[1]),
+                'n'  => $spN,
                 'p'  => (float)$r[2],
                 's'  => trim($r[3]) !== '' ? trim($r[3]) : 'AVAILABLE',
                 'd'  => (int)$r[4],
+                /* v8.5.0: kode toko selalu ada di baris (crc32 deterministik utk CSV) */
+                'kode' => sp_kode_toko($spN),
             ];
         }
         fclose($h);
@@ -639,6 +648,8 @@ function card_html($x) {
     $bkChip = isset($bkMap[$x['n']]) ? '<span class="bk-chip">⏳ ' . e(t('book.until', ['d' => date('d-m H:i', $bkMap[$x['n']])])) . '</span>' : '';
     return '<article class="num-card">'
         . '<div class="nc-top"><span class="op-chip">' . e($x['op']) . '</span>'
+        /* v8.5.0: chip kode toko reseller induk di setiap kartu */
+        . '<span class="kode-chip" title="Kode toko reseller induk">🏪 ' . e($x['kode'] ?? sp_kode_toko($x['n'])) . '</span>'
         . '<span class="status-chip ' . status_class($x['s']) . '">' . e($label) . '</span>' . $bkChip . '</div>'
         . '<div class="num">' . e(fnum($x['n'])) . '</div>'
         /* v8.0.0: badge Skor Cantik — kemewahan pola 0-100, pembeda industri */

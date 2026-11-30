@@ -5,7 +5,7 @@ Marketplace nomor cantik premium Indonesia — PHP murni, tanpa database wajib,
 tanpa Composer, tanpa build step. Upload ke shared hosting Indonesia dan
 langsung jalan.
 
-> Status: **produksi v8.2.0** — 10 bahasa penuh (692 kunci/bahasa, paritas
+> Status: **produksi v8.5.0** — 10 bahasa penuh (692 kunci/bahasa, paritas
 > terverifikasi otomatis), **177.855 nomor via MySQL** (pencarian instan 89 chunk,
 > sitemap 9 chunk × 20rb) dengan fallback CSV 600 anti-crash, PWA + service worker
 > network-first + offline shell, widget WhatsApp live chat,
@@ -32,8 +32,8 @@ langsung jalan.
 ## ✨ Fitur lengkap
 
 ### Katalog & pencarian
-- **177.855 nomor dari MySQL** (dataset induk basmallahperdana.com; Telkomsel, XL, AXIS, Indosat, TRI, Smartfren) — pola praterkomputasi saat impor, tanpa analisis per permintaan; fallback CSV 600 premium bila DB gagal (situs tak pernah patah). SOP: `docs/mysql-mode.md`.
-- **Pencarian instan 177.855 nomor client-side** — 89 chunk lazy-load (muat seperlunya sampai 12 hasil tercapai), pola wildcard `*8888*`, `0812*`, `*1212*`, `*88` tanpa round-trip server.
+- **177.855 nomor dari MySQL** (dataset induk basmallahperdana.com; Telkomsel, XL, AXIS, Indosat, TRI, Smartfren) — pola praterkomputasi saat impor + **KODE TOKO tersimpan di kolom `kode_toko`** (28 kode reseller induk, terindeks, chip 🏪 di katalog/detail/instan); fallback CSV 600 premium bila DB gagal (situs tak pernah patah). SOP: `docs/mysql-mode.md` + `PANDUAN-DEPLOY-v8.5.0.md`; upgrade DB lama v5: `database/upgrade-v5-ke-v85.sql`.
+- **Pencarian instan 177.855 nomor client-side** — 89 chunk lazy-load + kode toko per baris, pola wildcard `*8888*`, `0812*`, `*1212*`, `*88` tanpa round-trip server.
 - **Pattern Builder visual** — 4 slot digit + penempatan awalan/tengah/ekoran, query wildcard dibangun live.
 - **Filter & sort lengkap** — operator, kategori pola, rentang harga, status; sort `Paling Cantik` (skor), harga, terbaru.
 - **Halaman kategori & operator** dengan meta SEO sendiri (judul, deskripsi, intro panjang).

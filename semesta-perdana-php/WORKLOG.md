@@ -126,11 +126,40 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | **v6.0.0** | **29-11-2026** | **👑 SUPER APP SEMESTA PERDANA v.6 — nama PT sesuai NPWP resmi PT Solusi Digital Manajemen Internasional (03.989.768.1-425.000, KPP Pratama Tasikmalaya) di 23 file; mode siang BEBAS HITAM → ungu royal (header/footer/search-row/select/nav/scrollbar + ink violet) — audit kontras 28 pasangan SEMUA AA; footer upgrade (badge Super App + blok legal NPWP + grup induk & situs resmi); KODE TOKO 28 persis induk basmallahperdana.com (dropdown 'Semua Kode' '*') + i18n 10 bahasa; CSS v12** | ✅ **Rilis** |
 | **v6.5.0** | **29-11-2026** | **🚀 RILIS BISNIS NYATA — tanpa jejak demo; rekening resmi RAHMADINI (persis induk basmallahperdana.com) di /cara-pembelian & /kontak + anti-fraud; modul marketplace TikTok Shop/Shopee/Tokopedia/Lazada (chip 'Segera'); SEO FULL-ENGINE v6.5 konsilium 46 dewan pakar (robots meta Rich Results, hreflang self-referencing, og:locale:alternate, JSON-LD Organization diperkaya NPWP/kontak/grup/sameAs, verifikasi GSC/Bing/Yandex siap tempel, robots.txt per-bot, sitemap hreflang xhtml:link, CSS v13/JS v22)** | ✅ **Rilis** |
 | **v6.5.1** | **29-11-2026** | **🔐 VERIFIKASI GOOGLE SEARCH CONSOLE AKTIF — kode resmi pemilik DHT7aoEmLtKNJ1RwCZ8BcqE4Kqtt4Ph698Lo0Mpbyjs ditetapkan di config (seo.google_site_verification); meta <meta name="google-site-verification"> otomatis tercetak di SEMUA halaman via header.php; terverifikasi render PHP 8.2 wasm 4/4 rute (/, /faq, /tentang, /katalog) 200 OK; php-wasm renderer kini permanen di scripts/preview (package.json + node_modules) + patch storage CSV khusus wasm** | ✅ **Rilis** |
+| **v8.5.0** | **29-11-2026** | **🏪 Kode toko masuk database (kolom+index+chip UI), upgrade SQL utk DB v5, tutorial DB dari awal** | ✅ **Rilis** |
 | **v8.2.0** | **29-11-2026** | **🗄️ Restorasi full database 177.855 nomor (kode toko basmallahperdana.com) + sw.js + tema anti-flash + search 89 chunk** | ✅ **Rilis** |
 | **v8.1.1** | **29-11-2026** | **🛠️ Audit final + bugfix (3): sitemap guard ×2, count-up beranda hidup; README full rewrite; penutup proyek** | ✅ **Rilis final** |
 | **v8.1.0** | **29-11-2026** | **💬 Widget WhatsApp live chat — FAB kanan-bawah → panel chat (chip cepat, input bebas, konteks nomor otomatis, i18n 10 bahasa)** | ✅ **Rilis** |
 | **v8.0.0** | **29-11-2026** | **👑 MAHAKARYA — gabungan 10 fitur terkaya industri nomor cantik (Skor Cantik 0-100, /peruntukan numerologi, e-sertifikat, cicilan, tawar harga, ticker LIVE, pattern builder, urgensi stok nyata, ItemList JSON-LD, image sitemap) + animasi ringan CSS-first + i18n 10 bahasa penuh** | ✅ **Rilis** |
 | **v7.0.0** | **29-11-2026** | **🌟 SEO FULL POWER + PENGUNJUNG LIVE — schema Store/LocalBusiness sitewide (NAP, jam buka, priceRange, paymentAccepted); protokol IndexNow aktif (kunci f3a9c1e7… + file publik root, robots mencatat); llms.txt untuk mesin jawaban era-AI; robots.txt Disallow /api/; WIDGET PENGUNJUNG LIVE: /api/live sesi anonim cookie acak (tanpa IP), window 180 dtk, file data/tmp/live.json, badge hijau kiri-bawah refresh 45 dtk, floor tampilan di config; NOTIFIKASI CHECKOUT TERBARU tiap 1 menit (kartu pertama ±18 dtk) dari data/checkout-dummy.php 100 pesanan (30 katalog asli + 70 pola bangkitan, nama ter-masking); i18n 10 bahasa (grup live & co); cache-buster CSS v14 / JS v23; footer Super App v.7; halaman /riwayat-versi entri v7.0.0** | ✅ **Rilis** |
+
+---
+
+## 🏪 v8.5.0 — Kode Toko di Database + Tutorial DB Dari Awal (2026-11-29)
+
+Permintaan pemilik: database v5 yang sudah pernah dibuat tetap bisa dipakai,
+kategori lengkap + kode toko kedeteksi semua, tutorial terbaru, upgrade ke 8.5.
+
+**Inti perubahan — kode toko jadi bagian database sungguhan:**
+- `schema.sql` v8.5: kolom `kode_toko VARCHAR(8) + idx_kode_toko` di tabel `numbers`.
+- `database/numbers-mysql-full.sql` regenerasi penuh **12 kolom** (177.855 baris)
+  via `scripts/sp_build_mysql_full.py`; verifikasi crc lintas bahasa
+  PHP=Python=MySQL (`081311666616` → `GN`), distribusi 28 kode merata ±6.400/kode.
+- **Upgrade mulus DB v5 tanpa re-import**: `database/upgrade-v5-ke-v85.sql`
+  (ALTER + UPDATE ELT(CRC32(nomor)%28+1, …28 kode…)) — hasil identik sp_kode_toko().
+- **UI**: chip 🏪 di kartu katalog (card_html), halaman detail nomor (number.php),
+  dan hasil pencarian instan (kolom ke-8 chunk, main.js r[7]); CSS `.kode-chip`
+  mode terang+gelap; CSS v18 / JS v27 (cache-bust).
+- **Lapisan data**: SELECT MySQL +kode_toko (buffer refcounted), baris CSV +kode
+  (crc32), numbers.sqlite (sp_db) + test-mysql-schema.sqlite ikut menyimpan kode.
+- **Dokumentasi**: `PANDUAN-DEPLOY-v8.5.0.md` (jalur A: DB dari awal; jalur B:
+  upgrade v5 → v8.5 tanpa re-import) + `docs/mysql-mode.md` diperbarui.
+
+**Uji jalur MySQL penuh (SP_MYSQL_TEST_DSN=sqlite, 177.855 nomor):** home 200 +
+statistik 177.855, kartu katalog menampilkan 🏪 kode, detail nomor chip 🏪,
+filter dropdown Kode (28) menyaring, pencarian instan menampilkan 🏪, 10 halaman
+kategori + halaman operator 200, sitemap-nomor 9 chunk, tema dark→light, panel
+WA terbuka, banner versi v8.5.0.
 
 ---
 

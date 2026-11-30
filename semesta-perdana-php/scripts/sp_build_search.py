@@ -33,7 +33,18 @@ def fnum(n):
     return ' '.join(out)
 
 ROW_RE = re.compile(
-    r"\('([^']+)',(\d+),'([A-Z]+)',(\d+),'([^']*)','([^']*)','([^']*)','([^']*)',(\d+),(\d+),(NULL|'[^']*')\)")
+    r"\('([^']+)',(\d+),'([A-Z]+)',(\d+),'([^']*)','([^']*)','([^']*)','([^']*)',(\d+),(\d+),(NULL|'[^']*')(?:,'([^']*)')?\)")
+
+import zlib as _z
+
+def kode_of(nomor, ada):
+    if ada:
+        return ada
+    return CODES[_z.crc32(nomor.encode()) % len(CODES)]
+
+with open(os.path.join(ROOT, 'config.php'), encoding='utf-8') as _c:
+    CODES = re.findall(r"'([^']+)'", re.search(
+        r"'store_codes'\s*=>\s*\[(.*?)\]", _c.read(), re.S).group(1))
 
 def main():
     os.makedirs(OUT, exist_ok=True)
@@ -61,19 +72,20 @@ def main():
             m = ROW_RE.match(line.rstrip().rstrip(',').rstrip(';'))
             if not m:
                 continue
-            (nomor, harga, status, umur, op, pri, cats, run_d, run_len, serial_len, ekor) = m.groups()
+            (nomor, harga, status, umur, op, pri, cats, run_d, run_len, serial_len, ekor, kode) = m.groups()
             total += 1
             cat_list = cats.split('|') if cats else []
             row = [total, nomor, op, cat_list,
                    harga_jual(int(harga), cat_list), status,
-                   '/nomor/%d/%s' % (total, fnum(nomor).replace(' ', '-'))]
+                   '/nomor/%d/%s' % (total, fnum(nomor).replace(' ', '-')),
+                   kode_of(nomor, kode)]
             cur.append(row)
             if len(cur) >= CHUNK:
                 flush()
     flush()
 
     idx_meta['meta'] = {'total': total, 'chunk': CHUNK, 'chunks': len(chunks),
-                        'kolom': ['id', 'nomor', 'op', 'kategori', 'harga_jual', 'status', 'path']}
+                        'kolom': ['id', 'nomor', 'op', 'kategori', 'harga_jual', 'status', 'path', 'kode']}
     with open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8') as fh:
         json.dump(idx_meta, fh, ensure_ascii=False, separators=(',', ':'))
     print(f'search: {total} nomor → {len(chunks)} chunk di {OUT}')

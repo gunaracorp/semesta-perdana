@@ -40,6 +40,15 @@ Untuk mod_php, `.htaccess` v8.2.0 sudah menyetel otomatis.
 | Halaman 500 / kosong | memory_limit rendah | 512M (MultiPHP INI) |
 | Pencarian instan masih 600 | cache aset lama | Aset memakai `?v=` — SW v8.2.0 network-first; Ctrl+F5 |
 
+## Sudah punya database versi 5? Upgrade tanpa re-import
+
+Jalankan `database/upgrade-v5-ke-v85.sql` di phpMyAdmin (pilih database → tab
+SQL): menambah kolom `kode_toko` + index lalu mengisi 28 kode via
+`ELT(CRC32(nomor) % 28 + 1, …)` — hasil **identik** dengan perhitungan
+aplikasi. Data tidak disentuh, tidak ada re-import. Database masih versi 5
+dan ingin mulai bersih? Ikuti "Impor via phpMyAdmin" di atas (skema v8.5 +
+dump v8.5 sudah menyertakan kode_toko).
+
 ## Uji lokal tanpa MySQL (untuk pengembang)
 
 `includes/sp_mysql.php` membaca `SP_MYSQL_TEST_DSN` (PDO DSN apa pun, mis.
