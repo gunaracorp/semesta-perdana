@@ -1,11 +1,17 @@
-# SEMESTA PERDANA — v10.0.0 FINAL 💜 AMETHIS IMPERIUM
+# SEMESTA PERDANA — v11.0.0 🌅 AURORA IMPERIUM
 
 **Dunia Nomor Cantik dalam Satu Semesta.**
 Marketplace nomor cantik premium Indonesia — PHP murni, tanpa database wajib,
 tanpa Composer, tanpa build step. Upload ke shared hosting Indonesia dan
 langsung jalan — kini lengkap dengan **CMS Perdana** untuk pemilik.
 
-> Status: **produksi v10.0.0 FINAL "AMETHIS IMPERIUM"** — permintaan pemilik terpenuhi:
+> Status: **produksi v11.0.0 "AURORA IMPERIUM"** — tema terang final: porselen aurora
+> (`#f7f5fc`) + tinta indigo (`#1b1240`) + violet kekaisaran (`#6d28d9`); SEMUA kontras
+> teks terukur WCAG AA ≥ 4,5:1 oleh `scripts/sp_v11_aurora_css.py` (9 token inti + 38 chip
+> kategori/operator). FIX akar bug "kategori/katalog kosong": `.reveal{opacity:0}` permanen
+> bila main.js gagal/cache lama → kini progressive enhancement (konten selalu terlihat,
+> animasi reveal hanya saat JS siap). Riwayat v10 — **produksi v10.0.0 FINAL "AMETHIS
+> IMPERIUM"** — permintaan pemilik terpenuhi:
 > warna branding diganti TOTAL (emas → amethis imperium, tetap satu tema gelap tanpa
 > mode siang/malam), semua bug diperburu, dan **CMS Perdana (/cms)** menghadirkan
 > panel kelola ala WordPress. Bug "600 nomor" dimusnahkan DUA LAPIS:

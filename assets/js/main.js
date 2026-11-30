@@ -107,22 +107,29 @@
     }
   });
 
-  /* reveal on scroll */
+  /* v11.0.0 reveal on scroll — PROGRESSIVE ENHANCEMENT: konten default
+     terlihat tanpa JS. Penyembunyian (.rv) dipasang DI SINI tepat sebelum
+     IO observe; bila JS macet/terlempar, catch mengembalikan tampilan.
+     Fix untuk bug "katalog/kategori kosong" pada v10. */
   var reveals = d.querySelectorAll('.reveal');
   if (reveals.length && 'IntersectionObserver' in window && !REDUCED) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    try {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach(function (el) { el.classList.add('rv'); io.observe(el); });
+      /* v4.0.0: stagger otomatis — anak grid tanpa data-d diberi --i berurutan */
+      d.querySelectorAll('.grid, .cat-grid, .adv-grid, .mini-grid, .hero-stats').forEach(function (grid) {
+        var i = 0;
+        grid.querySelectorAll(':scope > .reveal').forEach(function (el) {
+          if (!el.hasAttribute('data-d')) el.style.setProperty('--i', Math.min(i++, 9));
+        });
       });
-    }, { threshold: 0.12 });
-    reveals.forEach(function (el) { io.observe(el); });
-    /* v4.0.0: stagger otomatis — anak grid tanpa data-d diberi --i berurutan */
-    d.querySelectorAll('.grid, .cat-grid, .adv-grid, .mini-grid, .hero-stats').forEach(function (grid) {
-      var i = 0;
-      grid.querySelectorAll(':scope > .reveal').forEach(function (el) {
-        if (!el.hasAttribute('data-d')) el.style.setProperty('--i', Math.min(i++, 9));
-      });
-    });
+    } catch (e) {
+      reveals.forEach(function (el) { el.classList.remove('rv'); el.classList.add('in'); });
+    }
   } else {
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
@@ -152,7 +159,7 @@
         var a = 0.25 + 0.55 * Math.abs(Math.sin(ts * 0.012 * st.s + st.p));
         ctx.beginPath();
         ctx.arc(st.x, st.y, st.r, 0, 7);
-        ctx.fillStyle = st.g ? 'rgba(230,217,255,' + a + ')' : (st.v ? 'rgba(167,139,250,' + (a * 0.85) + ')' : 'rgba(214,222,246,' + (a * 0.9) + ')');
+        ctx.fillStyle = st.g ? 'rgba(124,58,237,' + a + ')' : (st.v ? 'rgba(192,38,211,' + (a * 0.85) + ')' : 'rgba(109,40,217,' + (a * 0.9) + ')');
         ctx.fill();
       }
       if (met) {
@@ -160,7 +167,7 @@
         ctx.beginPath();
         ctx.moveTo(met.x, met.y);
         ctx.lineTo(met.x - met.vx * 6, met.y - met.vy * 6);
-        ctx.strokeStyle = 'rgba(230,217,255,.6)';
+        ctx.strokeStyle = 'rgba(124,58,237,.5)';
         ctx.lineWidth = 1.2;
         ctx.stroke();
         if (met.life <= 0 || met.x > w + 40) met = null;
@@ -1051,5 +1058,5 @@ document.addEventListener('click', function (ev) {
 /* ===== v8.2.0: banner versi di konsol — verifikasi deploy jadi mudah ===== */
 (function () {
   var ver = (document.querySelector('.v-chip') || {}).textContent || '';
-  try { console.log('%c👑 SEMESTA PERDANA ' + ver + ' — DB 177.855 nomor · 10 bahasa · PWA · v10', 'color:#c39bff;font-weight:bold'); } catch (e) {}
+  try { console.log('%c🌅 SEMESTA PERDANA ' + ver + ' — DB 177.855 nomor · 10 bahasa · PWA · v11', 'color:#7c3aed;font-weight:bold'); } catch (e) {}
 })();

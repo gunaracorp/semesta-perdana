@@ -11,6 +11,7 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 
 | Versi | Tanggal | Judul Upgrade | Status |
 |---|---|---|---|
+| v11.0.0 | 2026-12-01 | AURORA IMPERIUM — tema terang final (porselen + tinta indigo, WCAG AA terukur) + FIX akar bug kategori/katalog kosong (.reveal opacity:0 permanen → progressive enhancement) | ✅ Rilis |
 | v10.0.1 HOTFIX | 2026-12-01 | CI benar-benar lengkap: langkah verifikasi CSV penuh (177.855) + kredensial CMS masuk deploy.yml (v10.0.0 hanya sempat di worktree, tidak ikut commit) + README intro duplikat dibuang | ✅ Rilis |
 | v10.0.1+ | 2026-12-01 | BUNDEL MYSQL IMPOR-SEKALI: database/numbers-mysql-bundle.sql(.gz) — 5 tabel skema + tabel baru `toko` (28 kode unik + statistik) + 177.855 baris dlm 1 transaksi; builder scripts/sp_build_mysql_bundle_v10.py masuk repo; diuji impor NYATA MySQL 8.0.44 portable (3,5 dtk, idempoten, SELECT 13 kolom + UPDATE CMS cocok); pesan /status & helpers + docs/mysql-mode.md + README diarahkan ke bundel | ✅ Rilis |
 | v10.0.0 FINAL | 2026-11-30 | AMETHIS IMPERIUM — rebrand warna total + CMS Perdana (/cms) + jaring data anti-'600' + fix CI | ✅ Rilis |
@@ -148,6 +149,36 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 ## 🛠️ Infra CI — deploy.yml "Invalid workflow file" diperbaiki (2026-11-30)
 
 Perbaikan infrastruktur CI murni — **tanpa perubahan aplikasi, tanpa bump `app_version`** (chip footer tetap `v9.1.2`).
+
+## v11.0.0 — "AURORA IMPERIUM" (2026-12-01)
+
+**Upgrade warna FINAL tema terang + FIX akar bug kategori/katalog kosong.** Laporan pemilik:
+situs sudah jalan di MySQL, tetapi kategori/katalog tidak terlihat apa pun (gelap bertumpuk);
+permintaan: warna terang, teks wajib jelas, versi final.
+
+1. **DIAGNOSIS AKAR DUA LAPIS** — (a) STRUKTURAL: `.reveal{opacity:0}` di CSS v10 membuat
+   panel filter, kartu kategori & kartu nomor TIDAK PERNAH MUNCUL bila main.js gagal dimuat
+   (cache lama/JS error) — IntersectionObserver tak pernah menambah `.in`. FIX: progressive
+   enhancement — konten default TERLIHAT tanpa JS; penyembunyian sesaat (class `.rv`) dipasang
+   main.js tepat sebelum observe, dibungkus try/catch yang mengembalikan tampilan.
+   (b) VISUAL: tema gelap amethyst diganti TOTAL.
+2. **AURORA IMPERIUM (LUMINOUS PORCELAIN)** — porselen `#f7f5fc` + tinta indigo `#1b1240` +
+   violet kekaisaran `#6d28d9`/`#7c3aed`; aurora & bintang jadi gosip ungu di fajar; tombol
+   utama putih di violet pekat; permukaan gelap tersisa hanya scrim/modal & header WA.
+3. **KONTRAS TERUKUR (WCAG 2 luminansi)** — 9 token inti 4,78–16,09:1; 38 chip kategori/
+   operator (31 kategori Prisma Nusa hue-dipertahankan + 7 operator) 4,65–7,39:1 — SEMUA
+   ≥ 4,5 AA; generator `scripts/sp_v11_aurora_css.py` (aserti keras + auto-darken) masuk repo.
+4. **SWEEP PENUH 1.016 BARIS CSS** — header, drawer mobile, bottom-nav, footer, modal, toast,
+   inst-panel, ticker, sp-live/sp-co, heat/pa bar, prt-ring, pay/fin/pb, testi/status/cmp/
+   qris/versi, select & input, scrollbar, lang-menu, WA widget (hijau merek AA `#0b7f46`),
+   sertifikat jadi kertas terang, invoice tetap putih; swatch Prisma dot = warna chip baru.
+5. **IDENTITAS PENUNJANG** — favicon & logo SVG (header/footer) regenerasi violet; theme-color
+   `#f7f5fc`; manifest v11; offline.html terang; halaman rate-limit terang; CMS default aksen
+   `#6d28d9`; /warna ditulis ulang (swatch kontras dihitung nyata di latar terang).
+6. **CACHE** — CSS v23 / JS v35 / SW `sp-v11.0.0` (cache lama dihapus saat activate).
+
+QA: asersi transformer lolos (57 pola lama nihil, kurung seimbang, tabel kontras hijau penuh);
+sisa verifikasi browser & deploy mengikuti alur biasa.
 
 ## v10.0.1 HOTFIX — "CI LENGKAP SEPANUARNYA" (2026-12-01)
 

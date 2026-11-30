@@ -1,10 +1,10 @@
 <?php
-/* Halaman: Sistem Warna PRISMA NUSA (/warna) — v10.0.0 "AMETHIS IMPERIUM"
+/* Halaman: Sistem Warna PRISMA NUSA (/warna) — v11.0.0 "AURORA IMPERIUM"
    Mahakarya warna Semesta Perdana: seluruh token warna situs ditampilkan
    hidup dengan hex, kontras WCAG 2.1 yang DIHITUNG NYATA (sp_contrast),
-   dan prinsip pakai. v9.1.0: SATU tema gelap kontras absolut — setiap
-   teks diuji terhadap latar TUNGGAL (#04060f); teks terang hanya di
-   latar gelap, teks gelap hanya di latar terang (tombol amethis).
+   dan prinsip pakai. v11.0.0: SATU tema terang kontras absolut — setiap
+   teks diuji terhadap latar TUNGGAL (#f7f5fc); teks gelap hanya di latar
+   terang, teks putih hanya di permukaan violet pekat (tombol utama).
    Transparansi penuh ala design system publik — klik swatch = salin hex. */
 $page = [
     'title' => t('warna.title') . ' — ' . $CFG['site_name'],
@@ -13,14 +13,14 @@ $page = [
 ];
 layout_header($page);
 
-$DARK_BG  = '#0a0616'; $DARK_INK = '#f1edfa';
-$BRAND = ['acc2' => '#e6d9ff', 'acc' => '#c39bff', 'acc-deep' => '#9b74ff'];
+$DARK_BG  = '#f7f5fc'; $DARK_INK = '#1b1240';
+$BRAND = ['acc2' => '#4c1d95', 'acc' => '#6d28d9', 'acc-deep' => '#7c3aed'];
 $OPS = [
-    'TELKOMSEL' => '#ff5c7a', 'XL' => '#4d9fff', 'AXIS' => '#c76bff',
-    'INDOSAT' => '#ffc44d', 'TRI' => '#3fd6c8', 'SMARTFREN' => '#ff9d5c',
-    'LAINNYA' => '#a8b4c4',
+    'TELKOMSEL' => '#be123c', 'XL' => '#1d4ed8', 'AXIS' => '#a21caf',
+    'INDOSAT' => '#96590b', 'TRI' => '#0e7490', 'SMARTFREN' => '#b23b0b',
+    'LAINNYA' => '#52607d',
 ];
-$STATUS = [['ok', '#3fd69a'], ['warn', '#f0b429'], ['bad', '#e2606c'], ['hide', '#8891a8']];
+$STATUS = [['ok', '#0b7d4f'], ['warn', '#96590b'], ['bad', '#c22e56'], ['hide', '#665e8d']];
 
 /* hitungan kategori dari inventaris NYATA (chip menampilkan jumlah) */
 $catCounts = [];
@@ -29,12 +29,12 @@ foreach ($GLOBALS['INDEX'] as $x) {
     foreach ($x['cats'] as $c) $catCounts[$c] = ($catCounts[$c] ?? 0) + 1;
 }
 
-/** kartu swatch v9.1.0: warna live pada latar gelap TUNGGAL + kontras dihitung nyata */
+/** kartu swatch v11.0.0: warna live pada latar terang TUNGGAL + kontras dihitung nyata */
 function warna_swatch($name, $code, $hex, $count = null, $note = '') {
-    $dBg = '#0a0616';
+    $dBg = '#f7f5fc';
     $c = sp_contrast($hex, $dBg);
     $wc = $c >= 4.5 ? 'AA' : ($c >= 3 ? 'AA-B' : 'LOW');
-    $onHex = sp_contrast('#0a0616', $hex) >= 4.5 ? '#0a0616' : '#1c1143';
+    $onHex = sp_contrast('#1b1240', $hex) >= 4.5 ? '#1b1240' : '#ffffff';
     $h = '<div class="sw-card reveal" data-copy="' . e(strtoupper($hex)) . '" tabindex="0" role="button" aria-label="' . e($name . ' — salin hex ' . $hex) . '">'
         . '<div class="sw-view" style="background:' . e($hex) . '"><span class="sw-sample" style="color:' . e($onHex) . ';text-shadow:none">Aa 0812</span></div>'
         . '<div class="sw-body"><div class="sw-name">' . e($name) . ($code !== '' ? ' <span class="sw-code">' . e($code) . '</span>' : '') . '</div>'
@@ -50,7 +50,7 @@ echo page_hero(t('warna.kicker'), t('warna.title'), t('warna.sub'), true);
 <div class="container" style="padding-top:6px">
   <?= crumb_html([[t('nav.home'), '/'], [t('warna.title'), '']]) ?>
 
-  <?php /* ---- 1. INTI BRAND — emas imperial di atas kosmos ---- */ ?>
+  <?php /* ---- 1. INTI BRAND — aurora porcelain + violet kekaisaran ---- */ ?>
   <section class="sec" style="padding-block:34px 10px">
     <div class="sec-head reveal"><span class="sec-k"><?= e(t('warna.core_k')) ?></span>
       <h2 class="sec-t"><?= e(t('warna.core_t')) ?></h2>
@@ -58,7 +58,7 @@ echo page_hero(t('warna.kicker'), t('warna.title'), t('warna.sub'), true);
     <div class="grid cards">
       <?php
       $bgD = sp_contrast($DARK_INK, $DARK_BG);
-      echo '<div class="sw-card reveal"><div class="sw-view" style="background:linear-gradient(135deg,#0a0616,#110a22)"><span class="sw-sample" style="color:#f1edfa">Aa 0812</span></div><div class="sw-body"><div class="sw-name">' . e(t('warna.core_bg')) . ' <span class="sw-code">60%</span></div><div class="sw-hex"><span class="sw-hex-d">' . e($DARK_BG) . '</span></div><div class="sw-wc">WCAG ink ' . number_format($bgD, 1, ',', '.') . ':1 · teks ink di latar kosmos</div></div></div>';
+      echo '<div class="sw-card reveal"><div class="sw-view" style="background:linear-gradient(135deg,#f7f5fc,#efeaf8)"><span class="sw-sample" style="color:#1b1240">Aa 0812</span></div><div class="sw-body"><div class="sw-name">' . e(t('warna.core_bg')) . ' <span class="sw-code">60%</span></div><div class="sw-hex"><span class="sw-hex-d">' . e($DARK_BG) . '</span></div><div class="sw-wc">WCAG ink ' . number_format($bgD, 1, ',', '.') . ':1 · tinta indigo di latar porselen</div></div></div>';
       foreach ($BRAND as $k => $hex) {
         $nm = ['acc2' => t('warna.core_gold2'), 'acc' => t('warna.core_gold'), 'acc-deep' => t('warna.core_golddeep')][$k];
         echo warna_swatch($nm, '30%', $hex);

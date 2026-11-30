@@ -37,7 +37,7 @@ function layout_header($page) {
 <?php endif; ?>
 <?php if (!empty($CFG['seo']['yandex_site_verification'])): ?><meta name="yandex-verification" content="<?= e($CFG['seo']['yandex_site_verification']) ?>">
 <?php endif; ?>
-<meta name="theme-color" content="#0a0616">
+<meta name="theme-color" content="#f7f5fc">
 <?php /* v6.5.0: geo-targeting lokal (Bing & mesin lokal) — Tasikmalaya, Jawa Barat */ ?>
 <meta name="geo.region" content="ID-JB">
 <meta name="geo.placename" content="Tasikmalaya, Jawa Barat, Indonesia">
@@ -60,7 +60,7 @@ function layout_header($page) {
 <meta name="twitter:image:alt" content="<?= e($page['title']) ?> — <?= e($CFG['site_name']) ?>">
 <meta name="twitter:title" content="<?= e($page['title']) ?>">
 <meta name="twitter:description" content="<?= e($desc) ?>">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%230a0616'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%23a98bf7' stroke-width='2.5'/%3E%3Ccircle cx='53' cy='14' r='3.5' fill='%23cbaaff'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23cbaaff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%236d28d9'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%23e9ddff' stroke-width='2.5'/%3E%3Ccircle cx='53' cy='14' r='3.5' fill='%23ffffff'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23ffffff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <?php /* v4.10.0 audit: weight 800 tak terpakai dihapus; v4.11.0 (Hari 11): CSS font non-render-blocking + preload CSS utama */ ?>
@@ -69,14 +69,14 @@ function layout_header($page) {
 <?php /* v9.1.0 "SATU CAHAYA": sistem tema siang/malam DIHAPUS TOTAL (permintaan
    pemilik) — satu tema gelap kontras absolut; tidak ada lagi localStorage
    sp_theme, tombol 🌙, atau anti-flash script yang bisa membuat tombol mati. */ ?>
-<link rel="preload" as="style" fetchpriority="high" href="<?= e($basePath . '/assets/css/style.css?v=22') ?>">
-<link rel="stylesheet" href="<?= e($basePath . '/assets/css/style.css?v=22') ?>">
+<link rel="preload" as="style" fetchpriority="high" href="<?= e($basePath . '/assets/css/style.css?v=23') ?>">
+<link rel="stylesheet" href="<?= e($basePath . '/assets/css/style.css?v=23') ?>">
 <?php /* v10.0.0 CMS: override aksen brand dari CMS (config.brand_accent) —
    kosong = pakai bawaan tema AMETHIS IMPERIUM */ ?>
 <?php if (function_exists('sp_accent_vars') && !empty($CFG['brand_accent'])): ?><style><?= sp_accent_vars($CFG['brand_accent']) ?></style><?php endif; ?>
 <?php /* v4.59.0 (Hari 59): PWA dasar — manifest + theme-color; SW diregistrasi di main.js */ ?>
 <link rel="manifest" href="<?= e($basePath . '/assets/manifest.webmanifest') ?>">
-<meta name="theme-color" content="#0a0616">
+<meta name="theme-color" content="#f7f5fc">
 <?php
 /* v6.5.0 (dewan SEO 46 pakar): JSON-LD sitewide diperkaya — identitas entitas
    lengkap (logo, NPWP, alamat, kontak, grup induk, marketplace sameAs) agar
@@ -174,7 +174,7 @@ if (!empty($CFG['live']['checkout']) && is_file(SP_BASE_DIR . '/data/checkout-du
 <header class="site-header" id="siteHeader">
   <div class="container h-in">
     <a class="brand" href="<?= e(url('/')) ?>" aria-label="<?= e($CFG['site_name']) ?>">
-      <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="rgba(169,139,247,.08)" stroke="rgba(169,139,247,.5)"/><circle cx="32" cy="32" r="24" fill="none" stroke="#a98bf7" stroke-width="1.7"/><ellipse cx="32" cy="32" rx="30" ry="12" fill="none" stroke="rgba(203,170,255,.35)" stroke-width="1" transform="rotate(-18 32 32)"/><circle cx="53" cy="20" r="2.6" fill="#cbaaff"/><text x="32" y="41" font-family="Georgia,serif" font-size="26" fill="#cbaaff" text-anchor="middle">S</text></svg>
+      <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="rgba(109,40,217,.08)" stroke="rgba(109,40,217,.5)"/><circle cx="32" cy="32" r="24" fill="none" stroke="#6d28d9" stroke-width="1.7"/><ellipse cx="32" cy="32" rx="30" ry="12" fill="none" stroke="rgba(124,58,237,.35)" stroke-width="1" transform="rotate(-18 32 32)"/><circle cx="53" cy="20" r="2.6" fill="#4c1d95"/><text x="32" y="41" font-family="Georgia,serif" font-size="26" fill="#4c1d95" text-anchor="middle">S</text></svg>
       <span class="brand-txt"><span class="brand-name"><?= e($CFG['site_name']) ?></span><span class="brand-tag"><?= e(t('brand_tag')) ?></span></span>
     </a>
     <nav class="nav" id="mainNav" aria-label="<?= e(t('nav.aria')) ?>">

@@ -32,7 +32,7 @@ $artMeta = [ ['apa-itu-nomor-cantik', 1767844800], ['memilih-nomor-untuk-bisnis'
     <div class="hero-copy">
       <span class="kicker"><?= e(t('hero.badge')) ?></span>
       <?php /* v4.99.0 (Hari 99): chip pengumuman rilis sempurna */ ?>
-      <p style="margin:10px 0 0"><a href="<?= e(url('/riwayat-versi')) ?>" style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid rgba(169,139,247,.4);background:rgba(169,139,247,.08);color:var(--acc2);font-size:.78rem;font-weight:700;text-decoration:none">🏆 <?= e(t('rel.chip')) ?></a></p>
+      <p style="margin:10px 0 0"><a href="<?= e(url('/riwayat-versi')) ?>" style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid rgba(109,40,217,.4);background:rgba(109,40,217,.08);color:var(--acc2);font-size:.78rem;font-weight:700;text-decoration:none">🏆 <?= e(t('rel.chip')) ?></a></p>
       <h1><?= e(t('hero.title')) ?> <span class="accent"><?= e(t('hero.accent')) ?></span></h1>
       <p class="lead"><?= e(t('hero.sub')) ?></p>
       <form class="search-box" action="<?= e(url('/katalog')) ?>" method="get" role="search">

@@ -534,12 +534,12 @@ layout_header($page);
 <?php elseif ($spTab === 'tampilan'): $accCur = (string)($GLOBALS['CFG']['brand_accent'] ?? ''); ?>
   <div class="cms-card">
     <h3>Warna aksen situs</h3>
-    <p class="hint">Mengganti aksen brand (tombol, chip, judul gradient, glow) di SELURUH situs tanpa sentuh CSS. Bawaan v10: <b>#c39bff</b> (Amethis Imperium). Kosongkan lalu simpan untuk kembali ke bawaan.</p>
+    <p class="hint">Mengganti aksen brand (tombol, chip, judul gradient, glow) di SELURUH situs tanpa sentuh CSS. Bawaan v11: <b>#6d28d9</b> (Aurora Imperium). Kosongkan lalu simpan untuk kembali ke bawaan.</p>
     <form method="post" action="<?= e(url('/cms/tampilan')) ?>" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
       <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
       <input type="hidden" name="cms_action" value="save_accent">
-      <input type="color" name="accent" value="<?= e($accCur !== '' ? $accCur : '#c39bff') ?>" style="width:70px;height:44px;border-radius:12px;border:1px solid var(--line2);background:rgba(9,6,24,.6);padding:4px">
-      <span style="color:var(--muted);font-size:.84rem">Hex: <code style="color:var(--acc2)"><?= e($accCur !== '' ? $accCur : 'bawaan (#c39bff)') ?></code></span>
+      <input type="color" name="accent" value="<?= e($accCur !== '' ? $accCur : '#6d28d9') ?>" style="width:70px;height:44px;border-radius:12px;border:1px solid var(--line2);background:rgba(27,18,64,.06);padding:4px">
+      <span style="color:var(--muted);font-size:.84rem">Hex: <code style="color:var(--acc2)"><?= e($accCur !== '' ? $accCur : 'bawaan (#6d28d9)') ?></code></span>
       <button class="btn btn-gold btn-sm" type="submit">Simpan Warna</button>
     </form>
   </div>

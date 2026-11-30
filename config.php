@@ -1,5 +1,11 @@
 <?php
 /** SEMESTA PERDANA — konfigurasi situs
+ * v11.0.0 "AURORA IMPERIUM" — (1) tema terang total: porselen aurora +
+ *     tinta indigo, kontras WCAG AA dihitung penuh (token inti + 38 chip
+ *     kategori/operator); (2) FIX akar bug "kategori/katalog kosong":
+ *     .reveal tidak lagi opacity:0 permanen — konten terlihat tanpa JS,
+ *     penyembunyian sesaat hanya saat JS siap (.rv oleh main.js);
+ *     (3) cache CSS v23 / JS v35 / SW sp-v11.0.0;
  * v10.0.0 FINAL "AMETHIS IMPERIUM" — (1) rebrand warna total emas→amethis;
  * (2) CMS Perdana /cms (login session+CSRF; edit pengaturan/nomor/artikel/
  *     warna aksen/sandi — setiap simpanan dibackup & divalidasi otomatis;
@@ -12,7 +18,7 @@
  * https://github.com/gunaracorp/semesta-perdana
  */
 return array (
-  'app_version' => '10.0.0',
+  'app_version' => '11.0.0',
   'live' => 
   array (
     'enabled' => true,
