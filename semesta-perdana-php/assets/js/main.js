@@ -614,8 +614,10 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     } else {
       html = m.slice(0, 12).map(function (r) {
         var sold = r[5] !== 'AVAILABLE';
+        /* v9.0.0: label kategori utama (PRISMA NUSA) di hasil instan */
+        var catL = r[8] && L.cats_lbl ? (L.cats_lbl[r[8]] || '') : '';
         return '<a class="inst-item' + (sold ? ' sold' : '') + '" role="option" href="' + r[6] + '">'
-          + '<b>' + fmtNum(r[1]) + '</b><span>' + r[2] + ' · ' + fmtRp(r[4]) + (r[7] ? ' · 🏪 ' + r[7] : '') + (sold ? ' · ' + (L.inst_none || '') : '') + '</span></a>';
+          + '<b>' + fmtNum(r[1]) + '</b><span>' + (catL ? catL + ' · ' : '') + r[2] + ' · ' + fmtRp(r[4]) + (r[7] ? ' · 🏪 ' + r[7] : '') + (sold ? ' · ' + (L.inst_none || '') : '') + '</span></a>';
       }).join('');
       if (m.length > 12) html += '<a class="inst-more" href="/katalog?q=' + encodeURIComponent(q) + '">' + (L.inst_more || '').replace('{n}', String(m.length)) + '</a>';
     }

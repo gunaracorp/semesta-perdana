@@ -1,16 +1,29 @@
-# MySQL Mode — Full Database 177.855 Nomor (v8.2.0)
+# Sumber Data — Dari Mode MySQL ke Rantai AUTO v9 (177.855 Nomor)
+
+> **v9.0.0 "PRISMA NUSA" — BACA INI DULU:** bug "situs hanya 600" sudah dibunuh
+> secara struktural. `config.php` kini `'storage' => 'auto'` — rantai sumber
+> **SQLite penuh (database/numbers.sqlite v9, 177.855 nomor, ikut repo, TANPA
+> setup apa pun) → MySQL (opsional) → CSV 600 (jaring aman)**. Upload repo ke
+> hosting → langsung 177.855. Semua keputusan sumber tampil keras di **/status**.
+> Dokumen di bawah tetap valid untuk Anda yang ingin sumber MySQL live.
 
 Sumber data resmi: **dataset nomor induk basmallahperdana.com** — dump penuh
 `database/numbers-mysql-full.sql` (177.855 nomor, kolom pola praterkomputasi:
-`operator, cat_primary, cats, run_d, run_len, serial_len, ekor`).
+`operator, cat_primary, cats, run_d, run_len, serial_len, ekor`) ATAU — sejak
+v9 — `database/numbers.sqlite` (skema v9, dibangun `php scripts/sp_build_sqlite_v9.php`,
+menggunakan mesin kategori aplikasi yang sama).
 
-## Kenapa situs bisa "hanya 600"?
+## Kenapa situs bisa "hanya 600" (dan kenapa itu tidak akan terjadi lagi di v9)?
 
-`config.php` memakai `'storage' => 'mysql'`. Bila koneksi/tabel MySQL **gagal**
+Pada v8, `config.php` memakai `'storage' => 'mysql'`. Bila koneksi/tabel MySQL **gagal**
 (impornya belum dilakukan, kredensial salah, atau ekstensi `pdo_mysql` mati),
 aplikasi **jatuh diam-diam ke CSV 600 premium** agar situs tidak patah. Ini
-desain anti-crash v5.1.0 — bukan bug. Cek status nyata: **/admin** (blok
-"Penyimpanan") atau error log di `data/tmp/`.
+desain anti-crash v5.1.0 — bukan bug, tapi jebakan.
+
+v9 menghapus jebakan itu: mode `auto` mencoba SQLite dulu (file ikut repo — tidak
+bisa "belum diimpor"), lalu MySQL, lalu CSV — dan **tidak pernah diam**: panel
+**/status** menampilkan baris ① SQLite, ② MySQL, ③ CSV beserta alasan manusiawi
+dan langkah perbaikan bila fallback terjadi.
 
 ## Impor via phpMyAdmin (cPanel) — 3 langkah
 

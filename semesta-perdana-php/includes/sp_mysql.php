@@ -12,9 +12,11 @@
    per permintaan — analisis penuh hanya untuk nomor yang benar-benar tampil
    (analisis malas via sp_ensure_a di helpers.php). */
 
-/* mode aktif? storage='mysql' di config.php */
+/* mode aktif? storage='mysql' ATAU 'auto' (v9: auto juga mencoba MySQL
+   sebagai sumber kedua bila SQLite gagal) di config.php */
 function sp_mysql_mode() {
-    return ($GLOBALS['CFG']['storage'] ?? 'csv') === 'mysql';
+    $m = (string)($GLOBALS['CFG']['storage'] ?? 'csv');
+    return $m === 'mysql' || $m === 'auto';
 }
 
 /* v8.5.3: alasan kegagalan terakhir (ditampilkan di /status — TIDAK diam lagi).

@@ -18,44 +18,95 @@ foreach ($GLOBALS['INDEX'] as $x) { if (isset($cnt[$x['s']])) $cnt[$x['s']]++; }
 <div class="container" style="padding-top:6px">
   <?= crumb_html([[t('nav.home'), '/'], [t('stat.title'), '']]) ?>
 
-  <?php /* v8.5.3: PANEL DIAGNOSIS SUMBER DATA — fallback tidak diam-diam lagi.
-     Hijau = semua nomor dari MySQL; Merah = CSV 600 + alasan persis + cara betul. */
-  $src = $GLOBALS['SP_SRC'] ?? 'csv';
-  $err = function_exists('sp_mysql_last_error') ? sp_mysql_last_error() : null;
-  $mc  = (array)($GLOBALS['CFG']['mysql'] ?? []);
-  $mysqlOk = ($src === 'mysql');
+  <?php /* v9.0.0: PANEL DIAGNOSIS RANTAI SUMBER — seluruh keputusan data
+     tampil keras: SQLite (utama) → MySQL (opsional) → CSV (jaring aman).
+     Hijau = sumber aktif penuh 177.855; Merah hanya saat CSV 600 final.
+     Setiap sumber menampilkan status + alasan manusiawi tanpa kredensial. */
+  $src   = $GLOBALS['SP_SRC'] ?? 'csv';
+  $why   = $GLOBALS['SP_SRC_WHY'] ?? null;
+  $sqErr = $GLOBALS['SP_SQLITE_ERR'] ?? null;
+  $myErr = function_exists('sp_mysql_last_error') ? sp_mysql_last_error() : null;
+  $mc    = (array)($GLOBALS['CFG']['storage'] === 'mysql' || $GLOBALS['CFG']['storage'] === 'auto' ? ($GLOBALS['CFG']['mysql'] ?? []) : []);
+  $total = count($GLOBALS['INDEX']);
+  $full  = $total >= 100000; /* dataset penuh? (CSV 600 = false) */
+  $okC   = '#22c55e'; $badC = '#ef4444'; $dimC = '#8b93ab'; $warnC = '#f0b429';
+
+  $sqFile = SP_BASE_DIR . '/database/numbers.sqlite';
+  $sqInfo = ['ada' => is_file($sqFile), 'kb' => is_file($sqFile) ? (int)(filesize($sqFile) / 1024) : 0];
+  $sqVer  = null;
+  if ($sqInfo['ada'] && class_exists('PDO') && in_array('sqlite', PDO::getAvailableDrivers(), true)) {
+    try {
+      $pdoS = new PDO('sqlite:' . $sqFile, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+      $q = $pdoS->query("SELECT v FROM meta WHERE k='version'");
+      $sqVer = $q ? $q->fetchColumn() : false;
+    } catch (Throwable $e) { $sqVer = false; }
+  }
+  $sqOk    = ($src === 'sqlite');
+  $myOk    = ($src === 'mysql');
+  $csvLast = ($src === 'csv');
+  $sqState = $sqOk ? 'AKTIF' : ($sqErr !== null ? 'DILEWATI' : ($GLOBALS['CFG']['storage'] === 'csv' ? 'DIKONFIGURASI MATI' : 'DILEWATI'));
   ?>
-  <div class="st-rows reveal" style="margin-bottom:14px;border:1px solid <?= $mysqlOk ? 'rgba(34,197,94,.45)' : 'rgba(239,68,68,.55)' ?>;border-radius:14px;padding:6px 0;background:<?= $mysqlOk ? 'rgba(34,197,94,.06)' : 'rgba(239,68,68,.06)' ?>">
+  <div class="st-rows reveal" style="margin-bottom:14px;border:1px solid <?= $full ? 'rgba(34,197,94,.45)' : 'rgba(239,68,68,.55)' ?>;border-radius:14px;padding:6px 0;background:<?= $full ? 'rgba(34,197,94,.06)' : 'rgba(239,68,68,.06)' ?>">
     <div class="st-row" style="border:0">
       <span class="st-comp" style="font-weight:800">SUMBER DATA BERANDA</span>
-      <span class="st-val" style="font-weight:800;color:<?= $mysqlOk ? '#22c55e' : '#ef4444' ?>">
-        <?= $mysqlOk ? '✅ MySQL — SEMUA ' . fmt_num(count($GLOBALS['INDEX'])) . ' nomor' : '❌ CSV 600 (FALLBACK)' ?>
+      <span class="st-val" style="font-weight:800;color:<?= $full ? $okC : $badC ?>">
+        <?= $full
+          ? '✅ ' . ($src === 'sqlite' ? 'SQLite' : ($src === 'mysql' ? 'MySQL' : 'CSV')) . ' — SEMUA ' . fmt_num($total) . ' nomor (PENUH)'
+          : '❌ CSV ' . fmt_num($total) . ' (FALLBACK) — dataset penuh tidak terpakai' ?>
       </span>
-      <span class="st-ok" style="color:<?= $mysqlOk ? '#22c55e' : '#ef4444' ?>"><?= $mysqlOk ? 'OK' : 'GAGAL' ?></span>
+      <span class="st-ok" style="color:<?= $full ? $okC : $badC ?>"><?= $full ? 'OK' : 'GAGAL' ?></span>
     </div>
     <div class="st-row" style="border:0">
       <span class="st-comp">Mode storage (config.php)</span>
-      <span class="st-val"><?= e((string)$GLOBALS['CFG']['storage']) ?></span>
+      <span class="st-val"><?= e((string)$GLOBALS['CFG']['storage']) ?> — rantai: SQLite → MySQL → CSV</span>
+      <span class="st-ok"></span>
+    </div>
+    <?php /* --- baris 1: SQLite --- */ ?>
+    <div class="st-row" style="border:0">
+      <span class="st-comp">① SQLite penuh — database/numbers.sqlite</span>
+      <span class="st-val" style="color:<?= $sqOk ? $okC : ($sqErr ? $warnC : $dimC) ?>">
+        <?= $sqOk
+          ? '✅ AKTIF — ' . fmt_num($total) . ' baris · skema meta v9'
+          : ($sqInfo['ada']
+            ? '⚠ ' . $sqState . ' · file ada (' . fmt_num($sqInfo['kb']) . ' KB · versi skema ' . ((string)$sqVer === false ? 'TIDAK ADA (bukan v9)' : e((string)$sqVer)) . ')'
+              . ($sqErr ? ' · ' . e($sqErr) : '')
+            : '⚠ ' . $sqState . ' · file tidak ada — jalankan: php scripts/sp_build_sqlite_v9.php') ?>
+      </span>
+      <span class="st-ok" style="color:<?= $sqOk ? $okC : ($sqErr ? $warnC : $dimC) ?>"><?= $sqOk ? 'OK' : 'SKIP' ?></span>
+    </div>
+    <?php /* --- baris 2: MySQL --- */ ?>
+    <div class="st-row" style="border:0">
+      <span class="st-comp">② MySQL — <?= e(($mc['host'] ?? '') . ' · DB ' . ($mc['name'] ?? '—') . ' · user ' . ($mc['user'] ?? '—')) ?></span>
+      <span class="st-val" style="color:<?= $myOk ? $okC : (($GLOBALS['CFG']['storage'] === 'mysql' || $myErr) ? $warnC : $dimC) ?>">
+        <?= $myOk
+          ? '✅ AKTIF — ' . fmt_num($total) . ' baris'
+          : ($GLOBALS['CFG']['storage'] === 'mysql'
+            ? '⚠ dipaksa mode mysql namun gagal · ' . e((string)($myErr ?? 'tidak diketahui'))
+            : ($myErr ? '⚠ opsional · ' . e($myErr) : 'opsional — dilewati (SQLite sudah memenuhi)')) ?>
+      </span>
+      <span class="st-ok" style="color:<?= $myOk ? $okC : $dimC ?>"><?= $myOk ? 'OK' : 'SKIP' ?></span>
+    </div>
+    <?php /* --- baris 3: CSV --- */ ?>
+    <div class="st-row" style="border:0">
+      <span class="st-comp">③ CSV premium — data/numbers.csv (jaring aman)</span>
+      <span class="st-val" style="color:<?= $csvLast ? $badC : $dimC ?>">
+        <?= $csvLast ? '❌ DIPAKAI — hanya ' . fmt_num($total) . ' nomor' : 'siaga (tidak dipakai)' ?>
+      </span>
+      <span class="st-ok" style="color:<?= $csvLast ? $badC : $dimC ?>"><?= $csvLast ? 'AKTIF' : 'SIAGA' ?></span>
+    </div>
+    <?php if (!$full): ?>
+    <div class="st-row" style="border:0">
+      <span class="st-comp">Alasan jatuh ke fallback</span>
+      <span class="st-val" style="color:#ef4444"><?= e((string)($why ?? 'tidak diketahui')) ?></span>
       <span class="st-ok"></span>
     </div>
     <div class="st-row" style="border:0">
-      <span class="st-comp">Target database (tanpa password)</span>
-      <span class="st-val"><?= e(($mc['host'] ?? '') . ':' . (string)($mc['port'] ?? '') . ' · DB ' . ($mc['name'] ?? '') . ' · user ' . ($mc['user'] ?? '')) ?></span>
-      <span class="st-ok"></span>
-    </div>
-    <?php if (!$mysqlOk): ?>
-    <div class="st-row" style="border:0">
-      <span class="st-comp">Alasan gagal</span>
-      <span class="st-val" style="color:#ef4444"><?= e((string)($err ?? 'storage bukan "mysql" di config.php')) ?></span>
-      <span class="st-ok"></span>
-    </div>
-    <div class="st-row" style="border:0">
-      <span class="st-comp">Cara memperbaiki</span>
+      <span class="st-comp">Cara memperbaiki (paling cepat dulu)</span>
       <span class="st-val" style="text-align:right">
-        1) cPanel → MySQL Databases: buat/cek DB + user + password (user WAJIB di-ADD ke DB)<br>
-        2) File Manager → config.php: isi 'name', 'user', 'pass' persis sama<br>
-        3) phpMyAdmin → impor impor-semua-v8.5.0.sql.gz bila tabel numbers masih 0<br>
-        4) Muat ulang halaman ini — harus jadi ✅ hijau
+        1) Pastikan database/numbers.sqlite ter-upload ke hosting (ada di repo) — tanpa setup apa pun ini sudah cukup<br>
+        2) Bila file hilang: jalankan php scripts/sp_build_sqlite_v9.php lalu upload ulang hasilnya<br>
+        3) Bila ingin MySQL live: cPanel → MySQL Databases (user di-ADD ke DB) → impor impor-semua-v8.5.0.sql.gz → isi config.php<br>
+        4) Muat ulang halaman ini — baris atas harus ✅ PENUH 177.855
       </span>
       <span class="st-ok"></span>
     </div>

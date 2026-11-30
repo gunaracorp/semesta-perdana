@@ -86,19 +86,79 @@ function detect_operator($num) {
 }
 
 /* ---------- kategori pola ---------- */
+/* v9.0.0 "PRISMA NUSA": 10 → 31 kategori — SEMUA kategori induk
+   basmallahperdana.com kini terwakili (Triple…Octa, ABC ABC, ABCD ABCD,
+   ABAB CDCD, AAA BBB, 10–12 digit) PLUS kategori eksklusif yang TIDAK ada
+   di induk (Palindrom, Ekor Hoki 68/78/99, Ekor Kembar, Angka Hoki,
+   Super Cantik). Satu sumber kebenaran untuk slug, kode, warna & ikon —
+   dipakai katalog, kategori, kartu, sitemap, dan /warna. Warna = token
+   "Prisma Nusa" (pasangan dark/light dihitung WCAG, lihat /warna). */
 function sp_cat_meta() {
     return [
-        'kembar'    => ['slug' => 'kembar',       'code' => '×2'],
-        'pasangan'  => ['slug' => 'pasangan',     'code' => 'ABCD ABCD'],
-        'berurutan' => ['slug' => 'berurutan',    'code' => '1234 ↑'],
-        'ekor88'    => ['slug' => 'ekor-88',      'code' => '×88'],
-        'ekor00'    => ['slug' => 'ekor-00',      'code' => '×00'],
-        'abab'      => ['slug' => 'pola-ab-ab',   'code' => 'AB AB'],
-        'aabb'      => ['slug' => 'pola-aa-bb',   'code' => 'AA BB'],
-        'abba'      => ['slug' => 'pola-ab-ba',   'code' => 'AB BA'],
-        'tahun'     => ['slug' => 'tahun',        'code' => '20XX'],
-        'simetris'  => ['slug' => 'simetris',     'code' => 'AB BA AB'],
+        /* --- 10 kategori warisan (slug & kunci TIDAK berubah — URL lama aman) --- */
+        'kembar'    => ['slug' => 'kembar',       'code' => '×2',         'g' => 'run',  'c' => '#5ee7d0', 'cl' => '#0c7d69'],
+        'pasangan'  => ['slug' => 'pasangan',     'code' => 'ABCD ABCD',  'g' => 'pas',  'c' => '#ff8b9e', 'cl' => '#a42840'],
+        'berurutan' => ['slug' => 'berurutan',    'code' => '1234 ↑',     'g' => 'run',  'c' => '#ffe066', 'cl' => '#8a7000'],
+        'ekor88'    => ['slug' => 'ekor-88',      'code' => '×88',        'g' => 'ekor', 'c' => '#f2cd72', 'cl' => '#7a5f12'],
+        'ekor00'    => ['slug' => 'ekor-00',      'code' => '×00',        'g' => 'ekor', 'c' => '#d5dfe8', 'cl' => '#4c5866'],
+        'abab'      => ['slug' => 'pola-ab-ab',   'code' => 'AB AB',      'g' => 'pola', 'c' => '#4fd8f0', 'cl' => '#0a6c80'],
+        'aabb'      => ['slug' => 'pola-aa-bb',   'code' => 'AA BB',      'g' => 'pola', 'c' => '#7db4ff', 'cl' => '#1d5cb8'],
+        'abba'      => ['slug' => 'pola-ab-ba',   'code' => 'AB BA',      'g' => 'pola', 'c' => '#9aaaff', 'cl' => '#3548b8'],
+        'tahun'     => ['slug' => 'tahun',        'code' => '20XX',       'g' => 'lain', 'c' => '#66e39a', 'cl' => '#167a45'],
+        'simetris'  => ['slug' => 'simetris',     'code' => 'AB BA AB',   'g' => 'pola', 'c' => '#a8b6ff', 'cl' => '#3c4fc4'],
+        /* --- kategori tingkat kembaran (paritas induk) --- */
+        'triple'    => ['slug' => 'triple',       'code' => '×3',         'g' => 'run',  'c' => '#6fc3ff', 'cl' => '#0b5e8f'],
+        'kwartet'   => ['slug' => 'kwartet',      'code' => '×4',         'g' => 'run',  'c' => '#b39aff', 'cl' => '#5a3fb8'],
+        'panca'     => ['slug' => 'panca',        'code' => '×5',         'g' => 'run',  'c' => '#ff8fc0', 'cl' => '#a4296b'],
+        'hexa'      => ['slug' => 'hexa',         'code' => '×6',         'g' => 'run',  'c' => '#ffc66b', 'cl' => '#8a5a0c'],
+        'septa'     => ['slug' => 'septa',        'code' => '×7',         'g' => 'run',  'c' => '#b8e986', 'cl' => '#4a7a1c'],
+        'octa'      => ['slug' => 'octa',         'code' => '×8',         'g' => 'run',  'c' => '#e6c268', 'cl' => '#7a5f12'],
+        /* --- pasangan & pola gabungan (paritas induk) --- */
+        'pasangan4' => ['slug' => 'pasangan-abcd-abcd', 'code' => 'ABCD ABCD', 'g' => 'pas', 'c' => '#ff6b81', 'cl' => '#961f35'],
+        'ababab'    => ['slug' => 'pola-ab-ab-ab','code' => 'AB AB AB',   'g' => 'pola', 'c' => '#43e3cf', 'cl' => '#0b7a6d'],
+        'abcabc'    => ['slug' => 'pola-abc-abc', 'code' => 'ABC ABC',    'g' => 'pas',  'c' => '#4be0a4', 'cl' => '#0e7a52'],
+        'ababcdcd'  => ['slug' => 'pola-abab-cdcd','code' => 'ABAB CDCD', 'g' => 'pola', 'c' => '#d29aff', 'cl' => '#6a2fb0'],
+        'aaabbb'    => ['slug' => 'pola-aaa-bbb', 'code' => 'AAA BBB',    'g' => 'pola', 'c' => '#ffab6b', 'cl' => '#994b0c'],
+        /* --- panjang nomor (paritas induk) --- */
+        'digit10'   => ['slug' => 'nomor-10-digit','code' => '10 digit',  'g' => 'digit','c' => '#a8b4c4', 'cl' => '#47566a'],
+        'digit11'   => ['slug' => 'nomor-11-digit','code' => '11 digit',  'g' => 'digit','c' => '#d4b34a', 'cl' => '#7a6210'],
+        'digit12'   => ['slug' => 'nomor-12-digit','code' => '12 digit',  'g' => 'digit','c' => '#8fb8f7', 'cl' => '#2c5aa0'],
+        /* --- kategori eksklusif v9 (TIDAK ada di induk) --- */
+        'palindrom' => ['slug' => 'palindrom',    'code' => '123321',     'g' => 'pola', 'c' => '#d8b4fe', 'cl' => '#6b28b8'],
+        'ekorK'     => ['slug' => 'ekor-kembar',  'code' => '×XX',        'g' => 'ekor', 'c' => '#ecd9a8', 'cl' => '#8a6d1d'],
+        'ekor68'    => ['slug' => 'ekor-68',      'code' => '×68',        'g' => 'ekor', 'c' => '#52e6b4', 'cl' => '#0c7a55'],
+        'ekor78'    => ['slug' => 'ekor-78',      'code' => '×78',        'g' => 'ekor', 'c' => '#f0a878', 'cl' => '#94501a'],
+        'ekor99'    => ['slug' => 'ekor-99',      'code' => '×99',        'g' => 'ekor', 'c' => '#f27fb5', 'cl' => '#a42f6e'],
+        'hoki'      => ['slug' => 'hoki',         'code' => '168/888',    'g' => 'lain', 'c' => '#ff8f7d', 'cl' => '#a83226'],
+        'super'     => ['slug' => 'super-cantik', 'code' => '★90+',       'g' => 'lain', 'c' => '#82d4ff', 'cl' => '#1063a8'],
     ];
+}
+/* v9.0.0: palet "PRISMA NUSA" — hex dark (default) & light per kategori.
+   sp_cat_colors() dipakai halaman /warna & generator CSS; jangan duplikat
+   nilai hex di tempat lain. */
+function sp_cat_colors() {
+    $out = [];
+    foreach (sp_cat_meta() as $k => $m) { $out[$k] = ['dark' => $m['c'], 'light' => $m['cl']]; }
+    return $out;
+}
+/* v9.0.0: hex → rgb array (untuk rgba border/background chip di /warna) */
+function sp_hex_rgb($hex) {
+    $hex = ltrim((string)$hex, '#');
+    if (strlen($hex) !== 6 || !ctype_xdigit($hex)) return [0, 0, 0];
+    return [hexdec(substr($hex, 0, 2)), hexdec(substr($hex, 2, 2)), hexdec(substr($hex, 4, 2))];
+}
+/* v9.0.0: kontras WCAG 2.1 relatif luminansi — dipakai halaman /warna
+   untuk MENJAMIN setiap token lolos ambang AA pada teks normal/besar. */
+function sp_rel_lum($hex) {
+    $rgb = sp_hex_rgb($hex);
+    $lin = [];
+    foreach ($rgb as $v) { $v /= 255; $lin[] = $v <= 0.03928 ? $v / 12.92 : pow(($v + 0.055) / 1.055, 2.4); }
+    return 0.2126 * $lin[0] + 0.7152 * $lin[1] + 0.0722 * $lin[2];
+}
+function sp_contrast($a, $b) {
+    $l1 = sp_rel_lum($a); $l2 = sp_rel_lum($b);
+    $hi = max($l1, $l2); $lo = min($l1, $l2);
+    return ($hi + 0.05) / ($lo + 0.05);
 }
 function cat_by_slug($slug) {
     foreach (sp_cat_meta() as $key => $meta) {
@@ -115,7 +175,14 @@ function fnum($n) {
 }
 function number_slug($n) { return str_replace(' ', '-', fnum($n)); }
 
-/* ---------- mesin pola (nomor asli tidak pernah diubah) ---------- */
+/* ---------- mesin pola v9 (nomor asli tidak pernah diubah) ----------
+   v9.0.0: satu-satunya sumber kategori untuk SEMUA mode data (CSV, SQLite,
+   MySQL) — script builder SQLite memakai fungsi ini persis, jadi paritas
+   builder↔aplikasi terjamin secara konstruksi. Komponen baru: tingkat
+   kembaran granular (×3…×8), pasangan 8-digit (ABCD ABCD), ABC ABC,
+   AB AB AB, ABAB CDCD, AAA BBB, panjang 10/11/12 digit, palindrom penuh,
+   ekor kembar & ekor hoki (68/78/99), angka hoki (168/888/999), dan
+   Super Cantik (Skor Cantik ≥ 90). */
 function max_run($s) {
     $best = ['d' => $s[0], 'len' => 1]; $cur = 1;
     $len = strlen($s);
@@ -157,6 +224,8 @@ function analyze_number($num) {
     $pat = null;
     if ($l6[0] === $l6[2] && $l6[2] === $l6[4] && $l6[1] === $l6[3] && $l6[3] === $l6[5] && $l6[0] !== $l6[1]) {
         $pat = 'ababab'; $cats[] = 'abab';
+        /* v9.0.0: AB AB AB kini kategori sendiri (paritas kategori induk) */
+        $cats[] = 'ababab';
     } elseif ($a === $b && $c === $d && $b !== $c) { $pat = 'aabb'; $cats[] = 'aabb'; }
     elseif ($a === $c && $b === $d && $a !== $b) { $pat = 'abab'; $cats[] = 'abab'; }
     elseif ($a === $d && $b === $c && $a !== $b) { $pat = 'abba'; $cats[] = 'abba'; }
@@ -183,15 +252,61 @@ function analyze_number($num) {
     $ekor = null;
     if (substr($num, -2) === '88') { $ekor = '88'; $cats[] = 'ekor88'; }
     elseif (substr($num, -2) === '00') { $ekor = '00'; $cats[] = 'ekor00'; }
+    elseif (substr($num, -2) === '68') { $ekor = '68'; $cats[] = 'ekor68'; }
+    elseif (substr($num, -2) === '78') { $ekor = '78'; $cats[] = 'ekor78'; }
+    elseif (substr($num, -2) === '99') { $ekor = '99'; $cats[] = 'ekor99'; }
+    /* v9.0.0: ekor kembar — dua digit terakhir identik (88/00/68/… masuk sini) */
+    $l2 = substr($num, -2);
+    if ($l2[0] === $l2[1]) $cats[] = 'ekorK';
+    /* v9.0.0: tingkat kembaran granular ×3…×8 (paritas kategori induk) */
+    if ($run['len'] >= 8) $cats[] = 'octa';
+    elseif ($run['len'] === 7) $cats[] = 'septa';
+    elseif ($run['len'] === 6) $cats[] = 'hexa';
+    elseif ($run['len'] === 5) $cats[] = 'panca';
+    elseif ($run['len'] === 4) $cats[] = 'kwartet';
+    elseif ($run['len'] === 3) $cats[] = 'triple';
+    /* v9.0.0: pasangan granular — ABCD ABCD (×4) & ABC ABC (×3) sudah dihitung
+       di $pas (k=4 tail 8 digit, k=3 tail 6 digit); pas k=2 = pola AB AB ekor. */
+    if ($pas === 4) $cats[] = 'pasangan4';
+    if ($pas === 3) $cats[] = 'abcabc';
+    /* v9.0.0: ABAB CDCD — dua pasangan berbeda di 8 digit terakhir */
+    $l8 = substr($num, -8);
+    if (strlen($num) >= 8 && $l8[0] === $l8[2] && $l8[1] === $l8[3]
+        && $l8[4] === $l8[6] && $l8[5] === $l8[7]
+        && $l8[0] !== $l8[4] && $l8[0] !== $l8[5] && $l8[1] !== $l8[4] && $l8[1] !== $l8[5]) {
+        $cats[] = 'ababcdcd';
+    }
+    /* v9.0.0: AAA BBB — triple ganda berbeda di 6 digit terakhir */
+    if (strlen($num) >= 6 && $l6[0] === $l6[1] && $l6[1] === $l6[2]
+        && $l6[3] === $l6[4] && $l6[4] === $l6[5] && $l6[0] !== $l6[3]) {
+        $cats[] = 'aaabbb';
+    }
+    /* v9.0.0: panjang nomor 10/11/12 digit (paritas induk) */
+    $ln = strlen($num);
+    if ($ln === 10) $cats[] = 'digit10';
+    elseif ($ln === 11) $cats[] = 'digit11';
+    elseif ($ln === 12) $cats[] = 'digit12';
+    /* v9.0.0: palindrom penuh — seluruh nomor terbaca sama dua arah */
+    $palindrom = $ln >= 6 && is_palin($num);
+    if ($palindrom) $cats[] = 'palindrom';
+    /* v9.0.0: angka hoki — mengandung 168 (jalan beruntung), 888 (triple kemaknaan)
+       atau 999 (kemajuan) di bagian mana pun — ikonologi populer pasar Indonesia */
+    $hoki = strpos($num, '168') !== false || strpos($num, '888') !== false || strpos($num, '999') !== false;
+    if ($hoki) $cats[] = 'hoki';
     $simetris = is_palin($l6) && !in_array('abab', $cats, true) && !in_array('pasangan', $cats, true);
     if ($simetris) $cats[] = 'simetris';
-    $priority = ['pasangan','abab','aabb','abba','berurutan','tahun','ekor88','ekor00','simetris','kembar'];
+    /* v9.0.0: Super Cantik — Skor Cantik ≥ 90 (persentile atas pasar) */
+    $superScore = sp_score($num);
+    if ($superScore >= 90) $cats[] = 'super';
+    /* v9.0.0: prioritas primary diperluas — pola paling spesifik menang */
+    $priority = ['pasangan4','aaabbb','ababab','abcabc','ababcdcd','octa','septa','hexa','panca','kwartet','pasangan','abab','aabb','abba','palindrom','berurutan','ekor88','ekor68','ekor78','ekor99','ekor00','tahun','hoki','triple','digit12','digit11','digit10','simetris','ekorK','super','kembar'];
     $primary = null;
     foreach ($priority as $p) { if (in_array($p, $cats, true)) { $primary = $p; break; } }
     return [
         'run' => $run, 'pas' => $pas, 'pat' => $pat, 'serial' => $serial,
         'tahun' => $tahun, 'ekor' => $ekor, 'simetris' => $simetris,
         'slen' => $slen, /* v4.19.0 */
+        'palindrom' => $palindrom, 'hoki' => $hoki, 'score' => $superScore, /* v9.0.0 */
         'cats' => $cats, 'primary' => $primary,
     ];
 }
@@ -248,7 +363,9 @@ function score_chip($n) {
     return '<span class="score-chip" title="' . e(t('score.tip')) . '">★ ' . e(t('score.lbl')) . ' ' . $s . '</span>';
 }
 
-/** label chip siap tampil (teks mengikuti bahasa aktif) */
+/** label chip siap tampil (teks mengikuti bahasa aktif)
+    v9.0.0: chip kategori baru (pasangan4, ABC ABC, ABAB CDCD, AAA BBB,
+    palindrom, ekor 68/78/99, hoki, super) mengikuti bahasa aktif */
 function chip_labels($x) {
     $a = sp_ensure_a($x);
     if (!$a || !is_array($a)) return [];
@@ -259,90 +376,145 @@ function chip_labels($x) {
     elseif ($a['pas'] === 3) $chips[] = t('chip.pas3');
     elseif ($a['pas'] === 2) $chips[] = t('chip.pas2');
     if ($a['pat']) $chips[] = t('chip.' . $a['pat']);
+    if (in_array('ababcdcd', $a['cats'], true)) $chips[] = t('chip.ababcdcd');
+    if (in_array('aaabbb', $a['cats'], true)) $chips[] = t('chip.aaabbb');
     if ($a['serial']) $chips[] = $a['serial'] === 'asc' ? '1234 ↑' : '4321 ↓';
     if ($a['tahun']) $chips[] = t('chip.tahun', ['y' => $a['tahun']]);
     if ($a['ekor']) $chips[] = t('chip.ekor' . $a['ekor']);
     if ($a['simetris']) $chips[] = t('chip.simetris');
+    if (!empty($a['palindrom'])) $chips[] = t('chip.palindrom');
+    if (!empty($a['hoki'])) $chips[] = t('chip.hoki');
+    if (!empty($a['score']) && $a['score'] >= 90) $chips[] = t('chip.super');
     return $chips;
 }
+/* v9.0.0: kategori utama nomor (untuk chip berwarna di kartu — PALET PRISMA)
+   Baris DB sudah membawa 'primary'; baris CSV dihitung via analyze_number. */
+function sp_primary_cat($x) {
+    if (!empty($x['primary'])) return (string)$x['primary'];
+    $a = sp_ensure_a($x);
+    return is_array($a) && !empty($a['primary']) ? (string)$a['primary'] : null;
+}
+/* v9.0.0: chip kategori utama berwarna (dot Prisma + ikon kode + label) */
+function cat_chip_html($x) {
+    $cat = sp_primary_cat($x);
+    if ($cat === null || !isset($GLOBALS['CATS'])) return '';
+    $meta = $GLOBALS['CATS'][$cat];
+    return '<span class="p-chip cat-chip" data-cat="' . e($cat) . '">'
+        . '<i class="cat-dot" aria-hidden="true"></i>' . e($meta['code']) . '</span>';
+}
 
-/* ---------- data inventaris (CSV → index) ---------- */
+/* ---------- data inventaris (v9: rantai sumber SQLite → MySQL → CSV) ----------
+   v9.0.0 FIX AKAR BUG "600": sebelumnya satu-satunya jalur 177.855 nomor
+   adalah MySQL (wajib impor cPanel + kredensial); bila gagal → jatuh DIAM
+   ke CSV 600. Kini config.storage = 'auto' (default) mencoba dulu
+   database/numbers.sqlite (ikut repo, tanpa konfigurasi apa pun), lalu
+   MySQL, lalu CSV — dan SEMUA keputusan tercatat keras di /status.
+   Mapper baris dipakai bersama SQLite & MySQL (paritas terjamin). */
+function sp_map_db_rows($st, $now) {
+    $rows = [];
+    /* nilai berulang (operator, primary, kategori, status, dsb.) dibagi satu
+       buffer refcounted — bukan salinan per baris; memuat 177 ribu baris
+       tetap dalam batas memori */
+    $opBuf = []; $priBuf = []; $catsBuf = []; $sBuf = []; $rdBuf = []; $ekBuf = []; $ktBuf = [];
+    while ($r = $st->fetch(PDO::FETCH_ASSOC)) {
+        $spN = preg_replace('/\D/', '', (string)$r['nomor']);
+        if ($spN === '') continue;
+        $spOp = (string)$r['operator'];
+        $spOp = $opBuf[$spOp] ?? ($opBuf[$spOp] = $spOp);
+        $spPri = (string)$r['cat_primary'];
+        $spPri = $priBuf[$spPri] ?? ($priBuf[$spPri] = $spPri);
+        $spCats = (string)$r['cats'];
+        if ($spCats === '') $spCats = [];
+        else $spCats = $catsBuf[$spCats] ?? ($catsBuf[$spCats] = explode('|', $spCats));
+        $spS = trim((string)$r['status']);
+        if ($spS === '') $spS = 'AVAILABLE';
+        $spS = $sBuf[$spS] ?? ($sBuf[$spS] = $spS);
+        $spRd = (string)$r['run_d'];
+        $spRd = $rdBuf[$spRd] ?? ($rdBuf[$spRd] = $spRd);
+        $spEk = (string)$r['ekor'];
+        $spEk = $spEk === '' ? null : ($ekBuf[$spEk] ?? ($ekBuf[$spEk] = $spEk));
+        /* v8.5.0: kode toko TERSEDITA DI DATABASE (kolom kode_toko);
+           bila kolom kosong/belum ada (DB lama v5) → crc32 deterministik */
+        $spKt = trim((string)($r['kode_toko'] ?? ''));
+        if ($spKt === '') $spKt = sp_kode_toko($spN);
+        $spKt = $ktBuf[$spKt] ?? ($ktBuf[$spKt] = $spKt);
+        $rows[] = [
+            'id' => (int)$r['id'],
+            'n'  => $spN,
+            'p'  => (float)$r['harga'],
+            's'  => $spS,
+            'd'  => (int)$r['umur_hari'],
+            'op'       => $spOp,
+            'primary'  => $spPri,
+            'cats'     => $spCats,
+            'run_d'    => $spRd,
+            'run_len'  => (int)$r['run_len'],
+            'slen'     => (int)$r['serial_len'],
+            'ekor'     => $spEk,
+            'kode'     => $spKt,
+            'a'        => null,
+            'added'    => $now - ((int)$r['umur_hari']) * 86400,
+            'path'     => '/nomor/' . (int)$r['id'] . '/' . number_slug($spN),
+        ];
+    }
+    return $rows;
+}
 function sp_load_numbers() {
     static $rows = null;
     if ($rows !== null) return $rows;
     $rows = [];
-    /* v5.1.0: mode mysql — SEMUA baris dari database (pola praterkomputasi
-       saat impor; analisis penuh hanya utk nomor yang tampil). Baris dibangun
-       LANGSUNG siap-indeks (sudah berisi added+path) agar sp_build_index
-       pass-through tanpa menyalin 177 ribu baris — hemat memori. Bila DB
-       gagal dihubungi → jatuh ke CSV di bawah; situs tidak patah. */
-    if (function_exists('sp_mysql_mode') && sp_mysql_mode()) {
+    $now = time();
+    /* v9.0.0: mode sumber data — 'auto' (default) = rantai cerdas; nilai lain
+       memaksa satu sumber ('sqlite'/'mysql'/'csv') untuk kebutuhan khusus */
+    $mode = (string)($GLOBALS['CFG']['storage'] ?? 'auto');
+    $GLOBALS['SP_SRC'] = null;
+    $GLOBALS['SP_SRC_WHY'] = null;
+    $GLOBALS['SP_MYSQL_ERR'] = null;
+    $GLOBALS['SP_SQLITE_ERR'] = null;
+
+    /* --- Sumber 1: SQLite penuh (database/numbers.sqlite, ikut repo) --- */
+    if ($mode === 'auto' || $mode === 'sqlite') {
+        $rows = sp_sqlite_full_rows($now);
+        if ($rows) {
+            $GLOBALS['SP_SRC'] = 'sqlite';
+            return $rows;
+        }
+        if ($mode === 'sqlite') {
+            $GLOBALS['SP_SRC_WHY'] = 'storage "sqlite" dipaksa namun SQLite gagal: '
+                . (string)($GLOBALS['SP_SQLITE_ERR'] ?? 'tidak diketahui');
+        }
+        $rows = []; /* lanjut ke sumber berikut */
+    }
+
+    /* --- Sumber 2: MySQL penuh (mode 'mysql' = wajib; 'auto' = opsional) --- */
+    if ($rows === [] && ($mode === 'mysql' || $mode === 'auto') && function_exists('sp_mysql_mode') && sp_mysql_mode()) {
         $pdo = sp_mysql_pdo();
         if ($pdo !== null) {
             try {
                 $st = $pdo->query('SELECT id, nomor, harga, status, umur_hari, operator, cat_primary, cats, run_d, run_len, serial_len, ekor, kode_toko FROM numbers ORDER BY id');
-                $now = time();
-                /* v5.1.0: nilai berulang (operator, primary, kombinasi kategori,
-                   status, dsb.) dibagi satu buffer refcounted — bukan salinan
-                   per baris; memuat 177 ribu baris tetap dalam batas memori */
-                $opBuf = []; $priBuf = []; $catsBuf = []; $sBuf = []; $rdBuf = []; $ekBuf = []; $ktBuf = [];
-                while ($r = $st->fetch(PDO::FETCH_ASSOC)) {
-                    $spN = preg_replace('/\D/', '', (string)$r['nomor']);
-                    $spOp = (string)$r['operator'];
-                    $spOp = $opBuf[$spOp] ?? ($opBuf[$spOp] = $spOp);
-                    $spPri = (string)$r['cat_primary'];
-                    $spPri = $priBuf[$spPri] ?? ($priBuf[$spPri] = $spPri);
-                    $spCats = (string)$r['cats'];
-                    if ($spCats === '') $spCats = [];
-                    else $spCats = $catsBuf[$spCats] ?? ($catsBuf[$spCats] = explode('|', $spCats));
-                    $spS = trim((string)$r['status']);
-                    if ($spS === '') $spS = 'AVAILABLE';
-                    $spS = $sBuf[$spS] ?? ($sBuf[$spS] = $spS);
-                    $spRd = (string)$r['run_d'];
-                    $spRd = $rdBuf[$spRd] ?? ($rdBuf[$spRd] = $spRd);
-                    $spEk = (string)$r['ekor'];
-                    $spEk = $spEk === '' ? null : ($ekBuf[$spEk] ?? ($ekBuf[$spEk] = $spEk));
-                    /* v8.5.0: kode toko TERSEDITA DI DATABASE (kolom kode_toko);
-                       bila kolom kosong/belum ada (DB lama v5) → crc32 deterministik */
-                    $spKt = trim((string)($r['kode_toko'] ?? ''));
-                    if ($spKt === '') $spKt = sp_kode_toko($spN);
-                    $spKt = $ktBuf[$spKt] ?? ($ktBuf[$spKt] = $spKt);
-                    $rows[] = [
-                        'id' => (int)$r['id'],
-                        'n'  => $spN,
-                        'p'  => (float)$r['harga'],
-                        's'  => $spS,
-                        'd'  => (int)$r['umur_hari'],
-                        'op'       => $spOp,
-                        'primary'  => $spPri,
-                        'cats'     => $spCats,
-                        'run_d'    => $spRd,
-                        'run_len'  => (int)$r['run_len'],
-                        'slen'     => (int)$r['serial_len'],
-                        'ekor'     => $spEk,
-                        'kode'     => $spKt,
-                        'a'        => null,
-                        'added'    => $now - ((int)$r['umur_hari']) * 86400,
-                        'path'     => '/nomor/' . (int)$r['id'] . '/' . number_slug($spN),
-                    ];
-                }
+                $rows = sp_map_db_rows($st, $now);
                 unset($opBuf, $priBuf, $catsBuf, $sBuf, $rdBuf, $ekBuf);
                 $st->closeCursor();
                 if ($rows) {
-                    /* v8.5.3: catat sumber data sukses (tampil di /status) */
                     $GLOBALS['SP_SRC'] = 'mysql';
                     $GLOBALS['SP_MYSQL_ERR'] = null;
                     return $rows;
                 }
                 $GLOBALS['SP_MYSQL_ERR'] = 'koneksi OK tapi tabel numbers KOSONG (0 baris) — data belum diimpor: jalankan impor-semua-v8.5.0.sql.gz di phpMyAdmin';
-                if (function_exists('sp_log_error')) sp_log_error('mysql load: tabel numbers kosong — fallback CSV');
+                if (function_exists('sp_log_error')) sp_log_error('mysql load: tabel numbers kosong — fallback sumber berikutnya');
             } catch (Throwable $e) {
                 $GLOBALS['SP_MYSQL_ERR'] = 'query numbers gagal: ' . $e->getMessage();
                 if (function_exists('sp_log_error')) sp_log_error('mysql load: ' . $e->getMessage());
             }
-            $rows = []; /* jatuh ke CSV */
+            $rows = []; /* jatuh ke sumber berikutnya */
+        }
+        if ($mode === 'mysql' && $rows === []) {
+            $GLOBALS['SP_SRC_WHY'] = 'storage "mysql" dipaksa namun MySQL gagal: '
+                . (string)($GLOBALS['SP_MYSQL_ERR'] ?? 'tidak diketahui');
         }
     }
+
+    /* --- Sumber 3: CSV premium (fallback terakhir — SELALU hidup) --- */
     $file = SP_BASE_DIR . '/data/numbers.csv';
     if (($h = fopen($file, 'r')) !== false) {
         fgetcsv($h); // header
@@ -361,8 +533,17 @@ function sp_load_numbers() {
         }
         fclose($h);
     }
-    /* v8.5.3: sumber data final = CSV (dipakai panel diagnosis /status) */
-    $GLOBALS['SP_SRC'] = 'csv';
+    /* v9.0.0: sumber final + alasan (panel /status menampilkan keduanya) */
+    if ($GLOBALS['SP_SRC'] === null) {
+        $GLOBALS['SP_SRC'] = 'csv';
+        if ($GLOBALS['SP_SRC_WHY'] === null) {
+            $GLOBALS['SP_SRC_WHY'] = 'mode "auto": SQLite gagal '
+                . '(' . (string)($GLOBALS['SP_SQLITE_ERR'] ?? '-') . ')'
+                . ' dan MySQL tidak dipakai '
+                . '(' . (string)($GLOBALS['SP_MYSQL_ERR'] ?? 'opsional, dilewati') . ')';
+        }
+        if (function_exists('sp_log_error')) sp_log_error('data fallback CSV — ' . $GLOBALS['SP_SRC_WHY']);
+    }
     return $rows;
 }
 /* v4.4.0 (Hari 4): penanda histori harga — nomor dengan harga terakhir turun */
@@ -516,7 +697,7 @@ function sp_semantic_map() {
         'murah'    => ['max' => 100000,            'label' => 'sem.murah'],
         'hemat'    => ['max' => 100000,            'label' => 'sem.murah'],
         'cheap'    => ['max' => 100000,            'label' => 'sem.murah'],
-        /* pola langsung sesuai kategori */
+        /* pola langsung sesuai kategori — v9.0.0 diperluas ke 31 kategori */
         'kembar'   => ['cats' => ['kembar'],       'label' => 'sem.kembar'],
         'twin'     => ['cats' => ['kembar'],       'label' => 'sem.kembar'],
         'urut'     => ['cats' => ['berurutan'],    'label' => 'sem.urut'],
@@ -527,6 +708,21 @@ function sp_semantic_map() {
         'simetris' => ['cats' => ['simetris'],     'label' => 'sem.simetris'],
         'lahir'    => ['cats' => ['tahun'],        'label' => 'sem.tahun'],
         'tahun lahir' => ['cats' => ['tahun'],     'label' => 'sem.tahun'],
+        /* v9.0.0: kata kunci kategori baru — makin banyak pintu masuk pencarian */
+        'hoki'     => ['cats' => ['hoki'],         'label' => 'sem.hoki'],
+        'lucky'    => ['cats' => ['hoki'],         'label' => 'sem.hoki'],
+        '168'      => ['cats' => ['hoki'],         'label' => 'sem.hoki'],
+        'rejeki78' => ['cats' => ['ekor78'],       'label' => 'sem.rezeki'],
+        'ekor78'   => ['cats' => ['ekor78'],       'label' => 'sem.rezeki'],
+        'ekor68'   => ['cats' => ['ekor68'],       'label' => 'sem.hoki'],
+        'palindrom' => ['cats' => ['palindrom'],   'label' => 'sem.palindrom'],
+        'mirror'   => ['cats' => ['palindrom'],    'label' => 'sem.palindrom'],
+        'triple'   => ['cats' => ['triple'],       'label' => 'sem.triple'],
+        'kwartet'  => ['cats' => ['kwartet'],      'label' => 'sem.kuartet'],
+        'octa'     => ['cats' => ['octa'],         'label' => 'sem.octa'],
+        'super'    => ['cats' => ['super'],        'label' => 'sem.super'],
+        'cantik banget' => ['cats' => ['super'],   'label' => 'sem.super'],
+        '12 digit' => ['cats' => ['digit12'],      'label' => 'sem.digit'],
     ];
 }
 /** deteksi kata kunci semantik pada query (batas kata, tak ikut angka) */
@@ -656,13 +852,14 @@ function card_html($x) {
     $bkMap = sp_bookings_map();
     $bkChip = isset($bkMap[$x['n']]) ? '<span class="bk-chip">⏳ ' . e(t('book.until', ['d' => date('d-m H:i', $bkMap[$x['n']])])) . '</span>' : '';
     return '<article class="num-card">'
-        . '<div class="nc-top"><span class="op-chip">' . e($x['op']) . '</span>'
+        . '<div class="nc-top"><span class="op-chip" data-op="' . e($x['op']) . '">' . e($x['op']) . '</span>'
         /* v8.5.0: chip kode toko reseller induk di setiap kartu */
         . '<span class="kode-chip" title="Kode toko reseller induk">🏪 ' . e($x['kode'] ?? sp_kode_toko($x['n'])) . '</span>'
         . '<span class="status-chip ' . status_class($x['s']) . '">' . e($label) . '</span>' . $bkChip . '</div>'
         . '<div class="num">' . e(fnum($x['n'])) . '</div>'
-        /* v8.0.0: badge Skor Cantik — kemewahan pola 0-100, pembeda industri */
-        . '<div class="pat">' . $chips . score_chip($x['n']) . '</div>'
+        /* v8.0.0: badge Skor Cantik — kemewahan pola 0-100, pembeda industri
+           v9.0.0: chip kategori utama berwarna (PRISMA NUSA) paling depan */
+        . '<div class="pat">' . cat_chip_html($x) . $chips . score_chip($x['n']) . '</div>'
         . '<div class="price-row"><div><div class="price-lbl">' . e(t('card.price')) . '</div>'
         . '<div class="price">' . $dps . (!empty(sp_price_flags()[$x['n']]) ? ' <span class="drop-chip">▼ ' . e(t('chip_drop')) . '</span>' : '') . '</div></div></div>'
         . '<div class="nc-actions">'
@@ -722,15 +919,18 @@ function page_hero($kicker, $title, $sub, $withCanvas = false) {
         . ($sub !== '' ? '<p class="sec-sub">' . e($sub) . '</p>' : '')
         . '</div></section>';
 }
-/** kotak CTA akhir halaman statis */
+/** kotak CTA akhir halaman statis
+    v9.0.0 FIX BUG v8: kunci contact_kicker & contact_wa dipanggil di
+    ROOT padahal hidup di grup 'home' — semua halaman statis menampilkan
+    teks mentah "contact_kicker". Kini lewat jalur home.*. */
 function cta_box() {
     global $CFG;
     $msg = rawurlencode(t('buy.cta_sub'));
     echo '<section class="sec" style="padding-top:0"><div class="container"><div class="contact-box reveal">'
-        . '<span class="sec-k">' . e(t('contact_kicker')) . '</span>'
+        . '<span class="sec-k">' . e(t('home.contact_kicker')) . '</span>'
         . '<h2 class="sec-title">' . e(t('buy.cta_title')) . '</h2>'
         . '<p class="sec-sub">' . e(t('buy.cta_sub')) . '</p>'
-        . '<div class="contact-actions"><a class="btn btn-gold" href="https://wa.me/' . e($CFG['wa_admin']) . '?text=' . e($msg) . '" target="_blank" rel="noopener">' . e(t('contact_wa')) . '</a></div>'
+        . '<div class="contact-actions"><a class="btn btn-gold" href="https://wa.me/' . e($CFG['wa_admin']) . '?text=' . e($msg) . '" target="_blank" rel="noopener">' . e(t('home.contact_wa')) . '</a></div>'
         . '</div></div></section>';
 }
 
@@ -814,9 +1014,15 @@ function sp_cache_bust() {
     $csv = @filemtime(SP_BASE_DIR . '/data/numbers.csv') ?: 0;
     $bk = @filemtime(SP_BASE_DIR . '/data/tmp/bookings.json') ?: 0;
     /* v5.1.0: mode penyimpanan ikut jadi sidik jari — ganti CSV↔MySQL atau
-       re-impor dataset (sig berubah) → cache lama kedaluwarsa otomatis */
-    $mode = ($GLOBALS['CFG']['storage'] ?? 'csv') === 'mysql' && function_exists('sp_mysql_sig') ? sp_mysql_sig() : 'csv';
-    return substr(sha1($csv . '|' . $bk . '|' . $mode . '|' . ($GLOBALS['CFG']['app_version'] ?? '')), 0, 10);
+       re-impor dataset (sig berubah) → cache lama kedaluwarsa otomatis
+       v9.0.0: SQLite (sig ukuran+mtime) & SUMBER AKHIR (SP_SRC) ikut sidik
+       jari — rebuild database v9 → semua cache halaman menyegarkan sendiri */
+    $mode = (string)($GLOBALS['CFG']['storage'] ?? 'auto');
+    $sig = '';
+    if (function_exists('sp_sqlite_sig')) $sig .= '|' . sp_sqlite_sig();
+    if ($mode === 'mysql' && function_exists('sp_mysql_sig')) $sig .= '|' . sp_mysql_sig();
+    if (isset($GLOBALS['SP_SRC'])) $sig .= '|' . $GLOBALS['SP_SRC'];
+    return substr(sha1($csv . '|' . $bk . '|' . $mode . $sig . '|' . ($GLOBALS['CFG']['app_version'] ?? '')), 0, 10);
 }
 function sp_cache_fname($key) {
     return SP_BASE_DIR . '/data/tmp/cache/' . preg_replace('/[^a-z0-9_-]/i', '', $key) . '.html';

@@ -70,8 +70,8 @@ function layout_header($page) {
    dimuat; menjamin toggle 🌙/☀️ selalu benar walau main.js tertunda/diblokir
    service worker basi (akar masalah "tema tidak jalan" di deploy lama). */ ?>
 <script>(function(){try{var m=localStorage.getItem('sp_theme')||((window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');document.documentElement.setAttribute('data-theme',m);}catch(e){}})();</script>
-<link rel="preload" as="style" fetchpriority="high" href="<?= e($basePath . '/assets/css/style.css?v=18') ?>">
-<link rel="stylesheet" href="<?= e($basePath . '/assets/css/style.css?v=18') ?>">
+<link rel="preload" as="style" fetchpriority="high" href="<?= e($basePath . '/assets/css/style.css?v=19') ?>">
+<link rel="stylesheet" href="<?= e($basePath . '/assets/css/style.css?v=19') ?>">
 <?php /* v4.59.0 (Hari 59): PWA dasar — manifest + theme-color; SW diregistrasi di main.js */ ?>
 <link rel="manifest" href="<?= e($basePath . '/assets/manifest.webmanifest') ?>">
 <meta name="theme-color" content="#04060f">
@@ -147,6 +147,10 @@ foreach ($allLd as $ld): ?>
     'coupons' => array_map(function ($c) {
         return ['code' => $c['code'], 'pct' => (int)$c['pct'], 'until' => $c['until'], 'min' => (int)$c['min']];
     }, sp_coupons_active()),
+    /* v9.0.0 PRISMA NUSA: label kategori utk hasil pencarian instan (31 kategori) */
+    'cats_lbl' => array_combine(array_keys(sp_cat_meta()), array_map(function ($k) {
+        return t('cats.' . $k);
+    }, array_keys(sp_cat_meta()))),
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;</script>
 <?php /* v7.0.0: pengunjung live + notifikasi checkout — data widget di-inject di sini,
    mati otomatis pada halaman admin & bila 'live'['enabled'] false di config */ ?>

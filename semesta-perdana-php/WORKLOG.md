@@ -126,6 +126,7 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | **v6.0.0** | **29-11-2026** | **👑 SUPER APP SEMESTA PERDANA v.6 — nama PT sesuai NPWP resmi PT Solusi Digital Manajemen Internasional (03.989.768.1-425.000, KPP Pratama Tasikmalaya) di 23 file; mode siang BEBAS HITAM → ungu royal (header/footer/search-row/select/nav/scrollbar + ink violet) — audit kontras 28 pasangan SEMUA AA; footer upgrade (badge Super App + blok legal NPWP + grup induk & situs resmi); KODE TOKO 28 persis induk basmallahperdana.com (dropdown 'Semua Kode' '*') + i18n 10 bahasa; CSS v12** | ✅ **Rilis** |
 | **v6.5.0** | **29-11-2026** | **🚀 RILIS BISNIS NYATA — tanpa jejak demo; rekening resmi RAHMADINI (persis induk basmallahperdana.com) di /cara-pembelian & /kontak + anti-fraud; modul marketplace TikTok Shop/Shopee/Tokopedia/Lazada (chip 'Segera'); SEO FULL-ENGINE v6.5 konsilium 46 dewan pakar (robots meta Rich Results, hreflang self-referencing, og:locale:alternate, JSON-LD Organization diperkaya NPWP/kontak/grup/sameAs, verifikasi GSC/Bing/Yandex siap tempel, robots.txt per-bot, sitemap hreflang xhtml:link, CSS v13/JS v22)** | ✅ **Rilis** |
 | **v6.5.1** | **29-11-2026** | **🔐 VERIFIKASI GOOGLE SEARCH CONSOLE AKTIF — kode resmi pemilik DHT7aoEmLtKNJ1RwCZ8BcqE4Kqtt4Ph698Lo0Mpbyjs ditetapkan di config (seo.google_site_verification); meta <meta name="google-site-verification"> otomatis tercetak di SEMUA halaman via header.php; terverifikasi render PHP 8.2 wasm 4/4 rute (/, /faq, /tentang, /katalog) 200 OK; php-wasm renderer kini permanen di scripts/preview (package.json + node_modules) + patch storage CSV khusus wasm** | ✅ **Rilis** |
+| **v9.0.0** | **30-11-2026** | **🎨 PRISMA NUSA — FIX AKAR BUG "600" PERMANEN (rantai sumber AUTO: SQLite penuh 177.855 tanpa setup → MySQL → CSV, semua keras di /status) + KATEGORI 10 → 31 (semua kategori induk + 5 eksklusif) + SISTEM WARNA 31 token ber-WCAG + /warna design system publik + /toko direktori 28 kode + bug lama v8 diburu** | ✅ **Rilis** |
 | **v8.5.3** | **30-11-2026** | **🩺 AKAR "SELALU 600" DITEMUKAN & DIHABISI — config menunjuk DB lama (semestaperdana_webid) padahal DB nyata semestaperdana_database → fallback CSV diam-diam; kini fallback TIDAK DIAM lagi: /status panel hijau/merah + alasan persis + langkah perbaikan; widget WA FAB jadi <a> wa.me (tanpa JS pun jalan); memory_limit auto-512M saat mode mysql; uji E2E 2 jalur di MySQL 8.0.43: sukses 177.855 + gagal Access denied → /status merah, situs tetap aman** | ✅ **Rilis** |
 | **v8.5.2** | **30-11-2026** | **🛠️ schema.sql: AFTER ilegal di CREATE TABLE dihapus — semua file SQL diuji IMPOR NYATA di MySQL 8.0.43 (4 jalur + parity crc32 = 0 beda + aplikasi PHP di atas MySQL asli)** | ✅ **Rilis** |
 | **v8.5.1** | **30-11-2026** | **🛠️ Dump import-proof: INSERT berbatch 1000 baris (178 statement, paket max 95KB) + file sekali-import impor-semua-v8.5.0.sql.gz** | ✅ **Rilis** |
@@ -135,6 +136,102 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | **v8.1.0** | **29-11-2026** | **💬 Widget WhatsApp live chat — FAB kanan-bawah → panel chat (chip cepat, input bebas, konteks nomor otomatis, i18n 10 bahasa)** | ✅ **Rilis** |
 | **v8.0.0** | **29-11-2026** | **👑 MAHAKARYA — gabungan 10 fitur terkaya industri nomor cantik (Skor Cantik 0-100, /peruntukan numerologi, e-sertifikat, cicilan, tawar harga, ticker LIVE, pattern builder, urgensi stok nyata, ItemList JSON-LD, image sitemap) + animasi ringan CSS-first + i18n 10 bahasa penuh** | ✅ **Rilis** |
 | **v7.0.0** | **29-11-2026** | **🌟 SEO FULL POWER + PENGUNJUNG LIVE — schema Store/LocalBusiness sitewide (NAP, jam buka, priceRange, paymentAccepted); protokol IndexNow aktif (kunci f3a9c1e7… + file publik root, robots mencatat); llms.txt untuk mesin jawaban era-AI; robots.txt Disallow /api/; WIDGET PENGUNJUNG LIVE: /api/live sesi anonim cookie acak (tanpa IP), window 180 dtk, file data/tmp/live.json, badge hijau kiri-bawah refresh 45 dtk, floor tampilan di config; NOTIFIKASI CHECKOUT TERBARU tiap 1 menit (kartu pertama ±18 dtk) dari data/checkout-dummy.php 100 pesanan (30 katalog asli + 70 pola bangkitan, nama ter-masking); i18n 10 bahasa (grup live & co); cache-buster CSS v14 / JS v23; footer Super App v.7; halaman /riwayat-versi entri v7.0.0** | ✅ **Rilis** |
+
+---
+
+## 🎨 v9.0.0 — PRISMA NUSA: Fix Akar Bug "600" Permanen + 31 Kategori Berwarna + Design System Terbuka (2026-11-30)
+
+Laporan user: "masa yang muncul hanya 600 nomor sedangkan database kita lebih dari
+160rb"; kategori harus lebih lengkap dari induk basmallahperdana.com; kode toko
+induk wajib ada; warna harus jadi kejutan utama. Konsilium dewan pakar lintas
+disiplin (strategi merek, ilmu warna & psikologi, desain & arah kreatif, UX/engineering,
+growth & validasi) menyimpulkan satu akar dan tiga gejala:
+
+**AKAR BUG "600" (diagnosis definitif):** satu-satunya jalur ke 177.855 nomor pada
+v8 adalah MySQL — wajib impor dump di cPanel + kredensial persis + ekstensi pdo_mysql.
+Salah satu saja gagal → aplikasi jatuh DIAM-DIAM ke CSV 600 (desain anti-crash v5.1.0
+yang justru menjadi jebakan: situs tampil "sehat" tapi hanya 600 nomor). v8.5.3 sudah
+membuatnya tidak diam (panel /status), namun jalur tunggal tetap rapuh.
+
+**FIX STRUKTURAL v9 — RANTAI SUMBER AUTO (`config.storage = 'auto'`):**
+1. **SQLite penuh menjadi sumber pertama**: `database/numbers.sqlite` SKEMA V9
+   (13 kolom pola penuh + kode_toko + tabel meta `version='9'`, 177.855 baris)
+   ikut repo → **tanpa konfigurasi apa pun di hosting**, pdo_sqlite bawaan cPanel
+   cukup. Builder `scripts/sp_build_sqlite_v9.php` menghitung kategori dengan
+   FUNGSI APLIKASI YANG SAMA PERSIS (analyze_number di helpers.php) — paritas
+   builder↔aplikasi terjamin secara konstruksi (bukan lagi port Python).
+   Sanity builder: 177.855 baris; validasi operator sumber vs deteksi awalan = 0 beda;
+   sampel 081311666616 → kode GN, primary kwartet.
+2. **MySQL tetap tersedia** (opsional, jalur yang sama mapper-nya via sp_map_db_rows).
+3. **CSV 600 tetap jaring aman** — tapi kini TIDAK PERNAH bisu: `SP_SRC` +
+   `SP_SRC_WHY` + `SP_SQLITE_ERR` ditampilkan /status.
+4. **/status PANEL RANTAI**: baris ① SQLite (aktif/skip + versi skema), ② MySQL
+   (aktif/opsional/alasan), ③ CSV (siaga/dipakai) + langkah perbaikan bila fallback.
+5. Cache halaman ikut sidik jari SQLite (ukuran+mtime) + sumber akhir → re-build DB
+   → cache lama kedaluwarsa sendiri. memory guard 512M kini juga untuk mode auto.
+
+**KATEGORI 10 → 31 (lebih lengkap dari induk):**
+- Paritas induk kini penuh: Triple ×3, Kwartet ×4, Panca ×5, Hexa ×6, Septa ×7,
+  Octa ×8, Pasangan ABCD ABCD (k=4), ABC ABC (k=3), AB AB AB, ABAB CDCD, AAA BBB,
+  Nomor 10/11/12 Digit (induk hanya dropdown — kita 12 halaman SEO baru otomatis).
+- Eksklusif v9 (tidak ada di induk): **Palindrom penuh**, **Ekor Kembar**,
+  **Ekor Hoki 68/78/99**, **Nomor Hoki** (mengandung 168/888/999),
+  **Super Cantik ★90+** (Skor Cantik ≥ 90 — hitung di mesin yang sama).
+- Distribusi nyata (dari builder): kembar 155.887 · digit12 128.732 · triple 58.718 ·
+  ekorK 43.316 · hoki 37.856 · kwartet 31.975 · tahun 21.945 · pasangan 19.201 ·
+  … octa 8 · palindrom 7 · super 16.
+- Slug lama 100% tetap hidup (kembar, ekor-88, dst.) — tidak ada URL mati.
+
+**SISTEM WARNA PRISMA NUSA (kejutan utama permintaan user):**
+- 31 token warna kategori + 7 warna operator, masing-masing pasangan dark/light,
+  semua dihitung kontras WCAG 2.1 (fungsi sp_rel_lum/sp_contrast baru) dan
+  dihalaman /warna ditampilkan NILAI KONTRASNYA SECARA TERBUKA.
+- Chip kategori berwarna (dot Prisma + kode pola) kini paling depan di SETIAP kartu
+  (katalog, detail, promo, toko) + chip operator berwarna data-op.
+- Grid kategori beranda: 31 kartu dengan titik warna identitas + hitungan satu-pass
+  (optimasi: sebelumnya scan penuh per kategori = 5,5 juta iterasi/request).
+- **Halaman /warna — design system terbuka**: inti brand 60-30-10, spektrum 31
+  kategori (+ jumlah stok nyata), spektrum operator, warna status, hukum pakai
+  (5 aturan tata kelola: 60-30-10, ambang AA, anti-tabrakan hue + kode teks utk
+  buta warna, emas tak pernah warna error, tema terang pakai versi digelapkan).
+  Klik swatch = salin hex. Tidak ada kompetitor nomor cantik yang membuka sistem
+  warnanya seperti ini.
+- Generator CSS `scripts/sp_gen_css_v9.py` membaca palet dari helpers.php (satu
+  sumber kebenaran) → blok chip otomatis di style.css (86 baris, dark+light).
+
+**DIREKTORI KODE TOKO (permintaan khusus user):** `/toko` menampilkan 28 kode
+reseller grup basmallahperdana.com dengan hitungan NYATA dari inventaris + harga
+mulai + tautan katalog terfilter `?kode=`; `/toko/{kode}` halaman per toko (SEO:
+judul/desc unik, quick-nav 28 kode, sampel 8 kartu); JSON-LD ItemList; masuk
+sitemap-pages. Chip 🏪 di kartu tetap (v8.5.0).
+
+**BUG LAMA v8 IKUT DIBURU (permintaan "tidak ada bug meskipun setitik"):**
+1. Kotak CTA halaman statis menampilkan teks mentah "contact_kicker" — kunci i18n
+   dipanggil di ROOT padahal hidup di grup home → diperbaiki (home.contact_kicker).
+2. Auditor i18n v9 definitif (`scripts/sp_audit_i18n_v9.php`): paritas flatten 10
+   bahasa **768 kunci × 10 identik NIHIL gap** + cakupan 484 kunci statis
+   resolve penuh (resolver meniru tr(), keluarga dinamis dikenali otomatis).
+3. Hitungan kategori beranda dioptimalkan satu-pass (lihat atas).
+4. Pencarian semantik +12 kata kunci (hoki/lucky/168/rejeki78/ekor68/78/palindrom/
+   mirror/triple/kwartet/octa/super/cantik banget/12 digit).
+5. Chunk pencarian instan diregenerasi 89 × 2000 dari SQLite v9
+   (`scripts/sp_build_search.py` v9: baca DB v9, kolom 9 BARU = cat_primary,
+   backward-compatible); hasil instan kini menampilkan label kategori (SP_L10N
+   cats_lbl 31 entri). Lencana/lencana-flags tetap kompatibel (kunci lama hidup).
+
+**i18n:** +84 kunci baru (21 cats + 5 chip + 8 sem + toko 14 + warna 28 +
+selipan) × 10 bahasa diterjemahkan manual (id/en/zh/ja/ko/ms/ar/hi/es/th) via
+`scripts/sp_add_i18n_v9.py` idempoten. CSS v19 / JS v29 / SW sp-v9.0.0.
+
+**QA RILIS v9:** lint PHP 70 file OK; node --check OK; audit i18n NIHIL gap;
+E2E 50 rute: SEMUA 200 (spin 302 by design, invoice 404 tanpa id — benar);
+beranda data-count 177.855 + 31 kategori; /status hijau "SQLite — SEMUA 177.855
+(PENUH)"; katalog GN = 6.478 (merata /28); /warna 47 swatch + kontras AA
+13,3:1/9,1:1/15,5:1; /toko 28 kartu + ItemList; /nomor/90000 → redirect canonical
+→ kartu chip 🏪AK + cat-chip digit11; sitemap-kategori 31 URL; raw-key leak NIHIL.
+
+config.php: app_version 9.0.0, storage 'auto' + dokumentasi rantai; footer
+Super App v.9; versi.php entri v9.0.0.
 
 ---
 

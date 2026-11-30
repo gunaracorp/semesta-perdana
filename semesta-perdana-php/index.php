@@ -13,10 +13,11 @@ define('SP_BASE_DIR', __DIR__);
 /* ---------- muat konfigurasi ---------- */
 $CFG = require SP_BASE_DIR . '/config.php';
 
-/* v8.5.3: mode mysql memuat 177.855 baris ke memori — naikkan limit bila PHP
+/* v8.5.3: mode mysql/sqlite memuat 177.855 baris ke memori — naikkan limit bila PHP
    memakai default rendah (128M) supaya render tidak fatal di hosting ketat.
-   Ini_set diabaikan otomatis bila host melarang (Suhosin dsb.) — aman. */
-if (($CFG['storage'] ?? 'csv') === 'mysql') {
+   v9.0.0: mode 'auto' (default) juga ikut — rantai auto memuat dataset penuh
+   dari SQLite. Ini_set diabaikan otomatis bila host melarang (Suhosin dsb.) — aman. */
+if (in_array(($CFG['storage'] ?? 'csv'), ['mysql', 'sqlite', 'auto'], true)) {
     $ml = (int)ini_get('memory_limit');
     if ($ml > 0 && $ml < 512) @ini_set('memory_limit', '512M');
 }
@@ -140,6 +141,9 @@ $ROUTES = [
     ['#^/peruntukan$#',          'peruntukan'], /* v8.0.0: cek keberuntungan numerologi */
     ['#^/sertifikat$#',          'sertifikat'], /* v8.0.0: e-sertifikat kepemilikan */
     ['#^/operator$#',            'operator_index'],
+    /* v9.0.0: sistem warna PRISMA NUSA + direktori kode toko induk */
+    ['#^/warna$#',               'warna'],
+    ['#^/toko(?:/([A-Za-z0-9\-]+))?$#', 'toko'],
     ['#^/langganan$#',           'langganan'],
     ['#^/lencana$#',             'lencana'],
     ['#^/trending$#',            'trending'],

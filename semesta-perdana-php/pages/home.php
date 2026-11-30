@@ -2,10 +2,11 @@
 /* Halaman: Beranda */
 global $CFG, $INDEX;
 $stats = ['total' => count($INDEX), 'avail' => 0, 'ops' => [], 'cats' => []];
+/* v9.0.0: hitungan kategori dihitung SATU pass (31 kategori × 177 ribu baris
+   = 5,5 juta iterasi bila diulang per kartu — kini sekali lewat saja) */
 foreach ($INDEX as $x) {
-    if ($x['s'] === 'AVAILABLE') $stats['avail']++;
+    if ($x['s'] === 'AVAILABLE') { $stats['avail']++; foreach ($x['cats'] as $c) $stats['cats'][$c] = ($stats['cats'][$c] ?? 0) + 1; }
     $stats['ops'][$x['op']] = true;
-    foreach ($x['cats'] as $c) $stats['cats'][$c] = true;
 }
 $page = [
     'title' => t('hero.badge'),
@@ -82,10 +83,9 @@ $artMeta = [ ['apa-itu-nomor-cantik', 1767844800], ['memilih-nomor-untuk-bisnis'
       <p class="sec-sub"><?= e(t('home.cat_sub')) ?></p>
     </div>
     <div class="cat-grid">
-      <?php foreach ($catMeta as $key => $meta): $n = 0;
-        foreach ($INDEX as $x) { if ($x['s'] === 'AVAILABLE' && in_array($key, $x['cats'], true)) $n++; } ?>
-      <a class="cat-card" href="<?= e(url('/kategori/' . $meta['slug'])) ?>">
-        <div class="cat-code"><?= e($meta['code']) ?></div>
+      <?php foreach ($catMeta as $key => $meta): $n = $stats['cats'][$key] ?? 0; ?>
+      <a class="cat-card" data-cat="<?= e($key) ?>" href="<?= e(url('/kategori/' . $meta['slug'])) ?>">
+        <div class="cat-code"><i class="cat-dot" aria-hidden="true"></i> <?= e($meta['code']) ?></div>
         <div class="cat-name"><?= e(t('cats.' . $key)) ?></div>
         <div class="cat-count"><?= e(t('category_page.count_tpl', ['n' => fmt_num($n)])) ?></div>
       </a>

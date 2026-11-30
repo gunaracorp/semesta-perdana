@@ -1,28 +1,35 @@
 #!/usr/bin/env python3
-"""SEMESTA PERDANA — sp_build_search.py (v8.2.0)
-Rebuild index pencarian instan client-side assets/search/ dari dump lengkap
-database/numbers-mysql-full.sql (177.855 nomor — dataset resmi
-basmallahperdana.com). Baris chunk: [id, nomor, op, [kategori…], harga_jual,
-status, path] — harga_jual = markup berjenjang yang sama dengan helpers.php.
+"""SEMESTA PERDANA — sp_build_search.py (v9.0.0 "PRISMA NUSA")
+Rebuild index pencarian instan client-side assets/search/ dari
+database/numbers.sqlite v9 (177.855 nomor — skema pola penuh v9).
+
+Baris chunk v9: [id, nomor, op, [kategori…], harga_jual, status, path,
+kode_toko, cat_primary] — kolom ke-9 BARU (backward-compatible: index lama
+kolom 0-7 tidak berubah). harga_jual = markup berjenjang yang sama dengan
+helpers.php (config.markup). Kategori & primary = hasil engine v9 saat
+builder SQLite dijalankan — satu sumber kebenaran.
 
 Jalankan dari root repo:  python3 scripts/sp_build_search.py
 """
-import json, math, os, re
+import json, math, os, sqlite3
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DUMP = os.path.join(ROOT, 'database', 'numbers-mysql-full.sql')
+DB = os.path.join(ROOT, 'database', 'numbers.sqlite')
 OUT = os.path.join(ROOT, 'assets', 'search')
 CHUNK = 2000
 
 MARKUP_CATS = [('ekor88', 20), ('kembar', 12), ('pasangan', 10), ('berurutan', 8), ('tahun', 6)]
 OP_SLUG = {'TELKOMSEL': 'telkomsel', 'XL': 'xl', 'AXIS': 'axis', 'INDOSAT': 'indosat',
            'TRI': 'tri', 'SMARTFREN': 'smartfren'}
+DEFAULT_PCT = 5  # config.markup.default
+
 
 def harga_jual(harga, cats):
     for cat, p in MARKUP_CATS:
         if cat in cats:
             return int(math.ceil(harga * (100 + p) / 100000) * 1000)
-    return int(math.ceil(harga * 105 / 100000) * 1000)
+    return int(math.ceil(harga * (100 + DEFAULT_PCT) / 100000) * 1000)
+
 
 def fnum(n):
     if len(n) == 12: return n[0:4] + ' ' + n[4:8] + ' ' + n[8:]
@@ -32,21 +39,16 @@ def fnum(n):
         out.append(n[i:i+4]); i += 4
     return ' '.join(out)
 
-ROW_RE = re.compile(
-    r"\('([^']+)',(\d+),'([A-Z]+)',(\d+),'([^']*)','([^']*)','([^']*)','([^']*)',(\d+),(\d+),(NULL|'[^']*')(?:,'([^']*)')?\)")
-
-import zlib as _z
-
-def kode_of(nomor, ada):
-    if ada:
-        return ada
-    return CODES[_z.crc32(nomor.encode()) % len(CODES)]
-
-with open(os.path.join(ROOT, 'config.php'), encoding='utf-8') as _c:
-    CODES = re.findall(r"'([^']+)'", re.search(
-        r"'store_codes'\s*=>\s*\[(.*?)\]", _c.read(), re.S).group(1))
 
 def main():
+    if not os.path.isfile(DB):
+        raise SystemExit('FATAL: ' + DB + ' tidak ada — jalankan dulu: php scripts/sp_build_sqlite_v9.php')
+    con = sqlite3.connect('file:' + DB + '?mode=ro', uri=True)
+    ver = con.execute("SELECT v FROM meta WHERE k='version'").fetchone()
+    if not ver or str(ver[0]) != '9':
+        raise SystemExit('FATAL: numbers.sqlite bukan skema v9 (versi=' + repr(ver) + ')')
+    total_db = con.execute('SELECT COUNT(*) FROM numbers').fetchone()[0]
+
     os.makedirs(OUT, exist_ok=True)
     for old in os.listdir(OUT):
         os.remove(os.path.join(OUT, old))
@@ -58,38 +60,54 @@ def main():
         nonlocal cur
         if not cur:
             return
-        name = 'chunk-%04d.json' % (len(chunks))
-        with open(os.path.join(OUT, name), 'w', encoding='utf-8') as fh:
-            json.dump(cur, fh, ensure_ascii=False, separators=(',', ':'))
-        idx_meta['chunks'].append(name)
-        chunks.append(name)
+        fn = 'chunk-%04d.json' % len(chunks)
+        with open(os.path.join(OUT, fn), 'w', encoding='utf-8') as f:
+            json.dump(cur, f, ensure_ascii=False, separators=(',', ':'))
+        chunks.append(fn)
         cur = []
 
-    with open(DUMP, encoding='utf-8', errors='replace') as fh:
-        for line in fh:
-            if not line.startswith("('"):
-                continue
-            m = ROW_RE.match(line.rstrip().rstrip(',').rstrip(';'))
-            if not m:
-                continue
-            (nomor, harga, status, umur, op, pri, cats, run_d, run_len, serial_len, ekor, kode) = m.groups()
-            total += 1
-            cat_list = cats.split('|') if cats else []
-            row = [total, nomor, op, cat_list,
-                   harga_jual(int(harga), cat_list), status,
-                   '/nomor/%d/%s' % (total, fnum(nomor).replace(' ', '-')),
-                   kode_of(nomor, kode)]
-            cur.append(row)
-            if len(cur) >= CHUNK:
-                flush()
+    cur_status = {}
+    cur_primary = {}
+    st = con.execute('SELECT id, nomor, harga, status, operator, cats, cat_primary, kode_toko FROM numbers ORDER BY id')
+    for (rid, nomor, harga, status, op, cats_s, pri, kode) in st:
+        nomor = ''.join(ch for ch in str(nomor) if ch.isdigit())
+        if not nomor:
+            continue
+        cats = [c for c in str(cats_s).split('|') if c]
+        pri = str(pri) if pri else (cats[0] if cats else '')
+        status = (status or 'AVAILABLE').strip() or 'AVAILABLE'
+        kode = (kode or '').strip()
+        row = [int(rid), nomor, str(op), cats, harga_jual(float(harga), cats), status,
+               '/nomor/%d/%s' % (int(rid), fnum(nomor).replace(' ', '-')), kode, pri]
+        cur.append(row)
+        total += 1
+        cur_status[status] = cur_status.get(status, 0) + 1
+        cur_primary[pri] = cur_primary.get(pri, 0) + 1
+        if len(cur) >= CHUNK:
+            flush()
     flush()
+    con.close()
 
-    idx_meta['meta'] = {'total': total, 'chunk': CHUNK, 'chunks': len(chunks),
-                        'kolom': ['id', 'nomor', 'op', 'kategori', 'harga_jual', 'status', 'path', 'kode']}
-    with open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8') as fh:
-        json.dump(idx_meta, fh, ensure_ascii=False, separators=(',', ':'))
-    print(f'search: {total} nomor → {len(chunks)} chunk di {OUT}')
-    print(f'contoh row1: {json.dumps(cur[0] if cur else [], ensure_ascii=False)[:120]}')
+    idx_meta['meta'] = {
+        'total': total,
+        'chunk': CHUNK,
+        'chunks': len(chunks),
+        'kolom': ['id', 'nomor', 'op', 'cats', 'harga_jual', 'status', 'path', 'kode', 'primary'],
+        'versi': '9.0.0',
+        'sumber': 'database/numbers.sqlite (skema v9)',
+        'status': cur_status,
+        'primary': cur_primary,
+    }
+    idx_meta['chunks'] = chunks
+    with open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8') as f:
+        json.dump(idx_meta, f, ensure_ascii=False, indent=1)
+    print('chunk terulis : %d' % len(chunks))
+    print('total baris   : %d (DB: %d)' % (total, total_db))
+    print('status        :', json.dumps(cur_status))
+    if total != total_db:
+        raise SystemExit('FATAL: jumlah baris chunk != jumlah DB')
+    print('OK — assets/search/ v9 siap (kolom 9 = cat_primary).')
+
 
 if __name__ == '__main__':
     main()

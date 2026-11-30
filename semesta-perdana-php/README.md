@@ -1,17 +1,20 @@
-# SEMESTA PERDANA — v8.1.1 👑💬
+# SEMESTA PERDANA — v9.0.0 🎨 PRISMA NUSA
 
 **Dunia Nomor Cantik dalam Satu Semesta.**
 Marketplace nomor cantik premium Indonesia — PHP murni, tanpa database wajib,
 tanpa Composer, tanpa build step. Upload ke shared hosting Indonesia dan
 langsung jalan.
 
-> Status: **produksi v8.5.0** — 10 bahasa penuh (692 kunci/bahasa, paritas
-> terverifikasi otomatis), **177.855 nomor via MySQL** (pencarian instan 89 chunk,
-> sitemap 9 chunk × 20rb) dengan fallback CSV 600 anti-crash, PWA + service worker
-> network-first + offline shell, widget WhatsApp live chat,
-> skor kecantikan numerik, e-sertifikat, dan 12 animasi CSS-first.
-> QA rilis: lint 66/66, 70+ rute hijau, i18n NIHIL gap, JSON-LD valid,
-> XSS aman, sitemap XML valid.
+> Status: **produksi v9.0.0 "PRISMA NUSA"** — FIX PERMANEN bug "hanya 600":
+> rantai sumber AUTO (SQLite penuh 177.855 nomor ikut repo → tanpa setup apa
+> pun) + **31 kategori berwarna** (semua kategori induk basmallahperdana.com
+> + 5 eksklusif) + sistem warna ber-WCAG dengan halaman design system terbuka
+> /warna + direktori kode toko /toko (28 kode induk) + 10 bahasa penuh
+> (768 kunci/bahasa, paritas terverifikasi otomatis), PWA + service worker
+> network-first + offline shell, widget WhatsApp live chat, skor kecantikan
+> numerik, e-sertifikat, dan 12 animasi CSS-first.
+> QA rilis: lint PHP 70/70, 50 rute hijau, i18n NIHIL gap, JSON-LD valid,
+> XSS aman, sitemap XML valid, /status hijau PENUH 177.855.
 
 ---
 
@@ -20,9 +23,10 @@ langsung jalan.
 | | |
 |---|---|
 | Stack | PHP 7.4+ murni (tanpa framework), CSS & JS vanilla, PWA |
-| Data | **MySQL mode: 177.855 nomor** (`database/numbers-mysql-full.sql` — dataset induk basmallahperdana.com, pola praterkomputasi) + fallback CSV 600 premium anti-crash + `data/checkout-dummy.php` |
-| Bahasa | 10: Indonesia, Inggris, 中文, 日本語, 한국어, Melayu, العربية (RTL), हिन्दी, Español, ไทย |
-| Halaman | 21 rute halaman + sitemap berchunk + API mini |
+| Data | **Rantai AUTO v9: SQLite penuh 177.855 nomor** (`database/numbers.sqlite` skema v9 — ikut repo, TANPA setup) → MySQL opsional (`database/numbers-mysql-full.sql`) → CSV 600 premium jaring aman; keputusan sumber tampil keras di `/status` |
+| Bahasa | 10: Indonesia, Inggris, 中文, 日本語, 한국어, Melayu, العربية (RTL), हिन्दी, Español, ไทย — 768 kunci/bahasa |
+| Kategori | **31 kategori pola** (semua kategori induk + eksklusif v9) — masing-masing berwarna + halaman SEO sendiri |
+| Halaman | 23 rute halaman (incl. `/toko`, `/warna`) + 28 halaman kode toko + sitemap berchunk + API mini |
 | SEO | JSON-LD (Organization, WebSite+SearchAction, ItemList, Product, FAQ, Breadcrumb), OG/Twitter card per halaman, hreflang × 10, image sitemap, canonical, noindex presisi |
 | Keamanan | Output escaping menyeluruh (`e()`), rate-limit per-IP, admin panel berkunci + logout, analitik tanpa IP/kuki |
 | Animasi | 12 grup CSS-first, semua hormat `prefers-reduced-motion` |
@@ -31,11 +35,31 @@ langsung jalan.
 
 ## ✨ Fitur lengkap
 
+### 🎨 v9.0.0 "PRISMA NUSA" — fix akar bug + warna & kategori
+- **Rantai sumber AUTO** — `config.storage = 'auto'`: SQLite penuh (177.855 nomor, pola
+  praterkomputasi, ikut repo) → MySQL (opsional, bila diimpor) → CSV 600 (jaring aman).
+  Akhir dari bug "situs hanya menampilkan 600 nomor": sumber SQLite bekerja **tanpa
+  konfigurasi apa pun** di shared hosting; /status menampilkan ketiga sumber + alasan.
+- **31 kategori pola** — paritas penuh dengan induk basmallahperdana.com (Triple ×3,
+  Kwartet ×4, Panca ×5, Hexa ×6, Septa ×7, Octa ×8, Pasangan ABCD ABCD, ABC ABC,
+  AB AB AB, ABAB CDCD, AAA BBB, 10/11/12 Digit) **plus eksklusif v9**: Palindrom
+  penuh, Ekor Kembar, Ekor Hoki 68/78/99, Nomor Hoki (168/888/999), Super Cantik ★90+.
+- **Sistem warna PRISMA NUSA** — 31 token warna kategori + 7 warna operator,
+  pasangan dark/light, kontras WCAG 2.1 dihitung nyata (fungsi sp_contrast), chip
+  kategori berwarna di setiap kartu, titik warna di grid beranda.
+- **/warna — design system terbuka** — hex, nilai kontras, hitungan stok, hukum
+  pakai 60-30-10; klik swatch = salin hex. Pembeda industri: transparansi penuh.
+- **/toko — direktori 28 kode toko induk** (persis basmallahperdana.com) dengan
+  hitungan nyata + harga mulai + halaman per toko `/toko/{kode}` + JSON-LD ItemList.
+- Pencarian instan kini menampilkan kategori utama; chunk v9 (89 × 2000, kolom
+  `cat_primary` baru) diregenerasi dari SQLite v9; pencarian semantik +12 kata kunci
+  (hoki, palindrom, triple, octa, …).
+
 ### Katalog & pencarian
-- **177.855 nomor dari MySQL** (dataset induk basmallahperdana.com; Telkomsel, XL, AXIS, Indosat, TRI, Smartfren) — pola praterkomputasi saat impor + **KODE TOKO tersimpan di kolom `kode_toko`** (28 kode reseller induk, terindeks, chip 🏪 di katalog/detail/instan); fallback CSV 600 premium bila DB gagal (situs tak pernah patah). SOP: `docs/mysql-mode.md` + `PANDUAN-DEPLOY-v8.5.0.md`; upgrade DB lama v5: `database/upgrade-v5-ke-v85.sql`.
-- **Pencarian instan 177.855 nomor client-side** — 89 chunk lazy-load + kode toko per baris, pola wildcard `*8888*`, `0812*`, `*1212*`, `*88` tanpa round-trip server.
+- **177.855 nomor dari rantai sumber v9** (dataset induk basmallahperdana.com; Telkomsel, XL, AXIS, Indosat, TRI, Smartfren) — pola praterkomputasi + **KODE TOKO di kolom `kode_toko`** (28 kode reseller induk, chip 🏪 di katalog/detail/instan); CSV 600 premium hanya sebagai jaring aman terakhir. SOP MySQL opsional: `docs/mysql-mode.md` + `PANDUAN-DEPLOY-v8.5.0.md`; upgrade DB lama v5: `database/upgrade-v5-ke-v85.sql`.
+- **Pencarian instan 177.855 nomor client-side** — 89 chunk lazy-load + kode toko + kategori utama per baris, pola wildcard `*8888*`, `0812*`, `*1212*`, `*88` tanpa round-trip server.
 - **Pattern Builder visual** — 4 slot digit + penempatan awalan/tengah/ekoran, query wildcard dibangun live.
-- **Filter & sort lengkap** — operator, kategori pola, rentang harga, status; sort `Paling Cantik` (skor), harga, terbaru.
+- **Filter & sort lengkap** — operator, kategori pola (31), kode toko (28), rentang harga, status; sort `Paling Cantik` (skor), harga, terbaru.
 - **Halaman kategori & operator** dengan meta SEO sendiri (judul, deskripsi, intro panjang).
 
 ### 💬 Widget WhatsApp Live Chat (v8.1.0)
@@ -69,7 +93,7 @@ langsung jalan.
 - **Riwayat versi** publik — changelog lengkap aplikasi.
 
 ### PWA & UX
-- Manifest + **service worker v8.2.0** (`sw.js`): halaman **network-first** (deploy baru langsung tampil — tak ada lagi fitur "tidak jalan" karena cache basi), aset berversi stale-while-revalidate, `offline.html` berbranding, cache lama dihapus otomatis.
+- Manifest + **service worker v9.0.0** (`sw.js`): halaman **network-first** (deploy baru langsung tampil — tak ada lagi fitur "tidak jalan" karena cache basi), aset berversi stale-while-revalidate, `offline.html` berbranding, cache lama dihapus otomatis.
 - Tema **gelap/terang** + 10 bahasa (menu selector), pengaturan tersimpan.
 - Bottom-nav mobile (tap target ≥44px), back-to-top, breadcrumb, RTL penuh untuk العربية.
 - Tabel & panel responsif; widget chat panel full-width di ponsel.
@@ -166,13 +190,13 @@ footer (widget chat + JS v=25). Sitemap berchunk streaming agar dataset
 5. PWA & SSL: pastikan HTTPS aktif (manifest + SW butuh secure context).
 6. Submit `https://domainmu/sitemap.xml` ke Google Search Console.
 
-**Dev lokal + uji DB penuh tanpa MySQL**: `php -S 127.0.0.1:8099 router-dev.php`; untuk memainkan seluruh 177.855 nomor: `python3 scripts/sp_build_sqlite.py` lalu `SP_MYSQL_TEST_DSN=sqlite:$PWD/database/test-mysql-schema.sqlite php -d memory_limit=1024M -S 127.0.0.1:8099 router-dev.php` (lihat `docs/mysql-mode.md`).
+**Dev lokal (kini TANPA setup DB apa pun — SQLite v9 ikut repo)**: `php -S 127.0.0.1:8099 router-dev.php` → langsung 177.855 nomor. Rebuild database pola v9: `php scripts/sp_build_sqlite_v9.php`; rebuild chunk pencarian: `python3 scripts/sp_build_search.py`. Untuk menguji jalur MySQL: `SP_MYSQL_TEST_DSN=sqlite:$PWD/database/test-mysql-schema.sqlite php -d memory_limit=1024M -S 127.0.0.1:8099 router-dev.php` (lihat `docs/mysql-mode.md`).
 
 ---
 
-## ✅ QA rilis v8.1.1
+## ✅ QA rilis v9.0.0
 
-- Lint PHP 66/66 file, `node --check` JS.
+- Lint PHP 70/70 file, `node --check` JS.
 - Audit rute: 70+ URL × status benar (200 / 404 presisi) — halaman, sort,
   pencarian, pagination, 9 bahasa × 3 rute, sitemap semua segmen, API, robots.
 - I18n: paritas penuh 10 bahasa (auditor `scripts/i18n_parity.py`), nihil kunci hilang.

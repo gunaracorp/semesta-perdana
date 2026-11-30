@@ -38,6 +38,8 @@ function layout_footer($page) {
         <li><a href="<?= e(url('/katalog')) ?>"><?= e(t('nav.catalog')) ?></a></li>
         <li><a href="<?= e(url('/operator')) ?>"><?= e(t('opl.title')) ?></a></li>
         <li><a href="<?= e(url('/kategori/kembar')) ?>"><?= e(t('nav.categories')) ?></a></li>
+        <li><a href="<?= e(url('/toko')) ?>">🏪 <?= e(t('toko.title')) ?></a></li>
+        <li><a href="<?= e(url('/warna')) ?>">🎨 <?= e(t('warna.title')) ?></a></li>
         <li><a href="<?= e(url('/statistik-harga')) ?>"><?= e(t('heat.title')) ?></a></li>
         <li><a href="<?= e(url('/peruntukan')) ?>">🔮 <?= e(t('prt.crumb')) ?></a></li>
         <li><a href="<?= e(url('/cara-pembelian')) ?>"><?= e(t('nav.buy')) ?></a></li>
@@ -107,8 +109,8 @@ function layout_footer($page) {
         <path d="M32 12l14 5v11c0 10-6 17-14 21-8-4-14-11-14-21V17l14-5z" fill="none" stroke="rgba(217,180,91,.45)" stroke-width="1.2"/>
         <text x="32" y="40" font-family="Georgia,serif" font-size="24" fill="#f3d98b" text-anchor="middle">SP</text>
       </svg>
-      <?php /* v6.0.0: nama rilis resmi dari pemilik — Super App Semesta Perdana v.6 */ ?>
-      <p class="super-badge">Super App Semesta Perdana · v.8</p>
+      <?php /* v9.0.0: nama rilis resmi — Super App Semesta Perdana v.9 "PRISMA NUSA" */ ?>
+      <p class="super-badge">Super App Semesta Perdana · v.9</p>
       <p class="own-label"><?= e(t('footer.own')) ?></p>
       <p class="own-name">PT Solusi Digital Manajemen Internasional</p>
       <p class="own-sub">Tasikmalaya · <?= e(t('footer.since')) ?> 2015</p>
@@ -168,7 +170,7 @@ function layout_footer($page) {
   </a>
 </div>
 <script>window.SP_WAC={admin:<?= json_encode($CFG['wa_admin']) ?>,open:<?= json_encode(t('wac.open_hint'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,ctx:<?= json_encode(t('wac.ctx_tpl'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>};</script>
-<script src="<?= e((defined('SP_BASE_PATH') ? SP_BASE_PATH : '') . '/assets/js/main.js?v=28') ?>" defer></script>
+<script src="<?= e((defined('SP_BASE_PATH') ? SP_BASE_PATH : '') . '/assets/js/main.js?v=29') ?>" defer></script>
 </body>
 </html>
     <?php

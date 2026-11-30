@@ -8,7 +8,11 @@
  */
 return [
     // Versi aplikasi (tampil sebagai chip di footer; catat setiap upgrade di WORKLOG.md)
-    /* v6.0.0 — "SUPER APP SEMESTA PERDANA": nama PT mengikuti NPWP resmi
+    /* v9.0.0 — "PRISMA NUSA": 31 kategori berwarna + rantai sumber AUTO —
+   FIX AKAR BUG "600": bila MySQL cPanel belum diimpor, situs TIDAK lagi
+   jatuh diam-diam ke CSV 600, karena SQLite penuh (177.855 nomor) ikut
+   repo dan jadi sumber pertama tanpa konfigurasi apa pun.
+   v6.0.0 — "SUPER APP SEMESTA PERDANA": nama PT mengikuti NPWP resmi
        (PT Solusi Digital Manajemen Internasional), mode siang bebas hitam →
        tema ungu royal, footer upgrade, kode toko tersamakan dengan induk.
        v6.5.0 — rilis bisnis nyata: tanpa mode demo, rekening resmi & marketplace.
@@ -16,7 +20,7 @@ return [
        (Skor Cantik, /peruntukan, e-sertifikat, cicilan, tawar harga, ticker LIVE,
        pattern builder, urgensi stok nyata, ItemList JSON-LD, image sitemap)
        + animasi ringan CSS-first. v7.0.0 — SEO FULL POWER + pengunjung live. */
-    'app_version' => '8.5.3',
+    'app_version' => '9.0.0',
 
     /* v7.0.0: PENGUNJUNG LIVE + NOTIFIKASI CHECKOUT — sosial bukti di semua halaman.
        - /api/live  : hitungan pengunjung online (sesi anonim 3 menit terakhir,
@@ -32,27 +36,30 @@ return [
         'checkout'   => true,
     ],
 
-    /* ---------- SUMBER DATA ----------
-       'csv'   = default aman (600 premium dari data/numbers.csv, tanpa DB)
-       'mysql' = SEMUA nomor dari database MySQL (seluruh 177.855).
-                 Syarat: impor database/numbers-mysql-full.sql lewat phpMyAdmin,
-                 lalu isi kredensial di bawah (dari cPanel → MySQL Databases).
-                 Bila koneksi/impornya gagal, situs OTOMATIS jatuh ke CSV —
-                 tidak pernah patah. Lihat docs/panduan-deploy-cpanel-v6.pdf. */
-    'storage' => 'mysql',
-    /* v8.5.3 — KREDENSIAL WAJIB SAMA dengan cPanel kamu (cPanel → MySQL Databases):
-       prefix di sini = "semestaperdana_" (sesuai cPanel + screenshot phpMyAdmin).
-       Database yang sudah diimpor 177.855 baris = semestaperdana_database.
-       Yang wajib KAMU cek/isi: 'user' (harus sudah diberi ALL PRIVILEGES ke DB itu)
-       dan 'pass' (password user MySQL yang kamu buat sendiri).
-       Salah satu salah → /status menampilkan MERAH + alasan persisnya (tidak
-       diam-diam lagi). Situs tetap aman: jatuh sementara ke CSV 600. */
+    /* ---------- SUMBER DATA (v9.0.0: RANTAI CERDAS) ----------
+       'auto'   = DEFAULT v9 — coba berurutan: SQLite penuh (database/
+                  numbers.sqlite ikut repo, 177.855 nomor, TANPA setup)
+                  → MySQL (bila sudah diimpor & kredensial benar)
+                  → CSV 600 premium (jaring penyelamat, TIDAK PERNAH diam:
+                    /status selalu menunjukkan sumber akhir + alasan).
+       'sqlite' = paksa SQLite saja.  'mysql' = paksa MySQL saja.
+       'csv'    = paksa CSV saja.
+       Mode MySQL tetap tersedia utk hosting yang mau sinkron live:
+       impor database/numbers-mysql-full.sql lewat phpMyAdmin, lalu isi
+       kredensial di bawah (dari cPanel → MySQL Databases).
+       Lihat docs/panduan-deploy-cpanel-v6.pdf & docs/mysql-mode.md. */
+    'storage' => 'auto',
+    /* v9.0.0: MySQL kini OPSIONAL (SQLite sudah membawa 177.855 nomor).
+       Isi HANYA bila ingin sumber MySQL live: cek cPanel → MySQL Databases,
+       user harus diberi ALL PRIVILEGES ke DB, lalu impor SQL dump penuh.
+       Salah satu salah → /status menampilkan baris MySQL MERAH + alasan
+       persisnya; situs tetap sehat dari SQLite (bukan CSV 600 lagi). */
     'mysql' => [
         'host'    => 'localhost',                 // di hampir semua cPanel tetap 'localhost'
         'port'    => 3306,
         'name'    => 'semestaperdana_database',   // ← persis seperti phpMyAdmin kamu
         'user'    => 'semestaperdana_database',   // ← cek cPanel → MySQL Databases → Current Users
-        'pass'    => 'GANTI_DENGAN_PASSWORD_DB',  // ← WAJIB GANTI: password user MySQL kamu
+        'pass'    => 'GANTI_DENGAN_PASSWORD_DB',  // ← WAJIB GANTI bila memakai MySQL
         'charset' => 'utf8mb4',
     ],
 

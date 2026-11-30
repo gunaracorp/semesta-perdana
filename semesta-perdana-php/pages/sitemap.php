@@ -107,7 +107,9 @@ if ($seg === 'pages') {
              /* v4.86.0 (Hari 86): halaman Fase 6 masuk peta situs */
              ['/tasikmalaya', '0.7', $today], ['/trending', '0.5', $today], ['/langganan', '0.4', $today], ['/lencana', '0.4', $today],
              /* v8.0.0: cek peruntukan — landing keyword numerologi */
-             ['/peruntukan', '0.6', $today]];
+             ['/peruntukan', '0.6', $today],
+             /* v9.0.0: sistem warna PRISMA NUSA + direktori kode toko (semua 28 kode) */
+             ['/warna', '0.5', $today], ['/toko', '0.7', $today]];
 } elseif ($seg === 'kategori') {
     foreach (sp_cat_meta() as $meta) $urls[] = ['/kategori/' . $meta['slug'], '0.8', $today];
 } elseif ($seg === 'operator') {
