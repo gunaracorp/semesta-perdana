@@ -4,7 +4,7 @@
    baru "tidak jalan" di browser lama. Aset berversi (?v=N) → stale-while-
    revalidate. Cache lama dihapus saat activate. Tidak pernah cache: /admin,
    /api, sitemap, dan apa pun dengan query selain ?v=. */
-const BUILD = 'sp-v9.1.0';
+const BUILD = 'sp-v9.1.2';
 const SHELL = [BUILD + '-pages', BUILD + '-assets', BUILD + '-offline'];
 
 self.addEventListener('install', function (e) {

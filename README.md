@@ -1,13 +1,13 @@
-# SEMESTA PERDANA — v9.1.0 🔆 SATU CAHAYA
+# SEMESTA PERDANA — v9.1.2 ✅ SEMUA BISA DIKLIK
 
 **Dunia Nomor Cantik dalam Satu Semesta.**
 Marketplace nomor cantik premium Indonesia — PHP murni, tanpa database wajib,
 tanpa Composer, tanpa build step. Upload ke shared hosting Indonesia dan
 langsung jalan.
 
-> Status: **produksi v9.1.0 "SATU CAHAYA"** — laporan pemilik v9.0: tombol malam
-> 🌙 tidak bisa diklik, widget WhatsApp tidak terlihat, situs live masih
-> menampilkan "600 nomor". v9.1.0 menghabiskan semuanya dari AKAR:
+> Status: **produksi v9.1.2 "SEMUA BISA DIKLIK"** — laporan pemilik v9.0: tombol malam
+> 🌙 tidak bisa diklik, widget WhatsApp tidak terlihat, FAQ tidak bisa diklik, situs live masih
+> menampilkan "600 nomor". v9.1.0 → v9.1.2 menghabiskan semuanya dari AKAR:
 >
 > 1. **FIX AKAR BUG "600" DI LIVE** — akar sesungguhnya bukan di kode aplikasi
 >    (kode v9 sudah benar) melainkan di **`.cpanel.yml` era v5.1.2 yang
@@ -19,17 +19,26 @@ langsung jalan.
 >    dibuang. Hukum warna: **teks terang HANYA di latar gelap, teks gelap
 >    HANYA di latar terang (tombol emas)** — teks putih di atas putih dan
 >    teks gelap di atas gelap mustahil lagi, diuji WCAG per pasangan.
-> 3. **WIDGET WHATSAPP SELALU TERLIHAT** — FAB z-index 9999 + dinaikkan di
->    atas bottom-nav mobile (bottom 84px; panel chat 150px); back-to-top
->    dipindah ke atas FAB agar tidak saling tumpuk.
-> 4. **REPO TANPA DUPLIKAT** — aplikasi kini di ROOT repo; folder pratinjau
+> 3. **WIDGET WHATSAPP SELALU TERLIHAT & AKTIF** — FAB berlogo WhatsApp z-index
+>    9999 + di atas bottom-nav mobile (bottom 84px; panel chat 150px); panel
+>    chat patuh tombol tutup (`.wac-panel[hidden]`); tanpa JS pun FAB tetap
+>    membuka wa.me admin (fallback `<a>` asli).
+> 4. **SEMUA TOMBOL & JAWABAN HIDUP (v9.1.1 + v9.1.2)** — akordeon FAQ diperbaiki
+>    (`b.closest('.acc-item')`), judul `/toko/{kode}` tidak lagi menampilkan
+>    kunci mentah `toko.one.title` (resolver tr() kini memahami kunci literal
+>    ber-titik di 10 bahasa), teks WA cicilan tidak lagi dobel "Rp Rp",
+>    back-to-top ponsel dinaikkan di atas FAB (tidak tertelan klik), dropdown
+>    filter memakai teks yang benar, field harga min–max tidak menumpuk.
+> 5. **REPO TANPA DUPLIKAT** — aplikasi kini di ROOT repo; folder pratinjau
 >    (600+ berkas), 2 zip 30MB, folder build, scripts era lama, worklog lama,
 >    dan data scraper mentah 166MB dihapus; dataset kini TUNGGAL
->    (`numbers.sqlite` + dump MySQL skema v9 yang diregenerasi).
+>    (`numbers.sqlite` + dump MySQL skema v9 yang diregenerasi); audit link
+>    222 jalur internal nihil halaman kosong/matian.
 >
-> QA rilis: lint PHP seluruh file OK, sweep rute penuh hijau, 21 pasangan
-> kontras WCAG dihitung script (semua ≥ 4,5:1), screenshot desktop + mobile
-> diverifikasi visual, /status hijau PENUH 177.855.
+> QA rilis v9.1.2: lint PHP 70/70 OK, node OK, audit i18n 768 kunci × 10 bahasa
+> nihil gap, 25 pasangan kontras WCAG dihitung script (0 FAIL), FAQ + widget WA
+> + backtop dipandu browser nyata 1280px & 390px (semua tombol hidup),
+> beranda/katalog 177.855 tanpa "dari 600", /status hijau PENUH.
 
 ---
 
@@ -50,6 +59,22 @@ langsung jalan.
 ---
 
 ## ✨ Fitur lengkap
+
+### ✅ v9.1.2 "SEMUA BISA DIKLIK II" — resolver i18n, Rp Rp, backtop
+- **Resolver tr() paham kunci literal ber-titik** — `'toko' => ['one.title' => …]`
+  kini terbaca; judul/hero/CTA `/toko/{kode}` tampil "Toko GN — …" di 10 bahasa
+  (sebelumnya kunci mentah `toko.one.title`).
+- **Teks WA cicilan profesional** — "(Rp 1.680.000)" bukan "(Rp Rp …)" di
+  seluruh 10 bahasa.
+- **Back-to-top ponsel hidup lagi** — naik ke 146px di atas WA FAB.
+- Kebersihan repo: manifest backup menggantung dihapus, mode file 644,
+  cache runtime dibersihkan; kunci IndexNow dijaga.
+
+### 🔧 v9.1.1 "SEMUA BISA DIKLIK" — FAQ & interaksi
+- **Akordeon FAQ hidup total** di semua halaman (`b.closest('.acc-item')`).
+- **/operator/lainnya** ber-meta lengkap (3 nomor operator LAINNYA).
+- Dropdown "Min angka kembar/berurutan" memakai teks benar (`fields2.any`, 10 bahasa).
+- Field harga min–max 264px — tidak saling menumpuk di ponsel.
 
 ### 🔆 v9.1.0 "SATU CAHAYA" — satu tema & habisnya bug warna/deploy
 - **Satu tema gelap kontras absolut** — identitas emas imperial di atas kosmos
@@ -117,7 +142,7 @@ langsung jalan.
 - **Riwayat versi** publik — changelog lengkap aplikasi.
 
 ### PWA & UX
-- Manifest + **service worker v9.1.0** (`sw.js`): halaman **network-first** (deploy baru langsung tampil — tak ada lagi fitur "tidak jalan" karena cache basi), aset berversi stale-while-revalidate, `offline.html` berbranding, cache lama dihapus otomatis.
+- Manifest + **service worker sp-v9.1.2** (`sw.js`): halaman **network-first** (deploy baru langsung tampil — tak ada lagi fitur "tidak jalan" karena cache basi), aset berversi stale-while-revalidate, `offline.html` berbranding, cache lama dihapus otomatis.
 - 10 bahasa (menu selector), bottom-nav mobile (tap target ≥44px), back-to-top, breadcrumb, RTL penuh untuk العربية.
 - Tabel & panel responsif; widget chat panel full-width di ponsel.
 
@@ -175,7 +200,7 @@ langsung jalan.
 ├── scripts/               # build tools (regen sqlite/mysql dump/chunk/CSS warna)
 ├── basmallah-scraper/     # laporan + statistik provenance scraping induk
 ├── docs/                  # dokumentasi teknis (mysql-mode, SOP, audit…)
-├── sw.js                  # service worker network-first (v9.1.0)
+├── sw.js                  # service worker network-first (sp-v9.1.2)
 └── .cpanel.yml            # deploy cPanel — database/ TIDAK dihapus (fix bug 600)
 ```
 

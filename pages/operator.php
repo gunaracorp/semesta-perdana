@@ -31,8 +31,12 @@ $page = [
     'path'  => $basePath . ($pageno > 1 ? '?page=' . $pageno : ''),
     'nav'   => 'catalog',
     'body_class' => 'page-operator',
-    /* v4.72.0 (Hari 72): OG image khusus operator utk iklan (fallback og-katalog) */
-    'og_image' => '/assets/og/og-operator-' . strtolower($op) . '.png',
+    /* v4.72.0 (Hari 72): OG image khusus operator utk iklan (fallback og-katalog)
+       v9.1.1: file_exists guard — operator tanpa OG khusus (mis. LAINNYA)
+       memakai og-katalog.png, bukan URL og-image 404. */
+    'og_image' => is_file(SP_BASE_DIR . '/assets/og/og-operator-' . strtolower($op) . '.png')
+        ? '/assets/og/og-operator-' . strtolower($op) . '.png'
+        : '/assets/og/og-katalog.png',
 ];
 
 /* v4.72.0 (Hari 72): statistik utk iklan — harga jual (markup), median & pola terpopuler */

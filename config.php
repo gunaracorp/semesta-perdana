@@ -8,6 +8,26 @@
  */
 return [
     // Versi aplikasi (tampil sebagai chip di footer; catat setiap upgrade di WORKLOG.md)
+    /* v9.1.2 — "SEMUA BISA DIKLIK II": kelanjutan audit interaksi —
+       (a) judul /toko/{kode} menampilkan kunci mentah "toko.one.title" di
+       SEMUA bahasa — resolver tr() memecah titik per titik (toko→one→title)
+       padahal lang files menulis kunci literal 'one.title' satu tingkat →
+       tr() kini mencoba sisa segmen digabung sebagai kunci literal;
+       (b) teks WhatsApp cicilan dobel mata uang "(Rp Rp 1.120.000)" —
+       cicil.wa_tpl sudah memuat "Rp {p}" sementara pemanggil mengirim
+       fmt_idr() yang juga berprefiks Rp → kini fmt_num();
+       (c) tombol kembali-ke-atas (.backtop) di ponsel tertutup penuh oleh
+       WA FAB (keduanya duduk bottom 86px vs 84px) → backtop naik ke
+       146px di ≤768px — SEMUA elemen interaktif kini bebas tumpang-tindih;
+       (d) repo dibersihkan: berkas verifikasi mati + manifest backup
+       menggantung dihapus, mode file kembali 644. */
+    /* v9.1.1 — "SEMUA BISA DIKLIK": audit interaksi nyata browser menemukan
+       (a) akordeon FAQ (semua halaman) MATI total — main.js memakai
+       b.parentElement (H3.acc-h) padahal CSS membaca .acc-item.open → kini
+       b.closest('.acc-item'); (b) link mati /operator/lainnya (3 nomor DB
+       ber-operator LAINNYA tanpa meta) → meta resmi + og fallback; (c) dropdown
+       "Min angka kembar/berurutan" salah teks "Semua Harga" → kunci baru
+       fields2.any 10 bahasa; (d) field harga min–max sempit menumpuk → 264px. */
     /* v9.1.0 — "SATU CAHAYA": satu tema gelap kontras absolut —
    mode siang/malam DIHAPUS TOTAL (tombol 🌙, localStorage sp_theme, seluruh
    blok CSS data-theme="light"); mustahil lagi ada teks putih di atas putih
@@ -23,7 +43,7 @@ return [
        v6.5.0 — rilis bisnis nyata: tanpa mode demo, rekening resmi & marketplace.
        v8.0.0 — "MAHAKARYA": gabungan 10 fitur terkaya industri nomor cantik Indonesia
        + animasi ringan CSS-first. v7.0.0 — SEO FULL POWER + pengunjung live. */
-    'app_version' => '9.1.0',
+    'app_version' => '9.1.2',
 
     /* v7.0.0: PENGUNJUNG LIVE + NOTIFIKASI CHECKOUT — sosial bukti di semua halaman.
        - /api/live  : hitungan pengunjung online (sesi anonim 3 menit terakhir,

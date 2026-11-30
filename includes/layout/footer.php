@@ -170,7 +170,7 @@ function layout_footer($page) {
   </a>
 </div>
 <script>window.SP_WAC={admin:<?= json_encode($CFG['wa_admin']) ?>,open:<?= json_encode(t('wac.open_hint'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,ctx:<?= json_encode(t('wac.ctx_tpl'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>};</script>
-<script src="<?= e((defined('SP_BASE_PATH') ? SP_BASE_PATH : '') . '/assets/js/main.js?v=30') ?>" defer></script>
+<script src="<?= e((defined('SP_BASE_PATH') ? SP_BASE_PATH : '') . '/assets/js/main.js?v=32') ?>" defer></script>
 </body>
 </html>
     <?php

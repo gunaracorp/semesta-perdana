@@ -7,12 +7,27 @@
 /* ---------- escaping & lookup ---------- */
 function e($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 
-/** ambil nilai nested via dot: tr('hero.badge') — return null jika tidak ada */
+/** ambil nilai nested via dot: tr('hero.badge') — return null jika tidak ada
+ *  v9.1.2: dukung kunci literal ber-titik di dalam array induk — lang files
+ *  menulis 'toko' => ['one.title' => 'Toko {k}'] (kunci SATU tingkat yang
+ *  mengandung titik), sedangkan tr() lama memecah 'toko.one.title' menjadi
+ *  toko→one→title dan TIDAK PERNAH menemukannya → halaman /toko/{kode}
+ *  menampilkan kunci mentah "toko.one.title" di judul & hero. Kini tiap
+ *  level mencoba dulu sisa segmen digabung sebagai satu kunci literal. */
 function tr($key) {
     global $L;
     $cur = $L;
-    foreach (explode('.', $key) as $p) {
-        if (is_array($cur) && isset($cur[$p])) { $cur = $cur[$p]; } else { return null; }
+    $parts = explode('.', (string)$key);
+    $i = 0;
+    while ($i < count($parts)) {
+        if (!is_array($cur)) return null;
+        /* 1) sisa segmen digabung sebagai kunci literal (mis. 'one.title') */
+        $rest = implode('.', array_slice($parts, $i));
+        if (array_key_exists($rest, $cur)) return $cur[$rest];
+        /* 2) turun satu segmen seperti biasa (nested 3 tingkat tetap jalan) */
+        $p = $parts[$i];
+        if (array_key_exists($p, $cur)) { $cur = $cur[$p]; $i++; continue; }
+        return null;
     }
     return $cur;
 }
@@ -76,6 +91,10 @@ function sp_op_meta() {
         'INDOSAT'   => ['prefixes' => ['0814','0815','0816','0855','0856','0857','0858'], 'slug' => 'indosat'],
         'TRI'       => ['prefixes' => ['0895','0896','0897','0898','0899'], 'slug' => 'tri'],
         'SMARTFREN' => ['prefixes' => ['0881','0882','0883','0886','0887','0888','0889'], 'slug' => 'smartfren'],
+        /* v9.1.1: LAINNYA punya meta resmi — 3 nomor di DB ber-operator LAINNYA
+           (prefix di luar 6 operator utama). Tanpa meta ini kartu di /operator
+           menghasilkan link /operator/lainnya → 404 (link mati). */
+        'LAINNYA'   => ['prefixes' => [], 'slug' => 'lainnya'],
     ];
 }
 function detect_operator($num) {

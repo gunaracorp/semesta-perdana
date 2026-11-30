@@ -126,6 +126,8 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | **v6.0.0** | **29-11-2026** | **👑 SUPER APP SEMESTA PERDANA v.6 — nama PT sesuai NPWP resmi PT Solusi Digital Manajemen Internasional (03.989.768.1-425.000, KPP Pratama Tasikmalaya) di 23 file; mode siang BEBAS HITAM → ungu royal (header/footer/search-row/select/nav/scrollbar + ink violet) — audit kontras 28 pasangan SEMUA AA; footer upgrade (badge Super App + blok legal NPWP + grup induk & situs resmi); KODE TOKO 28 persis induk basmallahperdana.com (dropdown 'Semua Kode' '*') + i18n 10 bahasa; CSS v12** | ✅ **Rilis** |
 | **v6.5.0** | **29-11-2026** | **🚀 RILIS BISNIS NYATA — tanpa jejak demo; rekening resmi RAHMADINI (persis induk basmallahperdana.com) di /cara-pembelian & /kontak + anti-fraud; modul marketplace TikTok Shop/Shopee/Tokopedia/Lazada (chip 'Segera'); SEO FULL-ENGINE v6.5 konsilium 46 dewan pakar (robots meta Rich Results, hreflang self-referencing, og:locale:alternate, JSON-LD Organization diperkaya NPWP/kontak/grup/sameAs, verifikasi GSC/Bing/Yandex siap tempel, robots.txt per-bot, sitemap hreflang xhtml:link, CSS v13/JS v22)** | ✅ **Rilis** |
 | **v6.5.1** | **29-11-2026** | **🔐 VERIFIKASI GOOGLE SEARCH CONSOLE AKTIF — kode resmi pemilik DHT7aoEmLtKNJ1RwCZ8BcqE4Kqtt4Ph698Lo0Mpbyjs ditetapkan di config (seo.google_site_verification); meta <meta name="google-site-verification"> otomatis tercetak di SEMUA halaman via header.php; terverifikasi render PHP 8.2 wasm 4/4 rute (/, /faq, /tentang, /katalog) 200 OK; php-wasm renderer kini permanen di scripts/preview (package.json + node_modules) + patch storage CSV khusus wasm** | ✅ **Rilis** |
+| **v9.1.2** | **30-11-2026** | **✅ SEMUA BISA DIKLIK II — (1) judul /toko/{kode} kunci mentah 'toko.one.title' di semua bahasa: resolver tr() memecah titik per titik padahal lang files menulis kunci literal 'one.title' → tr() kini mencoba sisa segmen digabung sebagai kunci literal (10 bahasa, 5 kunci toko.one.*); (2) WA cicilan dobel "(Rp Rp 1.120.000)" → fmt_num() (10 bahasa diverifikasi memuat 'Rp {p}'); (3) backtop ponsel tertutup penuh WA FAB (86px vs 84px, z 60 vs 9999) → naik 146px ≤768px; (4) IndexNow key file dijaga + manifest backup menggantung dihapus + mode file 644 + cache runtime dibersihkan; CSS v21/JS v32/SW v9.1.2** | ✅ **Rilis** |
+| **v9.1.1** | **30-11-2026** | **🔧 SEMUA BISA DIKLIK — audit interaksi browser menemukan 4 bug tak terlihat curl: (a) akordeon FAQ MATI total — main.js b.parentElement mengembalikan H3.acc-h padahal CSS membaca .acc-item.open → b.closest('.acc-item'); (b) /operator/lainnya meta operator LAINNYA + og fallback; (c) dropdown 'Min angka kembar' salah teks 'Semua Harga' → kunci fields2.any 10 bahasa; (d) field harga min–max 264px anti-tumpuk; CSS v20/JS v31** | ✅ **Rilis** |
 | **v9.1.0** | **30-11-2026** | **🔆 SATU CAHAYA — satu tema gelap kontras absolut: mode siang/malam DIHAPUS TOTAL (tombol 🌙, localStorage, 97 blok CSS light) — teks putih-di-putih & gelap-di-gelap mustahil; AKAR BUG "600" DI LIVE DITEMUKAN: .cpanel.yml era v5.1.2 menghapus database/ di public_html tiap deploy (SQLite ikut terhapus → CSV 600) — kini database/ TETAP ADA; panel WA chat ternyata SELALU TERBUKA (display:flex menimpa atribut hidden — kartu teal yang dikeluhkan pemilik) diperbaiki + FAB z-index 9999 + di atas bottom-nav mobile; REPO DEDUPLIKASI TOTAL: aplikasi di ROOT, folder pratinjau/zip/build/scripts-lama/worklog-99/scraper 166MB dihapus, dataset TUNGGAL (numbers.sqlite + dump MySQL v9 13 kolom regenerasi); 25 pasangan kontras WCAG dihitung script 25/25 PASS; CSS v20/JS v30/SW v9.1.0** | ✅ **Rilis** |
 | **v9.0.0** | **30-11-2026** | **🎨 PRISMA NUSA — FIX AKAR BUG "600" PERMANEN (rantai sumber AUTO: SQLite penuh 177.855 tanpa setup → MySQL → CSV, semua keras di /status) + KATEGORI 10 → 31 (semua kategori induk + 5 eksklusif) + SISTEM WARNA 31 token ber-WCAG + /warna design system publik + /toko direktori 28 kode + bug lama v8 diburu** | ✅ **Rilis** |
 | **v8.5.3** | **30-11-2026** | **🩺 AKAR "SELALU 600" DITEMUKAN & DIHABISI — config menunjuk DB lama (semestaperdana_webid) padahal DB nyata semestaperdana_database → fallback CSV diam-diam; kini fallback TIDAK DIAM lagi: /status panel hijau/merah + alasan persis + langkah perbaikan; widget WA FAB jadi <a> wa.me (tanpa JS pun jalan); memory_limit auto-512M saat mode mysql; uji E2E 2 jalur di MySQL 8.0.43: sukses 177.855 + gagal Access denied → /status merah, situs tetap aman** | ✅ **Rilis** |
@@ -137,6 +139,102 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | **v8.1.0** | **29-11-2026** | **💬 Widget WhatsApp live chat — FAB kanan-bawah → panel chat (chip cepat, input bebas, konteks nomor otomatis, i18n 10 bahasa)** | ✅ **Rilis** |
 | **v8.0.0** | **29-11-2026** | **👑 MAHAKARYA — gabungan 10 fitur terkaya industri nomor cantik (Skor Cantik 0-100, /peruntukan numerologi, e-sertifikat, cicilan, tawar harga, ticker LIVE, pattern builder, urgensi stok nyata, ItemList JSON-LD, image sitemap) + animasi ringan CSS-first + i18n 10 bahasa penuh** | ✅ **Rilis** |
 | **v7.0.0** | **29-11-2026** | **🌟 SEO FULL POWER + PENGUNJUNG LIVE — schema Store/LocalBusiness sitewide (NAP, jam buka, priceRange, paymentAccepted); protokol IndexNow aktif (kunci f3a9c1e7… + file publik root, robots mencatat); llms.txt untuk mesin jawaban era-AI; robots.txt Disallow /api/; WIDGET PENGUNJUNG LIVE: /api/live sesi anonim cookie acak (tanpa IP), window 180 dtk, file data/tmp/live.json, badge hijau kiri-bawah refresh 45 dtk, floor tampilan di config; NOTIFIKASI CHECKOUT TERBARU tiap 1 menit (kartu pertama ±18 dtk) dari data/checkout-dummy.php 100 pesanan (30 katalog asli + 70 pola bangkitan, nama ter-masking); i18n 10 bahasa (grup live & co); cache-buster CSS v14 / JS v23; footer Super App v.7; halaman /riwayat-versi entri v7.0.0** | ✅ **Rilis** |
+
+---
+
+## ✅ v9.1.2 — SEMUA BISA DIKLIK II: Resolver i18n, "Rp Rp", Backtop Mobile, Kebersihan Repo (2026-11-30)
+
+**Laporan pemilik:** "lalu bagaimana dengan whatsapp widget yang harusnya aktif
+berlogo whatsapp ini tidak jelas tidak bisa di klik, lalu banyak halaman2 yang
+tidak bisa di klik contohnya FAQ tidak jelas dan banyak bug2 lainnya, buatkan
+halaman2 yang sekiranya perlu dibuatkan jangan dibuat kosong atau tidak bisa
+di klik tolong fix semuanya" — plus token GitHub untuk push.
+
+### 1) AUDIT LINK & HALAMAN PENUH (580 link, 222 jalur)
+- Crawler internal dibuat (`scripts/sp_audit_links_v912.py`): 44 halaman seed
+  + **580 link internal unik → 222 jalur** diverifikasi satu per satu.
+- Hasil: **nihil halaman kosong, nihil "coming soon", nihil link mati nyata** —
+  semua 404 yang tampak adalah (a) atribut HTML `placeholder` (bukan konten),
+  (b) seed uji yang salah path (`/heat` benar = `/statistik-harga`, `/versi`
+  benar = `/riwayat-versi`, `/lokal` benar = `/tasikmalaya`, `/nomor/081311666616`
+  benar = `/nomor/{id}/{slug}`), (c) rute fail-closed by design (`/admin` tanpa
+  kunci → 404 stealth, `/invoice` tanpa `?id=` → 404).
+- /spin terverifikasi 302 → halaman nomor acak (desain "spin the wheel").
+
+### 2) BUG 1 — JUDUL /toko/{kode} KUNCI MENTAH (SEMUA BAHASA)
+- Browser: `<title>toko.one.title — SEMESTA PERDANA</title>` — kunci i18n
+  mentah tampil di judul, hero, hitungan, dan CTA halaman per toko.
+- **Akar:** lang files menulis `'toko' => ['one.title' => 'Toko {k}', …]`
+  (kunci SATU tingkat yang mengandung titik), sementara `tr()` memecah
+  `toko.one.title` menjadi toko→one→title dan tidak pernah menemukannya.
+- **Fix `includes/helpers.php` tr():** di tiap level, coba dulu SISA segmen
+  digabung sebagai satu kunci literal (`array_key_exists(implode('.',
+  array_slice($parts,$i)))`) sebelum turun satu segmen — nested 3 tingkat
+  dan kunci 2 tingkat tetap berperilaku sama persis.
+- Verifikasi browser: judul kini **"Toko GN — SEMESTA PERDANA | …"**,
+  hero "Toko GN". 5 kunci `toko.one.*` × 10 bahasa sekaligus pulih.
+
+### 3) BUG 2 — TEKS WHATSAPP CICILAN DOBEL MATA UANG "(Rp Rp 1.120.000)"
+- `cicil.wa_tpl` (10 bahasa) sudah memuat literal `Rp {p}`; pemanggil di
+  `pages/number.php` mengirim `fmt_idr($dpCicilan)` yang juga mencetak "Rp"
+  → pesan WA admin: "…cicil nomor … (Rp Rp 1.120.000)…" — tidak profesional
+  di mata pelanggan.
+- **Fix:** kirim `fmt_num()` (angka + pemisah ribuan, TANPA prefiks).
+  Semua 10 bahasa diverifikasi memuat "Rp {p}" sehingga perbaikan satu titik
+  berlaku global. Verifikasi browser: kini "(Rp 1.680.000)".
+- `tawar.wa_tpl` & `cicil.permo_tpl` diaudit: template tanpa "Rp" + pemanggil
+  `fmt_idr()` = BENAR, tidak diubah.
+
+### 4) BUG 3 — TOMBOL KEMBALI-KE-ATAS MATI DI SEMUA PONSEL
+- Terukur di 390px: `.backtop` (bottom 86px, z-index 60) bertumpuk penuh di
+  dalam kotak `.wac-fab` (bottom 84px, tinggi 52px, z-index 9999) — begitu
+  keduanya tampak (halaman digulir), FAB menelan semua klik backtop.
+- **Fix CSS:** `@media(max-width:768px){.backtop{bottom:146px}}` — naik di
+  atas FAB. Verifikasi browser 390px: `overlap:false`, `pointer-events:auto`.
+
+### 5) KEBERSIHAN REPO (kelanjutan deduplikasi v9.1.0)
+- **File kunci IndexNow `f3a9c1e7d24b5860a91c47e2b6d0583f.txt` DIJAGA** —
+  awalnya teridentifikasi sebagai berkas mati, ternyata kunci publik
+  protokol IndexNow (config seo.indexnow_key + robots.txt). Dipulihkan.
+- `backup/manifest.json` dihapus: manifest arsip `semesta-20261128.tar.gz`
+  yang tidak ada di repo — menggantung, nihil referensi di kode.
+- Cache runtime `data/tmp/cache/cat-*.html` dibersihkan (regenerasi otomatis).
+- 28 mode file 100755 → 100644 dikembalikan (sisa chmod era v9.1.0).
+- 6 berkas `.htaccess` deny identik per-direktori DIPERTAHANKAN — itu
+  proteksi akses per folder (data/, database/, includes/, lang/, pages/,
+  includes/layout/), bukan duplikat yang membingungkan.
+
+### 6) QA RILIS v9.1.2
+- lint PHP **70/70 OK**; `node --check` main.js + sw.js OK.
+- Audit i18n: 768 kunci × 10 bahasa — **nihil gap**; 484 kunci statis resolve.
+- Kontras WCAG `sp_kontras_v910.py`: **25 pasangan, 0 FAIL** (tak ada token
+  warna disentuh — hukum kontras absolut tetap utuh).
+- Browser nyata (1280px & 390px): FAQ akordeon buka/tutup, widget WA FAB
+  → panel → isi chip → tutup, backtop, bottom-nav — semua tombol hidup;
+  beranda/katalog **177.855** tanpa teks "dari 600"; /status hijau penuh.
+- Cache-buster: CSS v21 / JS v32 / SW `sp-v9.1.2`; config 9.1.2; llms.txt
+  v9.1.2; changelog publik /riwayat-versi + entri v9.1.2 & v9.1.1.
+
+---
+
+## 🔧 v9.1.1 — SEMUA BISA DIKLIK: FAQ Akordeon, /operator/lainnya, Dropdown, Field Harga (2026-11-30)
+
+- **FAQ akordeon MATI total (semua halaman):** markup membungkus
+  `<button class="acc-btn">` di dalam `<h3 class="acc-h">`, sehingga
+  `b.parentElement` mengembalikan H3 — class `open` terpasang di elemen
+  salah dan CSS `.acc-item.open` tidak pernah aktif → jawaban FAQ tak
+  pernah terbuka (persis keluhan "FAQ tidak jelas dan tidak bisa di klik").
+  Fix `main.js`: `b.closest('.acc-item') || b.parentElement` — aman untuk
+  markup lama & baru. Verifikasi browser: klik → `.acc-item.open` + body
+  terbuka.
+- **/operator/lainnya** (3 nomor DB ber-operator LAINNYA): meta operator
+  resmi + OG image fallback — link dari seluruh situs kini punya landing
+  lengkap.
+- **Dropdown "Min angka kembar/berurutan"** salah mewarisi teks "Semua
+  Harga" → kunci i18n baru `fields2.any` di 10 bahasa.
+- **Field harga min–max** 160px saling menumpuk di ponsel → 264px.
+- CSS v20 / JS v31; config 9.1.1 (tercatat versi terlewat di commit lama —
+  dirilis bersama v9.1.2).
 
 ---
 

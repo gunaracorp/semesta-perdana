@@ -946,6 +946,10 @@ html[dir="rtl"] .wac-panel{right:auto;left:18px}
 @media(max-width:768px){
   .wac-fab{bottom:84px}
   .wac-panel{bottom:152px}
+  /* v9.1.2 FIX "tidak bisa diklik": backtop (bottom:86px) tertutup penuh oleh
+     WA FAB (bottom:84px, tinggi 52px, z-index 9999) — saat keduanya tampak,
+     tombol kembali-ke-atas mati di semua ponsel. Naikkan ke atas FAB. */
+  .backtop{bottom:146px}
 }
 @media(max-width:640px){
   .wac-fab{right:12px;bottom:84px;width:52px;height:52px}

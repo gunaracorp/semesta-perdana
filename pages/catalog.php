@@ -121,7 +121,7 @@ $selPrice = function ($r) use ($price) {
           <?php foreach ($ranges as $i => $r): ?><option value="<?= $i ?>"<?= (string)$i === $price ? ' selected' : '' ?>><?= e($selPrice($r)) ?></option><?php endforeach; ?>
         </select></div>
       <?php /* v4.17.0 (Hari 17): rentang harga bebas min–max */ ?>
-      <div class="field" style="min-width:200px"><label><?= e(t('fields2.pmin')) ?> — <?= e(t('fields2.pmax')) ?></label>
+      <div class="field" style="min-width:264px"><label><?= e(t('fields2.pmin')) ?> — <?= e(t('fields2.pmax')) ?></label>
         <div class="pminmax">
           <input id="fPmin" name="pmin" inputmode="numeric" pattern="\d*" placeholder="0" value="<?= e($pmin) ?>" aria-label="<?= e(t('fields2.pmin')) ?>">
           <input id="fPmax" name="pmax" inputmode="numeric" pattern="\d*" placeholder="∞" value="<?= e($pmax) ?>" aria-label="<?= e(t('fields2.pmax')) ?>">
@@ -134,12 +134,12 @@ $selPrice = function ($r) use ($price) {
       <?php /* v4.19.0 (Hari 19): tingkat kembaran & keberurutan minimal */ ?>
       <div class="field"><label for="fTwin"><?= e(t('fields2.twin')) ?></label>
         <select class="select" id="fTwin" name="twin">
-          <option value=""><?= e(t('price_range.all')) ?></option>
+          <option value=""><?= e(t('fields2.any')) ?></option>
           <?php foreach (['2','3','4','5'] as $tv): ?><option value="<?= $tv ?>"<?= $tv === $twin ? ' selected' : '' ?>><?= $tv ?>×</option><?php endforeach; ?>
         </select></div>
       <div class="field"><label for="fSeq"><?= e(t('fields2.seq')) ?></label>
         <select class="select" id="fSeq" name="seq">
-          <option value=""><?= e(t('price_range.all')) ?></option>
+          <option value=""><?= e(t('fields2.any')) ?></option>
           <?php foreach (['3','4','5','6'] as $sq): ?><option value="<?= $sq ?>"<?= $sq === $seq ? ' selected' : '' ?>><?= $sq ?> berurutan</option><?php endforeach; ?>
         </select></div>
     </div>

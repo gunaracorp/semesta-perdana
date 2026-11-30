@@ -69,8 +69,8 @@ function layout_header($page) {
 <?php /* v9.1.0 "SATU CAHAYA": sistem tema siang/malam DIHAPUS TOTAL (permintaan
    pemilik) — satu tema gelap kontras absolut; tidak ada lagi localStorage
    sp_theme, tombol 🌙, atau anti-flash script yang bisa membuat tombol mati. */ ?>
-<link rel="preload" as="style" fetchpriority="high" href="<?= e($basePath . '/assets/css/style.css?v=20') ?>">
-<link rel="stylesheet" href="<?= e($basePath . '/assets/css/style.css?v=20') ?>">
+<link rel="preload" as="style" fetchpriority="high" href="<?= e($basePath . '/assets/css/style.css?v=21') ?>">
+<link rel="stylesheet" href="<?= e($basePath . '/assets/css/style.css?v=21') ?>">
 <?php /* v4.59.0 (Hari 59): PWA dasar — manifest + theme-color; SW diregistrasi di main.js */ ?>
 <link rel="manifest" href="<?= e($basePath . '/assets/manifest.webmanifest') ?>">
 <meta name="theme-color" content="#04060f">

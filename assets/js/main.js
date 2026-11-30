@@ -53,12 +53,16 @@
     });
   }
 
-  /* akordeon FAQ */
+  /* akordeon FAQ — v9.1.1: b.closest('.acc-item') bukan b.parentElement!
+     Markup FAQ membungkus <button class="acc-btn"> di dalam <h3 class="acc-h">,
+     sehingga b.parentElement = H3 (bukan .acc-item) → class 'open' terpasang
+     di elemen yang salah dan .acc-body tak pernah membuka (FAQ "tidak bisa
+     diklik"). closest() aman untuk markup lama & baru. */
   d.querySelectorAll('.acc').forEach(function (acc) {
     acc.addEventListener('click', function (e) {
       var b = e.target.closest('.acc-btn');
       if (!b) return;
-      var it = b.parentElement;
+      var it = b.closest('.acc-item') || b.parentElement;
       var open = it.classList.toggle('open');
       b.setAttribute('aria-expanded', open);
       var body = it.querySelector('.acc-body');

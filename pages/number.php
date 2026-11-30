@@ -80,7 +80,10 @@ $ld = [
       <span class="status-chip <?= status_class($x['s']) ?>"><?= e(status_label($x['s'])) ?></span>
       <?php if ($spinLucky): ?><span class="lucky-chip">✦ <?= e(t('spin.lucky')) ?></span><?php endif; ?>
     </div>
-    <div class="num nh-num"><?= e(fnum($x['n'])) ?></div>
+    <?php /* v9.1.1: nomor utama jadi <h1> — halaman detail sebelumnya TANPA
+       heading sama sekali (audit aksesibilitas/SEO). style inherit agar
+       tampilan .nh-num tidak berubah. */ ?>
+    <h1 class="num nh-num" style="margin:0;font-size:inherit;font-weight:inherit"><?= e(fnum($x['n'])) ?></h1>
     <div class="pat m-pat"><?php foreach (chip_labels($x) as $c): ?><span class="p-chip"><?= e($c) ?></span><?php endforeach; ?><?= score_chip($x['n']) /* v8.0.0: Skor Cantik 0-100 */ ?></div>
     <?php /* v4.51.0 (Hari 51): harga jual (markup) + harga sumber selalu transparan */
     $dp = sp_display_price($x); $pct = sp_markup_pct($x); ?>
@@ -124,7 +127,7 @@ $ld = [
         </div>
         <div class="fin-out" id="finOut" data-tpl="<?= e(t('cicil.permo_tpl', ['n' => '{n}'])) ?>"><?= e(t('cicil.permo_tpl', ['n' => fmt_idr((int)ceil($dpCicilan / 3 / 1000) * 1000)])) ?></div>
         <div class="fin-note"><?= e(t('cicil.note')) ?></div>
-        <a class="btn btn-ghost btn-sm" href="https://wa.me/<?= e($CFG['wa_admin']) ?>?text=<?= e(rawurlencode(t('cicil.wa_tpl', ['n' => fnum($x['n']), 'p' => fmt_idr($dpCicilan)]))) ?>" target="_blank" rel="noopener"><?= e(t('cicil.cta')) ?></a>
+        <a class="btn btn-ghost btn-sm" href="https://wa.me/<?= e($CFG['wa_admin']) ?>?text=<?= e(rawurlencode(t('cicil.wa_tpl', ['n' => fnum($x['n']), /* v9.1.2: fmt_num bukan fmt_idr — template sudah memuat "Rp {p}", fmt_idr menghasilkan "Rp Rp" */ 'p' => fmt_num($dpCicilan)]))) ?>" target="_blank" rel="noopener"><?= e(t('cicil.cta')) ?></a>
       </div>
       <div class="fin-card">
         <div class="fin-title">🤝 <?= e(t('tawar.title')) ?></div>
