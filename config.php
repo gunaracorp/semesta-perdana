@@ -1,5 +1,15 @@
 <?php
 /** SEMESTA PERDANA — konfigurasi situs
+ * v11.2.0 "SUPER SEARCH" — (1) FILTER POSISI (depan/tengah/belakang) ala induk
+ *     basmallahperdana.com di /katalog — semantika LIKE: dengan digit
+ *     pencarian dipakai digit itu; tanpa digit: blok kembaran terpanjang
+ *     (run_d/run_len skema v9); depan/belakang dicek independen, tengah =
+ *     kecuali zona depan/belakang; (2) PER HALAMAN 12/24/48/96 shareable URL;
+ * (3) BERANDA: pita 10 rentang harga berhitungan nyata (satu pass dataset)
+ *     + pita operator berhitungan — kepadatan jelajah pusat, kualitas v11;
+ * (4) BANNER DARURAT mode CSV 600 di beranda & katalog — kondisi "beranda
+ *     600 nomor" tidak pernah diam-diam lagi (3 langkah pemulihan tampil);
+ * (5) i18n 15 kunci baru × 10 bahasa; cache CSS v25 / SW sp-v11.2.0;
  * v11.1.0 "PARITAS PLUS" — (1) NOMOR PASANGAN 4–8 digit (paritas menu situs
  *     induk basmallahperdana.com): bucket eksak kekuatan pasangan, halaman
  *     /pasangan/{n}-digit + submenu header + sitemap + i18n 10 bahasa;
@@ -27,7 +37,7 @@
  * https://github.com/gunaracorp/semesta-perdana
  */
 return array (
-  'app_version' => '11.1.0',
+  'app_version' => '11.2.0',
   'live' => 
   array (
     'enabled' => true,

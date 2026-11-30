@@ -30,6 +30,10 @@ if ($pmin !== '' && $pmax !== '' && (float)$pmin > (float)$pmax) { [$pmin, $pmax
 $opsSel = isset($_GET['ops']) && is_array($_GET['ops']) ? array_values(array_intersect($_GET['ops'], array_keys($ops))) : [];
 $twin   = isset($_GET['twin']) && in_array((string)$_GET['twin'], ['2','3','4','5'], true) ? (string)$_GET['twin'] : '';
 $seq    = isset($_GET['seq']) && in_array((string)$_GET['seq'], ['3','4','5','6'], true) ? (string)$_GET['seq'] : '';
+/* v11.2.0: POSISI pola (depan/tengah/belakang — khas induk basmallahperdana.com)
+   + PER HALAMAN (12/24/48/96 — shareable via URL, default dari config) */
+$pos    = isset($_GET['pos']) && in_array((string)$_GET['pos'], ['depan', 'tengah', 'belakang'], true) ? (string)$_GET['pos'] : '';
+$per    = isset($_GET['per']) && in_array((string)$_GET['per'], ['12','24','48','96'], true) ? (int)$_GET['per'] : 0;
 /* v6.0.0: kode toko — daftar persis induk basmallahperdana.com; '*' = Semua Kode */
 $kodeRaw = (string)($_GET['kode'] ?? '');
 $kode    = ($kodeRaw === '*' || in_array($kodeRaw, $CFG['store_codes'] ?? [], true)) ? $kodeRaw : '';
@@ -49,9 +53,9 @@ if ($price !== '' && !isset($ranges[(int)$price])) $price = '';
 
 $filters = ['q' => $q, 'op' => $op, 'cat' => $cat, 'status' => $status, 'price' => $price, 'sort' => $sort,
             'pmin' => $pmin, 'pmax' => $pmax, 'ops' => $opsSel, 'twin' => $twin, 'seq' => $seq,
-            'kode' => $kode]; /* v6.0.0: +kode toko */
+            'kode' => $kode, 'pos' => $pos]; /* v6.0.0: +kode toko · v11.2.0: +posisi */
 $list = filter_numbers($filters);
-$perPage = (int)$CFG['per_page'];
+$perPage = $per > 0 ? $per : (int)$CFG['per_page'];
 $total = count($list);
 $pages = max(1, (int)ceil($total / $perPage));
 $pageno = min($pageno, $pages);
@@ -76,6 +80,8 @@ $selPrice = function ($r) use ($price) {
 <?= page_hero(t('catalog_page.kicker'), t('catalog_page.title'), t('catalog_page.sub'), false) ?>
 <div class="container" style="padding-top:6px">
   <?= crumb_html([[t('nav.home'), '/'], [t('catalog_page.crumb'), '']]) ?>
+  <?php /* v11.2.0: banner darurat mode CSV 600 — tidak pernah diam-diam lagi */ ?>
+  <?= sp_src_banner_html() ?>
 
   <form class="filters reveal" method="get" action="<?= e(url('/katalog')) ?>" id="spSearchForm">
     <div class="search-row" style="position:relative">
@@ -141,6 +147,17 @@ $selPrice = function ($r) use ($price) {
         <select class="select" id="fSeq" name="seq">
           <option value=""><?= e(t('fields2.any')) ?></option>
           <?php foreach (['3','4','5','6'] as $sq): ?><option value="<?= $sq ?>"<?= $sq === $seq ? ' selected' : '' ?>><?= $sq ?> berurutan</option><?php endforeach; ?>
+        </select></div>
+      <?php /* v11.2.0: POSISI pola — depan/tengah/belakang ala induk basmallahperdana.com */ ?>
+      <div class="field"><label for="fPos"><?= e(t('fields2.pos')) ?></label>
+        <select class="select" id="fPos" name="pos">
+          <option value=""><?= e(t('fields2.pos_all')) ?></option>
+          <?php foreach (['depan', 'tengah', 'belakang'] as $pv): ?><option value="<?= e($pv) ?>"<?= $pv === $pos ? ' selected' : '' ?>><?= e(t('fields2.pos_' . $pv)) ?></option><?php endforeach; ?>
+        </select></div>
+      <?php /* v11.2.0: PER HALAMAN — 12/24/48/96, ikut tersimpan di URL (shareable) */ ?>
+      <div class="field"><label for="fPer"><?= e(t('fields2.per')) ?></label>
+        <select class="select" id="fPer" name="per">
+          <?php foreach (['12','24','48','96'] as $pv2): ?><option value="<?= $pv2 ?>"<?= (string)$perPage === $pv2 ? ' selected' : '' ?>><?= $pv2 ?></option><?php endforeach; ?>
         </select></div>
     </div>
     <div class="filter-submit"><button class="btn btn-gold" type="submit"><?= e(t('actions.search')) ?></button>

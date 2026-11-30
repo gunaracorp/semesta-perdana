@@ -11,6 +11,7 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 
 | Versi | Tanggal | Judul Upgrade | Status |
 |---|---|---|---|
+| v11.2.0 | 2026-12-01 | SUPER SEARCH — filter POSISI depan/tengah/belakang ala induk basmallahperdana.com + per-halaman 12/24/48/96 (shareable) + pita 10 rentang harga berhitungan nyata + pita operator di beranda + BANNER DARURAT mode CSV 600 (tidak diam-diam lagi) + i18n 15 kunci × 10 bahasa | ✅ Rilis |
 | v11.1.0 | 2026-12-01 | PARITAS PLUS — Nomor Pasangan 4–8 digit (menu pusat ditiru + dilampaui: bucket eksak terukur 32.807/6.840/813/79/8) + beranda padat "Terbaik per Kategori" + statistik kelas bisnis + config-local.php (pengaturan produksi selamat dari deploy) + backup mingguan cron | ✅ Rilis |
 | v11.0.0 | 2026-12-01 | AURORA IMPERIUM — tema terang final (porselen + tinta indigo, WCAG AA terukur) + FIX akar bug kategori/katalog kosong (.reveal opacity:0 permanen → progressive enhancement) | ✅ Rilis |
 | v10.0.1 HOTFIX | 2026-12-01 | CI benar-benar lengkap: langkah verifikasi CSV penuh (177.855) + kredensial CMS masuk deploy.yml (v10.0.0 hanya sempat di worktree, tidak ikut commit) + README intro duplikat dibuang | ✅ Rilis |
@@ -150,6 +151,49 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 ## 🛠️ Infra CI — deploy.yml "Invalid workflow file" diperbaiki (2026-11-30)
 
 Perbaikan infrastruktur CI murni — **tanpa perubahan aplikasi, tanpa bump `app_version`** (chip footer tetap `v9.1.2`).
+
+## v11.2.0 — "SUPER SEARCH" (2026-12-01)
+
+Laporan pemilik: beranda live masih menampilkan "600 nomor". Diagnosis: live
+belum pernah menjalankan deploy v10+ (tanpa data/numbers-full.csv) sehingga
+rantai jatuh ke CSV demo — sementara repo sudah berjaring 4 lapis sejak v10.
+Dua pekerjaan besar rilis ini:
+
+1. **FILTER POSISI (v11.2.0, paritas filter induk)** — dropdown Posisi
+   (Depan/Tengah/Belakang) di /katalog, semantika LIKE ala pusat: depan =
+   digit tepat setelah prefiks 08, belakang = digit menempel akhir nomor
+   (keduanya dicek independen — nomor boleh memenuhi keduanya), tengah =
+   ada di mana pun kecuali zona depan/belakang. Dengan digit pencarian (q)
+   dipakai digit itu; tanpa digit dipakai blok kembaran terpanjang
+   (kolom praterkomputasi run_d/run_len skema v9 — baris CSV 600 memakai
+   analyze_number). Diteruskan ke pagination via query_string
+   (+kunci 'pos' & 'per').
+2. **PER HALAMAN 12/24/48/96** — dropdown Per halaman, tersimpan di URL
+   (shareable), default tetap config per_page.
+3. **BERANDA: PITA HARGA + PITA OPERATOR** — seksi "Jelajah": 10 rentang
+   harga (price_ranges()) berhitungan nyata via sp_range_counts() SATU pass
+   dataset + operator berhitungan (hitungan ops kini integer, bukan set) —
+   tiap chip menuju hasil terfilter (/katalog?price=N, /operator/{slug}).
+   Kepadatan jelajah ala pusat, kualitas kartu v11.
+4. **BANNER DARURAT mode CSV 600** — sp_src_banner_html(): bila SP_SRC ===
+   'csv' (SQLite + MySQL + CSV penuh gagal semua), beranda & katalog
+   menampilkan peringatan 3 langkah pemulihan + tautan /status. Kelas bug
+   "beranda 600 diam-diam" kini mustahil terulang tanpa terlihat.
+5. **i18n** — 15 kunci baru (fields2.{pos,pos_all,pos_depan,pos_tengah,
+   pos_belakang,per} + homex.{range_k,range_t,range_s,range_unit,ops_k,
+   ops_t} + src.{banner_t,banner_d,banner_c}) × 10 bahasa, sisip tekstual
+   idempoten scripts/sp_add_i18n_v112.py (verifikasi 10/10 berkas).
+6. **Versi** — config 11.2.0; cache CSS v25 / SW sp-v11.2.0 (main.js tidak
+   berubah — JS v36 dipertahankan); /riwayat-versi entri baru; README &
+   llms.txt diselaraskan.
+
+QA: replika Python logika posisi == logika PHP (semantika LIKE; hitungan
+nyata q='88' → depan 181 / tengah 29.171 / belakang 7.793; tanpa q →
+depan 11.709 / tengah 127.479 / belakang 16.866); 9 kasus tepi LOLOS
+SEMUA; php -l oleh CI GitHub Actions di push; node --check main.js +
+sw.js; SQLite 177.855 + CSV 177.856 terverifikasi ulang.
+
+---
 
 ## v11.1.0 — "PARITAS PLUS" (2026-12-01)
 

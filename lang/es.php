@@ -300,7 +300,7 @@ return [
     'versi' => ['Historial de Versiones', 'Cada Mejora, Registrada', 'El camino de la app hacia la perfección — una versión por día según la Hoja de Ruta 99.'],
     'sem' => ['active' => 'Filtro inteligente activo:', 'gajian' => 'Suerte de paga — cola 88', 'bos' => 'Clase jefe — precio premium', 'mewah' => 'Clase lujo — precio máximo', 'murah' => 'Clase económico', 'kembar' => 'Números gemelos', 'urut' => 'Números consecutivos', 'pas' => 'Números de pareja', 'simetris' => 'Números simétricos', 'tahun' => 'Año de nacimiento', 'hoki' => 'Números de la suerte (168/888)', 'rezeki' => 'Cola de fortuna — cola 78', 'palindrom' => 'Números palíndromo', 'triple' => 'Números triple (×3)', 'kuartet' => 'Números cuarteto (×4)', 'octa' => 'Números octa (×8)', 'super' => 'Clase Súper Belleza ★90+', 'digit' => 'Longitud específica'],
     'fuzzy' => ['didyou' => '¿Quisiste decir:'],
-    'fields2' => ['pmin' => 'Precio mín (Rp)', 'pmax' => 'Precio máx (Rp)', 'ops' => 'Operadores (multi-selección)', 'twin' => 'Mín dígitos gemelos', 'seq' => 'Mín dígitos consecutivos', 'any' => 'Cualquiera', ],
+    'fields2' => ['pmin' => 'Precio mín (Rp)', 'pmax' => 'Precio máx (Rp)', 'ops' => 'Operadores (multi-selección)', 'twin' => 'Mín dígitos gemelos', 'seq' => 'Mín dígitos consecutivos', 'any' => 'Cualquiera',  'pos' => 'Posición del patrón', 'pos_all' => 'Cualquier posición', 'pos_depan' => 'Inicio', 'pos_tengah' => 'Medio', 'pos_belakang' => 'Final', 'per' => 'Por página', ],
     'spin' => ['btn' => 'Número de la Suerte', 'lucky' => '¡Tu resultado de la Ruleta SEMESTA!', 'sub' => 'Gira y consigue un número de destino que cabe en tu bolsillo.'],
     'cmp' => ['title' => 'Comparación de Números', 'empty' => 'Elige 2–3 números en las tarjetas para comparar patrones, precios y estados aquí.', 'best' => 'El más barato', 'add' => '+ Comparar', 'bar' => 'Comparar selección', 'go' => 'Comparar ahora', 'clear' => 'Borrar'],
     'hx' => ['title' => 'Búsquedas recientes', 'clear' => 'Borrar historial'],
@@ -539,6 +539,19 @@ Por favor verifiquen disponibilidad. ¡Gracias!'],
         'best_k' => 'Mejores Selecciones',
         'best_t' => 'Mejores Números por Categoría',
         'best_s' => 'El stock más premium de cada categoría favorita — precios altos primero, todo renderizado en servidor.',
+        'range_k' => 'Exploración rápida',
+        'range_t' => 'Explorar por rango de precio',
+        'range_s' => 'Diez rangos de precio con recuentos reales de stock — toca y ve a los resultados.',
+        'range_unit' => 'números',
+        'ops_k' => 'Por operador',
+        'ops_t' => 'Explorar por operador',
+    ],
+
+    /* v11.2.0: banner darurat sumber data (mode CSV 600 — tidak diam-diam lagi) */
+    'src' => [
+        'banner_t' => 'MODO DE EMERGENCIA: el catálogo funciona con el CSV demostrativo de 600 números',
+        'banner_d' => 'La fuente principal falló al cargar. Recuperación: (1) ejecuta “Update from Remote” en cPanel para que lleguen database/numbers.sqlite y data/numbers-full.csv, (2) crea config-local.php con tu contraseña MySQL real (ver docs/CONFIG-LOCAL.md), (3) abre /status hasta que esté todo en verde con 177.855.',
+        'banner_c' => 'Abrir /status',
     ],
 
 ];

@@ -867,6 +867,35 @@ function price_ranges() {
         ['min' => 100000000],
     ];
 }
+/** v11.2.0: HITUNGAN per rentang harga — satu pass dataset, dasar pita
+ *  "Jelajah per Harga" di beranda (angka nyata, R4 tanpa hardcode). */
+function sp_range_counts() {
+    global $INDEX;
+    $ranges = price_ranges();
+    $out = array_fill(0, count($ranges), 0);
+    foreach ($INDEX as $x) {
+        if ($x['s'] === 'HIDDEN') continue;
+        foreach ($ranges as $i => $r) {
+            if (isset($r['min']) && $x['p'] < $r['min']) continue;
+            if (isset($r['max']) && $x['p'] >= $r['max']) continue;
+            $out[$i]++;
+        }
+    }
+    return $out;
+}
+/** v11.2.0: BANNER DARURAT mode CSV 600 — bug "beranda 600 nomor" kini
+ *  TIDAK PERNAH diam-diam lagi: bila rantai sumber jatuh ke CSV demo 600
+ *  (SQLite + MySQL + CSV penuh gagal semua), beranda & katalog menampilkan
+ *  peringatan pemilik berisi tiga langkah pemulihan. Pengunjung tetap bisa
+ *  melihat isi, tetapi keadaan darurat terlihat jelas (R2 server-rendered). */
+function sp_src_banner_html() {
+    if (($GLOBALS['SP_SRC'] ?? null) !== 'csv') return '';
+    return '<div class="src-banner" role="alert">'
+        . '<div class="src-banner-t">⚠️ ' . e(t('src.banner_t')) . '</div>'
+        . '<p class="src-banner-d">' . e(t('src.banner_d')) . '</p>'
+        . '<a class="btn btn-ghost btn-sm" href="' . e(url('/status')) . '">' . e(t('src.banner_c')) . '</a>'
+        . '</div>';
+}
 /** v6.0.0 (Super App): KODE TOKO — penyamaan dengan induk basmallahperdana.com.
  *  Penugasan nomor→toko deterministik (crc32 % 28): merata, stabil antar mode
  *  data (CSV/MySQL), tanpa migrasi kolom. Pemilik dapat memetakan ulang nanti. */
@@ -930,6 +959,34 @@ function filter_numbers($filters) {
             $xSeqLen = isset($x['a']) && is_array($x['a']) ? ($x['a']['slen'] ?? 0) : ($x['slen'] ?? 0);
             if ($xSeqLen < (int)$filters['seq']) continue;
         }
+        /* v11.2.0: POSISI pola (depan/tengah/belakang) — filter khas induk
+           basmallahperdana.com, semantika LIKE: depan = digit tepat setelah
+           prefiks 08, belakang = digit menempel akhir nomor (keduanya dicek
+           independen — nomor boleh memenuhi keduanya, tergantung pilihan
+           filter), tengah = ada di mana pun kecuali zona depan/belakang.
+           Dengan digit pencarian (q) dipakai digit itu; tanpa digit dipakai
+           blok kembaran terpanjang (run_d/run_len skema v9, atau analisis
+           saat memuat untuk baris CSV). */
+        if (!empty($filters['pos']) && in_array($filters['pos'], ['depan', 'tengah', 'belakang'], true)) {
+            $posDig = str_replace('*', '', preg_replace('/[\s\-\.]+/', '', (string)($filters['q'] ?? '')));
+            if ($posDig !== '' && preg_match('/\d/', $posDig)) {
+                $posLen = strlen($posDig);
+                $posIsDepan = (substr($x['n'], 2, $posLen) === $posDig);
+                $posIsBelakang = (substr($x['n'], -$posLen) === $posDig);
+                $posAda = (strpos($x['n'], $posDig) !== false);
+            } else {
+                $posRd = $x['run_d'] ?? (isset($x['a']) && is_array($x['a']) ? ($x['a']['run']['d'] ?? null) : null);
+                $posRl = (int)($x['run_len'] ?? (isset($x['a']) && is_array($x['a']) ? ($x['a']['run']['len'] ?? 0) : 0));
+                if ($posRd === null || $posRl < 2) continue; /* tanpa blok pola jelas */
+                $posPat = str_repeat((string)$posRd, $posRl);
+                $posIsDepan = (substr($x['n'], 2, $posRl) === $posPat);
+                $posIsBelakang = (substr($x['n'], -$posRl) === $posPat);
+                $posAda = (strpos($x['n'], $posPat) !== false);
+            }
+            if ($filters['pos'] === 'depan' && !$posIsDepan) continue;
+            if ($filters['pos'] === 'belakang' && !$posIsBelakang) continue;
+            if ($filters['pos'] === 'tengah' && (!$posAda || $posIsDepan || $posIsBelakang)) continue;
+        }
         $list[] = $x;
     }
     $sort = isset($filters['sort']) ? $filters['sort'] : 'new';
@@ -941,7 +998,7 @@ function filter_numbers($filters) {
     return $list;
 }
 function query_string($overrides = []) {
-    $base = ['q','op','cat','status','price','sort','pmin','pmax','ops','twin','seq','kode','page']; /* v4.17.0-v4.19.0: +6 kunci · v6.0.0: +kode toko */
+    $base = ['q','op','cat','status','price','sort','pmin','pmax','ops','twin','seq','kode','pos','per','page']; /* v4.17.0-v4.19.0: +6 kunci · v6.0.0: +kode toko · v11.2.0: +posisi +per halaman */
     $out = [];
     foreach ($base as $k) {
         $v = isset($overrides[$k]) ? $overrides[$k] : (isset($_GET[$k]) ? $_GET[$k] : '');

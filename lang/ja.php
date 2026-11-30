@@ -300,7 +300,7 @@ return [
     'versi' => ['バージョン履歴', 'すべての更新を記録', '完璧を目指すアプリの歩み — Roadmap 99 に基づき1日1バージョン。'],
     'sem' => ['active' => 'スマートフィルター有効：', 'gajian' => '給料日ラッキー — 末尾88', 'bos' => 'ボスクラス — プレミアム価格', 'mewah' => 'ラグジュアリー — 最高価格', 'murah' => 'お手頃クラス', 'kembar' => '重複番号', 'urut' => '連番', 'pas' => 'カップル番号', 'simetris' => '対称番号', 'tahun' => '誕生年', 'hoki' => 'ラッキー番号 (168/888)', 'rezeki' => '幸運末尾 — 末尾78', 'palindrom' => '回文番号', 'triple' => 'トリプル番号 (×3)', 'kuartet' => 'クワルテット番号 (×4)', 'octa' => 'オクタ番号 (×8)', 'super' => 'スーパービューティー級 ★90+', 'digit' => '特定の桁数'],
     'fuzzy' => ['didyou' => 'もしかして：'],
-    'fields2' => ['pmin' => '最低価格 (Rp)', 'pmax' => '最高価格 (Rp)', 'ops' => '通信会社（複数選択）', 'twin' => '最小重複数字', 'seq' => '最小連続数字', 'any' => '指定なし', ],
+    'fields2' => ['pmin' => '最低価格 (Rp)', 'pmax' => '最高価格 (Rp)', 'ops' => '通信会社（複数選択）', 'twin' => '最小重複数字', 'seq' => '最小連続数字', 'any' => '指定なし',  'pos' => 'パターン位置', 'pos_all' => 'すべての位置', 'pos_depan' => '前方', 'pos_tengah' => '中央', 'pos_belakang' => '後方', 'per' => '表示件数', ],
     'spin' => ['btn' => 'ラッキーナンバー', 'lucky' => 'SEMESTAスピンの結果！', 'sub' => '回して、あなたの財布に合う運命の番号を一つ。'],
     'cmp' => ['title' => '番号比較', 'empty' => 'カードで2〜3個の番号を選ぶと、ここでパターン・価格・状態を比較できます。', 'best' => '最安', 'add' => '+ 比較', 'bar' => '選択を比較', 'go' => '今すぐ比較', 'clear' => 'クリア'],
     'hx' => ['title' => '最近の検索', 'clear' => '履歴を消す'],
@@ -539,6 +539,19 @@ return [
         'best_k' => 'ベストピック',
         'best_t' => 'カテゴリ別ベスト番号',
         'best_s' => '各人気カテゴリの最上位在庫 — 高価格順、すべてサーバーレンダリング。',
+        'range_k' => 'クイック検索',
+        'range_t' => '価格帯で探す',
+        'range_s' => '10の価格帯に実際の在庫数を表示 — タップして結果へ。',
+        'range_unit' => '件',
+        'ops_k' => 'キャリア別',
+        'ops_t' => 'キャリアで探す',
+    ],
+
+    /* v11.2.0: banner darurat sumber data (mode CSV 600 — tidak diam-diam lagi) */
+    'src' => [
+        'banner_t' => '緊急モード：カタログは600件のデモCSVで動作中',
+        'banner_d' => '主要データソースの読み込みに失敗しました。復旧手順：(1) cPanelで「Update from Remote」を実行し database/numbers.sqlite と data/numbers-full.csv を配置、(2) config-local.php に本物のMySQLパスワードを記入（docs/CONFIG-LOCAL.md 参照）、(3) /status が177,855で全面グリーンになるまで確認。',
+        'banner_c' => '/status を開く',
     ],
 
 ];

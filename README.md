@@ -1,11 +1,16 @@
-# SEMESTA PERDANA — v11.1.0 🤝 PARITAS PLUS
+# SEMESTA PERDANA — v11.2.0 🔎 SUPER SEARCH
 
 **Dunia Nomor Cantik dalam Satu Semesta.**
 Marketplace nomor cantik premium Indonesia — PHP murni, tanpa database wajib,
 tanpa Composer, tanpa build step. Upload ke shared hosting Indonesia dan
 langsung jalan — kini lengkap dengan **CMS Perdana** untuk pemilik.
 
-> Status: **produksi v11.1.0 "PARITAS PLUS"** — menu **NOMOR PASANGAN 4–8 digit** kini ada
+> Status: **produksi v11.2.0 "SUPER SEARCH"** — **FILTER POSISI depan/tengah/belakang**
+> ala induk basmallahperdana.com di `/katalog` + **per-halaman 12/24/48/96** (shareable
+> URL), beranda kini punya **pita 10 rentang harga berhitungan nyata + pita operator**,
+> dan **banner darurat mode CSV 600** — kondisi "beranda 600 nomor" tidak pernah diam-diam
+> lagi (3 langkah pemulihan tampil di tempat). Pewaris **v11.1.0 "PARITAS PLUS"** — menu
+> **NOMOR PASANGAN 4–8 digit** kini ada
 > (paritas situs induk basmallahperdana.com, dilarang halaman mati: bucket eksak terukur
 > 32.807/6.840/813/79/8 nomor), beranda padat **Terbaik per Kategori** server-rendered,
 > **statistik kelas bisnis** di `/statistik-harga`, **config-local.php** melindungi sandi

@@ -300,7 +300,7 @@ return [
     'versi' => ['Version History', 'Every Upgrade, Recorded', 'The app\'s journey to perfection — one version per day per Roadmap 99.'],
     'sem' => ['active' => 'Smart filter active:', 'gajian' => 'Payday luck — 88 tail', 'bos' => 'Boss class — premium price', 'mewah' => 'Luxury class — top price', 'murah' => 'Budget class', 'kembar' => 'Twin numbers', 'urut' => 'Sequential numbers', 'pas' => 'Couple numbers', 'simetris' => 'Symmetric numbers', 'tahun' => 'Birth year', 'hoki' => 'Lucky numbers (168/888)', 'rezeki' => 'Fortune tail — 78 tail', 'palindrom' => 'Palindrome numbers', 'triple' => 'Triple numbers (×3)', 'kuartet' => 'Quartet numbers (×4)', 'octa' => 'Octa numbers (×8)', 'super' => 'Super Beauty class ★90+', 'digit' => 'Specific number length'],
     'fuzzy' => ['didyou' => 'Did you mean:'],
-    'fields2' => ['pmin' => 'Min price (Rp)', 'pmax' => 'Max price (Rp)', 'ops' => 'Operators (multi-select)', 'twin' => 'Min twin digits', 'seq' => 'Min sequential digits', 'any' => 'Any', ],
+    'fields2' => ['pmin' => 'Min price (Rp)', 'pmax' => 'Max price (Rp)', 'ops' => 'Operators (multi-select)', 'twin' => 'Min twin digits', 'seq' => 'Min sequential digits', 'any' => 'Any',  'pos' => 'Pattern position', 'pos_all' => 'Any position', 'pos_depan' => 'Front', 'pos_tengah' => 'Middle', 'pos_belakang' => 'Back', 'per' => 'Per page', ],
     'spin' => ['btn' => 'Lucky Number', 'lucky' => 'Your SEMESTA Spin Result!', 'sub' => 'Spin and get one destiny number that fits your pocket.'],
     'cmp' => ['title' => 'Number Comparison', 'empty' => 'Pick 2–3 numbers on the cards to compare patterns, prices, and statuses here.', 'best' => 'Cheapest', 'add' => '+ Compare', 'bar' => 'Compare selected', 'go' => 'Compare Now', 'clear' => 'Clear'],
     'hx' => ['title' => 'Recent searches', 'clear' => 'Clear history'],
@@ -539,6 +539,19 @@ Please check availability. Thank you!'],
         'best_k' => 'Best Picks',
         'best_t' => 'Best Numbers per Category',
         'best_s' => 'Most premium stock in each favorite category — highest prices first, all server-rendered.',
+        'range_k' => 'Quick Explore',
+        'range_t' => 'Browse by Price Range',
+        'range_s' => 'Ten price bands with real stock counts — tap straight into results.',
+        'range_unit' => 'numbers',
+        'ops_k' => 'By Operator',
+        'ops_t' => 'Browse by Operator',
+    ],
+
+    /* v11.2.0: banner darurat sumber data (mode CSV 600 — tidak diam-diam lagi) */
+    'src' => [
+        'banner_t' => 'EMERGENCY MODE: catalog running from the 600-number demo CSV',
+        'banner_d' => 'The primary source failed to load. Recovery: (1) run “Update from Remote” in cPanel so database/numbers.sqlite + data/numbers-full.csv land on the server, (2) create config-local.php with your real MySQL password (see docs/CONFIG-LOCAL.md), (3) open /status until it is fully green at 177,855.',
+        'banner_c' => 'Open /status',
     ],
 
 ];

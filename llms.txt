@@ -1,6 +1,6 @@
 # SEMESTA PERDANA
 
-> Dunia Nomor Cantik dalam Satu Semesta — marketplace nomor cantik (premium phone numbers) resmi PT Solusi Digital Manajemen Internasional, Tasikmalaya, Jawa Barat, Indonesia. Beroperasi sejak 2015. Aplikasi v9.1.2 "SEMUA BISA DIKLIK": satu tema gelap kontras absolut (tanpa mode siang/malam), seluruh pasangan warna diuji WCAG ≥ 4,5:1.
+> Dunia Nomor Cantik dalam Satu Semesta — marketplace nomor cantik (premium phone numbers) resmi PT Solusi Digital Manajemen Internasional, Tasikmalaya, Jawa Barat, Indonesia. Beroperasi sejak 2015. Aplikasi v11.2.0 "SUPER SEARCH": tema terang aurora (porselen #f7f5fc + indigo #1b1240 + violet #6d28d9), kontras WCAG AA terukur per pasangan warna, katalog 177.855 nomor dengan filter posisi (depan/tengah/belakang), rentang harga, operator multi-pilih, kode toko, sort, dan per-halaman hingga 96 — semuanya shareable via URL.
 
 ## Tentang
 SEMESTA PERDANA menjual nomor cantik pra-aktif (ponsel) berbagai operator Indonesia: Telkomsel, XL, AXIS, Indosat, Tri, Smartfren. Katalog berisi 177.855 nomor dengan 31 kategori pola berwarna: kembar (×2), triple (×3), kwartet (×4), panca (×5), hexa (×6), septa (×7), octa (×8), pasangan (ABCD ABCD, ABC ABC), pola gabungan (AB AB, AA BB, AB BA, AB AB AB, ABAB CDCD, AAA BBB, palindrom), ekor (00, 68, 78, 88, 99, ekor kembar), tahun lahir, hoki (168/888/999), super cantik ★90+. Transaksi resmi via WhatsApp admin + QRIS; invoice resmi PT; layanan korporat untuk pembelian 10-100+ nomor dengan penawaran khusus.
@@ -20,6 +20,7 @@ SEMESTA PERDANA menjual nomor cantik pra-aktif (ponsel) berbagai operator Indone
 - /warna — sistem warna terbuka PRISMA NUSA (31 token kategori + kontras WCAG)
 - /kategori/{slug} — 31 halaman kategori (kembar, triple, kwartet, panca, hexa, septa, octa, pasangan-abcd-abcd, pola-abc-abc, pola-ab-ab-ab, pola-abab-cdcd, pola-aaa-bbb, ekor-88, ekor-00, ekor-68, ekor-78, ekor-99, ekor-kembar, palindrom, hoki, super-cantik, nomor-10-digit, nomor-11-digit, nomor-12-digit, dst.)
 - /operator/{telkomsel|xl|axis|indosat|tri|smartfren} — katalog per operator
+- /pasangan/{4|5|6|7|8}-digit — nomor pasangan per tingkat kekuatan (bucket eksak)
 - /nomor/{nomor} — halaman detail nomor (harga, pola, ketersediaan, pesan via WhatsApp)
 - /statistik-harga — statistik & peta panas harga berdasarkan data katalog
 - /trending — nomor paling dicari minggu ini (data pencarian nyata, anonim)

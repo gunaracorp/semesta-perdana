@@ -300,7 +300,7 @@ return [
     'versi' => ['Sejarah Versi', 'Setiap Upgrade, Direkodkan', 'Perjalanan aplikasi menuju kesempurnaan — satu versi sehari mengikut Roadmap 99.'],
     'sem' => ['active' => 'Penapis pintar aktif:', 'gajian' => 'Rezeki gaji — ekor 88', 'bos' => 'Kelas bos — harga premium', 'mewah' => 'Kelas mewah — harga tertinggi', 'murah' => 'Kelas jimat', 'kembar' => 'Nombor kembar', 'urut' => 'Nombor berurutan', 'pas' => 'Nombor pasangan', 'simetris' => 'Nombor simetri', 'tahun' => 'Tahun lahir', 'hoki' => 'Nombor hoki (168/888)', 'rezeki' => 'Nombor rezeki — ekor 78', 'palindrom' => 'Nombor palindrom', 'triple' => 'Nombor triple (×3)', 'kuartet' => 'Nombor kwartet (×4)', 'octa' => 'Nombor octa (×8)', 'super' => 'Kelas Super Cantik ★90+', 'digit' => 'Panjang nombor tertentu'],
     'fuzzy' => ['didyou' => 'Adakah maksud anda:'],
-    'fields2' => ['pmin' => 'Harga min (Rp)', 'pmax' => 'Harga max (Rp)', 'ops' => 'Operator (pilih banyak)', 'twin' => 'Min digit kembar', 'seq' => 'Min digit berurutan', 'any' => 'Semua', ],
+    'fields2' => ['pmin' => 'Harga min (Rp)', 'pmax' => 'Harga max (Rp)', 'ops' => 'Operator (pilih banyak)', 'twin' => 'Min digit kembar', 'seq' => 'Min digit berurutan', 'any' => 'Semua',  'pos' => 'Kedudukan pola', 'pos_all' => 'Semua kedudukan', 'pos_depan' => 'Depan', 'pos_tengah' => 'Tengah', 'pos_belakang' => 'Belakang', 'per' => 'Setiap halaman', ],
     'spin' => ['btn' => 'Nombor Bertuah', 'lucky' => 'Keputusan Spin SEMESTA anda!', 'sub' => 'Putar dan dapatkan satu nombor bertuah mengikut sigap anda.'],
     'cmp' => ['title' => 'Perbandingan Nombor', 'empty' => 'Pilih 2–3 nombor pada kad untuk membandingkan corak, harga, dan statusnya di sini.', 'best' => 'Termurah', 'add' => '+ Banding', 'bar' => 'Bandingkan pilihan', 'go' => 'Banding Sekarang', 'clear' => 'Padam'],
     'hx' => ['title' => 'Carian terkini', 'clear' => 'Kosongkan sejarah'],
@@ -539,6 +539,19 @@ Sila semak ketersediaan. Terima kasih!'],
         'best_k' => 'Pilihan Terbaik',
         'best_t' => 'Nombor Terbaik per Kategori',
         'best_s' => 'Stok paling premium setiap kategori kegemaran — harga tertinggi dahulu, semua dirender pelayan.',
+        'range_k' => 'Layari Cepat',
+        'range_t' => 'Layari mengikut Julat Harga',
+        'range_s' => 'Sepuluh julat harga dengan kiraan stok sebenar — tekan terus ke hasil.',
+        'range_unit' => 'nombor',
+        'ops_k' => 'Mengikut Operator',
+        'ops_t' => 'Layari mengikut Operator',
+    ],
+
+    /* v11.2.0: banner darurat sumber data (mode CSV 600 — tidak diam-diam lagi) */
+    'src' => [
+        'banner_t' => 'MOD KECEMASAN: katalog berjalan dari CSV demo 600 nombor',
+        'banner_d' => 'Sumber utama gagal dimuat. Pemulihan: (1) jalankan “Update from Remote” dalam cPanel supaya database/numbers.sqlite + data/numbers-full.csv masuk, (2) wujudkan config-local.php dengan kata laluan MySQL sebenar (lihat docs/CONFIG-LOCAL.md), (3) semak /status sehingga hijau penuh 177,855.',
+        'banner_c' => 'Buka /status',
     ],
 
 ];

@@ -3,11 +3,15 @@
 global $CFG, $INDEX;
 $stats = ['total' => count($INDEX), 'avail' => 0, 'ops' => [], 'cats' => []];
 /* v9.0.0: hitungan kategori dihitung SATU pass (31 kategori × 177 ribu baris
-   = 5,5 juta iterasi bila diulang per kartu — kini sekali lewat saja) */
+   = 5,5 juta iterasi bila diulang per kartu — kini sekali lewat saja)
+   v11.2.0: operator kini berhitungan (bukan sekadar set) untuk pita operator. */
 foreach ($INDEX as $x) {
     if ($x['s'] === 'AVAILABLE') { $stats['avail']++; foreach ($x['cats'] as $c) $stats['cats'][$c] = ($stats['cats'][$c] ?? 0) + 1; }
-    $stats['ops'][$x['op']] = true;
+    $stats['ops'][$x['op']] = ($stats['ops'][$x['op']] ?? 0) + 1;
 }
+/* v11.2.0: hitungan per rentang harga — dasar pita "Jelajah per Harga" ala
+   kepadatan induk basmallahperdana.com, angka nyata dari dataset (R4). */
+$rangeCounts = sp_range_counts();
 $page = [
     'title' => t('hero.badge'),
     'desc'  => t('hero.sub'),
@@ -16,6 +20,9 @@ $page = [
     'body_class' => 'page-home',
 ];
 layout_header($page);
+/* v11.2.0: banner darurat mode CSV 600 — kondisi "beranda 600 nomor" kini
+   SELALU terlihat jelas (bukan diam-diam), lengkap 3 langkah pemulihan. */
+echo sp_src_banner_html();
 $catMeta = sp_cat_meta();
 $featured = []; $latest = $INDEX;
 foreach ($INDEX as $x) { if ($x['s'] === 'AVAILABLE') $featured[] = $x; }
@@ -103,6 +110,44 @@ $artMeta = [ ['apa-itu-nomor-cantik', 1767844800], ['memilih-nomor-untuk-bisnis'
         <div class="cat-code"><i class="cat-dot" aria-hidden="true"></i> <?= e($meta['code']) ?></div>
         <div class="cat-name"><?= e(t('cats.' . $key)) ?></div>
         <div class="cat-count"><?= e(t('category_page.count_tpl', ['n' => fmt_num($n)])) ?></div>
+      </a>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
+<?php /* v11.2.0: PITA HARGA + PITA OPERATOR — kelengkapan jelajah ala kepadatan
+   induk basmallahperdana.com: 10 rentang harga dengan hitungan nyata dan
+   operator berhitungan, semua chip menuju hasil terfilter (R2 tanpa JS). */ ?>
+<section class="sec" id="jelajah" style="padding-top:0">
+  <div class="container">
+    <div class="sec-head center reveal">
+      <span class="sec-k"><?= e(t('homex.range_k')) ?></span>
+      <h2 class="sec-title"><?= e(t('homex.range_t')) ?></h2>
+      <p class="sec-sub"><?= e(t('homex.range_s')) ?></p>
+    </div>
+    <?php $selPriceLbl = function ($r) {
+        if (!isset($r['min'])) return t('price_range.below', ['v' => fmt_compact($r['max'])]);
+        if (!isset($r['max'])) return t('price_range.above', ['v' => fmt_compact($r['min'])]);
+        return t('price_range.between', ['a' => fmt_compact($r['min']), 'b' => fmt_compact($r['max'])]);
+    }; ?>
+    <div class="range-strip">
+      <?php foreach (price_ranges() as $i => $r): ?>
+      <a class="range-chip" href="<?= e(url('/katalog?price=' . $i)) ?>">
+        <span class="range-lbl"><?= e($selPriceLbl($r)) ?></span>
+        <span class="range-n"><?= e(fmt_num($rangeCounts[$i] ?? 0)) ?> <?= e(t('homex.range_unit')) ?></span>
+      </a>
+      <?php endforeach; ?>
+    </div>
+    <div class="sec-head center reveal" style="margin-top:26px">
+      <span class="sec-k"><?= e(t('homex.ops_k')) ?></span>
+      <h2 class="sec-title"><?= e(t('homex.ops_t')) ?></h2>
+    </div>
+    <div class="range-strip">
+      <?php foreach (sp_op_meta() as $opName => $opMeta): if (($stats['ops'][$opName] ?? 0) === 0) continue; ?>
+      <a class="range-chip op-strip" data-op="<?= e($opName) ?>" href="<?= e(url('/operator/' . $opMeta['slug'])) ?>">
+        <span class="range-lbl"><?= e($opName) ?></span>
+        <span class="range-n"><?= e(fmt_num($stats['ops'][$opName])) ?> <?= e(t('homex.range_unit')) ?></span>
       </a>
       <?php endforeach; ?>
     </div>

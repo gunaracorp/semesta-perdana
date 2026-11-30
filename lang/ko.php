@@ -300,7 +300,7 @@ return [
     'versi' => ['버전 기록', '모든 업그레이드 기록', '완벽을 향한 앱의 여정 — 로드맵 99에 따라 하루 한 버전.'],
     'sem' => ['active' => '스마트 필터 작동:', 'gajian' => '월급날 행운 — 끝자리 88', 'bos' => '보스 클래스 — 프리미엄 가격', 'mewah' => '럭셔리 클래스 — 최고 가격', 'murah' => '가성비 클래스', 'kembar' => '겹番호', 'urut' => '연속 번호', 'pas' => '커플 번호', 'simetris' => '대칭 번호', 'tahun' => '출생 연도', 'hoki' => '행운 번호 (168/888)', 'rezeki' => '행운 끝자리 — 78', 'palindrom' => '회문 번호', 'triple' => '트리플 번호 (×3)', 'kuartet' => '쿼텟 번호 (×4)', 'octa' => '옥타 번호 (×8)', 'super' => '슈퍼 뷰티 클래스 ★90+', 'digit' => '특정 자릿수'],
     'fuzzy' => ['didyou' => '검색 제안:'],
-    'fields2' => ['pmin' => '최소 가격 (Rp)', 'pmax' => '최대 가격 (Rp)', 'ops' => '통신사 (복수 선택)', 'twin' => '최소 겹자리', 'seq' => '최소 연속 자리', 'any' => '전체', ],
+    'fields2' => ['pmin' => '최소 가격 (Rp)', 'pmax' => '최대 가격 (Rp)', 'ops' => '통신사 (복수 선택)', 'twin' => '최소 겹자리', 'seq' => '최소 연속 자리', 'any' => '전체',  'pos' => '패턴 위치', 'pos_all' => '모든 위치', 'pos_depan' => '앞', 'pos_tengah' => '중간', 'pos_belakang' => '뒤', 'per' => '페이지당 개수', ],
     'spin' => ['btn' => '럭키 넘버', 'lucky' => '당신의 SEMESTA 스핀 결과!', 'sub' => '돌려서 주머니에 맞는 운명의 번호 하나를 받으세요.'],
     'cmp' => ['title' => '번호 비교', 'empty' => '카드에서 2~3개 번호를 선택하면 여기서 패턴·가격·상태를 비교할 수 있습니다.', 'best' => '최저가', 'add' => '+ 비교', 'bar' => '선택 비교', 'go' => '지금 비교', 'clear' => '지우기'],
     'hx' => ['title' => '최근 검색', 'clear' => '기록 지우기'],
@@ -539,6 +539,19 @@ return [
         'best_k' => '베스트 픽',
         'best_t' => '카테고리별 베스트 번호',
         'best_s' => '각 인기 카테고리의 최고 프리미엄 재고 — 높은 가격순, 전부 서버 렌더링.',
+        'range_k' => '빠른 탐색',
+        'range_t' => '가격대별 탐색',
+        'range_s' => '10개 가격대에 실제 재고 수 표시 — 눌러서 바로 결과로.',
+        'range_unit' => '개 번호',
+        'ops_k' => '통신사별',
+        'ops_t' => '통신사별 탐색',
+    ],
+
+    /* v11.2.0: banner darurat sumber data (mode CSV 600 — tidak diam-diam lagi) */
+    'src' => [
+        'banner_t' => '긴급 모드: 카탈로그가 600개 데모 CSV로 실행 중',
+        'banner_d' => '기본 데이터 소스 로드 실패. 복구: (1) cPanel에서 “Update from Remote” 실행 — database/numbers.sqlite + data/numbers-full.csv 배치, (2) config-local.php에 실제 MySQL 비밀번호 입력(docs/CONFIG-LOCAL.md 참조), (3) /status가 177,855로 모두 초록이 될 때까지 확인.',
+        'banner_c' => '/status 열기',
     ],
 
 ];

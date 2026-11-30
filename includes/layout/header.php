@@ -69,8 +69,8 @@ function layout_header($page) {
 <?php /* v9.1.0 "SATU CAHAYA": sistem tema siang/malam DIHAPUS TOTAL (permintaan
    pemilik) — satu tema gelap kontras absolut; tidak ada lagi localStorage
    sp_theme, tombol 🌙, atau anti-flash script yang bisa membuat tombol mati. */ ?>
-<link rel="preload" as="style" fetchpriority="high" href="<?= e($basePath . '/assets/css/style.css?v=24') ?>">
-<link rel="stylesheet" href="<?= e($basePath . '/assets/css/style.css?v=24') ?>">
+<link rel="preload" as="style" fetchpriority="high" href="<?= e($basePath . '/assets/css/style.css?v=25') ?>">
+<link rel="stylesheet" href="<?= e($basePath . '/assets/css/style.css?v=25') ?>">
 <?php /* v10.0.0 CMS: override aksen brand dari CMS (config.brand_accent) —
    kosong = pakai bawaan tema AMETHIS IMPERIUM */ ?>
 <?php if (function_exists('sp_accent_vars') && !empty($CFG['brand_accent'])): ?><style><?= sp_accent_vars($CFG['brand_accent']) ?></style><?php endif; ?>

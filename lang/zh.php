@@ -300,7 +300,7 @@ return [
     'versi' => ['版本历史', '每次升级都有记录', '应用走向完美的旅程 — 遵循99路线图，每天一个版本。'],
     'sem' => ['active' => '智能筛选已激活：', 'gajian' => '发薪好运 — 尾号88', 'bos' => '老板级 — 高端价格', 'mewah' => '奢华级 — 顶级价格', 'murah' => '实惠级', 'kembar' => '重叠号', 'urut' => '顺子号', 'pas' => '情侣号', 'simetris' => '对称号', 'tahun' => '出生年份', 'hoki' => '幸运号码 (168/888)', 'rezeki' => '福尾号 — 尾号78', 'palindrom' => '回文号码', 'triple' => '三连号 (×3)', 'kuartet' => '四连号 (×4)', 'octa' => '八连号 (×8)', 'super' => '超级靓号级 ★90+', 'digit' => '特定位数'],
     'fuzzy' => ['didyou' => '您是不是要找：'],
-    'fields2' => ['pmin' => '最低价 (Rp)', 'pmax' => '最高价 (Rp)', 'ops' => '运营商（多选）', 'twin' => '最少重叠数字', 'seq' => '最少连续数字', 'any' => '不限', ],
+    'fields2' => ['pmin' => '最低价 (Rp)', 'pmax' => '最高价 (Rp)', 'ops' => '运营商（多选）', 'twin' => '最少重叠数字', 'seq' => '最少连续数字', 'any' => '不限',  'pos' => '号码位置', 'pos_all' => '全部位置', 'pos_depan' => '前段', 'pos_tengah' => '中段', 'pos_belakang' => '尾段', 'per' => '每页数量', ],
     'spin' => ['btn' => '幸运号码', 'lucky' => '你的SEMESTA转盘结果！', 'sub' => '转动转盘，获得一个合你钱包的命中注定号码。'],
     'cmp' => ['title' => '号码对比', 'empty' => '在卡片上选择2–3个号码，在这里对比其图案、价格与状态。', 'best' => '最便宜', 'add' => '+ 对比', 'bar' => '对比已选', 'go' => '立即对比', 'clear' => '清除'],
     'hx' => ['title' => '最近搜索', 'clear' => '清除历史'],
@@ -539,6 +539,19 @@ return [
         'best_k' => '精选之最',
         'best_t' => '各类别最佳号码',
         'best_s' => '每个热门类别中最优质的库存——价格最高优先，全部由服务器渲染。',
+        'range_k' => '快速浏览',
+        'range_t' => '按价格区间浏览',
+        'range_s' => '十个价格区间，全部显示真实库存数——点击直达结果。',
+        'range_unit' => '个号码',
+        'ops_k' => '按运营商',
+        'ops_t' => '按运营商浏览',
+    ],
+
+    /* v11.2.0: banner darurat sumber data (mode CSV 600 — tidak diam-diam lagi) */
+    'src' => [
+        'banner_t' => '紧急模式：目录正使用600个演示号码的CSV运行',
+        'banner_d' => '主数据源加载失败。恢复方法：(1) 在cPanel运行“Update from Remote”，将 database/numbers.sqlite 和 data/numbers-full.csv 部署到服务器；(2) 创建 config-local.php 并填入真实MySQL密码（见 docs/CONFIG-LOCAL.md）；(3) 打开 /status 直到177,855全部变绿。',
+        'banner_c' => '打开 /status',
     ],
 
 ];
