@@ -161,7 +161,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['cms_action
             $content = "<?php\n/** SEMESTA PERDANA — konfigurasi situs\n * v10.0.0 — diedit lewat CMS pada " . date('d-m-Y H:i') . ".\n * Komentar lengkap & dokumentasi setiap kunci: lihat config.php di repositori\n * (https://github.com/gunaracorp/semesta-perdana). Tipe & struktur kunci\n * dipertahankan persis — aplikasi membaca kunci-kunci ini di seluruh situs.\n */\nreturn " . var_export($new, true) . ";\n";
             [$ok, $pesan] = sp_cms_write_php(SP_BASE_DIR . '/config.php', $content, 'Pengaturan situs');
             $ok ? $msg = $pesan : $err = $pesan;
-            if ($ok) { header('Location: ' . url('/cms/pengaturan') . (empty($err) ? '&saved=1' : '')); exit; }
+            if ($ok) { sp_cms_redirect('/cms/pengaturan'); }
         }
     } elseif ($act === 'save_number') {
         $id = (int)($_POST['num_id'] ?? 0);
@@ -225,7 +225,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['cms_action
             if ($ok) {
                 sp_cms_reindex_artikel();
                 $msg = 'Artikel tersimpan: ' . $slug;
-                header('Location: ' . url('/cms/artikel') . '&saved=' . rawurlencode($slug)); exit;
+                sp_cms_redirect('/cms/artikel');
             } else $err = $pesan;
         }
     } elseif ($act === 'delete_article') {
@@ -244,7 +244,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['cms_action
         $content = "<?php\n/** SEMESTA PERDANA — konfigurasi situs\n * v10.0.0 — diedit lewat CMS pada " . date('d-m-Y H:i') . ".\n * Komentar lengkap & dokumentasi setiap kunci: lihat config.php di repositori.\n */\nreturn " . var_export($new, true) . ";\n";
         [$ok, $pesan] = sp_cms_write_php(SP_BASE_DIR . '/config.php', $content, 'Warna aksen');
         $ok ? $msg = $pesan : $err = $pesan;
-        if ($ok) { header('Location: ' . url('/cms/tampilan') . '&saved=1'); exit; }
+        if ($ok) { sp_cms_redirect('/cms/tampilan'); }
     } elseif ($act === 'save_pass') {
         $old = (string)($_POST['pass_old'] ?? '');
         $n1 = (string)($_POST['pass_new'] ?? '');
@@ -276,6 +276,15 @@ function sp_cms_reindex_artikel() {
     @file_put_contents($dir . '/index.json', json_encode(['artikel' => $items], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n");
 }
 
+/* v10.0.1: separator query aman utk redirect — url() bisa punya ?lang= (bahasa non-default)
+   atau tidak (default) → '&' pada URL tanpa '?' membuat /cms/pengaturan&saved=1 tak cocok
+   dengan regex rute (404 setelah simpan). Kini pemilihan ?/& otomatis. */
+function sp_cms_redirect($path, $savedKey = 'saved') {
+    $u = url($path);
+    $u .= (strpos($u, '?') === false ? '?' : '&') . $savedKey . '=1';
+    header('Location: ' . $u);
+    exit;
+}
 /* ---------- RENDER ---------- */
 $spTab = isset($GLOBALS['matches'][1]) ? (string)$GLOBALS['matches'][1] : 'dashboard';
 if (!sp_cms_logged()) $spTab = 'login';
