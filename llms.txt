@@ -1,0 +1,38 @@
+# SEMESTA PERDANA
+
+> Dunia Nomor Cantik dalam Satu Semesta — marketplace nomor cantik (premium phone numbers) resmi PT Solusi Digital Manajemen Internasional, Tasikmalaya, Jawa Barat, Indonesia. Beroperasi sejak 2015. Aplikasi v9.1.0 "SATU CAHAYA": satu tema gelap kontras absolut (tanpa mode siang/malam), seluruh pasangan warna diuji WCAG ≥ 4,5:1.
+
+## Tentang
+SEMESTA PERDANA menjual nomor cantik pra-aktif (ponsel) berbagai operator Indonesia: Telkomsel, XL, AXIS, Indosat, Tri, Smartfren. Katalog berisi 177.855 nomor dengan 31 kategori pola berwarna: kembar (×2), triple (×3), kwartet (×4), panca (×5), hexa (×6), septa (×7), octa (×8), pasangan (ABCD ABCD, ABC ABC), pola gabungan (AB AB, AA BB, AB BA, AB AB AB, ABAB CDCD, AAA BBB, palindrom), ekor (00, 68, 78, 88, 99, ekor kembar), tahun lahir, hoki (168/888/999), super cantik ★90+. Transaksi resmi via WhatsApp admin + QRIS; invoice resmi PT; layanan korporat untuk pembelian 10-100+ nomor dengan penawaran khusus.
+
+## Fakta Kunci
+- Nama legal: PT Solusi Digital Manajemen Internasional (NPWP 03.989.768.1-425.000)
+- Lokasi: KP Gunung Guntur RT. 22 RW. 6, Padasuka, Sukarame, Kab. Tasikmalaya, Jawa Barat, Indonesia
+- WhatsApp admin resmi: +62 858-5858-5809
+- Grup induk: basmallahperdana.com
+- Situs: https://semestaperdana.web.id
+- Bahasa: Indonesia, Inggris, Mandarin, Jepang, Korea, Melayu, Arab, Hindi, Spanyol, Thai
+
+## Halaman Utama
+- / — beranda: pencarian nomor, 31 kategori pola berwarna, kupon aktif
+- /katalog — katalog lengkap dengan pencarian & filter (operator, kategori, kode toko, harga)
+- /toko — direktori 28 kode toko reseller resmi grup basmallahperdana.com (+ /toko/{kode})
+- /warna — sistem warna terbuka PRISMA NUSA (31 token kategori + kontras WCAG)
+- /kategori/{slug} — 31 halaman kategori (kembar, triple, kwartet, panca, hexa, septa, octa, pasangan-abcd-abcd, pola-abc-abc, pola-ab-ab-ab, pola-abab-cdcd, pola-aaa-bbb, ekor-88, ekor-00, ekor-68, ekor-78, ekor-99, ekor-kembar, palindrom, hoki, super-cantik, nomor-10-digit, nomor-11-digit, nomor-12-digit, dst.)
+- /operator/{telkomsel|xl|axis|indosat|tri|smartfren} — katalog per operator
+- /nomor/{nomor} — halaman detail nomor (harga, pola, ketersediaan, pesan via WhatsApp)
+- /statistik-harga — statistik & peta panas harga berdasarkan data katalog
+- /trending — nomor paling dicari minggu ini (data pencarian nyata, anonim)
+- /korporat — penawaran pembelian nomor massal untuk perusahaan
+- /tasikmalaya — halaman lokal: layanan nomor cantik area Tasikmalaya
+- /peruntukan — cek kecocokan numerologi nomor & tanggal lahir (transparan, rekomendasi nomor nyata)
+- /sertifikat — e-sertifikat pengakuan resmi nomor cantik (print-ready)
+- /cara-pembelian — panduan transaksi, rekening resmi, QRIS
+- /faq — pertanyaan yang sering diajukan
+- /artikel — artikel blog otomatis dari data katalog (tren pola & harga)
+- /kontak — kontak resmi & konsultasi budget
+- /promo — kupon diskon aktif
+- /sitemap.xml — indeks sitemap (halaman, kategori, operator, artikel, nomor per-chunk)
+
+## Kebijakan Data
+Situs tidak menyimpan data pribadi pengunjung: tanpa akun, tanpa IP tersimpan, tanpa pelacak pihak ketiga. Pesanan dilakukan via WhatsApp.

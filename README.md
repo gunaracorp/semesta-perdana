@@ -1,252 +1,283 @@
-<div align="center">
+# SEMESTA PERDANA — v9.1.0 🔆 SATU CAHAYA
 
-<img src=".github/assets/banner.svg" alt="SEMESTA PERDANA — Dunia Nomor Cantik dalam Satu Semesta" width="100%" />
+**Dunia Nomor Cantik dalam Satu Semesta.**
+Marketplace nomor cantik premium Indonesia — PHP murni, tanpa database wajib,
+tanpa Composer, tanpa build step. Upload ke shared hosting Indonesia dan
+langsung jalan.
 
-# ✨ SEMESTA PERDANA
-
-**Dunia Nomor Cantik dalam Satu Semesta** — marketplace nomor premium Indonesia
-yang dibangun dari **data nyata 177.855 nomor**, bukan tempelan.
-
-[![Database](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fgunaracorp%2Fsemesta-perdana%2Fmain%2F.github%2Fassets%2Fstats.json&style=for-the-badge)](.github/assets/stats.json)
-[![Auto-Update](https://img.shields.io/github/actions/workflow/status/gunaracorp/semesta-perdana/update-dataset.yml?branch=main&label=auto-update&style=for-the-badge)](.github/workflows/update-dataset.yml)
-[![Terakhir commit](https://img.shields.io/github/last-commit/gunaracorp/semesta-perdana/main?style=for-the-badge&label=update)](https://github.com/gunaracorp/semesta-perdana/commits/main)
-
-![Ukuran repo](https://img.shields.io/github/repo-size/gunaracorp/semesta-perdana?style=flat-square&color=B8860B)
-![File ter-track](https://img.shields.io/badge/file-1.807%2B-0d1117?style=flat-square&color=B8860B)
-![PHP](https://img.shields.io/badge/PHP-%E2%89%A57.4-777bb4?style=flat-square&logo=php&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.12-3776ab?style=flat-square&logo=python&logoColor=white)
-![Bahasa situs](https://img.shields.io/badge/bahasa-10-E8B23A?style=flat-square)
-![Halaman pratinjau](https://img.shields.io/badge/pratinjau-824%20halaman-E8B23A?style=flat-square)
-
-<br/>
-
-<a href="#-database-nyata"><img height="170" src="https://github-readme-stats.vercel.app/api?username=gunaracorp&show_icons=true&theme=radical&hide_border=true&bg_color=0d1117&title_color=f3d98b&icon_color=d9b45b&text_color=c9c9c9" alt="stats"/></a>
-<a href="#-database-nyata"><img height="170" src="https://streak-stats.demolab.com?user=gunaracorp&theme=radical&hide_border=true&background=0D1117&ring=d9b45b&fire=f3d98b&currStreakLabel=f3d98b" alt="streak"/></a>
-<a href="#-peta-repository"><img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=gunaracorp&layout=compact&theme=radical&hide_border=true&bg_color=0d1117&title_color=f3d98b&text_color=c9c9c9" alt="langs"/></a>
-
-</div>
+> Status: **produksi v9.1.0 "SATU CAHAYA"** — laporan pemilik v9.0: tombol malam
+> 🌙 tidak bisa diklik, widget WhatsApp tidak terlihat, situs live masih
+> menampilkan "600 nomor". v9.1.0 menghabiskan semuanya dari AKAR:
+>
+> 1. **FIX AKAR BUG "600" DI LIVE** — akar sesungguhnya bukan di kode aplikasi
+>    (kode v9 sudah benar) melainkan di **`.cpanel.yml` era v5.1.2 yang
+>    menghapus folder `database/` di public_html setiap deploy**. SQLite
+>    177.855 nomor ikut terhapus tiap "Update from Remote" → aplikasi jatuh
+>    diam-diam ke CSV 600. Kini `database/` **TETAP ADA** di public_html.
+> 2. **SATU TEMA, KONTRAS ABSOLUT** — mode siang/malam DIHAPUS TOTAL
+>    (permintaan pemilik): tombol 🌙, localStorage, dan 97 blok CSS light
+>    dibuang. Hukum warna: **teks terang HANYA di latar gelap, teks gelap
+>    HANYA di latar terang (tombol emas)** — teks putih di atas putih dan
+>    teks gelap di atas gelap mustahil lagi, diuji WCAG per pasangan.
+> 3. **WIDGET WHATSAPP SELALU TERLIHAT** — FAB z-index 9999 + dinaikkan di
+>    atas bottom-nav mobile (bottom 84px; panel chat 150px); back-to-top
+>    dipindah ke atas FAB agar tidak saling tumpuk.
+> 4. **REPO TANPA DUPLIKAT** — aplikasi kini di ROOT repo; folder pratinjau
+>    (600+ berkas), 2 zip 30MB, folder build, scripts era lama, worklog lama,
+>    dan data scraper mentah 166MB dihapus; dataset kini TUNGGAL
+>    (`numbers.sqlite` + dump MySQL skema v9 yang diregenerasi).
+>
+> QA rilis: lint PHP seluruh file OK, sweep rute penuh hijau, 21 pasangan
+> kontras WCAG dihitung script (semua ≥ 4,5:1), screenshot desktop + mobile
+> diverifikasi visual, /status hijau PENUH 177.855.
 
 ---
 
-## 🌟 Apa yang Ada di Sini
+## ⚡ Ringkasan
 
 | | |
-|:---|:---|
-| 🚀 **Rilis bisnis nyata (v6.5.0)** | Tanpa jejak demo; rekening resmi RAHMADINI (persis induk basmallahperdana.com) tampil di /cara-pembelian & /kontak + panduan anti-fraud; modul marketplace TikTok Shop/Shopee/Tokopedia/Lazada siap aktif (isi `url` di config); SEO full-engine v6.5 — hreflang self-referencing, JSON-LD diperkaya NPWP & grup, verifikasi Google/Bing/Yandex siap tempel, robots per-bot, sitemap hreflang |
-| 🏪 **Situs marketplace lengkap** | PHP murni (tanpa framework berat), 13 halaman, 10 bahasa (ID/EN/ZH/JA/KO/MS/AR/HI/ES/TH), URL cantik, SEO-ready (JSON-LD, sitemap, hreflang), jalan di shared hosting cPanel biasa |
-| 🗃️ **Database nomor raksasa** | **177.855 nomor** hasil pengumpulan data katalog publik — CSV, JSON, dan dump MySQL siap impor |
-| 🗄️ **Mode MySQL penuh (v5.1.0)** | `storage: 'mysql'` di config → **seluruh 177.855 nomor live** dari database (pola praterkomputasi saat impor, katalog ber-cache, sitemap 9 chunk); gagal koneksi → fallback CSV otomatis. Panduan: `docs/panduan-deploy-cpanel-v6` (DOCX+PDF) |
-| 🧠 **Mesin deteksi pola** | 9 pola khusus terdeteksi otomatis dari **angka asli** (tidak pernah diubah): kembar, pasangan, berurutan, AA BB, AB BA, ekor-88, ekor-00, tahun, simetris |
-| 💎 **Kurasi premium** | 600 nomor terbaik (Rp 150rb–10jt) aktif di situs — subset ringan yang tetap nyata dan cepat |
-| 🤖 **Auto-update mingguan** | GitHub Actions scrape ulang sumber tiap Senin 09.00 WIB, refresh CSV + SQL + badge + grafik README **otomatis** |
-| 👁️ **Pratinjau offline** | 824 halaman statis hasil render PHP asli — buka tanpa install apa pun |
-| 🐍 **Kontribusi hidup** | Animasi snake contribution graph yang ikut segar tiap minggu |
+|---|---|
+| Stack | PHP 7.4+ murni (tanpa framework), CSS & JS vanilla, PWA |
+| Data | **Rantai AUTO v9: SQLite penuh 177.855 nomor** (`database/numbers.sqlite` skema v9 — ikut repo, TANPA setup) → MySQL opsional (`database/numbers-mysql-full.sql.gz` skema v9 13 kolom) → CSV 600 premium jaring aman; keputusan sumber tampil keras di `/status` |
+| Tema | **SATU tema gelap AURUM kontras absolut** — tanpa mode siang/malam (v9.1.0) |
+| Bahasa | 10: Indonesia, Inggris, 中文, 日本語, 한국어, Melayu, العربية (RTL), हिन्दी, Español, ไทย |
+| Kategori | **31 kategori pola** (semua kategori induk + eksklusif v9) — masing-masing berwarna + halaman SEO sendiri |
+| Halaman | 23 rute halaman (incl. `/toko`, `/warna`) + 28 halaman kode toko + sitemap berchunk + API mini |
+| SEO | JSON-LD (Organization, WebSite+SearchAction, ItemList, Product, FAQ, Breadcrumb), OG/Twitter card per halaman, hreflang × 10, image sitemap, canonical, noindex presisi |
+| Keamanan | Output escaping menyeluruh (`e()`), rate-limit per-IP, admin panel berkunci + logout, analitik tanpa IP/kuki |
+| Animasi | 12 grup CSS-first, semua hormat `prefers-reduced-motion` |
 
 ---
 
-## 📊 Database Nyata
+## ✨ Fitur lengkap
 
-> Semua angka di bawah **dihitung ulang otomatis dari CSV** oleh
-> [`scripts/readme_stats.py`](scripts/readme_stats.py) setiap minggu — bukan tulisan tangan.
+### 🔆 v9.1.0 "SATU CAHAYA" — satu tema & habisnya bug warna/deploy
+- **Satu tema gelap kontras absolut** — identitas emas imperial di atas kosmos
+  malam. Seluruh teks diuji WCAG 2.1 terhadap latar tunggal `#04060f`; tombol
+  emas memakai teks gelap (bertolak belakang, 8,8:1). Tidak ada lagi toggle
+  tema, tidak ada localStorage tema, tidak ada kemungkinan teks tak kontras.
+- **Deploy tidak pernah menghapus database lagi** — `.cpanel.yml` v9.1.0
+  mempertahankan `database/` di public_html dan hanya membuang berkas dev.
+- **Widget WhatsApp selalu di atas** — FAB hijau selalu terlihat di desktop
+  dan ponsel (di atas bottom-nav mobile), panel chat tidak menutupi tombolnya.
+- **/warna dark-only** — swatch + kontras WCAG dihitung nyata per token;
+  hukum pakai warna kini mencakup aturan kontras absolut 10 bahasa.
+- **Satu dataset, satu README, satu WORKLOG** — deduplikasi total repo.
 
-### 🛰️ Distribusi Operator — 177.855 nomor
+### 🎨 v9.0.0 "PRISMA NUSA" — warna & kategori (warisan)
+- **Rantai sumber AUTO** — `config.storage = 'auto'`: SQLite penuh (177.855 nomor,
+  pola praterkomputasi, ikut repo) → MySQL (opsional, bila diimpor) → CSV 600 (jaring aman).
+- **31 kategori pola** — paritas penuh dengan induk basmallahperdana.com (Triple ×3,
+  Kwartet ×4, Panca ×5, Hexa ×6, Septa ×7, Octa ×8, Pasangan ABCD ABCD, ABC ABC,
+  AB AB AB, ABAB CDCD, AAA BBB, 10/11/12 Digit) **plus eksklusif v9**: Palindrom
+  penuh, Ekor Kembar, Ekor Hoki 68/78/99, Nomor Hoki (168/888/999), Super Cantik ★90+.
+- **Sistem warna PRISMA NUSA** — 31 token warna kategori + 7 warna operator,
+  kontras WCAG 2.1 dihitung nyata (fungsi `sp_contrast`), chip kategori berwarna
+  di setiap kartu, titik warna di grid beranda.
+- **/toko — direktori 28 kode toko induk** (persis basmallahperdana.com) dengan
+  hitungan nyata + harga mulai + halaman per toko `/toko/{kode}` + JSON-LD ItemList.
 
-| Operator | Nomor | Porsi | | Operator | Nomor | Porsi |
-|---|---:|---:|---|---|---:|---:|
-| **TELKOMSEL** | 138.351 | 77,8% | | **AXIS** | 8.631 | 4,9% |
-| **XL** | 16.702 | 9,4% | | **TRI** | 1.634 | 0,9% |
-| **INDOSAT** | 11.124 | 6,3% | | **SMARTFREN** | 1.413 | 0,8% |
+### Katalog & pencarian
+- **177.855 nomor dari rantai sumber v9** (dataset induk basmallahperdana.com; Telkomsel, XL, AXIS, Indosat, TRI, Smartfren) — pola praterkomputasi + **KODE TOKO di kolom `kode_toko`** (28 kode reseller induk, chip 🏪 di katalog/detail/instan); CSV 600 premium hanya sebagai jaring aman terakhir. SOP MySQL opsional: `docs/mysql-mode.md`; upgrade DB lama v5: `database/upgrade-v5-ke-v85.sql`.
+- **Pencarian instan 177.855 nomor client-side** — 89 chunk lazy-load + kode toko + kategori utama per baris, pola wildcard `*8888*`, `0812*`, `*1212*`, `*88` tanpa round-trip server.
+- **Pattern Builder visual** — 4 slot digit + penempatan awalan/tengah/ekoran, query wildcard dibangun live.
+- **Filter & sort lengkap** — operator, kategori pola (31), kode toko (28), rentang harga, status; sort `Paling Cantik` (skor), harga, terbaru.
+- **Halaman kategori & operator** dengan meta SEO sendiri (judul, deskripsi, intro panjang).
 
-<div align="center"><img src=".github/assets/chart-operator.svg" alt="Grafik distribusi operator" width="680" /></div>
+### 💬 Widget WhatsApp Live Chat (v8.1.0 + fix v9.1.0)
+- FAB melayang kanan-bawah (gradien hijau WhatsApp, ring pulse, badge unread) → panel chat:
+  header admin "Online — balasan < 5 menit", gelembung sapaan + jam,
+  **5 chip pertanyaan cepat** (harga / budget / cicilan & tawar / korporat / hadiah),
+  input bebas + indikator mengetik 3 titik → membuka `wa.me` admin dengan pesan prefilled.
+- **Konteks otomatis**: dibuka dari halaman nomor → pesan WA menyertakan
+  *"Nomor yang saya lihat: 0812-5465-46 — URL halaman"*; admin langsung tahu nomor mana yang dilihat customer.
+- **v9.1.0**: FAB = `<a href="wa.me…">` (berfungsi walau JS mati), z-index 9999,
+  posisi mobile di atas bottom-nav — tidak pernah tersembunyi lagi.
+- RTL mirror ke kiri, i18n penuh × 10 bahasa.
 
-### 🔣 Pola Khusus — 168.586 nomor berkurasi (94,8% dari seluruh database!)
+### Halaman nomor (konversi maksimal)
+- **Skor Cantik 0–100** deterministik: run kembar, urutan, palindrom, ekor 88, kelangkaan digit, tahun — badge ★ di semua kartu.
+- **Peruntukan numerologi** — life-path × angka nomor, 3 aspek (rezeki, karier, jodoh) + rekomendasi 3 nomor tersedia nyata.
+- **Simulasi cicilan** tenor 3/6/12 realtime — tanpa bunga tersembunyi, WA prefilled.
+- **Tawar harga** dengan batas jujur 90% — WA prefilled.
+- **E-sertifikat keaslian** A4 print-ready ber-seri + blok legal PT/NPWP — tombol 🏅 per nomor.
+- Galeri chip pola (kembar, pasangan, berurutan, unik), status stok real, riwayat harga.
 
-| Pola | Arti | Jumlah | Porsi |
-|---|---|---:|---:|
-| 🥇 Kembar | digit beruntun ×2+ (`0812 55**55**`) | 97.215 | 57,7% |
-| 🥈 Tahun | berakhiran 1950–2035 (`…20**24**`) | 20.786 | 12,3% |
-| 🥉 Pasangan | blok kembar `ABCD ABCD` | 19.201 | 11,4% |
-| AA BB | pasangan kembar `0852 **55 44**` | 11.328 | 6,7% |
-| Berurutan | naik/turun `1234` / `4321` | 5.751 | 3,4% |
-| Ekor 88 | penutup keberuntungan `×88` | 5.398 | 3,2% |
-| Ekor 00 | penutup `×00` | 4.998 | 3,0% |
-| AB BA | simetri terbalik `AB BA` | 3.741 | 2,2% |
-| Simetris | palindrom 6-digit | 168 | 0,1% |
+### Sosial bukti & engagement
+- **Ticker live sitewide** — checkout nyata + pengunjung online (refresh 45 detik, marquee CSS-only).
+- **Urgensi stok nyata** — "{n} tersisa" dari index real + "Dilihat Nx" dari analitik anonim.
+- **Lencana pembeli** (bronze → mahkota) dari jumlah checkout.
+- **Testimoni** + statistik beranda count-up.
+- **Share WA** per nomor dengan pesan lokal.
 
-<div align="center"><img src=".github/assets/chart-pola.svg" alt="Grafik distribusi pola" width="680" /></div>
+### Transaksi & info
+- **Cara pembelian** langkah-demi-langkah + QRIS + korporat + promo + statistik harga.
+- **Legal** — kebijakan privasi, ketentuan, izin; kontak; tentang; FAQ (JSON-LD FAQPage).
+- **Artikel SEO** (peta harga operator, tren pasar, rahasia ekor 88, dll).
+- **Riwayat versi** publik — changelog lengkap aplikasi.
 
-### 💰 Sisi Harga (harga sumber, terverifikasi)
+### PWA & UX
+- Manifest + **service worker v9.1.0** (`sw.js`): halaman **network-first** (deploy baru langsung tampil — tak ada lagi fitur "tidak jalan" karena cache basi), aset berversi stale-while-revalidate, `offline.html` berbranding, cache lama dihapus otomatis.
+- 10 bahasa (menu selector), bottom-nav mobile (tap target ≥44px), back-to-top, breadcrumb, RTL penuh untuk العربية.
+- Tabel & panel responsif; widget chat panel full-width di ponsel.
 
-| Metrik | Seluruh database | Subset premium (600) |
-|---|---:|---:|
-| Median | Rp 500.000 | **Rp 5.001.000** |
-| Tertinggi | Rp 10.000.000 | **Rp 10.000.000** |
-| Terendah (premium) | — | Rp 150.000 |
-| **Nilai total inventaris** | — | **Rp 2.961.567.000** |
-
-<details>
-<summary><b>🔬 Bagaimana pola dideteksi? (teknis)</b></summary>
-
-Mesin pola di [`includes/helpers.php`](semesta-perdana-php/includes/helpers.php) menganalisis
-digit **asli tanpa mengubah nomor**: run maksimum digit kembar, pencocokan blok kembar 2–4 digit
-di akhir (pasangan), pola AA BB / AB AB / AB BA pada 4 digit terakhir, deret naik-turun 4 digit
-di 8 digit terakhir, akhiran tahun 1950–2035, ekor 88/00, dan palindrom 6 digit. Prioritas
-primary: `pasangan > abab > aabb > abba > berurutan > tahun > ekor > simetris > kembar`.
-Implementasi Python identik di [`scripts/bp_finalize.py`](scripts/bp_finalize.py) — hasil di
-CSV 100% konsisten dengan yang tampil di situs.
-</details>
-
----
-
-## ⚙️ Pipeline Data — dari Web ke Situs, Sepenuhnya Otomatis
-
-```mermaid
-flowchart LR
-    subgraph sumber["🌐 Sumber"]
-        A["basmallahperdana.com<br/>katalog publik"]
-    end
-    subgraph ekstraksi["⛏️ Ekstraksi (etis)"]
-        B["bp_scraper.py<br/>rate-limit sopan +<br/>checkpoint resume"]
-    end
-    subgraph olah["🧠 Pengolahan"]
-        C["bp_finalize.py<br/>dedupe • validasi •<br/>mesin pola 9 jenis"]
-        D["sp_build_premium.py<br/>kurasi subset premium"]
-    end
-    subgraph hasil["📦 Hasil"]
-        E["basmallah-numbers-full.csv<br/>177.855 nomor"]
-        F["basmallah-numbers-kurasi-pattern.csv<br/>168.586 nomor berpola"]
-        G["database-numbers.sql<br/>dump MySQL siap impor"]
-        H["data/numbers.csv<br/>600 premium aktif situs"]
-    end
-    subgraph keluar["🚀 Distribusi"]
-        I["Situs PHP<br/>13 halaman · 10 bahasa"]
-        J["Pratinjau statis<br/>824 halaman"]
-        K["README + badge<br/>+ grafik otomatis"]
-    end
-    A --> B --> C
-    C --> E & F
-    C -->|listings-full.json| D --> H
-    C -->|bp_deliver.py| G
-    E & F & G & H --> I
-    I --> J
-    F & H --> K
-```
-
-<details>
-<summary><b>🗃️ Skema MySQL mode penuh (klik untuk buka)</b></summary>
-
-Tabel `numbers` (lihat [`semesta-perdana-php/database/schema.sql`](semesta-perdana-php/database/schema.sql)):
-`id` BIGINT PK · `nomor` VARCHAR(15) UNIQUE · `operator` VARCHAR(20) · `harga` INT ·
-`status` ENUM(AVAILABLE/SOLD/HIDDEN) · `pola` VARCHAR(20) · `cats` VARCHAR(120) ·
-`umur_hari` TINYINT · `updated_at` TIMESTAMP.
-
-Impor via phpMyAdmin: **Import → `schema.sql` → `numbers-full-177855.sql`** (batch 1.000
-baris per INSERT, satu transaksi). Untuk refresh mingguan, versi terbaru selalu tersedia di
-`semesta-perdana-php/database/numbers-full-latest.sql` (dibuat otomatis oleh workflow).
-</details>
+### 🎬 Animasi (12 grup, semua CSS-first, hormat reduced-motion)
+1. Scroll progress bar emas sitewide.
+2. Count-up statistik beranda (IntersectionObserver + easing cubic, fallback statis no-JS).
+3. Reveal-on-scroll berjenjang (`.reveal[data-d]`).
+4. Tilt 3D kartu hero (pointer-fine only).
+5. Orbit planet pada visual hero.
+6. Pulse dot "online" + ring pulse FAB WhatsApp.
+7. Marquee ticker live (pause on hover).
+8. Indikator mengetik 3 titik widget chat.
+9. Panel chat masuk (translateY + scale, cubic).
+10. Hover kartu nomor (angkat + glow emas).
+11. Shimmer CTA utama.
+12. Back-to-top fade/slide.
 
 ---
 
-## 🚀 Mulai dalam 60 Detik
+## 🏗️ Arsitektur
 
-### A. Upload ke hosting (produksi)
-
-```bash
-# 1. Unduh paket siap-upload dari repo ini
-semesta-perdana-upload.zip
-# 2. cPanel → File Manager → public_html → Upload → Extract
-# 3. Selesai — PHP 7.4+, tanpa database wajib, tanpa composer
+```
+/  (ROOT repo — satu aplikasi, tanpa duplikat)
+├── index.php              # router produksi (regex → page), rate-limit, SEO global
+├── config.php             # satu sumber konfigurasi (site, WA admin, versi, dsb)
+├── includes/
+│   ├── helpers.php        # e(), t(), url(), fmt, skor cantik, numerologi,
+│   │                      # rate-limit, analitik anonim, sitemap meta…
+│   ├── sp_db.php          # sumber SQLite v9 + mapper bersama
+│   ├── sp_mysql.php       # mode MySQL opsional + pesan diagnosis manusiawi
+│   ├── layout/header.php  # <head> SEO+OG+hreflang+JSON-LD, nav, lang switch
+│   └── layout/footer.php  # footer, bottom-nav, widget WA chat, script tags
+├── pages/                 # 23 halaman (home, katalog, nomor, warna, toko,
+│   │                      # peruntukan, sertifikat, kontak, FAQ, versi, legal…)
+│   ├── sitemap.php        # sitemap index + segmen + chunk nomor 20 rb URL
+│   └── api_live.php       # JSON pengunjung online (dipakai ticker)
+├── assets/
+│   ├── css/style.css      # satu file — SATU tema gelap, komponen, animasi, print
+│   ├── js/main.js         # satu file — PWA UI, pencarian instan, widget chat,
+│   │                      # count-up, tilt, ticker refresh, favorit, dsb.
+│   ├── search/            # 89 chunk pencarian instan (177.855 nomor)
+│   ├── og/                # kartu OG 1200×630 (image sitemap)
+│   └── img/               # PWA icons, QRIS
+├── database/
+│   ├── numbers.sqlite          # SATU dataset kanonik 177.855 nomor (runtime)
+│   ├── numbers-mysql-full.sql.gz  # impor MySQL sekali-jalan (skema v9 13 kolom)
+│   ├── schema.sql              # skema MySQL resmi
+│   ├── upgrade-v5-ke-v85.sql   # upgrade DB v5 lama (tambah kode_toko)
+│   └── .htaccess               # "Require all denied" — proteksi download
+├── data/
+│   ├── checkout-dummy.php # 100 pesanan untuk ticker/bukti sosial
+│   ├── artikel/ …         # artikel & meta
+│   └── tmp/               # rate-limit bucket & analitik anonim (runtime, tak ikut repo)
+├── lang/                  # 10 file bahasa — paritas diaudit
+├── scripts/               # build tools (regen sqlite/mysql dump/chunk/CSS warna)
+├── basmallah-scraper/     # laporan + statistik provenance scraping induk
+├── docs/                  # dokumentasi teknis (mysql-mode, SOP, audit…)
+├── sw.js                  # service worker network-first (v9.1.0)
+└── .cpanel.yml            # deploy cPanel — database/ TIDAK dihapus (fix bug 600)
 ```
 
-Lalu edit satu file — [`semesta-perdana-php/config.php`](semesta-perdana-php/config.php):
+**Alur permintaan**: `index.php` mencocokkan path dengan tabel regex →
+`sp_rate_limit('page', 240/60dtk per-IP)` → header SEO global → page render →
+footer (widget chat + JS v=30). Sitemap berchunk streaming agar dataset
+177 ribu URL tetap aman memori.
 
-```php
-'wa_admin'       => '62…',                       // ← WhatsApp asli (WAJIB)
-'canonical_base' => 'https://domain-kamu.com',   // ← domain final
-'demo'           => false,                       // ← hanya setelah stok resmi terhubung
-```
-
-### B. Lihat pratinjau offline (tanpa install apa pun)
-
-```bash
-git clone https://github.com/gunaracorp/semesta-perdana.git
-# buka preview-semesta-perdana/index.html di browser — 824 halaman bisa diklik
-```
-
-### C. Mode database penuh 177.855 nomor (MySQL)
-
-```bash
-# phpMyAdmin → Import → schema.sql → numbers-full-177855.sql
-# lalu arahkan sp_load_numbers() di includes/helpers.php ke PDO
-```
+**Tanpa build step**: CSS/JS di-edit langsung, cache-busting via query versi
+(`style.css?v=20`, `main.js?v=30`).
 
 ---
 
-## 🗂️ Peta Repository
+## 🌍 Internasionalisasi
 
-```
-semesta-perdana/
-├── 🏪 semesta-perdana-php/        # SITUS siap-upload (PHP 7.4+)
-│   ├── index.php                  # front controller + router 13 halaman
-│   ├── config.php                 # satu-satunya file yang perlu diedit
-│   ├── assets/                    # CSS + JS (dark-gold premium theme)
-│   ├── lang/                      # 10 file bahasa (id,en,zh,ja,ko,ms,ar,hi,es,th)
-│   ├── pages/                     # home, katalog, nomor, kategori, operator, artikel…
-│   ├── data/numbers.csv           # inventaris aktif: 600 premium
-│   └── database/                  # schema.sql + dump penuh 177.855 nomor
-├── 🗃️ basmallah-scraper/          # seluruh data mentah + hasil
-│   ├── basmallah-numbers-full.csv # 177.855 baris, 10 kolom
-│   ├── basmallah-numbers-kurasi-pattern.csv  # 168.586 baris berpola
-│   ├── listings-full.json         # JSON penuh (51 MB)
-│   ├── raw_pages/                 # 28 snapshot halaman (checkpoint)
-│   ├── database-numbers.sql       # SQL dump siap impor
-│   └── laporan-scraping.md        # laporan metodologi & verifikasi
-├── 👁️ preview-semesta-perdana/    # pratinjau statis 824 halaman + screenshots/
-├── 🧪 scripts/                    # scraper, finalizer, kurasi, statistik README
-│   └── preview/render.mjs         # renderer PHP→HTML (PHP 8.2 via WebAssembly!)
-├── 📦 semesta-perdana-upload.zip  # paket siap-upload hosting
-└── 🤖 .github/workflows/          # auto-update mingguan + snake
-```
+- Semua teks via `t('grup.kunci')` — tidak ada string UI hard-coded.
+- Paritas 10 file bahasa diaudit otomatis (auditor `scripts/sp_audit_i18n_v9.php`).
+- RTL penuh untuk العربية (`html[dir=rtl]` di seluruh komponen, termasuk widget chat).
+- hreflang × 10 + x-default di sitemap dan `<head>`.
 
 ---
 
-## 🤖 Auto-Update Mingguan
+## 🔒 Keamanan & privasi
 
-**Tidak perlu sentuh apa pun.** Tiap **Senin 09.00 WIB** ([`update-dataset.yml`](.github/workflows/update-dataset.yml)):
-
-1. ⛏️ Scrape ulang katalog publik (etis: delay sopan antar-request + jitter, hanya halaman publik, resume via checkpoint kalau terputus)
-2. 🧠 Dedupe + validasi + re-analisis pola → CSV/JSON/SQL baru
-3. 💎 Subset premium 600 nomor baru → data situs
-4. 📊 Hitung ulang statistik → badge `database` + grafik README ikut berganti
-5. 📦 Commit otomatis `[skip ci]` — sejarah dataset terdokumentasi rapi
-6. 🐍 Snake contribution ikut segar
-
-**Pemicu manual:** tab **Actions → Auto-Update Dataset → Run workflow**.
-Status: badge `auto-update` di atas. Jika situs sumber berubah/blokir, job tetap hijau
-(`continue-on-error`) dan dataset lama tetap utuh — tidak pernah ada commit rusak.
-
-<div align="center">
-<img src="https://raw.githubusercontent.com/gunaracorp/semesta-perdana/output/github-contribution-grid-snake.svg" alt="snake contribution" width="100%" />
-</div>
+- **Escaping menyeluruh** — semua output dinamis lewat `e()`; audit refleksi XSS nihil.
+- **Rate limit per-IP** (240 halaman/menit) dengan halaman 429 rapi.
+- **Analitik self-host tanpa IP & tanpa kuki** — hit anonim agregat.
+- **Admin panel** berkunci (kunci di `config.php`), sesi + logout.
+- `database/.htaccess` menutup akses publik ke berkas data.
+- Sitemap tidak dikenal → **404 bersih sebelum output** (tidak ada XML rusak).
 
 ---
 
-## ⚖️ Etika & Batasan (penting)
+## 🚀 Deploy (cPanel / shared hosting)
 
-- **Sumber:** snapshot katalog **publik** basmallahperdana.com — hanya halaman pencarian
-  yang bisa diakses siapa pun; tanpa login, tanpa bypass proteksi apa pun.
-- **Sopan:** delay antar-request + jitter, User-Agent browser normal, `robots.txt` sumber
-  tidak melarang. **Stok & harga situs sumber bergerak harian** — anggap dataset ini
-  inventaris awal/pembanding, bukan garansi stok.
-- **Angka asli:** nomor tidak pernah diubah/di-rekayasa; pola hanya dideteksi, tidak diciptakan.
-- **Mode demo jujur:** banner demo situs menyala sampai sumber inventaris resmi terhubung.
+1. Repo ini **adalah aplikasinya** (root) — di cPanel Git Version Control cukup
+   tekan **"Update from Remote"**; `.cpanel.yml` menyalin semuanya ke
+   `public_html/` **termasuk `database/numbers.sqlite`** (fix bug 600) dan
+   membuang berkas dev.
+2. PHP 7.4+ (tuntas di 8.x). Ekstensi: `json`, `mbstring`, + `pdo_sqlite`
+   (bawaan cPanel) untuk sumber 177.855. **Tanpa MySQL wajib.**
+3. `config.php`: sudah siap produksi — cukup cek `wa_admin`, domain kanonik,
+   dan kunci admin panel. **MySQL opsional**: impor
+   `database/numbers-mysql-full.sql.gz` via phpMyAdmin (sekali impor = skema +
+   data), isi kredensial di `config['mysql']`, lalu `storage` boleh dibiarkan
+   `'auto'` (SQLite dipakai lebih dulu).
+4. **Setelah deploy**: buka `https://domainmu/status` — wajib menampilkan
+   `✅ SQLite — SEMUA 177.855 nomor`. Bila menampilkan CSV 600, berarti
+   `database/numbers.sqlite` tidak ikut (cek kembali `.cpanel.yml`).
+5. PWA & SSL: pastikan HTTPS aktif (manifest + SW butuh secure context).
+6. Submit `https://domainmu/sitemap.xml` ke Google Search Console.
 
-<div align="center">
+**Dev lokal**: `php -S 127.0.0.1:8099 router-dev.php` → langsung 177.855 nomor.
+Regenerasi data: `python3 scripts/sp_build_mysql_full.py` (dump MySQL v9 dari
+SQLite), `python3 scripts/sp_build_search.py` (chunk instan), `python3
+scripts/sp_gen_css_v9.py` (chip warna). Pengujian jalur MySQL: `SP_MYSQL_TEST_DSN=…`
+(lihat `docs/mysql-mode.md`).
 
-**Dibuat dengan 🔥 oleh [gunaracorp](https://github.com/gunaracorp) — 27 November 2026**
-*dataset 177.855 nomor · 6 operator · 9 pola · 10 bahasa · 1 semesta*
+---
 
-<img src=".github/assets/footer.svg" alt="footer" width="80%" />
+## 🎨 Sistem warna v9.1.0 (satu tema, kontras absolut)
 
-</div>
+| Token | HEX | Fungsi | Aturan |
+|---|---|---|---|
+| Page Background | `#04060f` | Latar kosmos | 60% dominan |
+| Surface | `rgba(13,19,42,.55)` | Kartu/panel | Konten |
+| Heading / Body Text | `#f3efe3` | Semua teks utama | 14,7:1 vs latar |
+| Muted | `#aab2c8` | Teks sekunder | 9,5:1 |
+| Dim | `#828cab` | Teks tersier | 6,4:1 |
+| Gold (brand) | `#e6c268` | Identitas, judul aksen | 9,6:1 |
+| Gold Light | `#f6df9e` | Emas cahaya | 12,7:1 |
+| CTA Primary | gradien `#f9ecc0→#e6c268→#b8912e` | Tombol utama | teks `#1a1408` 8,8:1 (gelap di atas terang) |
+| Success | `#3fd69a` | AVAILABLE | 9,4:1 |
+| Warning | `#f0b429` | RESERVED | 9,8:1 |
+| Error | `#e2606c` | SOLD | 7,0:1 |
+| WhatsApp FAB | `#25D366→#128C7E` | Widget chat | ikon putih ≥ 3,2:1 (non-teks) |
+| 31 token kategori | `/warna` | Chip kategori | semua ≥ 4,5:1 |
 
+Hukum kontras absolut: latar gelap → teks terang; latar terang (tombol emas,
+swatch) → teks gelap. Dilarang: putih-di-putih, gelap-di-gelap. Semua pasangan
+dihitung dengan script (lihat QA) — bukan perkiraan mata.
+
+---
+
+## ✅ QA rilis v9.1.0
+
+- Lint PHP seluruh file (lang, includes, pages, root), `node --check` JS.
+- Audit rute penuh: halaman, sort, pencarian, pagination, sitemap semua
+  segmen, API, robots — status benar, nihil PHP warning.
+- **Kontras WCAG 21 pasangan dihitung script** — semua ≥ 4,5:1 (teks normal)
+  atau ≥ 3:1 (non-teks/large); laporan di WORKLOG v9.1.0.
+- Sisa referensi tema siang/malam: **0** (grep `data-theme|themeBtn|sp_theme`).
+- Sisa duplikat: **0** — satu dataset, satu README, satu WORKLOG, satu folder
+  aplikasi (root).
+- Screenshot desktop + mobile (beranda, katalog, kontak) diverifikasi visual:
+  FAB WhatsApp terlihat di atas bottom-nav, satu tema gelap, nav jelas.
+- `/status` hijau: SQLite 177.855 nomor (bukan CSV 600).
+
+---
+
+## 📜 Lisensi & kredit
+
+Kode aplikasi milik **SEMESTA PERDANA** (PT Solusi Digital Manajemen
+Internasional, Tasikmalaya). Grup induk [basmallahperdana.com](https://basmallahperdana.com).
+Riwayat pengembangan lengkap di [WORKLOG.md](WORKLOG.md).

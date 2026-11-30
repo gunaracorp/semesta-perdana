@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Offline — SEMESTA PERDANA</title>
+<!-- v9.1.0 "SATU CAHAYA": satu tema gelap kontras absolut — tanpa mode terang,
+     tanpa localStorage sp_theme (sistem tema sudah dihapus seluruhnya). -->
+<style>
+  :root{--bg:#060a18;--ink:#efe9d8;--gold:#e6c268;--gold-deep:#b8912e;--line:#2a3a5e}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+       background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+       text-align:center;padding:24px}
+  .c{max-width:420px}
+  .crown{font-size:44px}
+  h1{font-size:1.3rem;margin:.5em 0 .3em;color:var(--gold)}
+  p{margin:.4em 0;opacity:.85}
+  button{margin-top:18px;padding:10px 26px;border-radius:999px;border:1px solid var(--gold-deep);
+         background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#120d04;
+         font-weight:700;cursor:pointer;font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="c">
+  <div class="crown">👑</div>
+  <h1>SEMESTA PERDANA</h1>
+  <p>Koneksi internet terputus.</p>
+  <p>Halaman yang sudah Anda buka sebelumnya tetap tersedia di cache perangkat — muat ulang setelah koneksi pulih.</p>
+  <button onclick="location.reload()">Coba Lagi</button>
+</div>
+</body>
+</html>

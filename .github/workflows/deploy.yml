@@ -1,56 +1,45 @@
-# Worklog 99 Hari 62 (v4.62.0) — Auto-deploy
-# Push ke main (perubahan app) → deploy ke hosting via FTP/SFTP → smoke test.
-# JUJUR: bila secrets belum diisi (FTP_HOST/FTP_USER/FTP_PASS/SITE_URL),
-# job ini MELEWATI deploy dengan pesan jelas — build tetap hijau, tidak ada
-# deploy palsu. Set secrets di Settings → Secrets → Actions untuk mengaktifkan.
-name: deploy
+# SEMESTA PERDANA — CI (v9.1.0)
+# Push ke main → lint PHP seluruh file + cek sintaks JS + verifikasi dataset.
+# Deploy produksi tetap via .cpanel.yml (cPanel Git → "Update from Remote") —
+# CI ini menjaga mutu sebelum push diterima.
+name: ci
 
 on:
   push:
     branches: [main]
-    paths:
-      - 'semesta-perdana-php/**'
   workflow_dispatch:
 
 jobs:
-  deploy:
+  lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Ringkasan rilis
-        run: |
-          echo "Versi aktif: $(grep -o "'app_version' => '[^']*'" semesta-perdana-php/config.php | cut -d"'" -f4)"
-          echo "Berkas PHP: $(find semesta-perdana-php -name '*.php' | wc -l)"
+      - name: Pasang PHP CLI + ekstensi
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq php-cli php-sqlite3 php-mbstring
 
-      - name: Deploy via FTP (butuh secrets)
-        id: deploy
-        if: ${{ secrets.FTP_HOST != '' && secrets.FTP_USER != '' && secrets.FTP_PASS != '' }}
+      - name: Lint PHP seluruh file
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
-          lftp -u "$FTP_USER","$FTP_PASS" "$FTP_HOST" <<EOF
-          set ssl:verify-certificate no
-          mirror -R --only-newer --parallel=4 semesta-perdana-php/ ./public_html/
-          quit
-          EOF
-        env:
-          FTP_HOST: ${{ secrets.FTP_HOST }}
-          FTP_USER: ${{ secrets.FTP_USER }}
-          FTP_PASS: ${{ secrets.FTP_PASS }}
+          FAIL=0
+          while IFS= read -r f; do
+            php -l "$f" > /dev/null 2>&1 || { echo "LINT FAIL: $f"; FAIL=1; }
+          done < <(find . -name '*.php' -not -path './.git/*')
+          test "$FAIL" = "0" && echo "Semua file PHP LOLOS"
 
-      - name: Lewati — secrets belum diisi
-        if: ${{ steps.deploy.outcome == 'skipped' }}
-        run: echo "Secrets FTP_HOST/FTP_USER/FTP_PASS belum diisi — deploy dilewati (aman, tanpa aksi palsu). Isi di Settings → Secrets → Actions."
+      - name: Cek sintaks JS
+        run: node --check assets/js/main.js && echo "main.js LOLOS"
 
-      - name: Smoke test pasca-deploy
-        if: ${{ secrets.SITE_URL != '' }}
+      - name: Verifikasi dataset kanonik tunggal
         run: |
-          sleep 5
-          for path in "/" "/katalog" "/qris" "/api/nomor?limit=1" "/status"; do
-            code=$(curl -fsS -o /dev/null -w '%{http_code}' -A "SP-Deploy-Check" "$SITE_URL$path") || code=000
-            echo "$path → $code"
-            test "$code" = "200"
-          done
-          curl -fsS -A "SP-Deploy-Check" "$SITE_URL/" | grep -o "app_version[^,]*" | head -1 || true
-        env:
-          SITE_URL: ${{ secrets.SITE_URL }}
+          python3 - <<'PY'
+          import sqlite3
+          con = sqlite3.connect('database/numbers.sqlite')
+          ver = con.execute("SELECT v FROM meta WHERE k='version'").fetchone()
+          n = con.execute('SELECT COUNT(*) FROM numbers').fetchone()[0]
+          assert ver and str(ver[0]) == '9', 'skema numbers.sqlite bukan v9'
+          assert n == 177855, f'baris {n} != 177855'
+          print(f'numbers.sqlite v9 OK — {n} baris')
+          PY
+
+      - name: Ringkasan versi
+        run: echo "Versi aktif: $(grep -o "'app_version' => '[^']*'" config.php | cut -d"'" -f4)"

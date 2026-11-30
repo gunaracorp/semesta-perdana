@@ -1,4 +1,6 @@
-# artefak dev & runtime (tidak ikut repo)
-scripts/preview/node_modules
-semesta-perdana-php/data/tmp/*
-!semesta-perdana-php/data/tmp/.gitkeep
+# Berkas runtime — tidak masuk repositori
+data/tmp/
+# Sistem operasi / editor
+.DS_Store
+Thumbs.db
+*.swp
