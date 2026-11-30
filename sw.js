@@ -1,10 +1,10 @@
-/* SEMESTA PERDANA — Service Worker v11.0.0 "AURORA IMPERIUM"
+/* SEMESTA PERDANA — Service Worker v11.1.0 "PARITAS PLUS"
    Prinsip: halaman (HTML) SELALU network-first → deploy baru langsung tampil,
    tidak ada lagi halaman basi yang membuat toggle tema / widget WA / fitur
    baru "tidak jalan" di browser lama. Aset berversi (?v=N) → stale-while-
    revalidate. Cache lama dihapus saat activate. Tidak pernah cache: /admin,
    /api, sitemap, dan apa pun dengan query selain ?v=. */
-const BUILD = 'sp-v11.0.0';
+const BUILD = 'sp-v11.1.0';
 const SHELL = [BUILD + '-pages', BUILD + '-assets', BUILD + '-offline'];
 
 self.addEventListener('install', function (e) {

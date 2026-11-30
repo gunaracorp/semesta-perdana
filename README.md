@@ -1,11 +1,17 @@
-# SEMESTA PERDANA — v11.0.0 🌅 AURORA IMPERIUM
+# SEMESTA PERDANA — v11.1.0 🤝 PARITAS PLUS
 
 **Dunia Nomor Cantik dalam Satu Semesta.**
 Marketplace nomor cantik premium Indonesia — PHP murni, tanpa database wajib,
 tanpa Composer, tanpa build step. Upload ke shared hosting Indonesia dan
 langsung jalan — kini lengkap dengan **CMS Perdana** untuk pemilik.
 
-> Status: **produksi v11.0.0 "AURORA IMPERIUM"** — tema terang final: porselen aurora
+> Status: **produksi v11.1.0 "PARITAS PLUS"** — menu **NOMOR PASANGAN 4–8 digit** kini ada
+> (paritas situs induk basmallahperdana.com, dilarang halaman mati: bucket eksak terukur
+> 32.807/6.840/813/79/8 nomor), beranda padat **Terbaik per Kategori** server-rendered,
+> **statistik kelas bisnis** di `/statistik-harga`, **config-local.php** melindungi sandi
+> MySQL & marketplace pemilik dari deploy (docs/CONFIG-LOCAL.md), dan backup mingguan
+> cron (`scripts/sp_backup_weekly.sh`). Pewaris **v11.0.0 "AURORA IMPERIUM"** — tema
+> terang final: porselen aurora
 > (`#f7f5fc`) + tinta indigo (`#1b1240`) + violet kekaisaran (`#6d28d9`); SEMUA kontras
 > teks terukur WCAG AA ≥ 4,5:1 oleh `scripts/sp_v11_aurora_css.py` (9 token inti + 38 chip
 > kategori/operator). FIX akar bug "kategori/katalog kosong": `.reveal{opacity:0}` permanen

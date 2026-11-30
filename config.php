@@ -1,5 +1,14 @@
 <?php
 /** SEMESTA PERDANA — konfigurasi situs
+ * v11.1.0 "PARITAS PLUS" — (1) NOMOR PASANGAN 4–8 digit (paritas menu situs
+ *     induk basmallahperdana.com): bucket eksak kekuatan pasangan, halaman
+ *     /pasangan/{n}-digit + submenu header + sitemap + i18n 10 bahasa;
+ * (2) BERANDA PADAT ala pusat: terbaik per kategori server-rendered;
+ * (3) STATISTIK KELAS BISNIS di /statistik-harga (ringkasan pasar, sebaran
+ *     harga, pola terpopuler); (4) config-local.php: pengaturan produksi
+ *     pemilik (sandi MySQL, marketplace) selamat dari deploy — lihat
+ *     docs/CONFIG-LOCAL.md; (5) backup mingguan: scripts/sp_backup_weekly.sh;
+ *     cache CSS v24 / JS v36 / SW sp-v11.1.0;
  * v11.0.0 "AURORA IMPERIUM" — (1) tema terang total: porselen aurora +
  *     tinta indigo, kontras WCAG AA dihitung penuh (token inti + 38 chip
  *     kategori/operator); (2) FIX akar bug "kategori/katalog kosong":
@@ -18,7 +27,7 @@
  * https://github.com/gunaracorp/semesta-perdana
  */
 return array (
-  'app_version' => '11.0.0',
+  'app_version' => '11.1.0',
   'live' => 
   array (
     'enabled' => true,

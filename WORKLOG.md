@@ -11,6 +11,7 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 
 | Versi | Tanggal | Judul Upgrade | Status |
 |---|---|---|---|
+| v11.1.0 | 2026-12-01 | PARITAS PLUS — Nomor Pasangan 4–8 digit (menu pusat ditiru + dilampaui: bucket eksak terukur 32.807/6.840/813/79/8) + beranda padat "Terbaik per Kategori" + statistik kelas bisnis + config-local.php (pengaturan produksi selamat dari deploy) + backup mingguan cron | ✅ Rilis |
 | v11.0.0 | 2026-12-01 | AURORA IMPERIUM — tema terang final (porselen + tinta indigo, WCAG AA terukur) + FIX akar bug kategori/katalog kosong (.reveal opacity:0 permanen → progressive enhancement) | ✅ Rilis |
 | v10.0.1 HOTFIX | 2026-12-01 | CI benar-benar lengkap: langkah verifikasi CSV penuh (177.855) + kredensial CMS masuk deploy.yml (v10.0.0 hanya sempat di worktree, tidak ikut commit) + README intro duplikat dibuang | ✅ Rilis |
 | v10.0.1+ | 2026-12-01 | BUNDEL MYSQL IMPOR-SEKALI: database/numbers-mysql-bundle.sql(.gz) — 5 tabel skema + tabel baru `toko` (28 kode unik + statistik) + 177.855 baris dlm 1 transaksi; builder scripts/sp_build_mysql_bundle_v10.py masuk repo; diuji impor NYATA MySQL 8.0.44 portable (3,5 dtk, idempoten, SELECT 13 kolom + UPDATE CMS cocok); pesan /status & helpers + docs/mysql-mode.md + README diarahkan ke bundel | ✅ Rilis |
@@ -149,6 +150,50 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 ## 🛠️ Infra CI — deploy.yml "Invalid workflow file" diperbaiki (2026-11-30)
 
 Perbaikan infrastruktur CI murni — **tanpa perubahan aplikasi, tanpa bump `app_version`** (chip footer tetap `v9.1.2`).
+
+## v11.1.0 — "PARITAS PLUS" (2026-12-01)
+
+Menjawab Audit Website 30 Nov 2026 (Lampiran A super prompt): P1 paritas-plus
+dituntaskan dari sisi kode + dua lapis operasi dipasang. Hukum kerja R1–R10
+semana ini ditaati penuh — rinciannya:
+
+1. **NOMOR PASANGAN 4–8 DIGIT** — menu pusat basmallahperdana.com yang selama
+   ini tidak ada di cabang kini ada, dengan definisi yang lebih tegas:
+   *kekuatan pasangan* = max(kembaran berjalan `run_len` (tersimpan skema v9,
+   nol biaya), blok ekor berulang k=2..8 (ABCD·ABCD), blok sama berulang di
+   mana pun k=5..8 via backreference). Bucket EKSAK per tingkat — tiap nomor
+   tampil di satu halaman saja (anti duplikat SEO). Terukur dari dataset:
+   32.807 (4 digit) / 6.840 (5) / 813 (6) / 79 (7) / 8 (8) — nol halaman mati.
+   Halaman dilengkapi cache ala katalog, chip tingkat dgn hitungan nyata,
+   sort 4 mode, JSON-LD BreadcrumbList+ItemList, submenu dropdown header
+   (hover/focus-within desktop, selalu terlihat di drawer mobile, R2 tanpa JS),
+   5 tautan footer, sitemap-pages. i18n 3 blok × 10 bahasa penuh.
+2. **BERANDA PADAT ala pusat** — seksi "Terbaik per Kategori": 3 kategori
+   favorit × 8 nomor tersedia termahal, server-rendered (R2), angka stok nyata
+   (R4) — kepadatan listing pusat, kualitas kartu v11.
+3. **STATISTIK KELAS BISNIS** — /statistik-harga kini: ringkasan pasar
+   (total/tersedia/operator/harga rata-rata), sebaran rentang harga, pola
+   terpopuler top-10 dengan bar + tautan kategori. Semua satu pass dataset.
+4. **CONFIG-LOCAL.PHP (D4/P0)** — akar risiko "deploy menimpa pengaturan
+   produksi" ditutup: index.php memuat config-local.php (gitignore + .htaccess
+   deny + tak dihapus .cpanel.yml) SETELAH config.php via
+   array_replace_recursive; sandi MySQL asli pemilik tinggal pindah sekali
+   (docs/CONFIG-LOCAL.md, template config-local.php.example).
+5. **BACKUP MINGGUAN (P2-6)** — scripts/sp_backup_weekly.sh (sh murni, cron
+   cPanel): numbers.sqlite.gz + config + bundel MySQL ke ~/backup-sp di luar
+   web root, simpan 4 minggu; runbook pulihkan 3 baris (docs/BACKUP-MINGGUAN.md).
+6. **Housekeeping** — pesan deploy .cpanel.yml v9.1.0→v11.1.0; chip footer
+   "Super App v.10" kini dinamis dari app_version; cache CSS v24 / JS v36 /
+   SW sp-v11.1.0; app_version 11.1.0.
+
+**QA lulus:** php -l 19 berkas (static PHP 8.3.14) OK · node --check main.js &
+sw.js OK · SQLite 177.855 + CSV 177.856 terhitung ulang · php -S smoke test 13
+rute PASS tanpa satu pun warning server log · prediksi bucket Python == render
+PHP ("Menampilkan 12 dari 32.807 nomor") · 404 bersih utk /pasangan/{3,9}-digit.
+
+**Belum dari P0 (butuh akses hosting/pemilik):** tiket HTTPS intermiten,
+redam tantangan anti-bot crawler, Update from Remote, GSC/Bing sitemap,
+uptime monitor, isi URL marketplace (1 menit via /cms atau config-local).
 
 ## v11.0.0 — "AURORA IMPERIUM" (2026-12-01)
 
