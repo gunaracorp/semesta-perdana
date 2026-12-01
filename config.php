@@ -1,5 +1,12 @@
 <?php
 /** SEMESTA PERDANA — konfigurasi situs
+ * v11.2.1 "PANDUAN EMAS" — (1) repo dibersihkan: 3 panduan deploy generasi lama
+ *     (v5/v6/v8.5) + dump numbers-mysql-full.sql.gz (kini digantikan bundle v10)
+ *     + laporan scraper dihapus; (2) KREDENSIAL CMS dilepas dari repo —
+ *     data/cms_auth.php kini .gitignore (deploy tidak pernah menimpa sandi
+ *     pemilik) dengan jalur PEMASANGAN PERTAMA baru di /cms; (3) docs/
+ *     PANDUAN-DEPLOY.md: 2 jalur setup awam (ZIP sekali-import & Git cPanel) +
+ *     builder scripts/sp_pack_site_zip.py; (4) README deploy diperbarui;
  * v11.2.0 "SUPER SEARCH" — (1) FILTER POSISI (depan/tengah/belakang) ala induk
  *     basmallahperdana.com di /katalog — semantika LIKE: dengan digit
  *     pencarian dipakai digit itu; tanpa digit: blok kembaran terpanjang
@@ -37,7 +44,7 @@
  * https://github.com/gunaracorp/semesta-perdana
  */
 return array (
-  'app_version' => '11.2.0',
+  'app_version' => '11.2.1',
   'live' => 
   array (
     'enabled' => true,

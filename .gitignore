@@ -10,3 +10,7 @@ database/numbers-mysql-bundle.sql
 
 # v11.1.0: pengaturan produksi pemilik — TIDAK di-commit, SELAMAT dari deploy
 config-local.php
+
+# v11.2.1: kredensial CMS — HASH sandi pemilik TIDAK di-commit lagi; deploy
+# tidak pernah menimpa sandi CMS. Pemasangan baru membuatnya via /cms (setup).
+data/cms_auth.php

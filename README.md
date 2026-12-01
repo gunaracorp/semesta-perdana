@@ -232,7 +232,6 @@ langsung jalan — kini lengkap dengan **CMS Perdana** untuk pemilik.
 │   └── img/               # PWA icons, QRIS
 ├── database/
 │   ├── numbers.sqlite          # SATU dataset kanonik 177.855 nomor (runtime)
-│   ├── numbers-mysql-full.sql.gz  # impor MySQL (skema + 177.855 baris v9)
 │   ├── numbers-mysql-bundle.sql.gz # IMPOR SEKALI v10 — utamakan ini (skema lengkap + data + tabel toko, idempoten)
 │   ├── schema.sql              # skema MySQL resmi
 │   ├── upgrade-v5-ke-v85.sql   # upgrade DB v5 lama (tambah kode_toko)
@@ -297,10 +296,16 @@ footer (widget chat + JS v=30). Sitemap berchunk streaming agar dataset
    `database/numbers.sqlite` tidak ikut (cek kembali `.cpanel.yml`).
 5. PWA & SSL: pastikan HTTPS aktif (manifest + SW butuh secure context).
 6. Submit `https://domainmu/sitemap.xml` ke Google Search Console.
+7. **Panduan super lengkap untuk pemilik** (2 jalur: ZIP sekali-import & Git
+   cPanel dari nol + checklist verifikasi + troubleshooting + glosarium):
+   **docs/PANDUAN-DEPLOY.md**. ZIP situs siap-upload dibangun dengan
+   `python3 scripts/sp_pack_site_zip.py` — isinya persis hasil deploy Git
+   plus `BACA-DULU.txt`. Kredensial CMS tidak lagi ikut repo (v11.2.1):
+   pemasangan baru lewat `/cms` → form Pemasangan pertama.
 
 **Dev lokal**: `php -S 127.0.0.1:8099 router-dev.php` → langsung 177.855 nomor.
-Regenerasi data: `python3 scripts/sp_build_mysql_full.py` (dump MySQL v9 dari
-SQLite), `python3 scripts/sp_build_search.py` (chunk instan), `python3
+Regenerasi data: `python3 scripts/sp_build_mysql_bundle_v10.py` (bundel impor
+MySQL sekali-jalan dari SQLite), `python3 scripts/sp_build_search.py` (chunk instan), `python3
 scripts/sp_gen_css_v9.py` (chip warna). Pengujian jalur MySQL: `SP_MYSQL_TEST_DSN=…`
 (lihat `docs/mysql-mode.md`).
 

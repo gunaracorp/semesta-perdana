@@ -604,7 +604,7 @@ function sp_load_numbers() {
                     $GLOBALS['SP_MYSQL_ERR'] = null;
                     return $rows;
                 }
-                $GLOBALS['SP_MYSQL_ERR'] = 'koneksi OK tapi tabel numbers KOSONG (0 baris) — data belum diimpor: impor database/numbers-mysql-bundle.sql.gz (1 file lengkap v10: skema + 177.855 baris + tabel toko) atau numbers-mysql-full.sql.gz di phpMyAdmin';
+                $GLOBALS['SP_MYSQL_ERR'] = 'koneksi OK tapi tabel numbers KOSONG (0 baris) — data belum diimpor: impor database/numbers-mysql-bundle.sql.gz (1 file lengkap v10: skema + 177.855 baris + tabel toko) di phpMyAdmin';
                 if (function_exists('sp_log_error')) sp_log_error('mysql load: tabel numbers kosong — fallback sumber berikutnya');
             } catch (Throwable $e) {
                 $GLOBALS['SP_MYSQL_ERR'] = 'query numbers gagal: ' . $e->getMessage();

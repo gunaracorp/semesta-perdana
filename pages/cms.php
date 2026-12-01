@@ -77,6 +77,41 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['cms_action
             $err = 'Username atau password salah.';
             if (function_exists('sp_log_error')) sp_log_error('cms: login gagal (' . strlen($p) . ' kar)');
         }
+    } elseif ($act === 'setup') {
+        /* v11.2.1: PEMASANGAN PERTAMA — hanya aktif saat data/cms_auth.php TIDAK ada.
+           Berkas kredensial kini TIDAK lagi ikut repositori (deploy tidak pernah
+           menimpa sandi pemilik lagi — satu keluarga dengan config-local.php);
+           pemasangan baru membuat kredensial lewat form ini, sekali saja. */
+        if (is_file(sp_cms_auth_file())) {
+            $err = 'Kredensial sudah ada — silakan masuk lewat form di bawah.';
+        } elseif (!sp_cms_csrf_ok($_POST['csrf'] ?? '')) {
+            $err = 'Sesi kedaluwarsa — coba lagi.';
+        } elseif (!sp_rate_limit('cms-setup', 5, 600)) {
+            $err = 'Terlalu banyak percobaan — tunggu 10 menit.';
+        } else {
+            $u = trim((string)($_POST['cms_user'] ?? ''));
+            $p = (string)($_POST['cms_pass'] ?? '');
+            $p2 = (string)($_POST['cms_pass2'] ?? '');
+            if ($u === '' || strlen($u) > 32 || !preg_match('/^[A-Za-z0-9._-]+$/', $u)) {
+                $err = 'Username 1–32 karakter (huruf, angka, titik, garis bawah).';
+            } elseif (strlen($p) < 8) {
+                $err = 'Password minimal 8 karakter.';
+            } elseif ($p !== $p2) {
+                $err = 'Ulangi password tidak sama.';
+            } else {
+                [$okS, $pesanS] = sp_cms_write_php(sp_cms_auth_file(),
+                    "<?php\n/* SEMESTA PERDANA — kredensial CMS — pemasangan pertama " . date('d-m-Y H:i') . " */\nreturn "
+                    . var_export(['user' => $u, 'hash' => password_hash($p, PASSWORD_BCRYPT, ['cost' => 12])], true) . ";\n",
+                    'Kredensial CMS');
+                if ($okS) {
+                    session_regenerate_id(true);
+                    $_SESSION['cms_ok'] = 1; $_SESSION['cms_at'] = time();
+                    unset($_SESSION['cms_csrf']);
+                    header('Location: ' . url('/cms/dashboard')); exit;
+                }
+                $err = $pesanS;
+            }
+        }
     } elseif (!sp_cms_logged()) {
         $err = 'Sesi habis — silakan login lagi.';
     } elseif (!sp_cms_csrf_ok($_POST['csrf'] ?? '')) {
@@ -335,6 +370,20 @@ layout_header($page);
     <h3 style="font-size:1.3rem">CMS Perdana</h3>
     <p class="hint">Panel kelola situs — khusus pemilik. <?= e($CFG['site_name']) ?> · v<?= e($CFG['app_version'] ?? '10.0.0') ?></p>
     <?php if ($err !== ''): ?><div class="cms-msg bad"><?= e($err) ?></div><?php endif; ?>
+    <?php if (!is_file(sp_cms_auth_file())): ?>
+    <?php /* v11.2.1: PEMASANGAN PERTAMA — kredensial tidak lagi ikut repo (deploy
+       tidak pernah menimpa sandi pemilik); pemasangan baru membuatnya di sini. */ ?>
+    <div class="cms-msg">Pemasangan pertama: kredensial CMS belum ada di server ini. Buat <b>username &amp; password</b> sekarang — sekali saja, tersimpan di server dan tidak pernah ditimpa deploy.</div>
+    <form method="post" action="<?= e(url('/cms')) ?>" class="cms-form">
+      <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+      <input type="hidden" name="cms_action" value="setup">
+      <div class="cms-row"><label>Username</label><input class="inp" type="text" name="cms_user" required maxlength="32" autocomplete="username" autofocus></div>
+      <div class="cms-row"><label>Password (min. 8)</label><input class="inp" type="password" name="cms_pass" required minlength="8" autocomplete="new-password"></div>
+      <div class="cms-row"><label>Ulangi password</label><input class="inp" type="password" name="cms_pass2" required minlength="8" autocomplete="new-password"></div>
+      <div class="cms-acts"><button class="btn btn-gold" type="submit">Buat Kredensial & Masuk</button>
+      <a class="btn btn-ghost" href="<?= e(url('/')) ?>">Kembali ke situs</a></div>
+    </form>
+    <?php else: ?>
     <form method="post" action="<?= e(url('/cms')) ?>" class="cms-form">
       <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
       <input type="hidden" name="cms_action" value="login">
@@ -343,6 +392,7 @@ layout_header($page);
       <div class="cms-acts"><button class="btn btn-gold" type="submit">Masuk CMS</button>
       <a class="btn btn-ghost" href="<?= e(url('/')) ?>">Kembali ke situs</a></div>
     </form>
+    <?php endif; ?>
   </div>
 <?php else: ?>
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px">

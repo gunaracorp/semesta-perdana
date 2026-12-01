@@ -11,6 +11,7 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 
 | Versi | Tanggal | Judul Upgrade | Status |
 |---|---|---|---|
+| v11.2.1 | 2026-12-01 | PANDUAN EMAS — repo dibersihkan (5 berkas lama: 3 panduan deploy generasi v5/v6/v8.5, dump MySQL lama numbers-mysql-full.sql.gz, laporan scraper) + KREDENSIAL CMS DILEPAS dari repo (data/cms_auth.php → .gitignore; deploy tidak pernah menimpa sandi pemilik; jalur PEMASANGAN PERTAMA baru di /cms) + docs/PANDUAN-DEPLOY.md (2 jalur: ZIP sekali-import & Git cPanel, awam-friendly) + builder ZIP sekali-import scripts/sp_pack_site_zip.py + README deploy diperbarui | ✅ Rilis |
 | v11.2.0 | 2026-12-01 | SUPER SEARCH — filter POSISI depan/tengah/belakang ala induk basmallahperdana.com + per-halaman 12/24/48/96 (shareable) + pita 10 rentang harga berhitungan nyata + pita operator di beranda + BANNER DARURAT mode CSV 600 (tidak diam-diam lagi) + i18n 15 kunci × 10 bahasa | ✅ Rilis |
 | v11.1.0 | 2026-12-01 | PARITAS PLUS — Nomor Pasangan 4–8 digit (menu pusat ditiru + dilampaui: bucket eksak terukur 32.807/6.840/813/79/8) + beranda padat "Terbaik per Kategori" + statistik kelas bisnis + config-local.php (pengaturan produksi selamat dari deploy) + backup mingguan cron | ✅ Rilis |
 | v11.0.0 | 2026-12-01 | AURORA IMPERIUM — tema terang final (porselen + tinta indigo, WCAG AA terukur) + FIX akar bug kategori/katalog kosong (.reveal opacity:0 permanen → progressive enhancement) | ✅ Rilis |
@@ -151,6 +152,51 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 ## 🛠️ Infra CI — deploy.yml "Invalid workflow file" diperbaiki (2026-11-30)
 
 Perbaikan infrastruktur CI murni — **tanpa perubahan aplikasi, tanpa bump `app_version`** (chip footer tetap `v9.1.2`).
+
+## v11.2.1 — "PANDUAN EMAS" (2026-12-01)
+
+Laporan pemilik: Git Version Control di cPanel BELUM PERNAH di-setup sehingga
+"Update from Remote" tidak bisa ditekan (git action "bertepuk sebelah tangan"),
+diminta tutorial super lengkap dari nol + paket sekali-import + bersih-bersih
+file lama/duplikat + README update. Yang dikerjakan:
+
+1. **AUDIT BERSIH-BERSIH** — hash SHA-1 seluruh repo: NOL duplikat isi >4KB.
+   Berkas lama DIHAPUS: docs/panduan-deploy-cpanel-v6.pdf + .docx (generasi v6),
+   docs/panduan-deploy-shared-hosting-v5.docx (v5), docs/PANDUAN-DEPLOY-v8.5.0.md
+   (v8.5), database/numbers-mysql-full.sql.gz (digantikan bundle v10 — pesan
+   /status & docs/mysql-mode.md & README kini bundle-only), basmallah-scraper/
+   (laporan crawl Nov 27 yang sudah tuntas; provenance tetap di WORKLOG/riwayat
+   git). assets/search 89 chunk (23 MB) DIPERTAHANKAN — dipakai pencarian instan.
+   Berkas verifikasi IndexNow f3a9c1e7….txt DIPERTAHANKAN (dipakai robots.php).
+2. **KREDENSIAL CMS DILEPAS DARI REPO (P0-keluarga)** — data/cms_auth.php (hash
+   bcrypt sandi CMS) selama ini TERLACAK git → setiap deploy menimpa sandi
+   pemilik dengan hash default. Kini .gitignore + git rm --cached (berkas server
+   tidak disentuh; .cpanel.yml tidak pernah menghapusnya) + JALUR PEMASANGAN
+   PERTAMA di /cms: bila berkas tidak ada, form setup (username, password ≥8,
+   konfirmasi; bcrypt cost 12; rate-limit 5/10 menit; CSRF) membuat kredensial
+   lalu langsung login — pemasangan baru di hosting mana pun jalan tanpa file
+   contoh.
+3. **docs/PANDUAN-DEPLOY.md** — panduan awam (dosen→mahir baru): Jalur A ZIP
+   sekali-import 10 menit; Jalur B Git cPanel sekali-setup (cek fitur, buat
+   token GitHub langkah-demi-langkah, clone, Update from Remote, config-local,
+   alur harian 30 detik); checklist verifikasi 5 cek; tabel troubleshooting 8
+   gejala; glosarium. Referensi lama diarahkan ke sini (mysql-mode.md, README).
+4. **scripts/sp_pack_site_zip.py** — builder ZIP sekali-import: kemas
+   `git ls-files` MINUS berkas dev (persis daftar bersih .cpanel.yml) +
+   BACA-DULU.txt 6 langkah + docs inti; menolak config-local.php &
+   data/cms_auth.php (assert anti-bocor); verifikasi integritas + kunci
+   sqlite/csv/mysql_gz.
+5. **README** — pohon berkas & seksi Deploy diperbarui (bundle-only, tautan
+   PANDUAN-DEPLOY.md, ZIP builder, catatan CMS setup).
+6. **Versi** — config 11.2.1 (tanpa perubahan aset → CSS v25/JS v36/SW
+   sp-v11.2.0 dipertahankan); .cpanel.yml pesan deploy menyebut v11.2.1 +
+   cms_auth ikut dilindungi; WORKLOG + /riwayat-versi sinkron.
+
+QA: audit hash nol duplikat; keseimbangan kurung cms.php 0 deviasi; jalur setup
+hanya aktif saat berkas kredensial TIDAK ada (guard is_file); rate-limit & CSRF
+ikut; CI php -l penuh di push; ZIP builder dijalankan → manifest terverifikasi.
+
+---
 
 ## v11.2.0 — "SUPER SEARCH" (2026-12-01)
 

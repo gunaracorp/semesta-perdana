@@ -8,7 +8,7 @@
 > Dokumen di bawah tetap valid untuk Anda yang ingin sumber MySQL live.
 
 Sumber data resmi: **dataset nomor induk basmallahperdana.com** — dump penuh
-`database/numbers-mysql-full.sql` (177.855 nomor, kolom pola praterkomputasi:
+`database/numbers-mysql-bundle.sql.gz` — IMPOR SEKALI v10 (177.855 nomor, kolom pola praterkomputasi:
 `operator, cat_primary, cats, run_d, run_len, serial_len, ekor`) ATAU — sejak
 v9 — `database/numbers.sqlite` (skema v9, dibangun `php scripts/sp_build_sqlite_v9.php`,
 menggunakan mesin kategori aplikasi yang sama).
@@ -34,7 +34,6 @@ dan langkah perbaikan bila fallback terjadi.
       lengkap: 5 tabel skema + tabel `toko` (28 kode unik + statistik) +
       177.855 baris, transaksi tunggal, idempoten (aman diimpor ulang);
    b. (alternatif lama) `database/schema.sql` lalu
-      `database/numbers-mysql-full.sql.gz` (±2 MB).
 4. Verifikasi: buka **/admin** → baris MySQL harus menampilkan 177.855; beranda
    memuat "Nomor Terdaftar 177.855"; sitemap nomor menjadi 9 chunk
    (`/sitemap-nomor.xml`).
@@ -62,8 +61,7 @@ banyak shared cPanel melebihi `max_allowed_packet` (umumnya 16M) dan memicu
 `1153 packet bigger` / `2006 gone away` / timeout. Dump v8.5.1 ditulis ulang
 menjadi **178 statement × 1.000 baris (max ±95 KB)** — lolos di host mana pun:
 - `database/numbers-mysql-bundle.sql.gz` — **IMPOR SEKALI v10 (UTAMAKAN)**: skema lengkap 5 tabel + tabel baru `toko` (28 kode unik + statistik nyata) + 177.855 baris dalam SATU transaksi; idempoten (drop dulu, aman diulang). Diuji impor nyata MySQL 8.0.44: sukses 3,5 detik; SELECT 13 kolom aplikasi & UPDATE ala CMS terverifikasi.
-- `database/numbers-mysql-full.sql.gz` — **SKEMA + DATA, SEKALI impor** (v9.1.0: satu file = schema.sql + 177.855 baris skema v9 13 kolom — ber-id, cat_primary 31 kategori, kode_toko).
-- Penyebab gagal lain + arti tiap pesan error: PANDUAN-DEPLOY-v8.5.0.md bagian
+- Penyebab gagal lain + arti tiap pesan error: docs/PANDUAN-DEPLOY.md bagian
   "Tabel arti error import phpMyAdmin" (termasuk 1046 "No database selected":
   klik nama database dulu sebelum Import).
 
@@ -95,7 +93,6 @@ lalu berjalan dengan 177.855 nomor identik produksi.
 
 ```bash
 python3 scripts/sp_build_mysql_bundle_v10.py  # bundel impor-sekali v10 → database/numbers-mysql-bundle.sql(.gz)
-python3 scripts/sp_build_mysql_full.py   # dump MySQL v9 (data saja) → database/numbers-mysql-full.sql.gz
 python3 scripts/sp_build_search.py       # 89 chunk pencarian instan → assets/search/
 python3 scripts/sp_gen_css_v9.py         # chip CSS warna kategori dark-only
 ```

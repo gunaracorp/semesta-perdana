@@ -33,4 +33,4 @@ deployment:
     - /bin/rm -rf $DEPLOYPATH/.git $DEPLOYPATH/.github $DEPLOYPATH/.cpanel.yml $DEPLOYPATH/.gitignore $DEPLOYPATH/basmallah-scraper $DEPLOYPATH/docs $DEPLOYPATH/backup $DEPLOYPATH/scripts $DEPLOYPATH/WORKLOG.md $DEPLOYPATH/README.md $DEPLOYPATH/README-DATA.md $DEPLOYPATH/LICENSE $DEPLOYPATH/router-dev.php $DEPLOYPATH/worklog-99.md
     # 3) Buang halaman placeholder cPanel bila aplikasi sudah ada
     - if [ -f $DEPLOYPATH/index.php ] && [ -f $DEPLOYPATH/index.html ]; then /bin/rm -f $DEPLOYPATH/index.html; fi
-    - echo "Deploy SEMESTA PERDANA v11.1.0 (database/numbers.sqlite + config-local.php pemilik IKUT — tidak pernah ditimpa/dihapus) selesai pada $(date)"
+    - echo "Deploy SEMESTA PERDANA v11.2.1 (database/numbers.sqlite + config-local.php + data/cms_auth.php pemilik IKUT — tidak pernah ditimpa/dihapus) selesai pada $(date)"
