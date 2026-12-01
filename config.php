@@ -1,5 +1,11 @@
 <?php
 /** SEMESTA PERDANA — konfigurasi situs
+ * v11.2.3 "PHP 8.3 FINAL" — permintaan pemilik: turun satu tingkat lagi ke
+ *     PHP 8.3 (paling mapan & lama teruji di cPanel; dukungan keamanan s.d.
+ *     akhir 2027). Seluruh referensi produksi diganti 8.3: CI dipin 8.3,
+ *     README & docs/PANDUAN-DEPLOY.md & docs/biaya.md, pesan error pdo_mysql
+ *     sp_mysql.php, LANGKAH 0 BACA-DULU.txt ZIP. Peringatan PHP 8.5 (pdo_mysql
+ *     belum tersedia) dipertahankan; histori v11.2.2 tetap utuh;
  * v11.2.2 "PHP 8.4 SOLID" — laporan pemilik: hosting memakai PHP 8.5 yang
  *     BELUM menyediakan ekstensi pdo_mysql → rantai MySQL mati. Penyesuaian
  *     penuh ke PHP 8.4: CI dipin 8.4 (setup-php: mbstring+sqlite3+pdo_sqlite+
@@ -52,7 +58,7 @@
  * https://github.com/gunaracorp/semesta-perdana
  */
 return array (
-  'app_version' => '11.2.2',
+  'app_version' => '11.2.3',
   'live' => 
   array (
     'enabled' => true,

@@ -135,9 +135,9 @@ Lakukan SEKALI. Setelah itu tidak pernah tersentuh lagi walau deploy seratus kal
 | Banner oranye "MODE DARURAT 600" di beranda | deploy belum jalan / `database/` & `data/numbers-full.csv` tidak ada di public_html | Jalur A: extract ulang ZIP utuh. Jalur B: tekan Update from Remote. Lalu cek `/status` |
 | `/status` sumber = `csv` | ketiga sumber utama gagal | sama dengan atas |
 | Situs 404 / halaman cPanel bawaan | ZIP ter-extract dalam subfolder, atau `index.html` lama masih ada | pindahkan isi ke `public_html`, hapus `index.html` |
-| Halaman putih / error PHP | versi PHP terlalu tua/baru | cPanel → **Select PHP Version** → **PHP 8.4** (hindari 8.5 — pdo_mysql belum tersedia) |
+| Halaman putih / error PHP | versi PHP terlalu tua/baru | cPanel → **Select PHP Version** → **PHP 8.3** (hindari 8.5 — pdo_mysql belum tersedia) |
 | `/status` bilang pdo_sqlite tidak ada | ekstensi SQLite mati | Select PHP Version → centang `pdo_sqlite`; atau set `'storage' => 'mysql'` di config-local.php |
-| `/status`: "Driver pdo_mysql tidak tersedia" | hosting memakai PHP 8.5 | Select PHP Version → **PHP 8.4** → centang `pdo_mysql` |
+| `/status`: "Driver pdo_mysql tidak tersedia" | hosting memakai PHP 8.5 | Select PHP Version → **PHP 8.3** → centang `pdo_mysql` |
 | Login CMS gagal setelah deploy lama | sandi lama tertimpa berkas repo versi lama | sekarang sudah tidak mungkin (v11.2.1); kalau terjadi: hapus `data/cms_auth.php` via File Manager → buka `/cms` → form pemasangan pertama muncul |
 | Update from Remote gagal auth | repo dibuat privat & token tidak dipakai | pakai Clone URL berformat `https://USERNAME:ghp_TOKEN@github.com/gunaracorp/semesta-perdana.git` (token baru) |
 | Beranda baru tidak berubah setelah deploy | cache browser / service worker | hard refresh: **Ctrl+Shift+R** (HP: buka tab penyamaran) |

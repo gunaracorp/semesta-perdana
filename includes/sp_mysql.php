@@ -34,7 +34,7 @@ function sp_mysql_pdo() {
     static $pdo = false; /* false = belum dicoba, null = gagal, objek = siap */
     if ($pdo !== false) return $pdo;
     if (!class_exists('PDO') || !in_array('mysql', PDO::getAvailableDrivers(), true)) {
-        sp_mysql_fail('ekstensi pdo_mysql TIDAK tersedia di PHP aktif (PHP ' . PHP_VERSION . ') — obat: cPanel → Select PHP Version → pilih PHP 8.4 (di PHP 8.5 pdo_mysql belum tersedia/stabil), lalu centang ekstensi pdo_mysql');
+        sp_mysql_fail('ekstensi pdo_mysql TIDAK tersedia di PHP aktif (PHP ' . PHP_VERSION . ') — obat: cPanel → Select PHP Version → pilih PHP 8.3 (di PHP 8.5 pdo_mysql belum tersedia/stabil), lalu centang ekstensi pdo_mysql');
         $pdo = null;
         return null;
     }
@@ -70,7 +70,7 @@ function sp_mysql_pdo() {
             $why = 'Server MySQL tidak bisa dihubungi — host harus "localhost" di hampir semua cPanel';
         } elseif (str_contains($m, 'could not find driver') || str_contains($m, 'Undefined constant PDO')) {
             /* v11.2.2: laporan pemilik — hosting memakai PHP 8.5 yang belum punya pdo_mysql */
-            $why = 'Driver pdo_mysql tidak tersedia di PHP aktif (PHP ' . PHP_VERSION . ') — obat: cPanel → Select PHP Version → pilih PHP 8.4 (di PHP 8.5 pdo_mysql belum tersedia), lalu aktifkan pdo_mysql';
+            $why = 'Driver pdo_mysql tidak tersedia di PHP aktif (PHP ' . PHP_VERSION . ') — obat: cPanel → Select PHP Version → pilih PHP 8.3 (di PHP 8.5 pdo_mysql belum tersedia), lalu aktifkan pdo_mysql';
         }
         sp_mysql_fail($why);
         $pdo = null;

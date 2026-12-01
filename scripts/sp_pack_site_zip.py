@@ -33,7 +33,7 @@ jadi situs LANGSUNG JALAN setelah extract — tanpa import apa pun.
 Database MySQL-mu (jika sudah diimpor) otomatis dipakai sesuai mode.
 
 LANGKAH (cPanel -> File Manager -> public_html):
-0. PASTIKAN PHP 8.4: cPanel -> Select PHP Version -> pilih 8.4.
+0. PASTIKAN PHP 8.3: cPanel -> Select PHP Version -> pilih 8.3.
    (JANGAN 8.5 - di sana ekstensi pdo_mysql belum tersedia, MySQL mati.)
 1. Kosongkan public_html dari file percobaan lama (hapus index.html bawaan).
 2. Upload ZIP ini ke public_html, tunggu 100%.

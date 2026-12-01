@@ -11,6 +11,7 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 
 | Versi | Tanggal | Judul Upgrade | Status |
 |---|---|---|---|
+| v11.2.3 | 2026-12-01 | PHP 8.3 FINAL — permintaan pemilik: turun satu tingkat lagi ke PHP 8.3 (paling mapan & lama teruji di cPanel) → seluruh referensi produksi 8.4 diganti 8.3: CI dipin 8.3 (setup-php), README/panduan/biaya, pesan error pdo_mysql sp_mysql.php, LANGKAH 0 BACA-DULU ZIP; peringatan PHP 8.5 dipertahankan; histori v11.2.2 tetap utuh | ✅ Rilis |
 | v11.2.2 | 2026-12-01 | PHP 8.4 SOLID — laporan pemilik: hosting memakai PHP 8.5 yang belum punya ekstensi pdo_mysql (rantai MySQL mati) → seluruh stack diselaraskan ke PHP 8.4: CI dipin 8.4 via setup-php (mbstring+sqlite3+pdo_sqlite+pdo_mysql — lint = lingkungan produksi), README/panduan/biaya kini 8.4 eksplisit + peringatan 8.5, pesan error pdo_mysql menyebut versi PHP aktif + obat langkah-demi-langkah, BACA-DULU.txt ZIP menambah langkah PHP 8.4 | ✅ Rilis |
 | v11.2.1 | 2026-12-01 | PANDUAN EMAS — repo dibersihkan (5 berkas lama: 3 panduan deploy generasi v5/v6/v8.5, dump MySQL lama numbers-mysql-full.sql.gz, laporan scraper) + KREDENSIAL CMS DILEPAS dari repo (data/cms_auth.php → .gitignore; deploy tidak pernah menimpa sandi pemilik; jalur PEMASANGAN PERTAMA baru di /cms) + docs/PANDUAN-DEPLOY.md (2 jalur: ZIP sekali-import & Git cPanel, awam-friendly) + builder ZIP sekali-import scripts/sp_pack_site_zip.py + README deploy diperbarui | ✅ Rilis |
 | v11.2.0 | 2026-12-01 | SUPER SEARCH — filter POSISI depan/tengah/belakang ala induk basmallahperdana.com + per-halaman 12/24/48/96 (shareable) + pita 10 rentang harga berhitungan nyata + pita operator di beranda + BANNER DARURAT mode CSV 600 (tidak diam-diam lagi) + i18n 15 kunci × 10 bahasa | ✅ Rilis |
@@ -153,6 +154,29 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 ## 🛠️ Infra CI — deploy.yml "Invalid workflow file" diperbaiki (2026-11-30)
 
 Perbaikan infrastruktur CI murni — **tanpa perubahan aplikasi, tanpa bump `app_version`** (chip footer tetap `v9.1.2`).
+
+## v11.2.3 — "PHP 8.3 FINAL" (2026-12-01)
+
+Permintaan pemilik sehari setelah v11.2.2: **turun satu tingkat lagi — PHP 8.3**
+(versi paling mapan & lama teruji di cPanel; dukungan keamanan hingga akhir
+2027). Eksekusi persis sama polanya dengan v11.2.2, targetnya berpindah:
+
+1. **CI dipin PHP 8.3** — `shivammathur/setup-php@v2` `php-version: 8.3` dengan
+   ekstensi yang sama (mbstring, sqlite3, pdo_sqlite, pdo_mysql) → lint tetap
+   berjalan di versi yang SAMA dengan produksi.
+2. **Pesan runtime** — includes/sp_mysql.php: obat di guard ekstensi & terjemahan
+   PDO kini menyebut "pilih PHP 8.3"; peringatan PHP 8.5 dipertahankan.
+3. **Dokumen** — README (stack + Deploy), docs/PANDUAN-DEPLOY.md (2 baris
+   troubleshooting), docs/biaya.md, LANGKAH 0 BACA-DULU.txt ZIP: semua kini 8.3.
+4. **Versi** — config 11.2.3 (tanpa perubahan aset: CSS v25 / JS v36 / SW
+   sp-v11.2.0 dipertahankan); pesan deploy .cpanel.yml menyebut v11.2.3;
+   WORKLOG + /riwayat-versi sinkron; catatan histori v11.2.2 tidak diubah.
+
+QA: grep sisa "8.4" hanya di catatan histori (config header, WORKLOG, versi.php);
+keseimbangan kurung sp_mysql.php 0 deviasi; CI php -l PHP 8.3 penuh di push;
+ZIP dibangun ulang → manifest terverifikasi.
+
+---
 
 ## v11.2.2 — "PHP 8.4 SOLID" (2026-12-01)
 
