@@ -1,6 +1,6 @@
-# SEMESTA PERDANA — CI (v10.0.1)
+# SEMESTA PERDANA — CI (v11.2.1)
 # Push ke main → lint PHP seluruh file + cek sintaks JS + verifikasi dataset
-# (SQLite 177.855 + CSV penuh 177.855 + kredensial CMS).
+# (SQLite 177.855 + CSV penuh 177.855 + kredensial CMS TIDAK di repo).
 # Deploy produksi tetap via .cpanel.yml (cPanel Git → "Update from Remote") —
 # CI ini menjaga mutu sebelum push diterima.
 #
@@ -59,11 +59,14 @@ jobs:
           print(f'data/numbers-full.csv OK — {n} baris (sumber ke-3 rantai auto)')
           PY
 
-      - name: Verifikasi kredensial CMS ada
+      - name: Verifikasi kredensial CMS TIDAK di repo (v11.2.1)
+        # v11.2.1: data/cms_auth.php TIDAK lagi terlacak (deploy tidak pernah
+        # menimpa sandi pemilik; pemasangan baru via /cms). CI menjaga agar
+        # kredensial tidak pernah kembali masuk repo, dan template contoh tetap ada.
         run: |
-          test -f data/cms_auth.php
-          grep -q "'user'" data/cms_auth.php && grep -q "'hash'" data/cms_auth.php \
-            && echo "data/cms_auth.php OK (user + hash bcrypt cost 12)"
+          test ! -e data/cms_auth.php
+          test -f config-local.php.example
+          echo "OK — data/cms_auth.php tidak di repo (benar) & config-local.php.example ada"
 
       - name: Ringkasan versi
         # CATATAN v9.1.3: nilai run di bawah WAJIB blok literal (|) — skalar
