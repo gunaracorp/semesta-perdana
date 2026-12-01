@@ -1,5 +1,13 @@
 <?php
 /** SEMESTA PERDANA — konfigurasi situs
+ * v11.2.2 "PHP 8.4 SOLID" — laporan pemilik: hosting memakai PHP 8.5 yang
+ *     BELUM menyediakan ekstensi pdo_mysql → rantai MySQL mati. Penyesuaian
+ *     penuh ke PHP 8.4: CI dipin 8.4 (setup-php: mbstring+sqlite3+pdo_sqlite+
+ *     pdo_mysql), README & docs/PANDUAN-DEPLOY.md & docs/biaya.md kini
+ *     menyarankan 8.4 eksplisit dengan peringatan 8.5, pesan error pdo_mysql
+ *     di sp_mysql.php menyebut PHP aktif + obat (Select PHP Version → 8.4),
+ *     BACA-DULU.txt ZIP menambah langkah PHP 8.4; WORKLOG + /riwayat-versi
+ *     + pesan deploy .cpanel.yml sinkron;
  * v11.2.1 "PANDUAN EMAS" — (1) repo dibersihkan: 3 panduan deploy generasi lama
  *     (v5/v6/v8.5) + dump numbers-mysql-full.sql.gz (kini digantikan bundle v10)
  *     + laporan scraper dihapus; (2) KREDENSIAL CMS dilepas dari repo —
@@ -44,7 +52,7 @@
  * https://github.com/gunaracorp/semesta-perdana
  */
 return array (
-  'app_version' => '11.2.1',
+  'app_version' => '11.2.2',
   'live' => 
   array (
     'enabled' => true,

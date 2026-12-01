@@ -81,7 +81,7 @@ langsung jalan — kini lengkap dengan **CMS Perdana** untuk pemilik.
 
 | | |
 |---|---|
-| Stack | PHP 7.4+ murni (tanpa framework), CSS & JS vanilla, PWA |
+| Stack | PHP 8.4 murni (tanpa framework; hindari 8.5 — pdo_mysql belum ada), CSS & JS vanilla, PWA |
 | Data | **Rantai AUTO v10 (4 lapis): SQLite penuh 177.855** (`database/numbers.sqlite` skema v9, ikut repo, TANPA setup) → MySQL opsional (`database/numbers-mysql-bundle.sql.gz` v10 — 1 file: skema + 177.855 baris + tabel `toko`) → **CSV PENUH 177.855 (`data/numbers-full.csv`, BARU v10 — anti bug "600")** → CSV 600 premium; keputusan sumber tampil keras di `/status` + CMS Dashboard |
 | Tema | **SATU tema gelap AMETHIS IMPERIUM kontras absolut** — tanpa mode siang/malam; aksen dapat diganti dari CMS tanpa sentuh CSS |
 | Bahasa | 10: Indonesia, Inggris, 中文, 日本語, 한국어, Melayu, العربية (RTL), हिन्दी, Español, ไทย |
@@ -284,8 +284,9 @@ footer (widget chat + JS v=30). Sitemap berchunk streaming agar dataset
    tekan **"Update from Remote"**; `.cpanel.yml` menyalin semuanya ke
    `public_html/` **termasuk `database/numbers.sqlite`** (fix bug 600) dan
    membuang berkas dev.
-2. PHP 7.4+ (tuntas di 8.x). Ekstensi: `json`, `mbstring`, + `pdo_sqlite`
-   (bawaan cPanel) untuk sumber 177.855. **Tanpa MySQL wajib.**
+2. **PHP 8.4** (produksi teruji — hindari 8.5: ekstensi `pdo_mysql` belum
+   tersedia/stabil di banyak hosting cPanel). Ekstensi: `json`, `mbstring`,
+   `pdo_sqlite` (bawaan) + `pdo_mysql` bila memakai MySQL.
 3. `config.php`: sudah siap produksi — cukup cek `wa_admin`, domain kanonik,
    dan kunci admin panel. **MySQL opsional**: impor
    `database/numbers-mysql-bundle.sql.gz` via phpMyAdmin (IMPOR SEKALI v10 =

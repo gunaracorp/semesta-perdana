@@ -11,6 +11,7 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 
 | Versi | Tanggal | Judul Upgrade | Status |
 |---|---|---|---|
+| v11.2.2 | 2026-12-01 | PHP 8.4 SOLID — laporan pemilik: hosting memakai PHP 8.5 yang belum punya ekstensi pdo_mysql (rantai MySQL mati) → seluruh stack diselaraskan ke PHP 8.4: CI dipin 8.4 via setup-php (mbstring+sqlite3+pdo_sqlite+pdo_mysql — lint = lingkungan produksi), README/panduan/biaya kini 8.4 eksplisit + peringatan 8.5, pesan error pdo_mysql menyebut versi PHP aktif + obat langkah-demi-langkah, BACA-DULU.txt ZIP menambah langkah PHP 8.4 | ✅ Rilis |
 | v11.2.1 | 2026-12-01 | PANDUAN EMAS — repo dibersihkan (5 berkas lama: 3 panduan deploy generasi v5/v6/v8.5, dump MySQL lama numbers-mysql-full.sql.gz, laporan scraper) + KREDENSIAL CMS DILEPAS dari repo (data/cms_auth.php → .gitignore; deploy tidak pernah menimpa sandi pemilik; jalur PEMASANGAN PERTAMA baru di /cms) + docs/PANDUAN-DEPLOY.md (2 jalur: ZIP sekali-import & Git cPanel, awam-friendly) + builder ZIP sekali-import scripts/sp_pack_site_zip.py + README deploy diperbarui | ✅ Rilis |
 | v11.2.0 | 2026-12-01 | SUPER SEARCH — filter POSISI depan/tengah/belakang ala induk basmallahperdana.com + per-halaman 12/24/48/96 (shareable) + pita 10 rentang harga berhitungan nyata + pita operator di beranda + BANNER DARURAT mode CSV 600 (tidak diam-diam lagi) + i18n 15 kunci × 10 bahasa | ✅ Rilis |
 | v11.1.0 | 2026-12-01 | PARITAS PLUS — Nomor Pasangan 4–8 digit (menu pusat ditiru + dilampaui: bucket eksak terukur 32.807/6.840/813/79/8) + beranda padat "Terbaik per Kategori" + statistik kelas bisnis + config-local.php (pengaturan produksi selamat dari deploy) + backup mingguan cron | ✅ Rilis |
@@ -152,6 +153,38 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 ## 🛠️ Infra CI — deploy.yml "Invalid workflow file" diperbaiki (2026-11-30)
 
 Perbaikan infrastruktur CI murni — **tanpa perubahan aplikasi, tanpa bump `app_version`** (chip footer tetap `v9.1.2`).
+
+## v11.2.2 — "PHP 8.4 SOLID" (2026-12-01)
+
+Laporan pemilik: bug ketemu — hosting memakai **PHP 8.5 yang belum menyediakan
+ekstensi pdo_mysql**, sehingga rantai sumber MySQL mati (aplikasi aman di SQLite,
+tetapi MySQL yang sudah diimpor tidak terpakai). Keputusan dewan: seluruh stack
+diselaraskan ke **PHP 8.4** (versi stabil, semua ekstensi tersedia di cPanel).
+Yang dikerjakan:
+
+1. **CI dipin PHP 8.4** — langkah apt generik diganti `shivammathur/setup-php@v2`
+   dengan `php-version: 8.4` + ekstensi `mbstring, sqlite3, pdo_sqlite, pdo_mysql`
+   → lint `php -l` kini berjalan di versi yang SAMA dengan produksi (dulu: PHP
+   bawaan runner, bisa melenceng dari hosting).
+2. **Pesan runtime jadi petunjuk yang bisa dieksekusi** — includes/sp_mysql.php:
+   guard ekstensi & terjemahan PDO kini menyebut versi PHP aktif (PHP_VERSION)
+   plus obat persisnya: "Select PHP Version → pilih PHP 8.4 (di PHP 8.5
+   pdo_mysql belum tersedia) → centang pdo_mysql". Kasus `could not find driver`
+   & `Undefined constant PDO` ikut diterjemahkan (dulu: pesan mentah yang membingungkan).
+3. **Dokumen diselaraskan ke 8.4** — README (stack + seksi Deploy), docs/
+   PANDUAN-DEPLOY.md (baris troubleshooting direvisi + baris baru khusus
+   "Driver pdo_mysql tidak tersedia"), docs/biaya.md: semua menyarankan PHP 8.4
+   eksplisit dengan peringatan 8.5.
+4. **BACA-DULU.txt ZIP** menambah LANGKAH 0: pastikan PHP 8.4 sebelum upload.
+5. **Versi** — config 11.2.2 (tanpa perubahan aset: CSS v25 / JS v36 / SW
+   sp-v11.2.0 dipertahankan); pesan deploy .cpanel.yml menyebut v11.2.2;
+   WORKLOG + /riwayat-versi sinkron.
+
+QA: keseimbangan kurung sp_mysql.php 0 deviasi; guard memakai
+PDO::getAvailableDrivers (aman bila PDO tak termuat); CI php -l PHP 8.4 penuh
+di push; ZIP builder dijalankan ulang → manifest terverifikasi.
+
+---
 
 ## v11.2.1 — "PANDUAN EMAS" (2026-12-01)
 

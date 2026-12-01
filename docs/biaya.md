@@ -16,7 +16,7 @@
 | Cron | sync mingguan + backup mingguan | fitur cron standar cPanel |
 
 **Kesimpulan kebutuhan**: paket shared hosting kelas terendah yang menyediakan
-PHP 7.4+, cron, dan SSL gratis sudah cukup sampai trafik ribuan pengunjung/hari.
+PHP 8.4 (hindari 8.5 — pdo_mysql belum tersedia), cron, dan SSL gratis sudah cukup sampai trafik ribuan pengunjung/hari.
 
 ## 2. Struktur biaya tahunan (estimasi)
 

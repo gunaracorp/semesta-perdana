@@ -1,4 +1,4 @@
-# SEMESTA PERDANA — CI (v11.2.1)
+# SEMESTA PERDANA — CI (v11.2.2)
 # Push ke main → lint PHP seluruh file + cek sintaks JS + verifikasi dataset
 # (SQLite 177.855 + CSV penuh 177.855 + kredensial CMS TIDAK di repo).
 # Deploy produksi tetap via .cpanel.yml (cPanel Git → "Update from Remote") —
@@ -23,8 +23,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Pasang PHP CLI + ekstensi
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq php-cli php-sqlite3 php-mbstring
+      - name: Pasang PHP 8.4 + ekstensi (disamakan dengan produksi cPanel)
+        # v11.2.2: PHP dipin 8.4 — di PHP 8.5 ekstensi pdo_mysql belum tersedia
+        # di banyak hosting, sehingga rantai MySQL mati (laporan pemilik 01-12-2026).
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, sqlite3, pdo_sqlite, pdo_mysql
 
       - name: Lint PHP seluruh file
         run: |
