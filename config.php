@@ -6,7 +6,7 @@
  * dipertahankan persis — aplikasi membaca kunci-kunci ini di seluruh situs.
  */
 return array (
-  'app_version' => '11.6.0',
+  'app_version' => '11.6.1',
   'live' => 
   array (
     'enabled' => true,
@@ -14,7 +14,7 @@ return array (
     'floor' => 7,
     'checkout' => true,
   ),
-  'storage' => 'auto',
+  'storage' => 'mysql',
   'mysql' => 
   array (
     'host' => 'localhost',
