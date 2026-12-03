@@ -30,6 +30,8 @@ function layout_header($page) {
 <link rel="alternate" hreflang="<?= e($hc) ?>" href="<?= e(canonical_url($path) . '?lang=' . $hc) ?>">
 <?php endforeach; ?>
 <link rel="alternate" hreflang="x-default" href="<?= e(canonical_url($path)) ?>">
+<?php /* v11.5.0 ROBOT SEO: kanal RSS artikel — pembaca & agregator mendapat sinyal konten segar */ ?>
+<link rel="alternate" type="application/rss+xml" title="<?= e($CFG['site_name']) ?> — <?= e(t('nav.articles')) ?>" href="<?= e(canonical_url('/rss.xml')) ?>">
 <?php /* v6.5.0: verifikasi mesin pencari — terisi di config seo (Google/Bing/Yandex), kosong = tak dicetak */ ?>
 <?php if (!empty($CFG['seo']['google_site_verification'])): ?><meta name="google-site-verification" content="<?= e($CFG['seo']['google_site_verification']) ?>">
 <?php endif; ?>
@@ -69,8 +71,8 @@ function layout_header($page) {
 <?php /* v9.1.0 "SATU CAHAYA": sistem tema siang/malam DIHAPUS TOTAL (permintaan
    pemilik) — satu tema gelap kontras absolut; tidak ada lagi localStorage
    sp_theme, tombol 🌙, atau anti-flash script yang bisa membuat tombol mati. */ ?>
-<link rel="preload" as="style" fetchpriority="high" href="<?= e($basePath . '/assets/css/style.css?v=25') ?>">
-<link rel="stylesheet" href="<?= e($basePath . '/assets/css/style.css?v=25') ?>">
+<link rel="preload" as="style" fetchpriority="high" href="<?= e($basePath . '/assets/css/style.css?v=26') ?>">
+<link rel="stylesheet" href="<?= e($basePath . '/assets/css/style.css?v=26') ?>">
 <?php /* v10.0.0 CMS: override aksen brand dari CMS (config.brand_accent) —
    kosong = pakai bawaan tema AMETHIS IMPERIUM */ ?>
 <?php if (function_exists('sp_accent_vars') && !empty($CFG['brand_accent'])): ?><style><?= sp_accent_vars($CFG['brand_accent']) ?></style><?php endif; ?>
@@ -121,6 +123,23 @@ if (is_array($faqsAll) && count($faqsAll) > 0) {
         $entities[] = ['@type' => 'Question', 'name' => $f['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a']]];
     }
     $sitewide[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $entities];
+}
+/* v11.4.0 (pasca-99, SEO): BreadcrumbList OTOMATIS — halaman yang belum
+   ber-markup breadcrumb kini mengirim Home → {halaman} (2 tingkat, URL
+   canonical asli). Allowlist EKSAK karena beberapa halaman (kategori,
+   nomor, dst.) mencetak JSON-LD-nya langsung di body lewat echo — header
+   tidak bisa mendeteksinya, jadi dedupe otomatis tidak mungkin; allowlist
+   menjamin NOL penggandakan. Halaman baru tanpa breadcrumb: tambahkan
+   path-nya di sini. */
+$spBcAuto = ['/faq', '/artikel', '/toko', '/warna', '/statistik-harga', '/trending',
+             '/lencana', '/bandingkan', '/izin', '/privasi', '/ketentuan',
+             '/langganan', '/status'];
+if (in_array($path, $spBcAuto, true)) {
+    $sitewide[] = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => t('nav.home'), 'item' => canonical_url('/')],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => $page['title'], 'item' => canonical_url($path)],
+        ]];
 }
 $allLd = array_merge($sitewide, isset($page['ld']) && is_array($page['ld']) ? $page['ld'] : []);
 foreach ($allLd as $ld): ?>
@@ -178,37 +197,58 @@ if (!empty($CFG['live']['checkout']) && is_file(SP_BASE_DIR . '/data/checkout-du
       <span class="brand-txt"><span class="brand-name"><?= e($CFG['site_name']) ?></span><span class="brand-tag"><?= e(t('brand_tag')) ?></span></span>
     </a>
     <nav class="nav" id="mainNav" aria-label="<?= e(t('nav.aria')) ?>">
+      <?php /* v11.4.0 "MENU RAPIH" — struktur baru hasil audit tampilan:
+         5 item induk (Beranda · Katalog · Nomor ▾ · Bantuan ▾ · Kontak) —
+         sebelumnya 8 item dengan label panjang ("Nomor Pasangan", "Cara
+         Pembelian") yang patah 2 baris di desktop dan jarak antar item tak
+         konsisten. Dua dropdown memakai pola v11.1.0 yang sudah teruji:
+         desktop = hover/focus-within, drawer mobile = submenu selalu tampak,
+         tanpa JavaScript. Semua slug kategori tetap dari sp_cat_meta(). */ ?>
+      <?php $spCat = sp_cat_meta(); ?>
       <ul>
         <li><a href="<?= e(url('/')) ?>"<?= $nav === 'home' ? ' class="active"' : '' ?>><?= e(t('nav.home')) ?></a></li>
         <li><a href="<?= e(url('/katalog')) ?>"<?= $nav === 'catalog' ? ' class="active"' : '' ?>><?= e(t('nav.catalog')) ?></a></li>
-        <?php /* v11.1.0: submenu NOMOR PASANGAN 4–8 digit — paritas menu situs
-           induk. Desktop: dropdown hover/focus-within; mobile: selalu terlihat
-           di drawer (progressive enhancement — tidak butuh JS). */ ?>
-        <li class="has-sub<?= $nav === 'pasangan' ? ' active-parent' : '' ?>">
-          <a href="<?= e(url('/pasangan/4-digit')) ?>"<?= $nav === 'pasangan' ? ' class="active"' : '' ?>><?= e(t('psg.menu')) ?><svg class="sub-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+        <li class="has-sub<?= in_array($nav, ['categories', 'pasangan'], true) ? ' active-parent' : '' ?>">
+          <a href="<?= e(url('/operator')) ?>"<?= in_array($nav, ['categories', 'pasangan'], true) ? ' class="active"' : '' ?>><?= e(t('nav.nomor_menu')) ?><svg class="sub-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
           <ul class="sub">
+            <li><a href="<?= e(url('/operator')) ?>">🔍 <?= e(t('opl.title')) ?></a></li>
+            <li><a href="<?= e(url('/kategori/' . ($spCat['kembar']['slug'] ?? 'kembar'))) ?>">💎 <?= e(t('cats.kembar')) ?></a></li>
+            <li><a href="<?= e(url('/kategori/' . ($spCat['berurutan']['slug'] ?? 'berurutan'))) ?>">📈 <?= e(t('cats.berurutan')) ?></a></li>
+            <li><a href="<?= e(url('/kategori/' . ($spCat['ekor88']['slug'] ?? 'ekor88'))) ?>">🍀 <?= e(t('cats.ekor88')) ?></a></li>
+            <li><a href="<?= e(url('/kategori/' . ($spCat['tahun']['slug'] ?? 'tahun'))) ?>">📅 <?= e(t('cats.tahun')) ?></a></li>
+            <li><a href="<?= e(url('/statistik-harga')) ?>">🔥 <?= e(t('heat.title')) ?></a></li>
+            <li class="sub-title"><?= e(t('psg.menu')) ?></li>
             <?php foreach ([4, 5, 6, 7, 8] as $spLv): ?>
             <li><a href="<?= e(url('/pasangan/' . $spLv . '-digit')) ?>"<?= $nav === 'pasangan' && isset($page['psg_level']) && $page['psg_level'] === $spLv ? ' class="sel"' : '' ?>><?= e(t('psg.n_tpl', ['n' => fmt_num($spLv)])) ?></a></li>
             <?php endforeach; ?>
           </ul>
         </li>
-        <li><a href="<?= e(url('/kategori/kembar')) ?>"<?= $nav === 'categories' ? ' class="active"' : '' ?>><?= e(t('nav.categories')) ?></a></li>
-        <li><a href="<?= e(url('/cara-pembelian')) ?>"<?= $nav === 'buy' ? ' class="active"' : '' ?>><?= e(t('nav.buy')) ?></a></li>
-        <li><a href="<?= e(url('/faq')) ?>"<?= $nav === 'faq' ? ' class="active"' : '' ?>><?= e(t('nav.faq')) ?></a></li>
-        <li><a href="<?= e(url('/artikel')) ?>"<?= $nav === 'articles' ? ' class="active"' : '' ?>><?= e(t('nav.articles')) ?></a></li>
+        <li class="has-sub<?= in_array($nav, ['buy', 'faq', 'articles', 'about'], true) ? ' active-parent' : '' ?>">
+          <a href="<?= e(url('/cara-pembelian')) ?>"<?= in_array($nav, ['buy', 'faq', 'articles', 'about'], true) ? ' class="active"' : '' ?>><?= e(t('nav.help_menu')) ?><svg class="sub-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+          <ul class="sub">
+            <li><a href="<?= e(url('/cara-pembelian')) ?>"<?= $nav === 'buy' ? ' class="sel"' : '' ?>><?= e(t('nav.buy')) ?></a></li>
+            <li><a href="<?= e(url('/faq')) ?>"<?= $nav === 'faq' ? ' class="sel"' : '' ?>><?= e(t('nav.faq')) ?></a></li>
+            <li><a href="<?= e(url('/artikel')) ?>"<?= $nav === 'articles' ? ' class="sel"' : '' ?>><?= e(t('nav.articles')) ?></a></li>
+            <li><a href="<?= e(url('/peruntukan')) ?>">🔮 <?= e(t('prt.crumb')) ?></a></li>
+            <li><a href="<?= e(url('/tentang')) ?>"<?= $nav === 'about' ? ' class="sel"' : '' ?>><?= e(t('nav.about')) ?></a></li>
+          </ul>
+        </li>
         <li><a href="<?= e(url('/kontak')) ?>"<?= $nav === 'contact' ? ' class="active"' : '' ?>><?= e(t('nav.contact')) ?></a></li>
       </ul>
     </nav>
     <div class="h-actions">
       <div class="lang">
-        <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="<?= e(t('actions.lang')) ?>">
+        <?php /* v11.4.0: pill bahasa ringkas — kode 2 huruf (ID/EN/…) di pil,
+           nama penuh tetap di menu dropdown & aria-label. Pil "Bahasa
+           Indonesia" penuh sebelumnya memakan lebar menu di semua viewport. */ ?>
+        <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="<?= e(t('actions.lang')) ?>" title="<?= e(sp_lang_names()[$langCode]) ?>">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9z"/></svg>
-          <span id="langCur"><?= e(sp_lang_names()[$langCode]) ?></span>
+          <span class="lang-code"><?= e(strtoupper($langCode)) ?></span>
           <svg class="caret" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <ul class="lang-menu" id="langMenu" aria-label="<?= e(t('actions.lang')) ?>">
           <?php foreach ($CFG['langs_enabled'] as $lc): ?>
-          <li><a href="<?= e(url($path, $lc)) ?>"<?= $lc === $langCode ? ' class="sel"' : '' ?> hreflang="<?= e($lc) ?>"><span><?= e(sp_lang_names()[$lc]) ?></span><?php if ($lc === $langCode): ?><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12l5 5L20 7"/></svg><?php endif; ?></a></li>
+          <li><a href="<?= e(sp_lang_switch_url($lc)) ?>"<?= $lc === $langCode ? ' class="sel"' : '' ?> hreflang="<?= e($lc) ?>"><span><?= e(sp_lang_names()[$lc]) ?></span><?php if ($lc === $langCode): ?><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12l5 5L20 7"/></svg><?php endif; ?></a></li>
           <?php endforeach; ?>
         </ul>
       </div>

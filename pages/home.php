@@ -24,7 +24,10 @@ layout_header($page);
    SELALU terlihat jelas (bukan diam-diam), lengkap 3 langkah pemulihan. */
 echo sp_src_banner_html();
 $catMeta = sp_cat_meta();
-$featured = []; $latest = $INDEX;
+/* v11.3.0 STOK MINGGUAN: seksi "Terbaru" juga hanya memajang AVAILABLE —
+   nomor terjual tidak boleh muncul di etalase mana pun (bisa dicari lewat
+   filter Terjual katalog & tetap hidup halaman detailnya untuk SEO). */
+$featured = []; $latest = array_values(array_filter($INDEX, function ($x) { return $x['s'] === 'AVAILABLE'; }));
 foreach ($INDEX as $x) { if ($x['s'] === 'AVAILABLE') $featured[] = $x; }
 usort($featured, function ($a, $b) { return $b['p'] <=> $a['p']; });
 $featured = array_slice($featured, 0, 8);

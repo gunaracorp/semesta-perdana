@@ -11,6 +11,9 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 
 | Versi | Tanggal | Judul Upgrade | Status |
 |---|---|---|---|
+| v11.5.1 | 2026-12-02 | FIX LAYOUT — laporan pemilik + screenshot: label 'HARGA MAX (RP)' menumpuk 'URUTKAN' di /katalog — akar: field harga min–max diberi min-width:264px inline di dalam grid auto-fit minmax(158px,1fr) → meluber ke kolom tetangga; perbaikan menyeluruh anti-tumpuk: .select-row>.field{min-width:0}, label overflow-wrap:anywhere, field baru .field-wide (grid-column:span 2; reset 1 kolom di ponsel), catalog.php min-width inline diganti class; uji visual desktop 1366 & ponsel 375 (tanpa geser samping); config 11.5.1 | ✅ Rilis |
+| v11.5.0 | 2026-12-02 | ROBOT SEO — permintaan pemilik ('robot yang terus update agar posisi 1 di Google'): celah ditutup — kunci IndexNow sejak v7 belum punya PENGIRIM → includes/sp_seo_robot.php (kumpul 20 halaman inti + 31 kategori + 5 pasangan + artikel + 60 nomor terbaru → POST api.indexnow.org, throttle 6 jam, log data/tmp/seo-robot.log); KIRIM NYATA SUKSES HTTP 200 (60 URL) di sandbox; tombol PING SEKARANG di /admin (PRG, kartu status + log); cron mingguan scripts/sp_seo_robot.sh (Selasa 03.20 setelah backup) + runner CLI; RSS 2.0 /rss.xml (20 artikel terbaru, Content-Type rss+xml, X-Robots-Tag noindex, link alternate di semua head); i18n grup robot ×10 bahasa; kejujuran mesin didokumenkan: Google TIDAK ikut IndexNow (endpoint ping sitemap mati 2023) — Google ditarik via sitemap lastmod dinamis + GSC; config 11.5.0 | ✅ Rilis |
+| v11.4.0 | 2026-12-02 | MENU RAPIH — permintaan pemilik ("menu kita berantakan"): header 8 item label panjang yang PATAH 2 BARIS di desktop ("Nomor Pasangan", "Cara Pembelian") + jarak tak konsisten + pill bahasa raksasa → struktur baru 5 item induk (Beranda · Katalog · Nomor ▾ · Bantuan ▾ · Kontak): dropdown "Nomor" memuat Operator/4 kategori/Peta Harga/grup Pasangan 4–8 digit, dropdown "Bantuan" memuat Cara/FAQ/Artikel/Peruntukan/Tentang (pola v11.1.0 teruji: hover/focus-within desktop, submenu selalu tampak di drawer mobile, tanpa JS); CSS white-space:nowrap anti-patah + sub-grup dropdown + pill bahasa ringkas kode 2 huruf (nama penuh di dropdown & tooltip); footer 3 kolom REGROUP baru berjudul "Nomor & Kategori"/"Layanan & Alat"/"Bantuan & Legal" — emoji per-tautan dibuang, duplikasi antar kolom dihapus, semua 25 link tetap (SEO aman); i18n kunci baru nav.nomor_menu/help_menu + 3 judul footer × 10 bahasa; SEO lanjutan pasca-99: BreadcrumbList OTOMATIS sitewide untuk 13 halaman yang belum punya (faq/artikel/toko/warna/peta-harga/trending/lencana/bandingkan/izin/privasi/ketentuan/langganan/status) — dedupe aman, halaman ber-breadcrumb eksplisit tak disentuh; docs/roadmap-ke-sempurnaan.md (peta lanjutan pasca-99); CSS v26; config 11.4.0 | ✅ Rilis |
 | v11.2.3 | 2026-12-01 | PHP 8.3 FINAL — permintaan pemilik: turun satu tingkat lagi ke PHP 8.3 (paling mapan & lama teruji di cPanel) → seluruh referensi produksi 8.4 diganti 8.3: CI dipin 8.3 (setup-php), README/panduan/biaya, pesan error pdo_mysql sp_mysql.php, LANGKAH 0 BACA-DULU ZIP; peringatan PHP 8.5 dipertahankan; histori v11.2.2 tetap utuh | ✅ Rilis |
 | v11.2.2 | 2026-12-01 | PHP 8.4 SOLID — laporan pemilik: hosting memakai PHP 8.5 yang belum punya ekstensi pdo_mysql (rantai MySQL mati) → seluruh stack diselaraskan ke PHP 8.4: CI dipin 8.4 via setup-php (mbstring+sqlite3+pdo_sqlite+pdo_mysql — lint = lingkungan produksi), README/panduan/biaya kini 8.4 eksplisit + peringatan 8.5, pesan error pdo_mysql menyebut versi PHP aktif + obat langkah-demi-langkah, BACA-DULU.txt ZIP menambah langkah PHP 8.4 | ✅ Rilis |
 | v11.2.1 | 2026-12-01 | PANDUAN EMAS — repo dibersihkan (5 berkas lama: 3 panduan deploy generasi v5/v6/v8.5, dump MySQL lama numbers-mysql-full.sql.gz, laporan scraper) + KREDENSIAL CMS DILEPAS dari repo (data/cms_auth.php → .gitignore; deploy tidak pernah menimpa sandi pemilik; jalur PEMASANGAN PERTAMA baru di /cms) + docs/PANDUAN-DEPLOY.md (2 jalur: ZIP sekali-import & Git cPanel, awam-friendly) + builder ZIP sekali-import scripts/sp_pack_site_zip.py + README deploy diperbarui | ✅ Rilis |
@@ -148,6 +151,122 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 | **v8.1.0** | **29-11-2026** | **💬 Widget WhatsApp live chat — FAB kanan-bawah → panel chat (chip cepat, input bebas, konteks nomor otomatis, i18n 10 bahasa)** | ✅ **Rilis** |
 | **v8.0.0** | **29-11-2026** | **👑 MAHAKARYA — gabungan 10 fitur terkaya industri nomor cantik (Skor Cantik 0-100, /peruntukan numerologi, e-sertifikat, cicilan, tawar harga, ticker LIVE, pattern builder, urgensi stok nyata, ItemList JSON-LD, image sitemap) + animasi ringan CSS-first + i18n 10 bahasa penuh** | ✅ **Rilis** |
 | **v7.0.0** | **29-11-2026** | **🌟 SEO FULL POWER + PENGUNJUNG LIVE — schema Store/LocalBusiness sitewide (NAP, jam buka, priceRange, paymentAccepted); protokol IndexNow aktif (kunci f3a9c1e7… + file publik root, robots mencatat); llms.txt untuk mesin jawaban era-AI; robots.txt Disallow /api/; WIDGET PENGUNJUNG LIVE: /api/live sesi anonim cookie acak (tanpa IP), window 180 dtk, file data/tmp/live.json, badge hijau kiri-bawah refresh 45 dtk, floor tampilan di config; NOTIFIKASI CHECKOUT TERBARU tiap 1 menit (kartu pertama ±18 dtk) dari data/checkout-dummy.php 100 pesanan (30 katalog asli + 70 pola bangkitan, nama ter-masking); i18n 10 bahasa (grup live & co); cache-buster CSS v14 / JS v23; footer Super App v.7; halaman /riwayat-versi entri v7.0.0** | ✅ **Rilis** |
+
+---
+
+## v11.4.0 — "MENU RAPIH" (2026-12-02)
+
+Permintaan pemilik: *"lihat deh menu kita berantakan, kita rapihkan"*.
+Diagnosis dari screenshot asli situs live: (1) label menu panjang patah
+2 baris di desktop; (2) jarak antar item tak konsisten; (3) pill bahasa
+"Bahasa Indonesia" memakan lebar; (4) footer campur emoji sebagian + link
+duplikat antar kolom.
+
+**Header (5 item + 2 dropdown):** Beranda · Katalog · Nomor ▾ · Bantuan ▾ ·
+Kontak. Dropdown **Nomor** = Operator, Kembar, Berurutan, Ekor 88, Tahun,
+Peta Panas Harga + judul sub-grup "Nomor Pasangan" → 4/5/6/7/8 digit.
+Dropdown **Bantuan** = Cara Pembelian, FAQ, Artikel, Peruntukan, Tentang.
+Mewarisi pola v11.1.0: desktop hover/focus-within, drawer mobile submenu
+selalu tampak, **tanpa JavaScript**. `white-space:nowrap` menutup kelas bug
+"patah 2 baris" untuk semua bahasa (termasuk label RTL yang cenderung lebih
+panjang). Pill bahasa jadi 🌐 **ID** ⌄ — kode 2 huruf; nama penuh tetap di
+menu dropdown, `title`, dan `aria-label`.
+
+**Footer (3 kolom regroup):** "Nomor & Kategori" (operator, 4 kategori,
+peta harga, pasangan 4–8) · "Layanan & Alat" (toko, warna, peruntukan,
+pembanding, lencana, trending, Tasikmalaya, status) · "Bantuan & Legal"
+(cara, FAQ, kontak, artikel, tentang, izin, privasi, ketentuan, sitemap).
+Emoji per-tautan dibuang (konsisten), duplikasi antar kolom dihapus,
+seluruh tautan lama tetap ada — jaring internal-link audit Hari 86 utuh.
+
+**SEO lanjutan pasca-99:** BreadcrumbList **otomatis sitewide** di
+`layout_header()` — halaman tanpa breadcrumb eksplisit kini mengirim
+`Home → {halaman}` (2 tingkat, canonical asli); halaman yang sudah
+mengirim BreadcrumbList sendiri dideteksi & tidak digandakan (dedupe
+per `@type`). Menutup 13 halaman yang lolos audit Hari 86 karena bukan
+"yatim", namun belum ber-markup breadcrumb.
+
+**i18n:** kunci baru `nav.nomor_menu`, `nav.help_menu` + nilai baru
+`footer.nav/cats/help` × 10 bahasa (semua diterjemahkan penuh, termasuk
+RTL Arab). **Dokumen baru:** `docs/roadmap-ke-sempurnaan.md` — peta lanjutan
+pasca-99 (status 99/99, butir tersisa yang butuh hosting live, opsi
+berikutnya berbasis data).
+
+**File:** `includes/layout/header.php`, `includes/layout/footer.php`,
+`assets/css/style.css` (v26), `lang/*.php` ×10, `config.php` (11.4.0),
+`pages/versi.php`, `WORKLOG.md`, `docs/roadmap-ke-sempurnaan.md`.
+
+**QA:** php -l 12 berkas OK; 12 rute kunci 200; 25+ link menu 200 (slug
+dari sp_cat_meta()); dropdown terverifikasi visual desktop + drawer mobile
+375px; label EN/AR terverifikasi; API total 177.855 utuh; tanpa perubahan
+skema/data → **update ini tidak menuntut impor ulang database**.
+
+---
+
+## v11.5.0 — "ROBOT SEO" (2026-12-02)
+
+Permintaan pemilik: *"aku ingin setiap halaman terdeteksi di google, bahkan
+ada robot yang terus updates agar terus di posisi nomor 1 di google"*.
+
+**Audit jujur dulu:** kunci IndexNow sudah terpasang sejak v7.0.0 (file kunci
+publik di root + robots.txt ramah semua bot), TAPI tidak ada pengirim ping
+otomatisnya — klaim belum punya eksekutor. Ditutup dengan ROBOT SEO.
+
+**Robot (`includes/sp_seo_robot.php`):** mengumpulkan 20 halaman inti +
+31 kategori + 5 halaman pasangan + seluruh artikel + 60 nomor terbaru →
+POST JSON ke `api.indexnow.org` (Bing/Seznam/Yandex/Naver/Yep) → log ke
+`data/tmp/seo-robot.log` (maks 120 baris). Throttle 6 jam; tombol
+**PING SEKARANG** di /admin mengabaikan jeda (PRG). Cron mingguan
+`scripts/sp_seo_robot.sh` (Selasa 03.20, setelah pembaruan data). Runner CLI
+`scripts/sp_seo_robot_run.php` memakai canonical_base produksi.
+
+**Uji nyata:** pengiriman perdana dari sandbox → **HTTP 200, 60 URL
+diterima** jaringan IndexNow (log: 1 gagal kunci saat penyambungan salah
+baca `seo.indexnow_key`, langsung diperbaiki — log jujur dibiarkan tampil).
+
+**RSS 2.0 `/rss.xml`:** 20 artikel terbaru (manual + auto builder mingguan),
+`lastBuildDate` otomatis, `<link rel="alternate" type="application/rss+xml">`
+di semua halaman. Kanal sinyal segar bagi pembaca & agregator.
+
+**Kejujuran batas mesin (didokumenkan di kartu admin & docstring):**
+Google TIDAK mengikuti IndexNow dan endpoint ping sitemap-nya mati sejak
+2023. Jalur resmi Google = sitemap.xml lastmod (dinamis, selalu segar) +
+Search Console + internal link + konten segar — semua sudah aktif. Jaminan
+"posisi #1" tidak dapat dijanjikan siapa pun; yang bisa dijanjikan: setiap
+halaman paling cepat terdeteksi & diindeks ulang setiap ada perubahan.
+
+**i18n:** grup `robot` (5 kunci) × 10 bahasa. **File:** includes/
+sp_seo_robot.php, pages/rss.php, pages/admin.php, index.php, header.php,
+scripts/sp_seo_robot_run.php, scripts/sp_seo_robot.sh, lang ×10, config
+(11.5.0). QA: lint PHP bersih; RSS valid (ElementTree, 6 item); /admin 200
+dengan kartu robot (screenshot); sweep rute hijau; SQLite 177.855 utuh.
+
+---
+
+## v11.5.1 — "RAPIDIR" (2026-12-02)
+
+Laporan pemilik (screenshot live semestaperdana.web.id/katalog?page=2):
+tulisan **"HARGA MAX (RP)" dan "URUTKAN" saling bertumpuk** di baris kedua
+form filter.
+
+**Akar masalah:** field harga min–max membawa `min-width:264px` inline di
+dalam grid `.select-row` yang kolomnya hanya ±158px (`auto-fit
+minmax(158px,1fr)`). Isi yang lebih lebar dari treknya tidak digeser grid —
+ia *meluber* ke kolom sebelah, sehingga label & input harga menumpuk
+dropdown URUTKAN.
+
+**Perbaikan (menyeluruh, bukan tambal satu titik):**
+1. `.select-row > .field { min-width:0 }` — semua field boleh menyusut di
+   dalam treknya, tidak ada lagi yang bisa meluber (berlaku SEMUA bahasa,
+   termasuk label yang lebih panjang di id/en/ar/hi dll).
+2. `.field label { overflow-wrap:anywhere }` — label panjang pindah baris,
+   tidak pernah lagi menumpuk label tetangga.
+3. Field harga min–max kini memakai class `.field-wide` (`grid-column:span 2`)
+   → dua input lega di 2 kolom resmi; di ponsel (≤640px) kembali 1 kolom.
+4. `pages/catalog.php` — `style="min-width:264px"` diganti class.
+
+**Uji:** desktop 1366×647 (viewport laporan pemilik) → baris filter kedua
+rapin; ponsel 375px → satu kolom, tanpa horizontal scroll. config 11.5.1.
 
 ---
 

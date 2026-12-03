@@ -32,45 +32,44 @@ function layout_footer($page) {
       <p class="f-about"><?= e(t('footer.about')) ?></p>
     </div>
     <div class="f-col">
-      <h4><?= e(t('footer.nav')) ?></h4>
+      <?php /* v11.4.0 "MENU RAPIH": tiga kolom diregroup ulang — Nomor & Kategori /
+         Layanan & Alat / Bantuan & Legal. Emoji per-tautan dibuang (sebelumnya
+         campur: 🏪🎨🔮🤝 hanya di sebagian baris = tampak berantakan), duplikasi
+         antar kolom dihapus, judul kolom baru dari kamus (footer.cats/nav/help). */ ?>
+      <h4><?= e(t('footer.cats')) ?></h4>
       <ul>
-        <li><a href="<?= e(url('/')) ?>"><?= e(t('nav.home')) ?></a></li>
-        <li><a href="<?= e(url('/katalog')) ?>"><?= e(t('nav.catalog')) ?></a></li>
         <li><a href="<?= e(url('/operator')) ?>"><?= e(t('opl.title')) ?></a></li>
-        <li><a href="<?= e(url('/kategori/kembar')) ?>"><?= e(t('nav.categories')) ?></a></li>
-        <li><a href="<?= e(url('/toko')) ?>">🏪 <?= e(t('toko.title')) ?></a></li>
-        <li><a href="<?= e(url('/warna')) ?>">🎨 <?= e(t('warna.title')) ?></a></li>
+        <?php foreach (['kembar', 'berurutan', 'ekor88', 'tahun'] as $fc): ?>
+        <li><a href="<?= e(url('/kategori/' . $cats[$fc]['slug'])) ?>"><?= e(t('cats.' . $fc)) ?></a></li>
+        <?php endforeach; ?>
         <li><a href="<?= e(url('/statistik-harga')) ?>"><?= e(t('heat.title')) ?></a></li>
-        <li><a href="<?= e(url('/peruntukan')) ?>">🔮 <?= e(t('prt.crumb')) ?></a></li>
-        <li><a href="<?= e(url('/cara-pembelian')) ?>"><?= e(t('nav.buy')) ?></a></li>
-        <li><a href="<?= e(url('/tentang')) ?>"><?= e(t('nav.about')) ?></a></li>
-        <li><a href="<?= e(url('/izin')) ?>"><?= e(t('izin.kicker')) ?></a></li>
-        <li><a href="<?= e(url('/status')) ?>"><?= e(t('stat.title')) ?></a></li>
+        <?php foreach ([4, 5, 6, 7, 8] as $spLv): ?>
+        <li><a href="<?= e(url('/pasangan/' . $spLv . '-digit')) ?>"><?= e(t('psg.n_tpl', ['n' => fmt_num($spLv)])) ?></a></li>
+        <?php endforeach; ?>
       </ul>
     </div>
     <div class="f-col">
-      <h4><?= e(t('footer.cats')) ?></h4>
+      <h4><?= e(t('footer.nav')) ?></h4>
       <ul>
-        <?php foreach ($footerCats as $fc): ?>
-        <li><a href="<?= e(url('/kategori/' . $cats[$fc]['slug'])) ?>"><?= e(t('cats.' . $fc)) ?></a></li>
-        <?php endforeach; ?>
-        <?php /* v11.1.0: direktori pasangan 4–8 digit — R9: setiap halaman baru
-           masuk nav footer, submenu header, dan sitemap-pages sekaligus */ ?>
-        <?php foreach ([4, 5, 6, 7, 8] as $spLv): ?>
-        <li><a href="<?= e(url('/pasangan/' . $spLv . '-digit')) ?>">🤝 <?= e(t('psg.n_tpl', ['n' => fmt_num($spLv)])) ?></a></li>
-        <?php endforeach; ?>
+        <li><a href="<?= e(url('/toko')) ?>"><?= e(t('toko.title')) ?></a></li>
+        <li><a href="<?= e(url('/warna')) ?>"><?= e(t('warna.title')) ?></a></li>
+        <li><a href="<?= e(url('/peruntukan')) ?>"><?= e(t('prt.crumb')) ?></a></li>
+        <li><a href="<?= e(url('/bandingkan')) ?>"><?= e(t('cmp.title')) ?></a></li>
+        <li><a href="<?= e(url('/lencana')) ?>"><?= e(t('bd.title')) ?></a></li>
+        <li><a href="<?= e(url('/trending')) ?>"><?= e(t('tr.title')) ?></a></li>
+        <li><a href="<?= e(url('/tasikmalaya')) ?>"><?= e(t('lok.title')) ?></a></li>
+        <li><a href="<?= e(url('/status')) ?>"><?= e(t('stat.title')) ?></a></li>
       </ul>
     </div>
     <div class="f-col">
       <h4><?= e(t('footer.help')) ?></h4>
       <ul>
+        <li><a href="<?= e(url('/cara-pembelian')) ?>"><?= e(t('nav.buy')) ?></a></li>
         <li><a href="<?= e(url('/faq')) ?>"><?= e(t('nav.faq')) ?></a></li>
         <li><a href="<?= e(url('/kontak')) ?>"><?= e(t('nav.contact')) ?></a></li>
         <li><a href="<?= e(url('/artikel')) ?>"><?= e(t('nav.articles')) ?></a></li>
-        <li><a href="<?= e(url('/trending')) ?>"><?= e(t('tr.title')) ?></a></li>
-        <li><a href="<?= e(url('/lencana')) ?>"><?= e(t('bd.title')) ?></a></li>
-        <li><a href="<?= e(url('/bandingkan')) ?>"><?= e(t('cmp.title')) ?></a></li>
-        <li><a href="<?= e(url('/tasikmalaya')) ?>"><?= e(t('lok.title')) ?></a></li>
+        <li><a href="<?= e(url('/tentang')) ?>"><?= e(t('nav.about')) ?></a></li>
+        <li><a href="<?= e(url('/izin')) ?>"><?= e(t('izin.kicker')) ?></a></li>
         <li><a href="<?= e(url('/privasi')) ?>"><?= e(t('legal.privasi')) ?></a></li>
         <li><a href="<?= e(url('/ketentuan')) ?>"><?= e(t('legal.ketentuan')) ?></a></li>
         <li><a href="<?= e(url('/sitemap.xml')) ?>">Sitemap</a></li>

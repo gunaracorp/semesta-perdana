@@ -25,6 +25,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['bk_action'
     exit;
 }
 
+/* v11.5.0 ROBOT SEO: tombol PING SEKARANG — PRG (Post-Redirect-Get) seperti booking */
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['seo_action'])) {
+    require_once SP_BASE_DIR . '/includes/sp_seo_robot.php';
+    sp_seo_robot_run(true);
+    header('Location: ' . url('/admin') . '?key=' . rawurlencode($spAk) . '#seo');
+    exit;
+}
+
 $page = [
     'title' => t('admin.title'), 'desc' => t('admin.sub'), 'path' => '/admin',
     'nav' => '', 'body_class' => 'page-admin', 'noindex' => true,
@@ -207,6 +215,23 @@ ksort($perOp);
     <?php endforeach; ?>
     </div>
     <p class="m-note"><?= $bkBekas > 0 ? $bkBekas . ' booking kedaluwarsa/lepas — dipangkas otomatis dari berkas.' : 'Kedaluwarsa dipangkas otomatis saat data dibaca.' ?></p>
+  </div>
+
+  <?php /* v11.5.0 ROBOT SEO: kartu status + tombol ping manual */ require_once SP_BASE_DIR . '/includes/sp_seo_robot.php'; $spRbTail = sp_seo_robot_log_tail(6); ?>
+  <div class="reveal" style="margin-top:22px" id="seo">
+    <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--acc);margin-bottom:12px"><?= e(t('robot.title')) ?></h4>
+    <p class="m-note"><?= e(t('robot.desc')) ?></p>
+    <form method="post" action="<?= e(url('/admin')) ?>" style="margin:10px 0 12px">
+      <input type="hidden" name="seo_action" value="ping">
+      <button class="btn btn-gold btn-sm" type="submit"><?= e(t('robot.btn')) ?></button>
+    </form>
+    <p class="m-note" style="font-size:.75rem"><?= e(t('robot.last')) ?>:</p>
+    <div class="st-rows">
+      <?php foreach ($spRbTail as $ln): ?>
+      <div class="st-row"><span class="st-val" style="font-family:ui-monospace,monospace;font-size:.72rem"><?= e($ln) ?></span></div>
+      <?php endforeach; ?>
+      <?php if (!$spRbTail): ?><p class="m-note"><?= e(t('robot.never')) ?></p><?php endif; ?>
+    </div>
   </div>
 
   <div class="reveal" style="margin-top:26px">

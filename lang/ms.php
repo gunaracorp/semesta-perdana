@@ -12,6 +12,13 @@ return [
     'home' => 'Utama', 'catalog' => 'Katalog', 'categories' => 'Kategori',
     'buy' => 'Cara Beli', 'faq' => 'Soalan Lazim', 'articles' => 'Artikel',
     'contact' => 'Hubungi', 'about' => 'Tentang Kami',
+    'nomor_menu' => 'Nombor', 'help_menu' => 'Bantuan',
+],
+'robot' => [
+    'title' => 'ROBOT SEO — Pengumum Enjin Carian',
+    'desc' => 'Menghantar senarai URL baharu/berubah ke rangkaian IndexNow (Bing, Seznam, Yandex, Naver, Yep) serta-merta setiap kali data/artikel dikemas kini. Google tidak menggunakan IndexNow — ia menarik sendiri melalui sitemap.xml (lastmod sentiasa segar) + Search Console.',
+    'btn' => 'PING SEKARANG', 'last' => 'Log robot terkini',
+    'never' => 'Robot belum pernah berjalan — tekan butang di atas sekali sekarang.',
 ],
 'actions' => [
     'close' => 'Tutup', 'lang' => 'Pilih bahasa', 'menu' => 'Buka menu',
@@ -272,7 +279,7 @@ return [
 'footer' => [
     'about' => 'Pasaran nombor cantik Indonesia dengan pengalaman carian premium — pantas, telus dan dipercayai.',
     'market' => 'Kedai Rasmi di Marketplace', 'market_soon' => 'Segera', 'market_note' => 'Kedai rasmi TikTok Shop, Shopee, Tokopedia & Lazada sedang disediakan pasukan IT — pautan aktif akan muncul di sini apabila integrasi selesai.',
-    'nav' => 'Navigasi', 'cats' => 'Kategori Popular', 'help' => 'Bantuan', 'rights' => 'Hak cipta terpelihara.',
+    'nav' => 'Perkhidmatan & Alat', 'cats' => 'Nombor & Kategori', 'help' => 'Bantuan & Undang-undang', 'rights' => 'Hak cipta terpelihara.',
     'disclaimer' => 'SEMESTA PERDANA ialah laman rasmi jual-beli nombor cantik milik PT Solusi Digital Manajemen Internasional — inventori dikemas kini terus daripada stok dalaman & rakan rasmi grup basmallahperdana.com. SEMESTA PERDANA ialah jenama bebas dan tidak bersekutu dengan mana-mana operator telekomunikasi.',
     'credits' => 'Kredit & Rakan', 'hosting' => 'Hos oleh', 'manage' => 'Urus oleh', 'design' => 'Reka bentuk oleh', 'permit' => 'Permit oleh', 'own' => 'Milik rasmi', 'since' => 'sejak', 'group' => 'Bahagian daripada kumpulan', 'group_parent' => 'induk', 'group_official' => 'situs rasmi',
 ],

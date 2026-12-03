@@ -12,6 +12,13 @@ return [
     'home' => '首页', 'catalog' => '号码库', 'categories' => '分类',
     'buy' => '购买流程', 'faq' => '常见问题', 'articles' => '文章',
     'contact' => '联系我们', 'about' => '关于我们',
+    'nomor_menu' => '号码', 'help_menu' => '帮助',
+],
+'robot' => [
+    'title' => 'SEO 机器人 — 搜索引擎通知器',
+    'desc' => '每次数据/文章更新后，立即把新增或变更的网址推送到 IndexNow 网络（Bing、Seznam、Yandex、Naver、Yep）。Google 不使用 IndexNow —— 它通过 sitemap.xml（lastmod 始终最新）和 Search Console 自行抓取。',
+    'btn' => '立即推送', 'last' => '最近的机器人日志',
+    'never' => '机器人尚未运行过——现在按一次上方按钮。',
 ],
 'actions' => [
     'close' => '关闭', 'lang' => '选择语言', 'menu' => '打开菜单',
@@ -272,7 +279,7 @@ return [
 'footer' => [
     'about' => '印度尼西亚靓号交易平台，带来高端搜索体验 —— 快速、透明、值得信赖。',
     'market' => '官方 Marketplace 旗舰店', 'market_soon' => '即将上线', 'market_note' => 'TikTok Shop、Shopee、Tokopedia 与 Lazada 官方店铺正由 IT 团队搭建中 — 集成完成后正式链接将在此显示。',
-    'nav' => '导航', 'cats' => '热门分类', 'help' => '帮助', 'rights' => '保留所有权利。',
+    'nav' => '服务与工具', 'cats' => '号码与分类', 'help' => '帮助与法律', 'rights' => '保留所有权利。',
     'disclaimer' => 'SEMESTA PERDANA 是 PT Solusi Digital Manajemen Internasional 旗下的靓号官方交易平台 — 库存实时来自 basmallahperdana.com 集团的内部库存与官方合作伙伴。SEMESTA PERDANA 为独立品牌，与任何电信运营商无关联。',
     'credits' => '合作与致谢', 'hosting' => '主机服务：', 'manage' => '运营管理：', 'design' => '设计：', 'permit' => '许可授权：', 'own' => '本网站正式隶属于', 'since' => '创立于', 'group' => '集团旗下', 'group_parent' => '母公司', 'group_official' => '官方网站',
 ],

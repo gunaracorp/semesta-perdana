@@ -81,6 +81,26 @@ function url($path = '/', $langCode = null) {
 function canonical_url($path = '/') {
     return SP_CANONICAL . '/' . ltrim($path, '/');
 }
+/* v11.2.3a FIX BUG PEMILIH BAHASA: link menu bahasa kini SELALU membawa
+   ?lang=<kode> — termasuk bahasa default (id). Sebelumnya link "Bahasa
+   Indonesia" dibangun polos (tanpa ?lang=id) agar URL bersih; akibatnya
+   begitu pengguna memilih bahasa lain (cookie sp_lang aktif 30 hari),
+   klik "Bahasa Indonesia" tidak pernah menimpa cookie → situs "macet" di
+   bahasa terakhir dan tombol bahasa terasa mati. Parameter bahasa lain
+   (?per, ?pos, dsb.) pada URL sekarang tetap dipertahankan saat ganti
+   bahasa — filter katalog tidak hilang. */
+function sp_lang_switch_url($langCode) {
+    global $CFG;
+    $enabled = $CFG['langs_enabled'] ?? [];
+    if (!in_array($langCode, $enabled, true)) $langCode = $CFG['default_lang'];
+    $parts = parse_url($_SERVER['REQUEST_URI'] ?? '/');
+    $path  = $parts['path'] ?? '/';
+    $q = [];
+    if (!empty($parts['query'])) parse_str($parts['query'], $q);
+    unset($q['lang']);
+    $q['lang'] = $langCode;
+    return SP_BASE_URL . $path . '?' . http_build_query($q);
+}
 
 /* ---------- operator & prefix ---------- */
 function sp_op_meta() {
@@ -932,6 +952,11 @@ function filter_numbers($filters) {
         if (!empty($filters['op']) && $x['op'] !== $filters['op']) continue;
         if (!empty($filters['cat']) && !in_array($filters['cat'], $x['cats'], true)) continue;
         if (!empty($filters['status']) && $x['s'] !== $filters['status']) continue;
+        /* v11.3.0 STOK MINGGUAN: tanpa filter status eksplisit, nomor SOLD
+           disembunyikan dari katalog (etalase selalu bisa dibeli — persis
+           marketplace pada umumnya). Nomor terjual TETAP bisa dilihat lewat
+           filter "Terjual" (transparan) dan halaman detailnya tetap hidup (SEO). */
+        if (empty($filters['status']) && $x['s'] === 'SOLD') continue;
         /* v6.0.0: kode toko — '*' = Semua Kode (persis induk basmallahperdana.com) */
         if (!empty($filters['kode']) && $filters['kode'] !== '*'
             && in_array($filters['kode'], $CFG['store_codes'] ?? [], true)

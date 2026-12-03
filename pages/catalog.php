@@ -126,8 +126,9 @@ $selPrice = function ($r) use ($price) {
           <option value=""><?= e(t('price_range.all')) ?></option>
           <?php foreach ($ranges as $i => $r): ?><option value="<?= $i ?>"<?= (string)$i === $price ? ' selected' : '' ?>><?= e($selPrice($r)) ?></option><?php endforeach; ?>
         </select></div>
-      <?php /* v4.17.0 (Hari 17): rentang harga bebas min–max */ ?>
-      <div class="field" style="min-width:264px"><label><?= e(t('fields2.pmin')) ?> — <?= e(t('fields2.pmax')) ?></label>
+      <?php /* v4.17.0 (Hari 17): rentang harga bebas min–max — v11.5.1: field-wide (span 2 kolom),
+        dulu min-width:264px inline meluber ke kolom URUTKAN → label saling menumpuk */ ?>
+      <div class="field field-wide"><label><?= e(t('fields2.pmin')) ?> — <?= e(t('fields2.pmax')) ?></label>
         <div class="pminmax">
           <input id="fPmin" name="pmin" inputmode="numeric" pattern="\d*" placeholder="0" value="<?= e($pmin) ?>" aria-label="<?= e(t('fields2.pmin')) ?>">
           <input id="fPmax" name="pmax" inputmode="numeric" pattern="\d*" placeholder="∞" value="<?= e($pmax) ?>" aria-label="<?= e(t('fields2.pmax')) ?>">

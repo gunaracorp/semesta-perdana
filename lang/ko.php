@@ -12,6 +12,13 @@ return [
     'home' => '홈', 'catalog' => '카탈로그', 'categories' => '카테고리',
     'buy' => '구매 방법', 'faq' => 'FAQ', 'articles' => '아티클',
     'contact' => '문의하기', 'about' => '회사 소개',
+    'nomor_menu' => '번호', 'help_menu' => '도움말',
+],
+'robot' => [
+    'title' => 'SEO 로봇 — 검색엔진 알림',
+    'desc' => '데이터/기사가 갱신될 때마다 새·변경 URL을 IndexNow 네트워크(Bing, Seznam, Yandex, Naver, Yep)에 즉시 전송합니다. Google은 IndexNow를 사용하지 않으며 sitemap.xml(lastmod 항상 최신)과 Search Console로 직접 수집합니다.',
+    'btn' => '지금 PING', 'last' => '최근 로봇 로그',
+    'never' => '로봇이 아직 실행되지 않았습니다 — 위 버튼을 한 번 눌러 주세요.',
 ],
 'actions' => [
     'close' => '닫기', 'lang' => '언어 선택', 'menu' => '메뉴 열기',
@@ -272,7 +279,7 @@ return [
 'footer' => [
     'about' => '프리미엄 검색 경험을 제공하는 인도네시아 골든 넘버 마켓플레이스 — 빠르고, 투명하고, 신뢰할 수 있습니다.',
     'market' => '공식 마켓플레이스 스토어', 'market_soon' => '준비 중', 'market_note' => 'TikTok Shop, Shopee, Tokopedia, Lazada 공식 스토어를 IT 팀이 준비하고 있습니다 — 통합이 완료되면 여기에 공식 링크가 표시됩니다.',
-    'nav' => '내비게이션', 'cats' => '인기 카테고리', 'help' => '도움말', 'rights' => 'All rights reserved.',
+    'nav' => '서비스 & 도구', 'cats' => '번호 & 카테고리', 'help' => '도움말 & 법적 고지', 'rights' => 'All rights reserved.',
     'disclaimer' => 'SEMESTA PERDANA는 PT Solusi Digital Manajemen Internasional이 운영하는 프리미엄 번호 공식 마켓플레이스입니다 — 재고는 basmallahperdana.com 그룹의 자사 재고와 공식 파트너에서 직접 업데이트됩니다. SEMESTA PERDANA는 독립 브랜드이며 어떠한 통신사와도 제휴하지 않았습니다.',
     'credits' => '크레딧 & 파트너', 'hosting' => '호스팅:', 'manage' => '운영 관리:', 'design' => '디자인:', 'permit' => '라이선스:', 'own' => '공식 소유', 'since' => '설립', 'group' => '그룹 소속', 'group_parent' => '모기업', 'group_official' => '공식 사이트',
 ],

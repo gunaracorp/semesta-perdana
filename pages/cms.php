@@ -57,6 +57,12 @@ function sp_cms_write_php($path, $content, $label, $kind = 'php') {
     return [true, $label . ' tersimpan.'];
 }
 
+/* ---------- STOK v11.3.0: ekspor CSV (sebelum output apa pun) ---------- */
+if (sp_cms_logged() && isset($_GET['export']) && in_array((string)$_GET['export'], ['tersedia', 'terjual', 'semua'], true)) {
+    require_once SP_BASE_DIR . '/includes/sp_stock.php';
+    sp_stock_export_csv((string)$_GET['export']); /* streams CSV lalu exit */
+}
+
 /* ---------- PROSES AKSI POST (dulu, sebelum output apa pun) ---------- */
 $msg = ''; $err = '';
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['cms_action'])) {
@@ -233,6 +239,55 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['cms_action
                 $err = 'Tidak ada sumber DB aktif yang bisa ditulis (mode csv hanya-baca). Nyalakan SQLite/MySQL untuk mengedit nomor.';
             }
         }
+    } elseif ($act === 'stok_set') {
+        /* v11.3.0 STOK: ubah status/harga satu nomor dari dashboard stok */
+        require_once SP_BASE_DIR . '/includes/sp_stock.php';
+        $no = preg_replace('/\D/', '', (string)($_POST['stok_nomor'] ?? ''));
+        $st = strtoupper(trim((string)($_POST['stok_status'] ?? '')));
+        $hRaw = trim((string)($_POST['stok_harga'] ?? ''));
+        $harga = $hRaw !== '' ? max(0, (int)$hRaw) : null;
+        if (strlen($no) < 9 || !in_array($st, ['AVAILABLE', 'RESERVED', 'SOLD', 'HIDDEN'], true)) {
+            $err = 'Nomor atau status tidak sah.';
+        } else {
+            [$okS, $eS, $rep, $tot] = sp_stock_set_status([$no], $st, $harga);
+            if (!$okS && $eS !== '') $err = $eS;
+            elseif ($tot === 0) $err = 'Nomor tidak ditemukan di store aktif — ' . sp_stock_report_text($rep);
+            else { sp_stock_clear_cache(); $msg = 'Nomor ' . fnum($no) . ' → ' . $st . ' ✓ (' . sp_stock_report_text($rep) . '). Cache halaman dibersihkan.'; }
+        }
+    } elseif ($act === 'stok_bulk') {
+        /* v11.3.0 STOK: alat mingguan — tandai terjual/reservasi/aktif,
+           restock (tambah/aktifkan ulang), atau hapus sekumpulan nomor.
+           Format daftar: satu nomor per baris, opsional ",harga" / ";harga". */
+        require_once SP_BASE_DIR . '/includes/sp_stock.php';
+        $mode = (string)($_POST['stok_mode'] ?? '');
+        $defH = max(0, (int)($_POST['stok_harga_def'] ?? 0));
+        [$rows, $bad] = sp_stock_parse_numbers(preg_split('/\r?\n/', (string)($_POST['stok_lines'] ?? '')));
+        if (!$rows) $err = 'Tidak ada nomor valid di daftar (satu nomor per baris, 9–13 digit; opsional ,harga).';
+        elseif ($bad) $err = 'Ada baris format salah yang DILEWATI (contoh: ' . e(implode(' | ', array_slice($bad, 0, 3))) . ') — perbaiki lalu ulangi.';
+        elseif (!in_array($mode, ['sold', 'reserved', 'available', 'restock', 'delete'], true)) $err = 'Mode aksi tidak dikenal.';
+        else {
+            if ($mode === 'restock') {
+                $rows2 = array_map(function ($r) use ($defH) { return ['n' => $r['n'], 'h' => $r['h'] ?? ($defH > 0 ? $defH : null)]; }, $rows);
+                [$okS, $eS, $rep, $ins, $upd] = sp_stock_upsert($rows2, 'AVAILABLE');
+                if (!$okS && $eS !== '') $err = $eS;
+                else { sp_stock_clear_cache(); $msg = '📦 Restock selesai: ' . count($rows2) . ' nomor diproses ✓ (' . $ins . ' insert + ' . $upd . ' update di seluruh store — ' . sp_stock_report_text($rep) . '). Katalog langsung memuat nomor baru.'; }
+            } elseif ($mode === 'delete') {
+                [$okS, $eS, $rep, $tot] = sp_stock_delete(array_map(function ($r) { return $r['n']; }, $rows));
+                if (!$okS && $eS !== '') $err = $eS;
+                elseif ($tot === 0) $err = 'Tidak ada yang terhapus (nomor tak ditemukan di store aktif) — ' . sp_stock_report_text($rep);
+                else { sp_stock_clear_cache(); $msg = '🗑 ' . $tot . ' nomor dihapus dari katalog ✓ (' . sp_stock_report_text($rep) . '). Cache dibersihkan.'; }
+            } else {
+                $stMap = ['sold' => 'SOLD', 'reserved' => 'RESERVED', 'available' => 'AVAILABLE'];
+                [$okS, $eS, $rep, $tot] = sp_stock_set_status(array_map(function ($r) { return $r['n']; }, $rows), $stMap[$mode], $mode === 'available' && $defH > 0 ? $defH : null);
+                if (!$okS && $eS !== '') $err = $eS;
+                elseif ($tot === 0) $err = 'Tidak ada yang berubah (nomor tak ditemukan di store aktif) — ' . sp_stock_report_text($rep);
+                else {
+                    sp_stock_clear_cache();
+                    $lbl = ['sold' => 'TERJUAL', 'reserved' => 'RESERVASI', 'available' => 'TERSEDIA'][$mode];
+                    $msg = count($rows) . ' nomor ditandai ' . $lbl . ' ✓ (' . sp_stock_report_text($rep) . '). Katalog otomatis menyesuaikan, cache dibersihkan.';
+                }
+            }
+        }
     } elseif ($act === 'save_article') {
         $judul = trim((string)($_POST['art_judul'] ?? ''));
         $slugRaw = trim((string)($_POST['art_slug'] ?? ''));
@@ -327,6 +382,7 @@ $spTabs = [
     'dashboard' => ['Dashboard', '⌂'],
     'pengaturan' => ['Pengaturan Situs', '⚙'],
     'nomor' => ['Nomor & Harga', '☰'],
+    'stok' => ['Stok Mingguan', '📦'],
     'artikel' => ['Artikel', '✎'],
     'tampilan' => ['Warna Aksen', '◍'],
     'sandi' => ['Sandi & Akses', '★'],
@@ -461,7 +517,11 @@ layout_header($page);
         </span></div>
       <div class="cms-row"><label>Markup harga (%)</label>
         <span style="display:flex;gap:10px;flex-wrap:wrap;padding-top:6px">
-          <?php foreach (array_merge(['default' => 'Default'], array_map(function ($k) { return t('cats.' . $k); }, array_keys($C['markup']['cats']))) as $mk => $ml): ?>
+          <?php /* v11.2.3a FIX BUG CMS: array_merge+array_map dulu menghilangkan kunci
+             string kategori (ekor88/kembar/...) → form merender name="markup_0..4"
+             sementara handler membaca markup_ekor88 dst → markup kategori tak
+             pernah tersimpan & nilai tersimpan tak tampil. Sekarang kunci dipertahankan. */ ?>
+          <?php foreach (array_merge(['default' => 'Default'], array_combine(array_keys($C['markup']['cats']), array_map(function ($k) { return t('cats.' . $k); }, array_keys($C['markup']['cats'])))) as $mk => $ml): ?>
           <span style="font-size:.8rem;color:var(--muted)"><?= e(is_string($ml) ? $ml : $ml) ?>: <input type="number" name="markup_<?= e($mk) ?>" value="<?= (int)($mk === 'default' ? $C['markup']['default'] : ($C['markup']['cats'][$mk] ?? 0)) ?>" min="0" max="90" style="width:70px;background:rgba(9,6,24,.6);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:6px 8px"></span>
           <?php endforeach; ?>
         </span></div>
@@ -536,6 +596,177 @@ layout_header($page);
     </table></div>
     <?php else: ?><p class="m-note">Tidak ada hasil / SQLite tidak aktif.</p><?php endif; ?>
   </div>
+
+<?php elseif ($spTab === 'stok'):
+  /* v11.3.0 STOK MINGGUAN — dashboard kelola stok nomor pemilik */
+  require_once SP_BASE_DIR . '/includes/sp_stock.php';
+  $sqGrep = preg_replace('/\D/', '', (string)($_GET['q'] ?? ''));
+  $sst = (string)($_GET['st'] ?? '');
+  if (!in_array($sst, ['AVAILABLE', 'RESERVED', 'SOLD', 'HIDDEN'], true)) $sst = '';
+  $hal = max(1, (int)($_GET['hal'] ?? 1));
+  $per = 25;
+  [$srows, $stotal, $spri] = sp_stock_search($sqGrep, $sst, $per, ($hal - 1) * $per);
+  $stat = sp_stock_stats();
+  [$mok, $mwhy] = sp_stock_mysql_ok();
+  $spages = max(1, (int)ceil($stotal / $per));
+  $recent = sp_stock_recent(10);
+  $skChip = ['AVAILABLE' => 'sk-avail', 'RESERVED' => 'sk-resv', 'SOLD' => 'sk-sold', 'HIDDEN' => 'sk-hid'];
+  $skLbl = ['AVAILABLE' => 'TERSEDIA', 'RESERVED' => 'RESERVASI', 'SOLD' => 'TERJUAL', 'HIDDEN' => 'SEMBUNYI'];
+?>
+  <style>
+    .stok-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0 4px}
+    .stok-stat{background:rgba(9,6,24,.55);border:1px solid var(--line2);border-radius:16px;padding:14px 16px;opacity:0;transform:translateY(10px);animation:stokUp .5s ease forwards}
+    .stok-stat:nth-child(2){animation-delay:.06s}.stok-stat:nth-child(3){animation-delay:.12s}.stok-stat:nth-child(4){animation-delay:.18s}.stok-stat:nth-child(5){animation-delay:.24s}
+    @keyframes stokUp{to{opacity:1;transform:none}}
+    .stok-stat b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums;color:var(--ink)}
+    .stok-stat span{font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+    .sk-chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.5px}
+    .sk-avail{background:rgba(34,197,94,.16);color:#16a34a}.sk-resv{background:rgba(245,158,11,.18);color:#d97706}
+    .sk-sold{background:rgba(239,68,68,.16);color:#dc2626}.sk-hid{background:rgba(113,113,122,.2);color:#71717a}
+    .stok-src{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .stok-src span{font-size:.74rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
+    .stok-src .on{color:#16a34a;border-color:rgba(34,197,94,.4);background:rgba(34,197,94,.08)}
+    .stok-src .off{color:#dc2626;border-color:rgba(239,68,68,.35);background:rgba(239,68,68,.06)}
+    .stok-rows tr{animation:stokUp .35s ease forwards;opacity:0}
+    .stok-rows tr:nth-child(1){animation-delay:.02s}.stok-rows tr:nth-child(2){animation-delay:.05s}.stok-rows tr:nth-child(3){animation-delay:.08s}.stok-rows tr:nth-child(4){animation-delay:.11s}.stok-rows tr:nth-child(5){animation-delay:.14s}.stok-rows tr:nth-child(6){animation-delay:.17s}.stok-rows tr:nth-child(7){animation-delay:.2s}.stok-rows tr:nth-child(8){animation-delay:.23s}.stok-rows tr:nth-child(9){animation-delay:.26s}.stok-rows tr:nth-child(10){animation-delay:.29s}.stok-rows tr:nth-child(n+11){animation-delay:.3s}
+    .btn.busy{opacity:.55;pointer-events:none}
+    .cms-msg.ok,.cms-msg.bad{animation:stokUp .4s ease}
+  </style>
+  <div class="cms-card">
+    <h3>📦 Kondisi stok saat ini</h3>
+    <p class="hint">Angka dihitung langsung dari store aktif<?= $stat['primary'] === 'mysql' ? ' (MySQL)' : ($stat['primary'] === 'sqlite' ? ' (SQLite)' : ' (CSV hanya-baca — nyalakan SQLite/MySQL untuk mengedit)') ?>. Katalog otomatis menyembunyikan nomor TERJUAL dari etalase; nomor terjual tetap bisa dilihat lewat filter status katalog.</p>
+    <div class="stok-stats">
+      <div class="stok-stat"><span>Total stok</span><b class="stok-num" data-count="<?= (int)$stat['total'] ?>">0</b></div>
+      <div class="stok-stat"><span>Tersedia</span><b class="stok-num" data-count="<?= (int)$stat['AVAILABLE'] ?>" style="color:#16a34a">0</b></div>
+      <div class="stok-stat"><span>Reservasi</span><b class="stok-num" data-count="<?= (int)$stat['RESERVED'] ?>" style="color:#d97706">0</b></div>
+      <div class="stok-stat"><span>Terjual</span><b class="stok-num" data-count="<?= (int)$stat['SOLD'] ?>" style="color:#dc2626">0</b></div>
+      <div class="stok-stat"><span>Nilai katalog tersedia</span><b class="stok-num" data-count="<?= (int)$stat['nilai_avail'] ?>" style="font-size:1.05rem">Rp 0</b></div>
+    </div>
+    <div class="stok-src">
+      <span class="<?= sp_stock_sqlite_ok() ? 'on' : 'off' ?>">SQLite v9: <?= sp_stock_sqlite_ok() ? 'TERSEDIA' : 'tidak aktif' ?></span>
+      <span class="<?= $mok ? 'on' : 'off' ?>" title="<?= e($mwhy) ?>">MySQL semestaperdana_database: <?= $mok ? 'TERSAMBUNG ✓' : 'belum tersambung — ' . mb_substr($mwhy, 0, 70) ?></span>
+      <span>Kredensial dibaca dari config-local.php (aman dari deploy)</span>
+    </div>
+    <p class="hint" style="margin-top:12px"><b>Alur mingguan 3 langkah:</b> ① stok baru datang → kartu <b>Restock</b> di bawah, tempel daftar <code>nomor,harga</code> → langsung live. ② ada yang laku → tandai TERJUAL (satu-satu di tabel cari, atau tempel daftar laku sekaligus) → etalase otomatis bersih. ③ tutup minggu → unduh CSV Tersedia/Terjual untuk pembukuan.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+      <a class="btn btn-ghost btn-sm" href="<?= e(url('/cms/stok?export=tersedia')) ?>">⬇ Unduh CSV tersedia</a>
+      <a class="btn btn-ghost btn-sm" href="<?= e(url('/cms/stok?export=terjual')) ?>">⬇ Unduh CSV terjual</a>
+    </div>
+  </div>
+  <div class="cms-card">
+    <h3>⚙ Alat mingguan — sekali tempel, beres</h3>
+    <p class="hint">Satu nomor per baris. Boleh <code>0812xxxx</code> saja atau <code>0812xxxx,150000</code> (harga sumber). Semua aksi menulis ke SEMUA store yang tersambung (SQLite + MySQL sekaligus = tersinkron) dan membersihkan cache halaman otomatis.</p>
+    <form method="post" action="<?= e(url('/cms/stok')) ?>">
+      <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+      <input type="hidden" name="cms_action" value="stok_bulk">
+      <div class="cms-row"><label>Daftar nomor</label>
+        <textarea name="stok_lines" style="min-height:130px;font-family:monospace" placeholder="081311666616,1000000&#10;081299990001&#10;082133322200;750000"></textarea></div>
+      <div class="cms-row"><label>Aksi</label>
+        <span style="display:flex;gap:16px;flex-wrap:wrap;padding-top:6px">
+          <label style="display:inline-flex;gap:6px;align-items:center"><input type="radio" name="stok_mode" value="sold" checked> 🏷 Tandai TERJUAL</label>
+          <label style="display:inline-flex;gap:6px;align-items:center"><input type="radio" name="stok_mode" value="reserved"> ⏳ Tandai RESERVASI</label>
+          <label style="display:inline-flex;gap:6px;align-items:center"><input type="radio" name="stok_mode" value="available"> ✅ Aktifkan TERSEDIA</label>
+          <label style="display:inline-flex;gap:6px;align-items:center"><input type="radio" name="stok_mode" value="restock"> 📦 RESTOCK — tambah/aktifkan ulang</label>
+          <label style="display:inline-flex;gap:6px;align-items:center"><input type="radio" name="stok_mode" value="delete"> 🗑 HAPUS dari katalog</label>
+        </span></div>
+      <div class="cms-row"><label>Harga default (Rp)<br><span style="font-weight:400;font-size:.72rem">utk restock/aktif bila baris tanpa harga; 0 = pertahankan harga lama</span></label>
+        <input class="inp" type="number" name="stok_harga_def" value="0" min="0" step="1000" style="max-width:180px"></div>
+      <div class="cms-acts"><button class="btn btn-gold" type="submit">Jalankan Aksi</button></div>
+    </form>
+  </div>
+  <div class="cms-card">
+    <h3>🔎 Cari & ubah nomor cepat</h3>
+    <form method="get" action="<?= e(url('/cms/stok')) ?>" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+      <input class="inp" type="text" name="q" value="<?= e($sqGrep) ?>" placeholder="Cari potongan nomor, mis. 6666" style="max-width:240px;background:rgba(9,6,24,.6);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:9px 12px">
+      <select name="st" style="background:rgba(9,6,24,.6);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:9px 12px">
+        <option value="">Semua status</option>
+        <?php foreach (['AVAILABLE', 'RESERVED', 'SOLD', 'HIDDEN'] as $opt): ?><option value="<?= $opt ?>" <?= $sst === $opt ? 'selected' : '' ?>><?= $skLbl[$opt] ?></option><?php endforeach; ?>
+      </select>
+      <button class="btn btn-ghost btn-sm" type="submit">Cari</button>
+    </form>
+    <?php if (is_array($srows) && $srows): ?>
+    <p class="hint"><?= number_format($stotal, 0, ',', '.') ?> nomor cocok<?= $spages > 1 ? ' — halaman ' . $hal . '/' . $spages : '' ?></p>
+    <div style="overflow-x:auto"><table class="cms-table stok-rows">
+      <tr><th>Nomor</th><th>Status</th><th>Harga sumber</th><th>Harga jual</th><th>Aksi</th></tr>
+      <?php foreach ($srows as $r): $catsArr = $r['cats'] === '' ? [] : explode('|', (string)$r['cats']); ?>
+      <tr>
+        <td style="direction:ltr"><b><?= e(fnum($r['nomor'])) ?></b> <span style="color:var(--dim);font-size:.72rem">#<?= (int)$r['id'] ?></span><br><span style="color:var(--muted);font-size:.7rem"><?= e($r['operator']) ?><?= $r['cat_primary'] ? ' · ' . e($r['cat_primary']) : '' ?></span></td>
+        <td><span class="sk-chip <?= $skChip[$r['status']] ?? '' ?>"><?= $skLbl[$r['status']] ?? e($r['status']) ?></span></td>
+        <td style="direction:ltr">Rp <?= number_format((int)$r['harga'], 0, ',', '.') ?></td>
+        <td style="direction:ltr">Rp <?= number_format(sp_display_price(['p' => (float)$r['harga'], 'cats' => $catsArr]), 0, ',', '.') ?></td>
+        <td>
+          <form method="post" action="<?= e(url('/cms/stok')) ?>" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+            <input type="hidden" name="cms_action" value="stok_set">
+            <input type="hidden" name="stok_nomor" value="<?= e($r['nomor']) ?>">
+            <select name="stok_status" style="background:rgba(9,6,24,.6);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:6px 8px">
+              <?php foreach (['AVAILABLE', 'RESERVED', 'SOLD', 'HIDDEN'] as $opt): ?><option value="<?= $opt ?>" <?= $r['status'] === $opt ? 'selected' : '' ?>><?= $skLbl[$opt] ?></option><?php endforeach; ?>
+            </select>
+            <input type="number" name="stok_harga" value="<?= (int)$r['harga'] ?>" min="0" step="1000" title="Kosongkan = harga tak diubah" style="width:120px;background:rgba(9,6,24,.6);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:6px 8px">
+            <button class="btn btn-gold btn-sm" type="submit">Simpan</button>
+          </form>
+          <form method="post" action="<?= e(url('/cms/stok')) ?>" data-confirm="Hapus nomor <?= e($r['nomor']) ?> secara PERMANEN dari katalog?" style="margin-top:5px">
+            <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+            <input type="hidden" name="cms_action" value="stok_bulk">
+            <input type="hidden" name="stok_mode" value="delete">
+            <input type="hidden" name="stok_lines" value="<?= e($r['nomor']) ?>">
+            <input type="hidden" name="stok_harga_def" value="0">
+            <button class="btn btn-ghost btn-sm" type="submit" style="color:#dc2626">🗑 Hapus</button>
+          </form>
+        </td>
+      </tr>
+      <?php endforeach; ?>
+    </table></div>
+    <?php if ($spages > 1): ?>
+    <p style="margin-top:10px;display:flex;gap:8px;align-items:center">
+      <?php if ($hal > 1): ?><a class="btn btn-ghost btn-sm" href="<?= e(url('/cms/stok?q=' . $sqGrep . '&st=' . $sst . '&hal=' . ($hal - 1))) ?>">← Sebelumnya</a><?php endif; ?>
+      <span style="color:var(--muted);font-size:.8rem">Halaman <?= $hal ?>/<?= $spages ?></span>
+      <?php if ($hal < $spages): ?><a class="btn btn-ghost btn-sm" href="<?= e(url('/cms/stok?q=' . $sqGrep . '&st=' . $sst . '&hal=' . ($hal + 1))) ?>">Berikutnya →</a><?php endif; ?>
+    </p>
+    <?php endif; ?>
+    <?php else: ?><p class="m-note">Tidak ada hasil / store aktif tidak terbaca.</p><?php endif; ?>
+  </div>
+  <div class="cms-card">
+    <h3>🆕 10 nomor terakhir masuk</h3>
+    <p class="hint">Bukti restock — nomor paling baru ditambah/aktifkan ulang lewat alat mingguan tampil di sini (dan di urutan awal katalog sortir "Terbaru").</p>
+    <?php if ($recent): ?>
+    <div style="overflow-x:auto"><table class="cms-table">
+      <tr><th>Nomor</th><th>Harga sumber</th><th>Status</th></tr>
+      <?php foreach ($recent as $r): ?>
+      <tr><td style="direction:ltr"><b><?= e(fnum($r['nomor'])) ?></b></td><td style="direction:ltr">Rp <?= number_format((int)$r['harga'], 0, ',', '.') ?></td><td><span class="sk-chip <?= $skChip[$r['status']] ?? '' ?>"><?= $skLbl[$r['status']] ?? e($r['status']) ?></span></td></tr>
+      <?php endforeach; ?>
+    </table></div>
+    <?php else: ?><p class="m-note">Belum ada data.</p><?php endif; ?>
+  </div>
+  <script>
+  (function () {
+    /* angka statistik: hitung naik halus (count-up easing) */
+    document.querySelectorAll('.stok-num[data-count]').forEach(function (el) {
+      var target = parseInt(el.getAttribute('data-count'), 10) || 0, t0 = null, dur = 900;
+      var rp = el.textContent.indexOf('Rp') === 0;
+      function fmt(v) { return (rp ? 'Rp ' : '') + Math.round(v).toLocaleString('id-ID'); }
+      if (!target) { el.textContent = fmt(0); return; }
+      function step(ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(target * e);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+    /* konfirmasi aksi merusak */
+    document.querySelectorAll('form[data-confirm]').forEach(function (f) {
+      f.addEventListener('submit', function (e) { if (!window.confirm(f.getAttribute('data-confirm'))) e.preventDefault(); });
+    });
+    /* tombol jadi "memproses" saat dikirim — anti klik ganda */
+    document.querySelectorAll('.cms-card form').forEach(function (f) {
+      f.addEventListener('submit', function () {
+        var b = f.querySelector('button[type=submit]');
+        if (b) { b.classList.add('busy'); b.dataset.old = b.textContent; b.textContent = 'Memproses…'; setTimeout(function () { b.classList.remove('busy'); b.textContent = b.dataset.old; }, 5000); }
+      });
+    });
+  })();
+  </script>
 
 <?php elseif ($spTab === 'artikel'): ?>
   <?php

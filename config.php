@@ -1,64 +1,12 @@
 <?php
 /** SEMESTA PERDANA — konfigurasi situs
- * v11.2.3 "PHP 8.3 FINAL" — permintaan pemilik: turun satu tingkat lagi ke
- *     PHP 8.3 (paling mapan & lama teruji di cPanel; dukungan keamanan s.d.
- *     akhir 2027). Seluruh referensi produksi diganti 8.3: CI dipin 8.3,
- *     README & docs/PANDUAN-DEPLOY.md & docs/biaya.md, pesan error pdo_mysql
- *     sp_mysql.php, LANGKAH 0 BACA-DULU.txt ZIP. Peringatan PHP 8.5 (pdo_mysql
- *     belum tersedia) dipertahankan; histori v11.2.2 tetap utuh;
- * v11.2.2 "PHP 8.4 SOLID" — laporan pemilik: hosting memakai PHP 8.5 yang
- *     BELUM menyediakan ekstensi pdo_mysql → rantai MySQL mati. Penyesuaian
- *     penuh ke PHP 8.4: CI dipin 8.4 (setup-php: mbstring+sqlite3+pdo_sqlite+
- *     pdo_mysql), README & docs/PANDUAN-DEPLOY.md & docs/biaya.md kini
- *     menyarankan 8.4 eksplisit dengan peringatan 8.5, pesan error pdo_mysql
- *     di sp_mysql.php menyebut PHP aktif + obat (Select PHP Version → 8.4),
- *     BACA-DULU.txt ZIP menambah langkah PHP 8.4; WORKLOG + /riwayat-versi
- *     + pesan deploy .cpanel.yml sinkron;
- * v11.2.1 "PANDUAN EMAS" — (1) repo dibersihkan: 3 panduan deploy generasi lama
- *     (v5/v6/v8.5) + dump numbers-mysql-full.sql.gz (kini digantikan bundle v10)
- *     + laporan scraper dihapus; (2) KREDENSIAL CMS dilepas dari repo —
- *     data/cms_auth.php kini .gitignore (deploy tidak pernah menimpa sandi
- *     pemilik) dengan jalur PEMASANGAN PERTAMA baru di /cms; (3) docs/
- *     PANDUAN-DEPLOY.md: 2 jalur setup awam (ZIP sekali-import & Git cPanel) +
- *     builder scripts/sp_pack_site_zip.py; (4) README deploy diperbarui;
- * v11.2.0 "SUPER SEARCH" — (1) FILTER POSISI (depan/tengah/belakang) ala induk
- *     basmallahperdana.com di /katalog — semantika LIKE: dengan digit
- *     pencarian dipakai digit itu; tanpa digit: blok kembaran terpanjang
- *     (run_d/run_len skema v9); depan/belakang dicek independen, tengah =
- *     kecuali zona depan/belakang; (2) PER HALAMAN 12/24/48/96 shareable URL;
- * (3) BERANDA: pita 10 rentang harga berhitungan nyata (satu pass dataset)
- *     + pita operator berhitungan — kepadatan jelajah pusat, kualitas v11;
- * (4) BANNER DARURAT mode CSV 600 di beranda & katalog — kondisi "beranda
- *     600 nomor" tidak pernah diam-diam lagi (3 langkah pemulihan tampil);
- * (5) i18n 15 kunci baru × 10 bahasa; cache CSS v25 / SW sp-v11.2.0;
- * v11.1.0 "PARITAS PLUS" — (1) NOMOR PASANGAN 4–8 digit (paritas menu situs
- *     induk basmallahperdana.com): bucket eksak kekuatan pasangan, halaman
- *     /pasangan/{n}-digit + submenu header + sitemap + i18n 10 bahasa;
- * (2) BERANDA PADAT ala pusat: terbaik per kategori server-rendered;
- * (3) STATISTIK KELAS BISNIS di /statistik-harga (ringkasan pasar, sebaran
- *     harga, pola terpopuler); (4) config-local.php: pengaturan produksi
- *     pemilik (sandi MySQL, marketplace) selamat dari deploy — lihat
- *     docs/CONFIG-LOCAL.md; (5) backup mingguan: scripts/sp_backup_weekly.sh;
- *     cache CSS v24 / JS v36 / SW sp-v11.1.0;
- * v11.0.0 "AURORA IMPERIUM" — (1) tema terang total: porselen aurora +
- *     tinta indigo, kontras WCAG AA dihitung penuh (token inti + 38 chip
- *     kategori/operator); (2) FIX akar bug "kategori/katalog kosong":
- *     .reveal tidak lagi opacity:0 permanen — konten terlihat tanpa JS,
- *     penyembunyian sesaat hanya saat JS siap (.rv oleh main.js);
- *     (3) cache CSS v23 / JS v35 / SW sp-v11.0.0;
- * v10.0.0 FINAL "AMETHIS IMPERIUM" — (1) rebrand warna total emas→amethis;
- * (2) CMS Perdana /cms (login session+CSRF; edit pengaturan/nomor/artikel/
- *     warna aksen/sandi — setiap simpanan dibackup & divalidasi otomatis;
- *     nilai config kini bisa diedit lewat CMS tanpa sentuh berkas ini);
- * (3) jaring pengaman data BARU: data/numbers-full.csv 177.855 baris ikut
- *     repo — rantai 'auto' kini 4 lapis: SQLite → MySQL → CSV penuh →
- *     CSV 600; bug "600 nomor" mustahil kembali; (4) CI diperbaiki
- *     (branches [main] rusak sejak lahir) + verifikasi CSV penuh.
- * Dokumentasi lengkap tiap kunci: README.md & docs/ di repositori
- * https://github.com/gunaracorp/semesta-perdana
+ * v10.0.0 — diedit lewat CMS pada 02-12-2026 19:55.
+ * Komentar lengkap & dokumentasi setiap kunci: lihat config.php di repositori
+ * (https://github.com/gunaracorp/semesta-perdana). Tipe & struktur kunci
+ * dipertahankan persis — aplikasi membaca kunci-kunci ini di seluruh situs.
  */
 return array (
-  'app_version' => '11.2.3',
+  'app_version' => '11.5.1',
   'live' => 
   array (
     'enabled' => true,
@@ -115,14 +63,14 @@ return array (
   'telegram_chat_id' => '',
   'markup' => 
   array (
-    'default' => 5,
+    'default' => 12,
     'cats' => 
     array (
-      'ekor88' => 0,
-      'kembar' => 0,
-      'pasangan' => 0,
-      'berurutan' => 0,
-      'tahun' => 0,
+      'ekor88' => 18,
+      'kembar' => 15,
+      'pasangan' => 15,
+      'berurutan' => 15,
+      'tahun' => 10,
     ),
   ),
   'coupons' => 

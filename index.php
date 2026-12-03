@@ -151,6 +151,7 @@ $ROUTES = [
     ['#^/korporat$#',            'korporat'],
     ['#^/feed\.json$#',          'feed_json'],
     ['#^/feed\.csv$#',           'feed_csv'],
+    ['#^/rss\.xml$#',            'rss'], /* v11.5.0 ROBOT SEO: kanal sindikasi artikel */
     ['#^/api/nomor$#',           'api_nomor'],
     ['#^/api/live$#',            'api_live'],
     ['#^/peruntukan$#',          'peruntukan'], /* v8.0.0: cek keberuntungan numerologi */

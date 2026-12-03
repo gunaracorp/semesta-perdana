@@ -97,13 +97,14 @@ img,svg{max-width:100%;height:auto}
 .brand-tag{font-size:.66rem;color:var(--dim);display:block;letter-spacing:.5px}
 .nav{margin-left:auto}
 .nav ul{display:flex;gap:clamp(14px,2.2vw,26px)}
-.nav a{font-size:.9rem;font-weight:500;color:var(--muted);transition:color .3s;position:relative;padding-block:6px}
+.nav a{font-size:.9rem;font-weight:500;color:var(--muted);transition:color .3s;position:relative;padding-block:6px;white-space:nowrap}
 .nav a:hover,.nav a.active{color:var(--acc2)}
 .nav a.active::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 0 10px rgba(124,58,237,0.5)}
 .h-actions{display:flex;align-items:center;gap:12px;margin-left:auto}
 .nav + .h-actions{margin-left:0}
 .lang{position:relative}
-.lang-btn{display:flex;align-items:center;gap:7px;background:var(--glass);border:1px solid var(--line2);color:var(--ink);border-radius:12px;padding:8px 12px;cursor:pointer;font-size:.84rem;font-weight:600;transition:border-color .3s,box-shadow .3s;backdrop-filter:blur(6px)}
+.lang-btn{display:flex;align-items:center;gap:6px;background:var(--glass);border:1px solid var(--line2);color:var(--ink);border-radius:12px;padding:8px 11px;cursor:pointer;font-size:.84rem;font-weight:600;transition:border-color .3s,box-shadow .3s;backdrop-filter:blur(6px)}
+.lang-btn .lang-code{font-size:.78rem;font-weight:700;letter-spacing:1px}
 .lang-btn:hover{border-color:var(--acc);box-shadow:var(--glow)}
 .lang-btn svg{width:15px;height:15px;stroke:var(--acc2)}
 .lang-btn .caret{transition:transform .3s}
@@ -265,7 +266,11 @@ img,svg{max-width:100%;height:auto}
 .clear-q.show{display:block}
 .clear-q:hover{color:var(--ink)}
 .select-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px}
-.field label{display:block;font-size:.7rem;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+/* v11.5.1: anti-tumpuk — item boleh menyusut (tidak meluber ke kolom tetangga)
+   dan label panjang pindah baris, bukan menumpuk label sebelah */
+.select-row>.field{min-width:0}
+.field-wide{grid-column:span 2}
+.field label{display:block;font-size:.7rem;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--dim);margin-bottom:6px;overflow-wrap:anywhere}
 .select{appearance:none;-webkit-appearance:none;width:100%;background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23aab2c8' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--line2);border-radius:12px;color:var(--ink);padding:10px 30px 10px 12px;font:500 .86rem var(--font-b);cursor:pointer;transition:border-color .3s,box-shadow .3s}
 .select:hover,.select:focus{border-color:var(--acc);outline:0;box-shadow:var(--glow)}
 [dir="rtl"] .select{background-position:left 12px center;padding:10px 12px 10px 30px}
@@ -388,6 +393,7 @@ img,svg{max-width:100%;height:auto}
 }
 @media(max-width:640px){
   .steps,.adv-grid{grid-template-columns:1fr}
+  .field-wide{grid-column:auto} /* v11.5.1: satu kolom di ponsel */
   .f-grid{grid-template-columns:1fr}
   .mini-grid{grid-template-columns:1fr}
   .m-meta{grid-template-columns:1fr}
@@ -1035,6 +1041,9 @@ html[dir="rtl"] .wac-panel{right:auto;left:18px}
 .nav .sub a{display:block;padding:9px 12px;border-radius:10px;font-size:.86rem;font-weight:500;color:var(--ink);border-bottom:none}
 .nav .sub a:hover,.nav .sub a:focus{background:var(--acc-hi);color:var(--acc2)}
 .nav .sub a.sel{background:var(--acc-hi);color:var(--acc2);font-weight:700}
+/* v11.4.0 MENU RAPIH: judul sub-grup di dalam dropdown (mis. "Nomor Pasangan") */
+.nav .sub-title{padding:8px 12px 4px;font-size:.68rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--dim);cursor:default}
+.nav .sub-title:hover{background:none}
 @media(max-width:900px){
   .nav .sub{position:static;display:flex;box-shadow:none;border:none;background:rgba(109,40,217,.05);border-radius:12px;margin:4px 0 8px;padding:6px 10px;min-width:0}
   .nav .sub a{font-size:.94rem;color:var(--acc2);padding:10px 12px}

@@ -12,6 +12,13 @@ return [
     'home' => 'Home', 'catalog' => 'Catalog', 'categories' => 'Categories',
     'buy' => 'How to Buy', 'faq' => 'FAQ', 'articles' => 'Articles',
     'contact' => 'Contact', 'about' => 'About Us',
+    'nomor_menu' => 'Numbers', 'help_menu' => 'Help',
+],
+'robot' => [
+    'title' => 'SEO ROBOT — Search Engine Announcer',
+    'desc' => 'Pushes new/changed URLs to the IndexNow network (Bing, Seznam, Yandex, Naver, Yep) instantly whenever data/articles are updated. Google does not use IndexNow — it pulls on its own via sitemap.xml (always-fresh lastmod) + Search Console.',
+    'btn' => 'PING NOW', 'last' => 'Latest robot log',
+    'never' => 'Robot has never run — press the button above once now.',
 ],
 'actions' => [
     'close' => 'Close', 'lang' => 'Choose language', 'menu' => 'Open menu',
@@ -272,7 +279,7 @@ return [
 'footer' => [
     'about' => 'An Indonesian golden-number marketplace with a premium search experience — fast, transparent, and trusted.',
     'market' => 'Official Stores on Marketplaces', 'market_soon' => 'Soon', 'market_note' => 'Official TikTok Shop, Shopee, Tokopedia & Lazada stores are being prepared by our IT team — active links will appear here once integration is complete.',
-    'nav' => 'Navigation', 'cats' => 'Popular Categories', 'help' => 'Help', 'rights' => 'All rights reserved.',
+    'nav' => 'Services & Tools', 'cats' => 'Numbers & Categories', 'help' => 'Help & Legal', 'rights' => 'All rights reserved.',
     'disclaimer' => 'SEMESTA PERDANA is the official premium-number marketplace owned by PT Solusi Digital Manajemen Internasional — inventory updates live from internal stock and official partners of the basmallahperdana.com group. SEMESTA PERDANA is an independent brand and is not affiliated with any telecom operator.',
     'credits' => 'Credits & Partners', 'hosting' => 'Hosting by', 'manage' => 'Managed by', 'design' => 'Design by', 'permit' => 'Licensed by', 'own' => 'Officially owned by', 'since' => 'since', 'group' => 'Part of the group', 'group_parent' => 'parent site', 'group_official' => 'official site',
 ],

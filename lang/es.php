@@ -12,6 +12,13 @@ return [
     'home' => 'Inicio', 'catalog' => 'Catálogo', 'categories' => 'Categorías',
     'buy' => 'Cómo comprar', 'faq' => 'Preguntas frecuentes', 'articles' => 'Artículos',
     'contact' => 'Contacto', 'about' => 'Sobre nosotros',
+    'nomor_menu' => 'Números', 'help_menu' => 'Ayuda',
+],
+'robot' => [
+    'title' => 'ROBOT SEO — Notificador de buscadores',
+    'desc' => 'Envía la lista de URL nuevas/modificadas a la red IndexNow (Bing, Seznam, Yandex, Naver, Yep) al instante cada vez que se actualizan datos o artículos. Google no usa IndexNow — rastrea por su cuenta vía sitemap.xml (lastmod siempre fresco) + Search Console.',
+    'btn' => 'PING AHORA', 'last' => 'Registro más reciente del robot',
+    'never' => 'El robot nunca se ha ejecutado — pulse el botón de arriba una vez.',
 ],
 'actions' => [
     'close' => 'Cerrar', 'lang' => 'Elegir idioma', 'menu' => 'Abrir menú',
@@ -272,7 +279,7 @@ return [
 'footer' => [
     'about' => 'Marketplace indonesio de números dorados con una experiencia de búsqueda premium — rápida, transparente y confiable.',
     'market' => 'Tiendas Oficiales en Marketplaces', 'market_soon' => 'Pronto', 'market_note' => 'Las tiendas oficiales de TikTok Shop, Shopee, Tokopedia y Lazada están siendo preparadas por nuestro equipo de TI — los enlaces activos aparecerán aquí cuando la integración termine.',
-    'nav' => 'Navegación', 'cats' => 'Categorías populares', 'help' => 'Ayuda', 'rights' => 'Todos los derechos reservados.',
+    'nav' => 'Servicios y herramientas', 'cats' => 'Números y categorías', 'help' => 'Ayuda y legal', 'rights' => 'Todos los derechos reservados.',
     'disclaimer' => 'SEMESTA PERDANA es el sitio oficial de compraventa de números bonitos de PT Solusi Digital Manajemen Internasional — el inventario se actualiza directamente del stock interno y los socios oficiales del grupo basmallahperdana.com. SEMESTA PERDANA es una marca independiente y no está afiliada a ninguna operadora.',
     'credits' => 'Créditos y socios', 'hosting' => 'Alojamiento por', 'manage' => 'Gestionado por', 'design' => 'Diseño por', 'permit' => 'Licencia por', 'own' => 'Propiedad oficial de', 'since' => 'desde', 'group' => 'Parte del grupo', 'group_parent' => 'matriz', 'group_official' => 'sitio oficial',
 ],

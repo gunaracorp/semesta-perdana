@@ -12,6 +12,13 @@ return [
     'home' => 'Beranda', 'catalog' => 'Katalog', 'categories' => 'Kategori',
     'buy' => 'Cara Pembelian', 'faq' => 'FAQ', 'articles' => 'Artikel',
     'contact' => 'Kontak', 'about' => 'Tentang Kami',
+    'nomor_menu' => 'Nomor', 'help_menu' => 'Bantuan',
+],
+'robot' => [
+    'title' => 'ROBOT SEO — Pengumum Mesin Pencari',
+    'desc' => 'Mengirim daftar URL baru/berubah ke jaringan IndexNow (Bing, Seznam, Yandex, Naver, Yep) seketika setiap data/artikel diperbarui. Google tidak mengikuti IndexNow — ia menarik sendiri via sitemap.xml (lastmod selalu segar) + Search Console.',
+    'btn' => 'PING SEKARANG', 'last' => 'Log robot terakhir',
+    'never' => 'Robot belum pernah berjalan — tekan tombol di atas sekali sekarang.',
 ],
 'actions' => [
     'close' => 'Tutup', 'lang' => 'Pilih bahasa', 'menu' => 'Buka menu',
@@ -272,7 +279,7 @@ return [
 'footer' => [
     'about' => 'Marketplace nomor cantik Indonesia dengan pengalaman pencarian premium — cepat, transparan, dan tepercaya.',
     'market' => 'Belanja Resmi di Marketplace', 'market_soon' => 'Segera', 'market_note' => 'Toko resmi TikTok Shop, Shopee, Tokopedia & Lazada sedang disiapkan tim IT — tautan aktif akan tampil di sini saat integrasi selesai.',
-    'nav' => 'Navigasi', 'cats' => 'Kategori Populer', 'help' => 'Bantuan', 'rights' => 'Seluruh hak cipta.',
+    'nav' => 'Layanan & Alat', 'cats' => 'Nomor & Kategori', 'help' => 'Bantuan & Legal', 'rights' => 'Seluruh hak cipta.',
     'disclaimer' => 'SEMESTA PERDANA adalah situs resmi jual-beli nomor cantik milik PT Solusi Digital Manajemen Internasional — inventaris diperbarui langsung dari stok internal & mitra resmi grup basmallahperdana.com. SEMESTA PERDANA adalah merek independen dan tidak berafiliasi dengan operator telekomunikasi mana pun.',
     'credits' => 'Kredit & Mitra', 'hosting' => 'Hosting oleh', 'manage' => 'Manajemen oleh', 'design' => 'Desain oleh', 'permit' => 'Perizinan oleh', 'own' => 'Situs resmi milik', 'since' => 'sejak', 'group' => 'Bagian dari grup', 'group_parent' => 'induk', 'group_official' => 'situs resmi',
 ],
