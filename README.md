@@ -1,28 +1,28 @@
-# SEMESTA PERDANA — v11.2.0 🔎 SUPER SEARCH
+# SEMESTA PERDANA — v11.6.0 🗄 DATABASE
 
 **Dunia Nomor Cantik dalam Satu Semesta.**
 Marketplace nomor cantik premium Indonesia — PHP murni, tanpa database wajib,
 tanpa Composer, tanpa build step. Upload ke shared hosting Indonesia dan
 langsung jalan — kini lengkap dengan **CMS Perdana** untuk pemilik.
 
-> Status: **produksi v11.2.0 "SUPER SEARCH"** — **FILTER POSISI depan/tengah/belakang**
-> ala induk basmallahperdana.com di `/katalog` + **per-halaman 12/24/48/96** (shareable
-> URL), beranda kini punya **pita 10 rentang harga berhitungan nyata + pita operator**,
-> dan **banner darurat mode CSV 600** — kondisi "beranda 600 nomor" tidak pernah diam-diam
-> lagi (3 langkah pemulihan tampil di tempat). Pewaris **v11.1.0 "PARITAS PLUS"** — menu
-> **NOMOR PASANGAN 4–8 digit** kini ada
-> (paritas situs induk basmallahperdana.com, dilarang halaman mati: bucket eksak terukur
-> 32.807/6.840/813/79/8 nomor), beranda padat **Terbaik per Kategori** server-rendered,
-> **statistik kelas bisnis** di `/statistik-harga`, **config-local.php** melindungi sandi
-> MySQL & marketplace pemilik dari deploy (docs/CONFIG-LOCAL.md), dan backup mingguan
-> cron (`scripts/sp_backup_weekly.sh`). Pewaris **v11.0.0 "AURORA IMPERIUM"** — tema
-> terang final: porselen aurora
-> (`#f7f5fc`) + tinta indigo (`#1b1240`) + violet kekaisaran (`#6d28d9`); SEMUA kontras
-> teks terukur WCAG AA ≥ 4,5:1 oleh `scripts/sp_v11_aurora_css.py` (9 token inti + 38 chip
-> kategori/operator). FIX akar bug "kategori/katalog kosong": `.reveal{opacity:0}` permanen
-> bila main.js gagal/cache lama → kini progressive enhancement (konten selalu terlihat,
-> animasi reveal hanya saat JS siap). Riwayat v10 — **produksi v10.0.0 FINAL "AMETHIS
-> IMPERIUM"** — permintaan pemilik terpenuhi:
+> Status: **produksi v11.6.0 "DATABASE"** — **SELURUH DATABASE STOK KINI DIATUR DARI CMS,
+> TANPA PHPMYADMIN** (permintaan pemilik): tab baru **🗄 Database** (`/cms/database`) dengan
+> **penjelajah 177.855 nomor** (filter 6 dimensi: potongan nomor/operator/kategori/status/
+> rentang harga/kode toko + 5 sortir + 3.558 halaman), **sunting per baris** (status, harga,
+> operator, kategori, kode toko + Hitung Ulang Pola dengan engine analisis nomor aplikasi),
+> **aksi massal atas hasil filter** (ubah status / pasang harga / sesuaikan ±% / hapus —
+> batas aman 20.000 nomor per aksi, konfirmasi manual ketik YA), **ekspor CSV hasil filter**,
+> **riwayat perubahan otomatis** (audit JSONL tanpa data pribadi), dan **info tabel** (peta
+> 13 kolom). Setiap penulisan masuk ke **SQLite dan MySQL sekaligus** dalam transaksi
+> (laporan per store) lalu cache halaman dibersihkan — diuji nyata 14 langkah QA. Pewaris
+> **v11.5 "ROBOT SEO"** (ping IndexNow otomatis + tombol ping di /admin + RSS `/rss.xml`),
+> **v11.4 "MENU RAPIH"** (menu & kartu footer rapih), **v11.3 "STOK MINGGUAN"** (alat mingguan
+> restock/tandai laku + ekspor CSV + pencarian cepat di CMS), **v11.2 "SUPER SEARCH"** (filter
+> posisi depan/tengah/belakang + per-halaman 12/24/48/96 + pita rentang harga berhitungan
+> nyata), **v11.1 "PARITAS PLUS"** (menu pasangan 4–8 digit + statistik kelas bisnis), dan
+> **v11.0 "AURORA IMPERIUM"** — tema terang final: porselen aurora (`#f7f5fc`) + tinta
+> indigo (`#1b1240`) + violet kekaisaran (`#6d28d9`), kontras teks terukur WCAG AA ≥ 4,5:1.
+> Riwayat v10 — **produksi v10.0.0 FINAL "AMETHIS IMPERIUM"** — permintaan pemilik terpenuhi:
 > warna branding diganti TOTAL (emas → amethis imperium, tetap satu tema gelap tanpa
 > mode siang/malam), semua bug diperburu, dan **CMS Perdana (/cms)** menghadirkan
 > panel kelola ala WordPress. Bug "600 nomor" dimusnahkan DUA LAPIS:
@@ -83,7 +83,8 @@ langsung jalan — kini lengkap dengan **CMS Perdana** untuk pemilik.
 |---|---|
 | Stack | PHP 8.3 murni (tanpa framework; hindari 8.5 — pdo_mysql belum ada), CSS & JS vanilla, PWA |
 | Data | **Rantai AUTO v10 (4 lapis): SQLite penuh 177.855** (`database/numbers.sqlite` skema v9, ikut repo, TANPA setup) → MySQL opsional (`database/numbers-mysql-bundle.sql.gz` v10 — 1 file: skema + 177.855 baris + tabel `toko`) → **CSV PENUH 177.855 (`data/numbers-full.csv`, BARU v10 — anti bug "600")** → CSV 600 premium; keputusan sumber tampil keras di `/status` + CMS Dashboard |
-| Tema | **SATU tema gelap AMETHIS IMPERIUM kontras absolut** — tanpa mode siang/malam; aksen dapat diganti dari CMS tanpa sentuh CSS |
+| Tema | **SATU tema terang AURORA** (porselen aurora + tinta indigo + violet kekaisaran) — tanpa mode siang/malam; aksen dapat diganti dari CMS tanpa sentuh CSS |
+| Kelola (CMS) | **9 tab di `/cms`**: Dashboard · Pengaturan Situs · Nomor & Harga · Stok Mingguan (alat mingguan + ekspor) · **🗄 Database (v11.6 — penjelajah & editor 177.855 nomor, aksi massal, ekspor CSV, riwayat audit — tanpa phpMyAdmin)** · Artikel · Warna Aksen · Sandi & Akses · Log & Pemeliharaan |
 | Bahasa | 10: Indonesia, Inggris, 中文, 日本語, 한국어, Melayu, العربية (RTL), हिन्दी, Español, ไทย |
 | Kategori | **31 kategori pola** (semua kategori induk + eksklusif v9) — masing-masing berwarna + halaman SEO sendiri |
 | Halaman | 23 rute halaman (incl. `/toko`, `/warna`) + 28 halaman kode toko + sitemap berchunk + API mini |
@@ -94,6 +95,37 @@ langsung jalan — kini lengkap dengan **CMS Perdana** untuk pemilik.
 ---
 
 ## ✨ Fitur lengkap
+
+### 🗄 v11.6.0 "DATABASE" — seluruh stok diatur dari CMS, tanpa phpMyAdmin
+
+- **Tab 🗄 Database di `/cms/database`** — tiga sub-tampilan: **Jelajah stok**,
+  **Riwayat perubahan**, **Info tabel**.
+- **Penjelajah 177.855 nomor** — filter potongan nomor, operator (top-40 berhitung
+  nyata), kategori, status, rentang harga, kode toko; 5 sortir (terbaru/terlama/
+  A→Z/termahal/termurah); 50 baris per halaman sampai 3.558 halaman.
+- **Sunting per baris** — status, harga, operator, kategori utama, kode toko;
+  panel pola baca-saja (kembaran, serial, ekor, harga jual mesin markup); tombol
+  **Hitung Ulang Pola** menjalankan ulang engine `analyze_number` aplikasi.
+- **Aksi massal atas hasil filter** — ubah status / pasang harga sama / sesuaikan
+  harga ±% (−95 s.d. 300) / hapus. Jaring pengaman tiga lapis: batas **20.000
+  nomor per aksi**, konfirmasi manual ketik **YA**, audit otomatis.
+- **Ekspor CSV hasil filter** sekali klik + **riwayat perubahan** (`data/tmp/db-audit.jsonl`,
+  tanpa data pribadi) + **info tabel** (peta 13 kolom + sebaran operator/kategori/harga).
+- **Dual-store transaksional** — setiap penulisan ke SQLite **dan** MySQL sekaligus
+  (chunk ≤500, laporan per store, cache dibersihkan); MySQL dilewati anggun dengan
+  pesan jelas bila belum tersambung. Mesin: 14 fungsi `sp_db_*` di `includes/sp_stock.php`.
+- QA nyata 14 langkah PASS; data asli dipulihkan utuh pasca-uji; 24 warna gelap
+  peninggalan tema gelap di CMS diganti token tema (form putih bersih di AURORA).
+
+### 📦 v11.3–v11.5 "STOK MINGGUAN · MENU RAPIH · ROBOT SEO" — ringkas
+
+- **v11.3 Stok Mingguan** — alat mingguan 5 mode (tandai laku/reservasi/aktifkan/
+  restock/hapus) + ekspor CSV + pencarian cepat + statistik kategori di CMS.
+- **v11.4 Menu Rapih** — nav & kartu footer ditata ulang; label harga sortir katalog
+  tak bertumpuk lagi (v11.5.1).
+- **v11.5 Robot SEO** — ping **IndexNow** otomatis tiap perubahan + tombol ping di
+  `/admin` + cron mingguan + **RSS `/rss.xml`**; Google ditarik via sitemap lastmod
+  dinamis (jujur didokumentasikan: Google tak mengikuti IndexNow).
 
 ### 💜 v10.0.0 FINAL "AMETHIS IMPERIUM" — rebrand total + CMS + anti-600
 
@@ -291,7 +323,7 @@ footer (widget chat + JS v=30). Sitemap berchunk streaming agar dataset
    dan kunci admin panel. **MySQL opsional**: impor
    `database/numbers-mysql-bundle.sql.gz` via phpMyAdmin (IMPOR SEKALI v10 =
    skema lengkap + data + tabel `toko`), isi kredensial di `config['mysql']`, lalu `storage` boleh dibiarkan
-   `'auto'` (SQLite dipakai lebih dulu).
+   `'auto'` (SQLite dipakai lebih dulu). Tanpa menyentuh phpMyAdmin pun tidak apa — stok bisa diatur penuh dari CMS lewat tab **🗄 Database** (v11.6).
 4. **Setelah deploy**: buka `https://domainmu/status` — wajib menampilkan
    `✅ SQLite — SEMUA 177.855 nomor`. Bila menampilkan CSV 600, berarti
    `database/numbers.sqlite` tidak ikut (cek kembali `.cpanel.yml`).

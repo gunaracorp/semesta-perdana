@@ -104,7 +104,7 @@ Login cPanel → cari kotak **Git Version Control** (bagian *Files*).
    + database ke `public_html`, membersihkan berkas pengembangan, dan **menyisakan
    `config-local.php` serta `data/cms_auth.php` milikmu apa adanya** (tidak pernah
    ditimpa/dihapus).
-3. Pesan sukses terakhir akan menyebut nomor versi, mis. `Deploy SEMESTA PERDANA v11.2.1 ...`.
+3. Pesan sukses terakhir akan menyebut nomor versi, mis. `Deploy SEMESTA PERDANA v11.6.0 ...`.
 
 ### 5. config-local.php + CMS (sama seperti Jalur A langkah 6 & 8)
 Lakukan SEKALI. Setelah itu tidak pernah tersentuh lagi walau deploy seratus kali.
