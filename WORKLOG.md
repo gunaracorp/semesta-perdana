@@ -11,6 +11,7 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 
 | Versi | Tanggal | Judul Upgrade | Status |
 |---|---|---|---|
+| v11.6.0 | 2026-12-03 | DATABASE DI DALAM CMS — permintaan pemilik: "masuk ke database di CMS, bukan di MySQL... sistem di CMS yang bisa mengatur semua stok yang banyak itu" — tab baru /cms/database '🗄 Database' menggantikan phpMyAdmin untuk kerja stok harian: (1) PENJELAJAH 177.855 NOMOR — filter 6 dimensi (potongan nomor, operator top-40 berhitung, kategori, status, rentang harga, kode toko) + 5 sortir + 50/halaman sampai 3.558 halaman + ekspor CSV hasil filter sekali klik; (2) SUNTING PER BARIS — editor status/harga/operator/kategori/kode_toko + panel pola baca-saja (run/serial/ekor/harga jual mesin markup) + tombol Hitung Ulang Pola (engine analyze_number) + hapus tunggal ber-confirm; (3) AKSI MASSAL ATAS HASIL FILTER — 4 mode (status / pasang harga / sesuaikan ±% −95 s.d. 300 / hapus), batas aman 20.000 nomor/aksi, konfirmasi manual ketik YA, laporan per store; (4) RIWAYAT PERUBAHAN — audit JSONL data/tmp/db-audit.jsonl (tanpa data pribadi); (5) INFO TABEL — peta 13 kolom numbers (mana bisa diedit, mana mesin pola) + sebaran operator/kategori/harga + jumlah masuk ≤7 hari; (6) MESIN 14 FUNGSI sp_db_* di sp_stock.php — WHERE tunggal ber-parameter (anti-injection, q digit murni), whitelist kolom & sortir, dual-store transaksional sama dengan alat mingguan, MySQL dilewati anggun bila tak tersambung; (7) POLESAN — 24 warna gelap keras era tema-gelap CMS → token var(--panel)/var(--glass), form putih bersih di AURORA; (8) QA NYATA 14 LANGKAH PASS — login 302, filter 1.643 cocok/33 halaman, sunting harga terverifikasi SQLite, restock nomor uji via alat mingguan, massal SOLD terverifikasi, penolakan tanpa YA, repattern, ekspor CSV benar, bulk delete bersih 0 sisa, riwayat 6 entri, info tabel, halaman 3/3558; data asli dipulihkan pasca-QA; repo lokal sempat ter-rollback ke e4e81a5 akibat recycle sandbox → dipulihkan dari origin/main 02672a4 tanpa kehilangan satu pun perubahan. config 11.6.0 | ✅ Rilis |
 | v11.5.1 | 2026-12-02 | FIX LAYOUT — laporan pemilik + screenshot: label 'HARGA MAX (RP)' menumpuk 'URUTKAN' di /katalog — akar: field harga min–max diberi min-width:264px inline di dalam grid auto-fit minmax(158px,1fr) → meluber ke kolom tetangga; perbaikan menyeluruh anti-tumpuk: .select-row>.field{min-width:0}, label overflow-wrap:anywhere, field baru .field-wide (grid-column:span 2; reset 1 kolom di ponsel), catalog.php min-width inline diganti class; uji visual desktop 1366 & ponsel 375 (tanpa geser samping); config 11.5.1 | ✅ Rilis |
 | v11.5.0 | 2026-12-02 | ROBOT SEO — permintaan pemilik ('robot yang terus update agar posisi 1 di Google'): celah ditutup — kunci IndexNow sejak v7 belum punya PENGIRIM → includes/sp_seo_robot.php (kumpul 20 halaman inti + 31 kategori + 5 pasangan + artikel + 60 nomor terbaru → POST api.indexnow.org, throttle 6 jam, log data/tmp/seo-robot.log); KIRIM NYATA SUKSES HTTP 200 (60 URL) di sandbox; tombol PING SEKARANG di /admin (PRG, kartu status + log); cron mingguan scripts/sp_seo_robot.sh (Selasa 03.20 setelah backup) + runner CLI; RSS 2.0 /rss.xml (20 artikel terbaru, Content-Type rss+xml, X-Robots-Tag noindex, link alternate di semua head); i18n grup robot ×10 bahasa; kejujuran mesin didokumenkan: Google TIDAK ikut IndexNow (endpoint ping sitemap mati 2023) — Google ditarik via sitemap lastmod dinamis + GSC; config 11.5.0 | ✅ Rilis |
 | v11.4.0 | 2026-12-02 | MENU RAPIH — permintaan pemilik ("menu kita berantakan"): header 8 item label panjang yang PATAH 2 BARIS di desktop ("Nomor Pasangan", "Cara Pembelian") + jarak tak konsisten + pill bahasa raksasa → struktur baru 5 item induk (Beranda · Katalog · Nomor ▾ · Bantuan ▾ · Kontak): dropdown "Nomor" memuat Operator/4 kategori/Peta Harga/grup Pasangan 4–8 digit, dropdown "Bantuan" memuat Cara/FAQ/Artikel/Peruntukan/Tentang (pola v11.1.0 teruji: hover/focus-within desktop, submenu selalu tampak di drawer mobile, tanpa JS); CSS white-space:nowrap anti-patah + sub-grup dropdown + pill bahasa ringkas kode 2 huruf (nama penuh di dropdown & tooltip); footer 3 kolom REGROUP baru berjudul "Nomor & Kategori"/"Layanan & Alat"/"Bantuan & Legal" — emoji per-tautan dibuang, duplikasi antar kolom dihapus, semua 25 link tetap (SEO aman); i18n kunci baru nav.nomor_menu/help_menu + 3 judul footer × 10 bahasa; SEO lanjutan pasca-99: BreadcrumbList OTOMATIS sitewide untuk 13 halaman yang belum punya (faq/artikel/toko/warna/peta-harga/trending/lencana/bandingkan/izin/privasi/ketentuan/langganan/status) — dedupe aman, halaman ber-breadcrumb eksplisit tak disentuh; docs/roadmap-ke-sempurnaan.md (peta lanjutan pasca-99); CSS v26; config 11.4.0 | ✅ Rilis |
@@ -240,6 +241,47 @@ sp_seo_robot.php, pages/rss.php, pages/admin.php, index.php, header.php,
 scripts/sp_seo_robot_run.php, scripts/sp_seo_robot.sh, lang ×10, config
 (11.5.0). QA: lint PHP bersih; RSS valid (ElementTree, 6 item); /admin 200
 dengan kartu robot (screenshot); sweep rute hijau; SQLite 177.855 utuh.
+
+---
+
+## v11.6.0 — "DATABASE" (2026-12-03)
+
+Permintaan pemilik: atur **seluruh database stok langsung dari CMS** tanpa
+phpMyAdmin. Dibangun tab baru **🗄 Database** (`/cms/database`) dengan tiga
+sub-tampilan: **Jelajah stok**, **Riwayat perubahan**, dan **Info tabel**.
+
+**Jelajah stok** — mesin pencari 177.855 nomor: filter potongan nomor,
+operator (top-40 berhitung nyata), kategori, status, rentang harga, kode
+toko; lima sortir; 50 baris per halaman sampai 3.558 halaman; hasil filter
+langsung diekspor CSV.
+
+**Sunting per baris** — editor lengkap (status, harga, operator, kategori,
+kode toko) + panel pola baca-saja + tombol **Hitung Ulang Pola** (engine
+analisis nomor aplikasi). Setiap penulisan masuk ke **SQLite dan MySQL
+sekaligus** dalam transaksi (laporan per store), cache dibersihkan.
+
+**Aksi massal pada hasil filter** — ubah status / pasang harga sama /
+sesuaikan ±% / hapus untuk semua nomor yang cocok. Jaring pengaman tiga
+lapis: batas 20.000 nomor/aksi, kotak konfirmasi manual "YA", dan audit
+otomatis di Riwayat Perubahan (`data/tmp/db-audit.jsonl`, tanpa data pribadi).
+
+**Info tabel** — peta 13 kolom `numbers` (mana bisa diedit lewat CMS, mana
+mesin pola) + sebaran operator/kategori/rentang harga + nomor masuk ≤7 hari.
+
+Mesin baru: 14 fungsi `sp_db_*` di `includes/sp_stock.php` — WHERE tunggal
+ber-parameter penuh (anti-injection; filter nomor dipaksa murni digit),
+whitelist kolom sunting & sortir, pola dual-store yang sama dengan alat
+mingguan. Polesan bonus: 24 warna gelap keras peninggalan tema gelap di CMS
+diganti token tema (`var(--panel)`, `var(--glass)`) — form & kartu CMS putih
+bersih di tema AURORA.
+
+QA nyata 14 langkah (semua PASS): login → filter 1.643 cocok/33 halaman →
+sunting harga terverifikasi di SQLite → restock nomor uji → aksi massal
+status terverifikasi → penolakan tanpa YA → hitung-ulang pola → sunting
+operator/kategori/toko → ekspor CSV benar → hapus massal bersih (0 sisa) →
+riwayat 6 entri → info tabel → halaman 3/3558. Data asli dipulihkan dari
+backup pasca-QA; repo lokal yang sempat ter-rollback akibat recycle sandbox
+dipulihkan dari origin/main tanpa kehilangan perubahan.
 
 ---
 

@@ -4,10 +4,10 @@ Dashboard kelola stok nomor + sinkronisasi MySQL pemilik
 ==========================================================
 
 ISI PAKET (upload ke public_html, JANGAN di-rename):
-  includes/sp_stock.php          (BARU — mesin stok: tulis ke SQLite + MySQL)
+  includes/sp_stock.php          (v11.6.0: mesin stok + 14 fungsi penjelajah database sp_db_*)
   includes/helpers.php           (fix bug bahasa + katalog sembunyikan terjual)
   includes/layout/header.php     (fix menu bahasa)
-  pages/cms.php                  (tab baru "Stok Mingguan" + fix markup kategori CMS)
+  pages/cms.php                  (v11.6.0: tab "Stok Mingguan" + tab "Database" — atur 177.855 nomor tanpa phpMyAdmin)
   pages/home.php                 (beranda: seksi terbaru hanya nomor tersedia)
   config-local.php               (kredensial MySQL ANDA — sudah terisi, lihat bawah)
   includes/layout/footer.php     (footer: 3 kolom menu diregroup rapi)

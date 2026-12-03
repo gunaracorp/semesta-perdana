@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""sp_pack_full_install.py — v11.5.0 (HAPUS-GANTI PENUH)
+"""sp_pack_full_install.py — v11.6.0 (HAPUS-GANTI PENUH)
 ZIP PEMASANGAN PENUH untuk skenario pemilik: "hapus semua isi cPanel,
 ganti dengan paket baru". Berbeda dari sp_pack_site_zip.py (paket standar):
 - MENYERTAKAN config-local.php milik pemilik (kredensial MySQL + admin_key
@@ -17,7 +17,7 @@ import zipfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/home/z/my-project/download/semesta-perdana-v11.5.1-penuh.zip")
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/home/z/my-project/download/semesta-perdana-v11.6.0-penuh.zip")
 
 EXCLUDE_PREFIX = (".github/", "basmallah-scraper/", ".git")
 EXCLUDE_EXACT = {
@@ -40,7 +40,7 @@ UNTRACKED_RUNTIME = [
 ]
 EXTRA = ["config-local.php"] + CRON_SCRIPTS + UNTRACKED_RUNTIME
 
-BACA_DULU = """SEMESTA PERDANA v11.5.1 — PANDUAN HAPUS-GANTI PENUH (10 menit)
+BACA_DULU = """SEMESTA PERDANA v11.6.0 — PANDUAN HAPUS-GANTI PENUH (10 menit)
 ================================================================
 Paket ini LENGKAP untuk MENGGANTI SELURUH isi public_html:
 semua halaman + aset + database 177.855 nomor (SQLite) + kredensial

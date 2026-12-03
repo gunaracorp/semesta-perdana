@@ -6,7 +6,7 @@
  * dipertahankan persis — aplikasi membaca kunci-kunci ini di seluruh situs.
  */
 return array (
-  'app_version' => '11.5.1',
+  'app_version' => '11.6.0',
   'live' => 
   array (
     'enabled' => true,

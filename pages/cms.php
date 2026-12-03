@@ -57,10 +57,17 @@ function sp_cms_write_php($path, $content, $label, $kind = 'php') {
     return [true, $label . ' tersimpan.'];
 }
 
-/* ---------- STOK v11.3.0: ekspor CSV (sebelum output apa pun) ---------- */
-if (sp_cms_logged() && isset($_GET['export']) && in_array((string)$_GET['export'], ['tersedia', 'terjual', 'semua'], true)) {
+/* ---------- STOK v11.3.0 + DATABASE v11.6.0: ekspor CSV (sebelum output apa pun) ---------- */
+if (sp_cms_logged() && isset($_GET['export'])) {
     require_once SP_BASE_DIR . '/includes/sp_stock.php';
-    sp_stock_export_csv((string)$_GET['export']); /* streams CSV lalu exit */
+    if (in_array((string)$_GET['export'], ['tersedia', 'terjual', 'semua'], true)) {
+        sp_stock_export_csv((string)$_GET['export']); /* streams CSV lalu exit */
+    }
+    /* v11.6.0 DATABASE: ekspor CSV hasil filter penjelajah database */
+    if ((string)$_GET['export'] === 'db') {
+        $f = sp_db_filters_from($_GET);
+        sp_db_export($f); /* streams CSV lalu exit */
+    }
 }
 
 /* ---------- PROSES AKSI POST (dulu, sebelum output apa pun) ---------- */
@@ -288,6 +295,83 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['cms_action
                 }
             }
         }
+    } elseif ($act === 'db_save') {
+        /* v11.6.0 DATABASE: sunting satu nomor dari penjelajah database */
+        require_once SP_BASE_DIR . '/includes/sp_stock.php';
+        $id = (int)($_POST['db_id'] ?? 0);
+        $fields = [];
+        $st = strtoupper(trim((string)($_POST['db_status'] ?? '')));
+        if (in_array($st, ['AVAILABLE', 'RESERVED', 'SOLD', 'HIDDEN'], true)) $fields['status'] = $st;
+        $hRaw = trim((string)($_POST['db_harga'] ?? ''));
+        if ($hRaw !== '' && (int)$hRaw >= 0) $fields['harga'] = (int)$hRaw;
+        $op = preg_replace('/[^A-Za-z0-9 ]/', '', trim((string)($_POST['db_operator'] ?? '')));
+        if ($op !== '') $fields['operator'] = $op;
+        $cat = preg_replace('/[^a-z0-9_]/', '', strtolower(trim((string)($_POST['db_cat'] ?? ''))));
+        if ($cat !== '') $fields['cat_primary'] = $cat;
+        $kd = trim((string)($_POST['db_kode'] ?? ''));
+        if (in_array($kd, (array)($GLOBALS['CFG']['store_codes'] ?? []), true)) $fields['kode_toko'] = $kd;
+        if ($id <= 0 || !$fields) $err = 'Tidak ada perubahan yang valid untuk disimpan.';
+        else {
+            [$okS, $eS, $rep, $tot] = sp_db_save($id, $fields);
+            if (!$okS && $eS !== '') $err = $eS;
+            elseif ($tot === 0) $err = 'Nomor tidak ditemukan / tidak ada yang berubah — ' . sp_stock_report_text($rep);
+            else {
+                sp_stock_clear_cache();
+                sp_db_audit('sunting #' . $id, implode(', ', array_keys($fields)) . ' → ' . $tot . ' baris');
+                $msg = 'Perubahan tersimpan ✓ (' . sp_stock_report_text($rep) . '). Cache halaman dibersihkan.';
+            }
+        }
+    } elseif ($act === 'db_repattern') {
+        /* v11.6.0 DATABASE: hitung ulang kolom pola satu nomor (engine aplikasi) */
+        require_once SP_BASE_DIR . '/includes/sp_stock.php';
+        $id = (int)($_POST['db_id'] ?? 0);
+        [$okS, $eS, $rep, $tot] = sp_db_repattern($id);
+        if (!$okS && $eS !== '') $err = $eS;
+        elseif ($tot === 0) $err = 'Tidak ada kolom pola yang berubah — ' . sp_stock_report_text($rep);
+        else {
+            sp_stock_clear_cache();
+            sp_db_audit('hitung-ulang pola #' . $id, $tot . ' baris');
+            $msg = 'Pola nomor dihitung ulang ✓ (' . sp_stock_report_text($rep) . ').';
+        }
+    } elseif ($act === 'db_delete1') {
+        /* v11.6.0 DATABASE: hapus satu nomor langsung dari penjelajah */
+        require_once SP_BASE_DIR . '/includes/sp_stock.php';
+        $id = (int)($_POST['db_id'] ?? 0);
+        $row = sp_db_row($id);
+        if (!$row) $err = 'Nomor tidak ditemukan di database.';
+        else {
+            [$okS, $eS, $rep, $tot] = sp_stock_delete([(string)$row['nomor']]);
+            if (!$okS && $eS !== '') $err = $eS;
+            elseif ($tot === 0) $err = 'Tidak ada yang terhapus — ' . sp_stock_report_text($rep);
+            else {
+                sp_stock_clear_cache();
+                sp_db_audit('hapus #' . $id, (string)$row['nomor']);
+                $msg = 'Nomor ' . fnum((string)$row['nomor']) . ' dihapus dari katalog ✓ (' . sp_stock_report_text($rep) . ').';
+            }
+        }
+    } elseif ($act === 'db_bulk') {
+        /* v11.6.0 DATABASE: aksi massal atas HASIL FILTER penjelajah —
+           berbatas aman 20.000 nomor/run + konfirmasi manual "YA" + audit */
+        require_once SP_BASE_DIR . '/includes/sp_stock.php';
+        $fB = sp_db_filters_from($_POST);
+        $modeB = (string)($_POST['db_bulk_mode'] ?? '');
+        $valB = trim((string)($_POST['db_bulk_value'] ?? ''));
+        $confirmB = strtoupper(trim((string)($_POST['db_bulk_confirm'] ?? '')));
+        if ($confirmB !== 'YA') $err = 'Konfirmasi wajib: ketik YA pada kotak konfirmasi sebelum menjalankan aksi massal.';
+        elseif (!in_array($modeB, ['status', 'harga_set', 'harga_pct', 'delete'], true)) $err = 'Mode aksi massal tidak dikenal.';
+        elseif ($modeB === 'status' && !in_array($valB, ['AVAILABLE', 'RESERVED', 'SOLD', 'HIDDEN'], true)) $err = 'Status massal tidak sah.';
+        elseif ($modeB === 'harga_set' && (int)$valB < 0) $err = 'Harga massal tidak boleh negatif.';
+        elseif ($modeB === 'harga_pct' && ((int)$valB < -95 || (int)$valB > 300)) $err = 'Persentase harga di luar batas (-95 s.d. 300).';
+        else {
+            [$okS, $eS, $rep, $tot] = sp_db_bulk($fB, $modeB, $valB);
+            if (!$okS && $eS !== '') $err = $eS;
+            elseif ($tot === 0) $err = 'Tidak ada nomor yang terdampak — ' . sp_stock_report_text($rep);
+            else {
+                sp_stock_clear_cache();
+                sp_db_audit('massal ' . $modeB, $tot . ' nomor · filter: ' . substr(json_encode($fB, JSON_UNESCAPED_UNICODE), 0, 140));
+                $msg = 'Aksi massal ' . ['status' => 'ubah status', 'harga_set' => 'pasang harga', 'harga_pct' => 'sesuaikan harga ±%', 'delete' => 'hapus'][$modeB] . ' selesai: ' . number_format((int)$tot, 0, ',', '.') . ' nomor terdampak ✓ (' . sp_stock_report_text($rep) . '). Cache dibersihkan.';
+            }
+        }
     } elseif ($act === 'save_article') {
         $judul = trim((string)($_POST['art_judul'] ?? ''));
         $slugRaw = trim((string)($_POST['art_slug'] ?? ''));
@@ -383,6 +467,7 @@ $spTabs = [
     'pengaturan' => ['Pengaturan Situs', '⚙'],
     'nomor' => ['Nomor & Harga', '☰'],
     'stok' => ['Stok Mingguan', '📦'],
+    'database' => ['Database', '🗄'],
     'artikel' => ['Artikel', '✎'],
     'tampilan' => ['Warna Aksen', '◍'],
     'sandi' => ['Sandi & Akses', '★'],
@@ -404,7 +489,7 @@ layout_header($page);
   .cms-form{display:grid;gap:12px}
   .cms-row{display:grid;grid-template-columns:230px 1fr;gap:12px;align-items:start}
   .cms-row>label{font-size:.84rem;color:var(--muted);padding-top:9px;font-weight:600}
-  .cms-row .inp,.cms-row textarea,.cms-row select{width:100%;max-width:640px;background:rgba(9,6,24,.6);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:9px 12px;font-size:.9rem;font-family:inherit}
+  .cms-row .inp,.cms-row textarea,.cms-row select{width:100%;max-width:640px;background:var(--glass);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:9px 12px;font-size:.9rem;font-family:inherit}
   .cms-row textarea{min-height:88px;font-family:ui-monospace,monospace;font-size:.82rem}
   .cms-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
   .cms-msg{border-radius:12px;padding:11px 16px;font-size:.88rem;font-weight:600;margin-bottom:16px;border:1px solid}
@@ -513,7 +598,7 @@ layout_header($page);
         <span style="display:flex;gap:18px;align-items:center;padding-top:8px;flex-wrap:wrap">
           <label style="display:inline-flex;gap:7px;align-items:center"><input type="checkbox" name="live_enabled" <?= !empty($C['live']['enabled']) ? 'checked' : '' ?>> aktif</label>
           <label style="display:inline-flex;gap:7px;align-items:center"><input type="checkbox" name="live_checkout" <?= !empty($C['live']['checkout']) ? 'checked' : '' ?>> notifikasi checkout</label>
-          <span>Floor: <input type="number" name="live_floor" value="<?= (int)($C['live']['floor'] ?? 0) ?>" min="0" max="999" style="width:80px;background:rgba(9,6,24,.6);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:6px 10px"></span>
+          <span>Floor: <input type="number" name="live_floor" value="<?= (int)($C['live']['floor'] ?? 0) ?>" min="0" max="999" style="width:80px;background:var(--glass);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:6px 10px"></span>
         </span></div>
       <div class="cms-row"><label>Markup harga (%)</label>
         <span style="display:flex;gap:10px;flex-wrap:wrap;padding-top:6px">
@@ -522,7 +607,7 @@ layout_header($page);
              sementara handler membaca markup_ekor88 dst → markup kategori tak
              pernah tersimpan & nilai tersimpan tak tampil. Sekarang kunci dipertahankan. */ ?>
           <?php foreach (array_merge(['default' => 'Default'], array_combine(array_keys($C['markup']['cats']), array_map(function ($k) { return t('cats.' . $k); }, array_keys($C['markup']['cats'])))) as $mk => $ml): ?>
-          <span style="font-size:.8rem;color:var(--muted)"><?= e(is_string($ml) ? $ml : $ml) ?>: <input type="number" name="markup_<?= e($mk) ?>" value="<?= (int)($mk === 'default' ? $C['markup']['default'] : ($C['markup']['cats'][$mk] ?? 0)) ?>" min="0" max="90" style="width:70px;background:rgba(9,6,24,.6);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:6px 8px"></span>
+          <span style="font-size:.8rem;color:var(--muted)"><?= e(is_string($ml) ? $ml : $ml) ?>: <input type="number" name="markup_<?= e($mk) ?>" value="<?= (int)($mk === 'default' ? $C['markup']['default'] : ($C['markup']['cats'][$mk] ?? 0)) ?>" min="0" max="90" style="width:70px;background:var(--glass);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:6px 8px"></span>
           <?php endforeach; ?>
         </span></div>
       <div class="cms-row"><label>Kupon<br><span style="font-weight:400;font-size:.72rem">kode|persen|sd-YYYY-MM-DD|min|catatan</span></label>
@@ -569,7 +654,7 @@ layout_header($page);
     <h3>Cari & edit nomor</h3>
     <p class="hint">Ubah harga (Rp, angka), status, dan kode toko. Tersimpan langsung ke SQLite (dan MySQL bila aktif); cache halaman otomatis dibersihkan. Mode CSV 600 hanya-baca.</p>
     <form method="get" action="<?= e(url('/cms/nomor')) ?>" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
-      <input class="inp" type="text" name="q" value="<?= e($q) ?>" placeholder="Cari potongan nomor, mis. 8881" style="max-width:280px;background:rgba(9,6,24,.6);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:9px 12px">
+      <input class="inp" type="text" name="q" value="<?= e($q) ?>" placeholder="Cari potongan nomor, mis. 8881" style="max-width:280px;background:var(--glass);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:9px 12px">
       <button class="btn btn-ghost btn-sm" type="submit">Cari</button>
     </form>
     <?php if ($res): ?>
@@ -582,13 +667,13 @@ layout_header($page);
         <input type="hidden" name="cms_action" value="save_number">
         <input type="hidden" name="num_id" value="<?= (int)$r['id'] ?>">
         <td style="direction:ltr"><b><?= e(fnum($r['nomor'])) ?></b> <span style="color:var(--dim);font-size:.72rem">#<?= (int)$r['id'] ?></span></td>
-        <td><select name="num_status" style="background:rgba(9,6,24,.6);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:6px 8px">
+        <td><select name="num_status" style="background:var(--glass);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:6px 8px">
           <?php foreach (['AVAILABLE', 'RESERVED', 'SOLD', 'HIDDEN'] as $opt): ?>
           <option value="<?= $opt ?>" <?= $r['status'] === $opt ? 'selected' : '' ?>><?= $opt ?></option>
           <?php endforeach; ?>
         </select></td>
-        <td><input type="number" name="num_harga" value="<?= (int)$r['harga'] ?>" min="0" step="1000" style="width:130px;background:rgba(9,6,24,.6);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:6px 8px"></td>
-        <td><input type="text" name="num_kode" value="<?= e($r['kode_toko']) ?>" maxlength="8" style="width:80px;background:rgba(9,6,24,.6);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:6px 8px"></td>
+        <td><input type="number" name="num_harga" value="<?= (int)$r['harga'] ?>" min="0" step="1000" style="width:130px;background:var(--glass);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:6px 8px"></td>
+        <td><input type="text" name="num_kode" value="<?= e($r['kode_toko']) ?>" maxlength="8" style="width:80px;background:var(--glass);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:6px 8px"></td>
         <td><button class="btn btn-gold btn-sm" type="submit">Simpan</button></td>
         </form>
       </tr>
@@ -615,7 +700,7 @@ layout_header($page);
 ?>
   <style>
     .stok-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0 4px}
-    .stok-stat{background:rgba(9,6,24,.55);border:1px solid var(--line2);border-radius:16px;padding:14px 16px;opacity:0;transform:translateY(10px);animation:stokUp .5s ease forwards}
+    .stok-stat{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:14px 16px;opacity:0;transform:translateY(10px);animation:stokUp .5s ease forwards}
     .stok-stat:nth-child(2){animation-delay:.06s}.stok-stat:nth-child(3){animation-delay:.12s}.stok-stat:nth-child(4){animation-delay:.18s}.stok-stat:nth-child(5){animation-delay:.24s}
     @keyframes stokUp{to{opacity:1;transform:none}}
     .stok-stat b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums;color:var(--ink)}
@@ -677,8 +762,8 @@ layout_header($page);
   <div class="cms-card">
     <h3>🔎 Cari & ubah nomor cepat</h3>
     <form method="get" action="<?= e(url('/cms/stok')) ?>" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
-      <input class="inp" type="text" name="q" value="<?= e($sqGrep) ?>" placeholder="Cari potongan nomor, mis. 6666" style="max-width:240px;background:rgba(9,6,24,.6);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:9px 12px">
-      <select name="st" style="background:rgba(9,6,24,.6);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:9px 12px">
+      <input class="inp" type="text" name="q" value="<?= e($sqGrep) ?>" placeholder="Cari potongan nomor, mis. 6666" style="max-width:240px;background:var(--glass);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:9px 12px">
+      <select name="st" style="background:var(--glass);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:9px 12px">
         <option value="">Semua status</option>
         <?php foreach (['AVAILABLE', 'RESERVED', 'SOLD', 'HIDDEN'] as $opt): ?><option value="<?= $opt ?>" <?= $sst === $opt ? 'selected' : '' ?>><?= $skLbl[$opt] ?></option><?php endforeach; ?>
       </select>
@@ -699,10 +784,10 @@ layout_header($page);
             <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
             <input type="hidden" name="cms_action" value="stok_set">
             <input type="hidden" name="stok_nomor" value="<?= e($r['nomor']) ?>">
-            <select name="stok_status" style="background:rgba(9,6,24,.6);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:6px 8px">
+            <select name="stok_status" style="background:var(--glass);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:6px 8px">
               <?php foreach (['AVAILABLE', 'RESERVED', 'SOLD', 'HIDDEN'] as $opt): ?><option value="<?= $opt ?>" <?= $r['status'] === $opt ? 'selected' : '' ?>><?= $skLbl[$opt] ?></option><?php endforeach; ?>
             </select>
-            <input type="number" name="stok_harga" value="<?= (int)$r['harga'] ?>" min="0" step="1000" title="Kosongkan = harga tak diubah" style="width:120px;background:rgba(9,6,24,.6);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:6px 8px">
+            <input type="number" name="stok_harga" value="<?= (int)$r['harga'] ?>" min="0" step="1000" title="Kosongkan = harga tak diubah" style="width:120px;background:var(--glass);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:6px 8px">
             <button class="btn btn-gold btn-sm" type="submit">Simpan</button>
           </form>
           <form method="post" action="<?= e(url('/cms/stok')) ?>" data-confirm="Hapus nomor <?= e($r['nomor']) ?> secara PERMANEN dari katalog?" style="margin-top:5px">
@@ -768,6 +853,300 @@ layout_header($page);
   })();
   </script>
 
+<?php elseif ($spTab === 'database'):
+  /* v11.6.0 "DATABASE" — penjelajah & pengelola SELURUH stok langsung di CMS:
+     filter multi-dimensi + sort + halaman atas 177 ribu nomor, sunting per
+     baris (status/harga/operator/kategori/toko — dual-store), aksi massal
+     atas HASIL FILTER (batas aman 20.000 + konfirmasi YA + audit), ekspor
+     CSV terfilter, riwayat perubahan, dan info tabel. Tanpa phpMyAdmin. */
+  require_once SP_BASE_DIR . '/includes/sp_stock.php';
+  $v = (string)($_GET['v'] ?? '');
+  $f = sp_db_filters_from($_GET);
+  $pri = sp_stock_primary();
+  $stat = sp_stock_stats();
+  [$mok, $mwhy] = sp_stock_mysql_ok();
+  $opsList = $pri !== null ? sp_db_distinct('operator') : [];
+  $storeCodes = (array)($GLOBALS['CFG']['store_codes'] ?? []);
+  $dbChip = ['AVAILABLE' => 'sk-avail', 'RESERVED' => 'sk-resv', 'SOLD' => 'sk-sold', 'HIDDEN' => 'sk-hid'];
+  $dbLbl = ['AVAILABLE' => 'TERSEDIA', 'RESERVED' => 'RESERVASI', 'SOLD' => 'TERJUAL', 'HIDDEN' => 'SEMBUNYI'];
+  $qsArr = array_filter(['q' => $f['q'], 'op' => $f['op'], 'cat' => $f['cat'], 'st' => $f['st'], 'pmin' => $f['pmin'], 'pmax' => $f['pmax'], 'kd' => $f['kd'], 'sort' => $f['sort'] !== 'baru' ? $f['sort'] : '']);
+  $qs = http_build_query($qsArr);
+  $hal = max(1, (int)($_GET['hal'] ?? 1));
+?>
+  <style>
+    .db-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0 4px}
+    .db-stat{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:14px 16px}
+    .db-stat b{display:block;font-size:1.4rem;font-variant-numeric:tabular-nums;color:var(--ink)}
+    .db-stat span{font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+    .db-subnav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+    .db-subnav a{padding:8px 16px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);font-weight:600;font-size:.85rem;background:var(--glass)}
+    .db-subnav a.cur{color:var(--acc-ink);background:linear-gradient(135deg,var(--acc-hi),var(--acc) 55%,var(--acc-deep));border-color:transparent}
+    .sk-chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.5px}
+    .sk-avail{background:rgba(34,197,94,.16);color:#16a34a}.sk-resv{background:rgba(245,158,11,.18);color:#d97706}
+    .sk-sold{background:rgba(239,68,68,.16);color:#dc2626}.sk-hid{background:rgba(113,113,122,.2);color:#71717a}
+    .stok-src{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .stok-src span{font-size:.74rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
+    .stok-src .on{color:#16a34a;border-color:rgba(34,197,94,.4);background:rgba(34,197,94,.08)}
+    .stok-src .off{color:#dc2626;border-color:rgba(239,68,68,.35);background:rgba(239,68,68,.06)}
+  </style>
+<?php if ($v === 'edit'):
+    $row = sp_db_row((int)($_GET['id'] ?? 0));
+    if (!$row): ?>
+  <div class="cms-card">
+    <h3>Nomor tidak ditemukan</h3>
+    <p class="hint">ID tidak ada di store aktif — mungkin sudah dihapus.</p>
+    <p><a class="btn btn-ghost btn-sm" href="<?= e(url('/cms/database')) ?>">← Kembali ke penjelajah</a></p>
+  </div>
+  <?php else:
+    $catsArr = (string)$row['cats'] === '' ? [] : explode('|', (string)$row['cats']);
+    $jual = sp_display_price(['p' => (float)$row['harga'], 'cats' => $catsArr]);
+    $curCat = (string)$row['cat_primary'];
+    $curKd = (string)$row['kode_toko'];
+  ?>
+  <div class="cms-card">
+    <h3>✎ Sunting nomor <span style="direction:ltr"><?= e(fnum((string)$row['nomor'])) ?></span> <span style="color:var(--dim);font-size:.8rem">#<?= (int)$row['id'] ?></span></h3>
+    <p class="hint">Perubahan ditulis ke SEMUA store yang tersambung (SQLite + MySQL sekaligus = tersinkron), lalu cache halaman dibersihkan otomatis. Kolom pola (kembaran, ekor, dll) tidak disunting manual — gunakan tombol <b>Hitung Ulang Pola</b> di bawah.</p>
+    <form method="post" action="<?= e(url('/cms/database')) ?>">
+      <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+      <input type="hidden" name="cms_action" value="db_save">
+      <input type="hidden" name="db_id" value="<?= (int)$row['id'] ?>">
+      <div class="cms-row"><label>Status katalog</label>
+        <select name="db_status" style="max-width:220px">
+          <?php foreach ($dbLbl as $k => $lbl): ?><option value="<?= e($k) ?>" <?= (string)$row['status'] === $k ? 'selected' : '' ?>><?= e($lbl) ?></option><?php endforeach; ?>
+        </select></div>
+      <div class="cms-row"><label>Harga sumber (Rp)<br><span style="font-weight:400;font-size:.72rem">harga mentah dataset; harga jual etalase dihitung mesin markup</span></label>
+        <input class="inp" type="number" name="db_harga" value="<?= (int)$row['harga'] ?>" min="0" step="1000" style="max-width:200px"></div>
+      <div class="cms-row"><label>Operator</label>
+        <input class="inp" type="text" name="db_operator" value="<?= e((string)$row['operator']) ?>" list="dbOpsList" maxlength="16" style="max-width:200px">
+        <datalist id="dbOpsList"><?php foreach ($opsList as $o): ?><option value="<?= e((string)$o['v']) ?>"><?php endforeach; ?></datalist></div>
+      <div class="cms-row"><label>Kategori utama</label>
+        <select name="db_cat" style="max-width:240px">
+          <?php foreach (sp_cat_meta() as $k => $m): ?><option value="<?= e($k) ?>" <?= $curCat === $k ? 'selected' : '' ?>><?= e(t('cats.' . $k)) ?> (<?= e($k) ?>)</option><?php endforeach; ?>
+        </select></div>
+      <div class="cms-row"><label>Kode toko</label>
+        <select name="db_kode" style="max-width:200px">
+          <?php foreach ($storeCodes as $kc): ?><option value="<?= e($kc) ?>" <?= $curKd === $kc ? 'selected' : '' ?>><?= e($kc) ?></option><?php endforeach; ?>
+        </select></div>
+      <div class="cms-acts"><button class="btn btn-gold" type="submit">💾 Simpan Perubahan</button>
+        <a class="btn btn-ghost btn-sm" href="<?= e(url('/cms/database')) ?>">← Kembali</a></div>
+    </form>
+  </div>
+  <div class="cms-card">
+    <h3>⚙ Pola &amp; aksi lain</h3>
+    <p class="hint">Nilai berikut dihitung mesin analisis nomor — angka hanya referensi.</p>
+    <div style="overflow-x:auto"><table class="cms-table">
+      <tr><th>Pola</th><th>Nilai</th></tr>
+      <tr><td>Kategori (cats lengkap)</td><td><?= e(str_replace('|', ' · ', (string)$row['cats'])) ?: '—' ?></td></tr>
+      <tr><td>Kembaran berjalan (run_d / run_len)</td><td style="direction:ltr"><?= e((string)$row['run_d']) ?: '—' ?> / <?= (int)$row['run_len'] ?></td></tr>
+      <tr><td>Serial / deret (serial_len)</td><td><?= (int)$row['serial_len'] ?></td></tr>
+      <tr><td>Ekor</td><td style="direction:ltr"><?= e((string)($row['ekor'] ?? '')) ?: '—' ?></td></tr>
+      <tr><td>Umur hari (sejak masuk)</td><td><?= (int)$row['umur_hari'] ?></td></tr>
+      <tr><td>Harga jual etalase saat ini</td><td style="direction:ltr">Rp <?= number_format((int)$jual, 0, ',', '.') ?></td></tr>
+    </table></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+      <form method="post" action="<?= e(url('/cms/database')) ?>">
+        <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+        <input type="hidden" name="cms_action" value="db_repattern">
+        <input type="hidden" name="db_id" value="<?= (int)$row['id'] ?>">
+        <button class="btn btn-ghost btn-sm" type="submit">🔄 Hitung Ulang Pola</button>
+      </form>
+      <form method="post" action="<?= e(url('/cms/database')) ?>" data-confirm="Hapus nomor <?= e(fnum((string)$row['nomor'])) ?> secara PERMANEN dari SEMUA store?">
+        <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+        <input type="hidden" name="cms_action" value="db_delete1">
+        <input type="hidden" name="db_id" value="<?= (int)$row['id'] ?>">
+        <button class="btn btn-ghost btn-sm" type="submit" style="color:#dc2626">🗑 Hapus nomor ini</button>
+      </form>
+    </div>
+  </div>
+  <?php endif; ?>
+<?php elseif ($v === 'log'): ?>
+  <div class="db-subnav">
+    <a href="<?= e(url('/cms/database')) ?>">Jelajah stok</a>
+    <a class="cur" href="<?= e(url('/cms/database?v=log')) ?>">Riwayat perubahan</a>
+    <a href="<?= e(url('/cms/database?v=info')) ?>">Info tabel</a>
+  </div>
+  <div class="cms-card">
+    <h3>❢ Riwayat perubahan database</h3>
+    <p class="hint">Catatan otomatis setiap aksi lewat tab ini dan tab Stok Mingguan — suntingan, aksi massal, restock terkait, ekspor. Berkas audit: <code>data/tmp/db-audit.jsonl</code> (tanpa data pribadi).</p>
+    <?php $log = sp_db_log_tail(60); if ($log): ?>
+    <div style="overflow-x:auto"><table class="cms-table">
+      <tr><th style="width:150px">Waktu</th><th style="width:220px">Aksi</th><th>Detail</th></tr>
+      <?php foreach ($log as $ln): $j = json_decode((string)$ln, true); $j = is_array($j) ? $j : []; ?>
+      <tr><td style="direction:ltr;color:var(--muted);font-size:.78rem"><?= e((string)($j['t'] ?? '?')) ?></td>
+          <td><b><?= e((string)($j['a'] ?? '?')) ?></b></td>
+          <td style="color:var(--muted)"><?= e((string)($j['d'] ?? '')) ?></td></tr>
+      <?php endforeach; ?>
+    </table></div>
+    <?php else: ?><p class="m-note">Belum ada perubahan tercatat sejak berkas audit dibuat.</p><?php endif; ?>
+  </div>
+<?php elseif ($v === 'info'):
+    $ext = sp_db_stats_ext();
+?>
+  <div class="db-subnav">
+    <a href="<?= e(url('/cms/database')) ?>">Jelajah stok</a>
+    <a href="<?= e(url('/cms/database?v=log')) ?>">Riwayat perubahan</a>
+    <a class="cur" href="<?= e(url('/cms/database?v=info')) ?>">Info tabel</a>
+  </div>
+  <div class="cms-card">
+    <h3>📊 Sebaran database</h3>
+    <?php if ($ext): ?>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:10px">
+      <div>
+        <p class="hint" style="margin-bottom:6px"><b>Operator</b> (top <?= count($ext['operators']) ?>)</p>
+        <table class="cms-table"><tr><th>Operator</th><th>Jumlah</th><th>Tersedia</th></tr>
+        <?php foreach ($ext['operators'] as $r): ?><tr><td><?= e((string)$r['v']) ?></td><td><?= number_format((int)$r['c'], 0, ',', '.') ?></td><td><?= number_format((int)$r['a'], 0, ',', '.') ?></td></tr><?php endforeach; ?>
+        </table>
+      </div>
+      <div>
+        <p class="hint" style="margin-bottom:6px"><b>Kategori utama</b></p>
+        <table class="cms-table"><tr><th>Kategori</th><th>Jumlah</th><th>Tersedia</th></tr>
+        <?php foreach ($ext['cats'] as $r): ?><tr><td><?= e(t('cats.' . (string)$r['v'])) ?></td><td><?= number_format((int)$r['c'], 0, ',', '.') ?></td><td><?= number_format((int)$r['a'], 0, ',', '.') ?></td></tr><?php endforeach; ?>
+        </table>
+      </div>
+      <div>
+        <p class="hint" style="margin-bottom:6px"><b>Sebaran harga</b> · <b><?= number_format($ext['baru7'], 0, ',', '.') ?></b> nomor masuk ≤7 hari</p>
+        <table class="cms-table"><tr><th>Rentang</th><th>Jumlah</th></tr>
+        <?php foreach ($ext['harga'] as $r): ?><tr><td><?= e((string)$r['b']) ?></td><td><?= number_format((int)$r['c'], 0, ',', '.') ?></td></tr><?php endforeach; ?>
+        </table>
+      </div>
+    </div>
+    <?php else: ?><p class="m-note">Store database tidak aktif.</p><?php endif; ?>
+  </div>
+  <div class="cms-card">
+    <h3>🗺 Peta 13 kolom tabel <code>numbers</code></h3>
+    <p class="hint">Inilah "database" yang dimaksud — satu tabel tunggal berisi seluruh stok. Semua kolom pola dihitung mesin; yang bisa disunting lewat CMS ditandai ✓.</p>
+    <div style="overflow-x:auto"><table class="cms-table">
+      <tr><th>Kolom</th><th>Arti</th><th>Sunting?</th></tr>
+      <tr><td><code>id</code></td><td>Kunci utama baris</td><td>— (otomatis)</td></tr>
+      <tr><td><code>nomor</code></td><td>Nomor ponsel (unik, 9–13 digit)</td><td>— (kunci identitas)</td></tr>
+      <tr><td><code>harga</code></td><td>Harga sumber; harga jual = mesin markup per kategori</td><td>✓ (editor &amp; massal)</td></tr>
+      <tr><td><code>status</code></td><td>AVAILABLE / RESERVED / SOLD / HIDDEN</td><td>✓ (editor, massal, alat mingguan)</td></tr>
+      <tr><td><code>umur_hari</code></td><td>Umur nomor sejak masuk (hari)</td><td>— (otomatis saat restock)</td></tr>
+      <tr><td><code>operator</code></td><td>Telkomsel / Indosat / XL dst (deteksi prefiks)</td><td>✓ (editor)</td></tr>
+      <tr><td><code>cat_primary</code></td><td>Kategori utama (ekor88, kembar, …)</td><td>✓ (editor)</td></tr>
+      <tr><td><code>cats</code></td><td>Semua kategori yang cocok, dipisah |</td><td>— (mesin pola)</td></tr>
+      <tr><td><code>run_d</code> · <code>run_len</code></td><td>Kembaran berjalan: digit &amp; panjangnya</td><td>— (mesin pola)</td></tr>
+      <tr><td><code>serial_len</code></td><td>Panjang deret/serial</td><td>— (mesin pola)</td></tr>
+      <tr><td><code>ekor</code></td><td>Pola ekor spesial</td><td>— (mesin pola)</td></tr>
+      <tr><td><code>kode_toko</code></td><td>Kode toko pemilik nomor (GN dst)</td><td>✓ (editor)</td></tr>
+    </table></div>
+  </div>
+<?php else: /* ---------- jelajah ---------- */
+  $per = 50;
+  [$drows, $dtotal, $dpri] = sp_db_search($f, $per, ($hal - 1) * $per);
+  $dpages = max(1, (int)ceil($dtotal / $per));
+  if ($hal > $dpages) $hal = $dpages;
+?>
+  <div class="db-subnav">
+    <a class="cur" href="<?= e(url('/cms/database')) ?>">Jelajah stok</a>
+    <a href="<?= e(url('/cms/database?v=log')) ?>">Riwayat perubahan</a>
+    <a href="<?= e(url('/cms/database?v=info')) ?>">Info tabel</a>
+  </div>
+  <div class="cms-card">
+    <h3>🗄 Penjelajah database — <?= number_format((int)$stat['total'], 0, ',', '.') ?> nomor</h3>
+    <p class="hint">Semua stok bisa dilihat, disaring, disunting, dan diekspor dari sini — tanpa phpMyAdmin. Angka dihitung langsung dari store aktif.</p>
+    <div class="db-stats">
+      <div class="db-stat"><span>Total stok</span><b><?= number_format((int)$stat['total'], 0, ',', '.') ?></b></div>
+      <div class="db-stat"><span>Tersedia</span><b style="color:#16a34a"><?= number_format((int)$stat['AVAILABLE'], 0, ',', '.') ?></b></div>
+      <div class="db-stat"><span>Reservasi</span><b style="color:#d97706"><?= number_format((int)$stat['RESERVED'], 0, ',', '.') ?></b></div>
+      <div class="db-stat"><span>Terjual</span><b style="color:#dc2626"><?= number_format((int)$stat['SOLD'], 0, ',', '.') ?></b></div>
+      <div class="db-stat"><span>Nilai katalog tersedia</span><b style="font-size:1rem">Rp <?= number_format((int)$stat['nilai_avail'], 0, ',', '.') ?></b></div>
+    </div>
+    <div class="stok-src">
+      <span class="<?= sp_stock_sqlite_ok() ? 'on' : 'off' ?>">SQLite v9: <?= sp_stock_sqlite_ok() ? 'TERSEDIA' : 'tidak aktif' ?></span>
+      <span class="<?= $mok ? 'on' : 'off' ?>" title="<?= e($mwhy) ?>">MySQL semestaperdana_database: <?= $mok ? 'TERSAMBUNG ✓' : 'belum tersambung' ?></span>
+      <span>Setiap perubahan ditulis ke SEMUA store sekaligus</span>
+    </div>
+  </div>
+  <div class="cms-card">
+    <h3>🔎 Filter &amp; sortir</h3>
+    <form method="get" action="<?= e(url('/cms/database')) ?>" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+      <div class="cms-row" style="margin:0"><label>Potongan nomor</label>
+        <input class="inp" type="text" name="q" value="<?= e($f['q']) ?>" placeholder="mis. 6666" inputmode="numeric" style="max-width:160px;background:var(--glass);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:9px 12px"></div>
+      <div class="cms-row" style="margin:0"><label>Operator</label>
+        <select name="op" style="background:var(--glass);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:9px 12px">
+          <option value="">Semua</option>
+          <?php foreach ($opsList as $o): ?><option value="<?= e((string)$o['v']) ?>" <?= $f['op'] === (string)$o['v'] ? 'selected' : '' ?>><?= e((string)$o['v']) ?> (<?= number_format((int)$o['c'], 0, ',', '.') ?>)</option><?php endforeach; ?>
+        </select></div>
+      <div class="cms-row" style="margin:0"><label>Kategori</label>
+        <select name="cat" style="background:var(--glass);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:9px 12px">
+          <option value="">Semua</option>
+          <?php foreach (sp_cat_meta() as $k => $m): ?><option value="<?= e($k) ?>" <?= $f['cat'] === $k ? 'selected' : '' ?>><?= e(t('cats.' . $k)) ?></option><?php endforeach; ?>
+        </select></div>
+      <div class="cms-row" style="margin:0"><label>Status</label>
+        <select name="st" style="background:var(--glass);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:9px 12px">
+          <option value="">Semua</option>
+          <?php foreach ($dbLbl as $k => $lbl): ?><option value="<?= e($k) ?>" <?= $f['st'] === $k ? 'selected' : '' ?>><?= e($lbl) ?></option><?php endforeach; ?>
+        </select></div>
+      <div class="cms-row" style="margin:0"><label>Rentang harga (Rp)</label>
+        <span style="display:flex;gap:6px;align-items:center">
+          <input class="inp" type="number" name="pmin" value="<?= $f['pmin'] > 0 ? (int)$f['pmin'] : '' ?>" placeholder="min" min="0" step="50000" style="width:130px;background:var(--glass);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:9px 12px">
+          <span style="color:var(--muted)">—</span>
+          <input class="inp" type="number" name="pmax" value="<?= $f['pmax'] > 0 ? (int)$f['pmax'] : '' ?>" placeholder="maks" min="0" step="50000" style="width:130px;background:var(--glass);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:9px 12px">
+        </span></div>
+      <div class="cms-row" style="margin:0"><label>Kode toko</label>
+        <select name="kd" style="background:var(--glass);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:9px 12px">
+          <option value="">Semua</option>
+          <?php foreach ($storeCodes as $kc): ?><option value="<?= e($kc) ?>" <?= $f['kd'] === $kc ? 'selected' : '' ?>><?= e($kc) ?></option><?php endforeach; ?>
+        </select></div>
+      <div class="cms-row" style="margin:0"><label>Sortir</label>
+        <select name="sort" style="background:var(--glass);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:9px 12px">
+          <?php foreach (['baru' => 'Terbaru masuk', 'lama' => 'Terlama', 'nomor' => 'Nomor A→Z', 'mahal' => 'Termahal', 'murah' => 'Termurah'] as $sk => $sl): ?><option value="<?= e($sk) ?>" <?= $f['sort'] === $sk ? 'selected' : '' ?>><?= e($sl) ?></option><?php endforeach; ?>
+        </select></div>
+      <div class="cms-acts" style="margin:0"><button class="btn btn-gold btn-sm" type="submit">Terapkan Filter</button>
+        <a class="btn btn-ghost btn-sm" href="<?= e(url('/cms/database')) ?>">Reset</a></div>
+    </form>
+  </div>
+  <div class="cms-card">
+    <h3>⚡ Aksi massal pada hasil filter</h3>
+    <p class="hint">Mengubah banyak nomor sekaligus TANPA menempel daftar: pasang filter di atas sampai jumlahnya pas, lalu pilih aksi di sini. Batas aman <b>20.000 nomor per aksi</b>; wajib ketik <code>YA</code>; setiap aksi tercatat di <a href="<?= e(url('/cms/database?v=log')) ?>">riwayat</a>.</p>
+    <form method="post" action="<?= e(url('/cms/database')) ?>">
+      <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+      <input type="hidden" name="cms_action" value="db_bulk">
+      <?php foreach (['q', 'op', 'cat', 'st', 'pmin', 'pmax', 'kd'] as $fk): ?><input type="hidden" name="<?= e($fk) ?>" value="<?= e((string)$f[$fk]) ?>"><?php endforeach; ?>
+      <p class="hint" style="margin:8px 0">Filter saat ini cocok dengan <b style="color:var(--acc2)"><?= number_format((int)$dtotal, 0, ',', '.') ?> nomor</b><?= $dtotal > 20000 ? ' — <b style="color:#dc2626">melebihi batas aman, perkecil filter</b>' : '' ?>.</p>
+      <div class="cms-row"><label>Aksi</label>
+        <span style="display:flex;gap:16px;flex-wrap:wrap;padding-top:6px">
+          <label style="display:inline-flex;gap:6px;align-items:center"><input type="radio" name="db_bulk_mode" value="status" checked> 🏷 Ubah status</label>
+          <label style="display:inline-flex;gap:6px;align-items:center"><input type="radio" name="db_bulk_mode" value="harga_set"> 💰 Pasang harga sama</label>
+          <label style="display:inline-flex;gap:6px;align-items:center"><input type="radio" name="db_bulk_mode" value="harga_pct"> 📈 Sesuaikan harga ±%</label>
+          <label style="display:inline-flex;gap:6px;align-items:center"><input type="radio" name="db_bulk_mode" value="delete"> 🗑 Hapus dari katalog</label>
+        </span></div>
+      <div class="cms-row"><label>Nilai aksi<br><span style="font-weight:400;font-size:.72rem">ubah status → AVAILABLE / RESERVED / SOLD / HIDDEN · pasang harga → angka rupiah · sesuaikan harga → -95 s.d. 300 (%)</span></label>
+        <input class="inp" type="text" name="db_bulk_value" placeholder="mis. SOLD  ·  1500000  ·  -10" style="max-width:260px;background:var(--glass);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:9px 12px"></div>
+      <div class="cms-row"><label>Konfirmasi — ketik YA</label>
+        <input class="inp" type="text" name="db_bulk_confirm" placeholder="YA" style="max-width:120px;background:var(--glass);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:9px 12px"></div>
+      <div class="cms-acts"><button class="btn btn-gold" type="submit">Jalankan Aksi Massal</button></div>
+    </form>
+  </div>
+  <div class="cms-card">
+    <h3>📋 Hasil — <?= number_format((int)$dtotal, 0, ',', '.') ?> nomor cocok<?= $dpages > 1 ? ' (halaman ' . $hal . '/' . $dpages . ')' : '' ?></h3>
+    <?php if ($qs !== ''): ?><p><a class="btn btn-ghost btn-sm" href="<?= e(url('/cms/database?export=db&' . $qs)) ?>">⬇ Ekspor CSV hasil filter</a></p><?php endif; ?>
+    <?php if ($drows): ?>
+    <div style="overflow-x:auto"><table class="cms-table">
+      <tr><th>Nomor</th><th>Status</th><th>Harga sumber</th><th>Harga jual</th><th>Umur</th><th>Toko</th><th>Aksi</th></tr>
+      <?php foreach ($drows as $r): $rCats = (string)$r['cats'] === '' ? [] : explode('|', (string)$r['cats']); ?>
+      <tr>
+        <td style="direction:ltr"><b><?= e(fnum((string)$r['nomor'])) ?></b> <span style="color:var(--dim);font-size:.72rem">#<?= (int)$r['id'] ?></span><br><span style="color:var(--muted);font-size:.7rem"><?= e((string)$r['operator']) ?><?= (string)$r['cat_primary'] !== '' ? ' · ' . e((string)$r['cat_primary']) : '' ?></span></td>
+        <td><span class="sk-chip <?= $dbChip[$r['status']] ?? '' ?>"><?= e($dbLbl[$r['status']] ?? (string)$r['status']) ?></span></td>
+        <td style="direction:ltr">Rp <?= number_format((int)$r['harga'], 0, ',', '.') ?></td>
+        <td style="direction:ltr">Rp <?= number_format((int)sp_display_price(['p' => (float)$r['harga'], 'cats' => $rCats]), 0, ',', '.') ?></td>
+        <td><?= (int)$r['umur_hari'] ?> hr</td>
+        <td><?= e((string)$r['kode_toko']) ?></td>
+        <td><a class="btn btn-ghost btn-sm" href="<?= e(url('/cms/database?v=edit&id=' . (int)$r['id'])) ?>">✎ Sunting</a></td>
+      </tr>
+      <?php endforeach; ?>
+    </table></div>
+    <?php if ($dpages > 1): ?>
+    <p style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <?php if ($hal > 1): ?><a class="btn btn-ghost btn-sm" href="<?= e(url('/cms/database?' . ($qs ? $qs . '&' : '') . 'hal=' . ($hal - 1))) ?>">← Sebelumnya</a><?php endif; ?>
+      <span style="color:var(--muted);font-size:.8rem">Halaman <?= $hal ?>/<?= $dpages ?></span>
+      <?php if ($hal < $dpages): ?><a class="btn btn-ghost btn-sm" href="<?= e(url('/cms/database?' . ($qs ? $qs . '&' : '') . 'hal=' . ($hal + 1))) ?>">Berikutnya →</a><?php endif; ?>
+    </p>
+    <?php endif; ?>
+    <?php else: ?><p class="m-note">Tidak ada nomor yang cocok dengan filter — longgarkan filter lalu terapkan lagi.</p><?php endif; ?>
+  </div>
+<?php endif; ?>
 <?php elseif ($spTab === 'artikel'): ?>
   <?php
     $editSlug = preg_replace('/[^a-z0-9\-]/', '', (string)($_GET['edit'] ?? ''));
@@ -846,7 +1225,7 @@ layout_header($page);
     <p class="hint">Maks 200 baris terakhir. Kosong = situs sehat.</p>
     <?php $tail = sp_log_tail(50); ?>
     <?php if (!$tail): ?><p class="m-note">Log kosong — tidak ada kejadian.</p><?php else: ?>
-    <div style="background:rgba(9,6,24,.55);border:1px solid var(--line2);border-radius:12px;padding:12px;max-height:340px;overflow:auto">
+    <div style="background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:12px;max-height:340px;overflow:auto">
       <?php foreach ($tail as $ln): ?><div style="font-family:ui-monospace,monospace;font-size:.74rem;color:var(--muted);padding:2px 0"><?= e($ln) ?></div><?php endforeach; ?>
     </div>
     <?php endif; ?>
