@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""sp_pack_full_install.py — v11.6.0 (HAPUS-GANTI PENUH)
+"""sp_pack_full_install.py — v11.6.1 (HAPUS-GANTI PENUH)
 ZIP PEMASANGAN PENUH untuk skenario pemilik: "hapus semua isi cPanel,
 ganti dengan paket baru". Berbeda dari sp_pack_site_zip.py (paket standar):
 - MENYERTAKAN config-local.php milik pemilik (kredensial MySQL + admin_key
@@ -17,7 +17,7 @@ import zipfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/home/z/my-project/download/semesta-perdana-v11.6.0-penuh.zip")
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/home/z/my-project/download/semesta-perdana-v11.6.1-penuh.zip")
 
 EXCLUDE_PREFIX = (".github/", "basmallah-scraper/", ".git")
 EXCLUDE_EXACT = {
@@ -40,7 +40,7 @@ UNTRACKED_RUNTIME = [
 ]
 EXTRA = ["config-local.php"] + CRON_SCRIPTS + UNTRACKED_RUNTIME
 
-BACA_DULU = """SEMESTA PERDANA v11.6.0 — PANDUAN HAPUS-GANTI PENUH (10 menit)
+BACA_DULU = """SEMESTA PERDANA v11.6.1 — PANDUAN HAPUS-GANTI PENUH (10 menit)
 ================================================================
 Paket ini LENGKAP untuk MENGGANTI SELURUH isi public_html:
 semua halaman + aset + database 177.855 nomor (SQLite) + kredensial
@@ -64,8 +64,9 @@ LANGKAH HAPUS-GANTI (cPanel -> File Manager -> public_html):
    folder includes/ BERADA LANGSUNG di public_html.
    (Bila .htaccess tak terlihat: Settings -> Show Hidden Files.)
 4. config-local.php SUDAH IKUT di dalam ZIP — kredensial MySQL-mu
-   langsung nyambung. Bila dulu kamu ganti sandi database, edit
-   file ini (blok 'mysql'). Kalau MySQL bermasalah pun situs TETAP
+   langsung nyambung. config.php v11.6.1 pun sudah berisi pengaturan
+   produksimu (mode MySQL) — TIDAK ADA LAGI yang perlu diedit. Bila
+   dulu kamu ganti sandi database di cPanel, edit blok 'mysql'. Kalau MySQL bermasalah pun situs TETAP
    JALAN lewat SQLite — panel /status akan bilang apa yang kurang.
 5. Buka situsmu:
    - Beranda tertulis "dari 177.855"
