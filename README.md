@@ -1,11 +1,11 @@
-# SEMESTA PERDANA — v12.0.0 ⚙ MESIN OPS
+# SEMESTA PERDANA — v12.1.0 🏷 NAMETAG
 
 **Dunia Nomor Cantik dalam Satu Semesta.**
 Marketplace nomor cantik premium Indonesia — PHP murni, tanpa database wajib,
 tanpa Composer, tanpa build step. Upload ke shared hosting Indonesia dan
 langsung jalan — kini lengkap dengan **CMS Perdana** untuk pemilik.
 
-> Status: **produksi v12.0.0 "MESIN OPS"** — tab baru 🧾 Absensi (kehadiran karyawan, telat otomatis, rekap bulanan) & 💰 Keuangan (penjualan otomatis dari nomor TERJUAL, laporan harian/bulanan hulu-hilir, laba, CSV). Pewaris **v11.6.0 "DATABASE"** — **SELURUH DATABASE STOK KINI DIATUR DARI CMS,
+> Status: **produksi v12.1.0 "NAMETAG"** — tiap karyawan punya **ID Pegawai** (K001, K002, …) + **nametag elektronik** ber-QR (`/nametag?t=…`): kartu bisa dicetak, karyawan **absen mandiri** MASUK/PULANG dari HP-nya, dan admin **absen cepat** via ketik ID / USB scanner (telat otomatis dari 08:00, jam kerja terhitung). Warisan **v12.0.0 "MESIN OPS"**: 🧾 Absensi (kehadiran karyawan, rekap bulanan) & 💰 Keuangan (penjualan otomatis dari nomor TERJUAL, laporan harian/bulanan hulu-hilir, laba, CSV). Pewaris **v11.6.0 "DATABASE"** — **SELURUH DATABASE STOK KINI DIATUR DARI CMS,
 > TANPA PHPMYADMIN** (permintaan pemilik): tab baru **🗄 Database** (`/cms/database`) dengan
 > **penjelajah 177.855 nomor** (filter 6 dimensi: potongan nomor/operator/kategori/status/
 > rentang harga/kode toko + 5 sortir + 3.558 halaman), **sunting per baris** (status, harga,

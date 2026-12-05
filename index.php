@@ -162,6 +162,7 @@ $ROUTES = [
     ['#^/toko(?:/([A-Za-z0-9\-]+))?$#', 'toko'],
     ['#^/langganan$#',           'langganan'],
     ['#^/lencana$#',             'lencana'],
+    ['#^/nametag$#',             'nametag'], /* v12.1.0: nametag elektronik karyawan + absen mandiri */
     ['#^/trending$#',            'trending'],
     ['#^/tasikmalaya$#',         'lokal'],
     ['#^/out/([0-9]+)$#',        'out'],

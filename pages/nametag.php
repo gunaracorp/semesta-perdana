@@ -1,0 +1,128 @@
+<?php
+/* ============================================================
+   SEMESTA PERDANA — v12.1.0 "NAMETAG"
+   pages/nametag.php — KARTU PEGAWAI ELEKTRONIK + ABSEN MANDIRI.
+   Halaman publik ber-token (?t=32hex): karyawan membuka tautan
+   pribadinya di HP untuk absen MASUK/PULANG sendiri; kartu bisa
+   dicetak (🖨️) untuk dilaminating / dipajang di toko.
+   Tanpa login: TOKEN adalah kuncinya (32 hex acak) — admin dapat
+   membuat tautan baru kapan saja dari CMS › Absensi › Karyawan
+   (🔄 regen token). POST dibatasi rate-limit per IP (20/jam).
+   Data yang tampil: nama, ID Pegawai, jabatan — tanpa data lain.
+   ============================================================ */
+require_once SP_BASE_DIR . '/includes/sp_absensi.php';
+
+$tokN = (string)($_REQUEST['t'] ?? '');
+$kN = $tokN !== '' ? sp_abs_karyawan_by_token($tokN) : null;
+
+$page = [
+    'title' => 'Nametag Pegawai — SEMESTA PERDANA',
+    'desc'  => 'Kartu pegawai elektronik: QR kehadiran & absen mandiri masuk/pulang.',
+    'path'  => '/nametag', 'nav' => '', 'body_class' => 'page-nametag',
+];
+layout_header($page);
+
+$pesanN = '';
+$okN = null;
+if ($kN && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+    if (!sp_rate_limit('nametag-absen', 20, 3600)) {
+        $pesanN = 'Terlalu banyak percobaan dari perangkat ini — tunggu sebentar lagi.'; $okN = false;
+    } else {
+        $aksiN = (string)($_POST['aksi'] ?? '');
+        if ($aksiN === 'masuk' || $aksiN === 'pulang') {
+            [$okN, $pesanN] = sp_abs_scan($tokN, $aksiN);
+        } else {
+            $pesanN = 'Aksi tidak dikenal.'; $okN = false;
+        }
+    }
+}
+?>
+<?php if (!$kN): ?>
+<div class="container" style="padding-top:40px">
+  <div style="max-width:460px;margin:40px auto;background:var(--panel,#fff);border:1px solid var(--line2,#e5e1f0);border-radius:20px;padding:32px;text-align:center">
+    <div style="font-size:3rem">🏷️</div>
+    <h1 style="font-size:1.3rem;margin:12px 0 8px">Tautan nametag tidak berlaku</h1>
+    <p style="color:var(--muted,#71717a);font-size:.9rem;line-height:1.6">Tautan ini salah, sudah dibuat ulang oleh admin (tombol 🔄 di CMS), atau karyawan sedang dinonaktifkan.<br>Minta admin membuka <b>CMS › Absensi › Karyawan</b> lalu kirimkan tautan terbaru.</p>
+    <p style="margin-top:16px"><a class="btn btn-ghost" href="<?= e(url('/')) ?>">← Kembali ke beranda</a></p>
+  </div>
+</div>
+<?php else:
+$rowN = sp_abs_today_row((int)$kN['id']);
+$masukN = (string)($rowN['jam_masuk'] ?? '');
+$keluarN = (string)($rowN['jam_keluar'] ?? '');
+$statusN = (string)($rowN['status'] ?? '');
+$qN = $masukN === '' ? 'masuk' : ($keluarN === '' ? 'pulang' : '');
+?>
+<div class="container" style="padding-top:24px">
+  <div class="nametag-wrap">
+    <div class="nametag-card">
+      <div class="nt-brand"><span class="nt-logo">💎</span> SEMESTA PERDANA</div>
+      <div class="nt-sub">KARTU PEGAWAI ELEKTRONIK</div>
+      <div class="nt-name"><?= e((string)$kN['nama']) ?></div>
+      <div class="nt-meta"><?= e((string)$kN['kode']) ?><?= (string)$kN['jabatan'] !== '' ? ' · ' . e((string)$kN['jabatan']) : '' ?></div>
+      <div id="nt-qr"></div>
+      <div class="nt-hint">QR = tautan kartu ini · absen mandiri di dalamnya</div>
+    </div>
+    <div class="nt-panel">
+      <h1 style="font-size:1.15rem;margin:0 0 4px">Absensi hari ini — <?= e(date('Y-m-d')) ?></h1>
+      <p class="nt-server">Jam server saat halaman dibuka: <b><?= e(date('H:i')) ?></b> · batas jam masuk <?= e(sp_abs_jam_masuk()) ?></p>
+      <?php if ($pesanN !== ''): ?>
+        <p class="nt-msg" style="color:<?= $okN ? '#16a34a' : '#dc2626' ?>"><?= e($pesanN) ?></p>
+      <?php endif; ?>
+      <div class="nt-times">
+        <div class="nt-time"><span>Masuk</span><b><?= $masukN !== '' ? e($masukN) : '—' ?></b></div>
+        <div class="nt-time"><span>Pulang</span><b><?= $keluarN !== '' ? e($keluarN) : '—' ?></b></div>
+        <?php if ($statusN !== '' && $statusN !== 'HADIR'): ?><div class="nt-time"><span>Status</span><b><?= e($statusN) ?></b></div><?php endif; ?>
+      </div>
+      <?php if ($qN !== ''): ?>
+      <form method="post" action="<?= e(url('/nametag?t=' . urlencode($tokN))) ?>">
+        <input type="hidden" name="t" value="<?= e($tokN) ?>">
+        <input type="hidden" name="aksi" value="<?= e($qN) ?>">
+        <button class="nt-btn <?= $qN === 'masuk' ? 'nt-in' : 'nt-out' ?>" type="submit">
+          <?= $qN === 'masuk' ? '🟢 ABSEN MASUK SEKARANG' : '🔴 ABSEN PULANG SEKARANG' ?>
+        </button>
+      </form>
+      <p class="nt-note"><?= $qN === 'masuk' ? 'Tekan sekali saat mulai bekerja — jam dicatat otomatis; telat dihitung dari batas ' . e(sp_abs_jam_masuk()) . '.' : 'Tekan sekali saat pulang — jam kerja hari ini dihitung otomatis.' ?></p>
+      <?php else: ?>
+      <p class="nt-note" style="color:#16a34a">✓ Lengkap — sudah absen masuk &amp; pulang hari ini. Sampai jumpa besok!</p>
+      <?php endif; ?>
+      <p style="margin:18px 0 0"><button class="btn btn-ghost nt-print" type="button" onclick="window.print()">🖨️ Cetak kartu ini</button></p>
+      <p class="nt-note" style="font-size:.72rem;color:var(--dim,#a1a1aa)">Simpan tautan ini di HP-mu (bookmark / shortcut layar utama). Jangan dibagikan — siapa pun yang memegang tautan bisa mengabsenkanmu.</p>
+    </div>
+  </div>
+</div>
+<script src="<?= e(url('/assets/js/qrcode.min.js')) ?>"></script>
+<script>
+new QRCode(document.getElementById('nt-qr'), {
+  text: <?= json_encode(url('/nametag?t=' . $tokN)) ?>,
+  width: 148, height: 148, colorDark: '#1a1a2e', colorLight: '#ffffff',
+  correctLevel: QRCode.CorrectLevel.M
+});
+</script>
+<style>
+  .nametag-wrap{display:grid;grid-template-columns:minmax(260px,320px) 1fr;gap:22px;max-width:860px;margin:0 auto;align-items:start}
+  .nametag-card{background:linear-gradient(160deg,#1a1a2e 0%,#232244 60%,#2d2a5e 100%);border-radius:22px;padding:26px 22px;text-align:center;color:#fff;box-shadow:0 10px 30px rgba(26,26,46,.35)}
+  .nt-brand{font-weight:800;letter-spacing:2px;font-size:.95rem}
+  .nt-logo{font-size:1.1rem}
+  .nt-sub{font-size:.62rem;letter-spacing:3px;color:#c9b968;margin:8px 0 16px}
+  .nt-name{font-size:1.45rem;font-weight:800;line-height:1.2}
+  .nt-meta{font-size:.85rem;color:#c9b968;margin:4px 0 16px;letter-spacing:1px}
+  #nt-qr{background:#fff;display:inline-block;padding:10px;border-radius:14px}
+  #nt-qr img,#nt-qr canvas{display:block}
+  .nt-hint{font-size:.66rem;color:rgba(255,255,255,.65);margin-top:10px}
+  .nt-panel{background:var(--panel,#fff);border:1px solid var(--line2,#e5e1f0);border-radius:20px;padding:22px 24px}
+  .nt-server{color:var(--muted,#71717a);font-size:.78rem;margin:0 0 12px}
+  .nt-msg{background:rgba(0,0,0,.04);border-radius:12px;padding:10px 14px;font-size:.9rem}
+  .nt-times{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 16px}
+  .nt-time{background:rgba(0,0,0,.04);border-radius:14px;padding:12px 14px}
+  .nt-time span{display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted,#71717a)}
+  .nt-time b{font-size:1.3rem;font-variant-numeric:tabular-nums}
+  .nt-btn{width:100%;border:0;border-radius:16px;padding:16px;font-size:1.05rem;font-weight:800;letter-spacing:1px;cursor:pointer;color:#fff}
+  .nt-in{background:linear-gradient(135deg,#16a34a,#15803d)}
+  .nt-out{background:linear-gradient(135deg,#dc2626,#b91c1c)}
+  .nt-note{font-size:.8rem;color:var(--muted,#71717a);margin:10px 0 0;line-height:1.5}
+  @media (max-width:640px){.nametag-wrap{grid-template-columns:1fr}}
+  @media print{header,footer,nav{display:none!important}.nt-print{display:none!important}.nametag-wrap{grid-template-columns:1fr;max-width:420px}body{background:#fff}}
+</style>
+<?php endif;
+layout_footer($page);

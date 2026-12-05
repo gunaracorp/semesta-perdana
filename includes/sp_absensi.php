@@ -1,11 +1,16 @@
 <?php
 /* ============================================================
-   SEMESTA PERDANA — v12.0.0 "MESIN OPS"
+   SEMESTA PERDANA — v12.1.0 "NAMETAG"
    includes/sp_absensi.php — MESIN ABSENSI (kehadiran karyawan)
    untuk CMS Perdana (/cms/absensi).
 
    Fitur:
-   - Daftar karyawan (nama, jabatan, WhatsApp, aktif/nonaktif)
+   - Daftar karyawan (ID Pegawai, nama, jabatan, WhatsApp, aktif/nonaktif)
+   - v12.1.0: ID Pegawai unik per karyawan (K001, K002, … atau custom
+     2–12 huruf/angka) + token tautan pribadi → KARTU NAMETAG ELEKTRONIK
+     (halaman publik /nametag?t=…): kartu digital dgn QR yang bisa
+     dicetak / dibuka di HP karyawan, dan ABSEN MANDIRI masuk & pulang.
+     CMS juga dapat ABSEN CEPAT: ketik ID atau scan QR via USB scanner.
    - Absen harian per karyawan: HADIR / IZIN / SAKIT / CUTI / ALPHA
      + jam masuk & jam pulang; keterlambatan dihitung otomatis
      (batas jam masuk 08:00) dalam menit.
@@ -35,11 +40,15 @@ function sp_abs_tables_sqlite() {
         "CREATE TABLE IF NOT EXISTS sp_karyawan (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             nama TEXT NOT NULL,
+            kode TEXT DEFAULT '',
+            token TEXT DEFAULT '',
             jabatan TEXT DEFAULT '',
             wa TEXT DEFAULT '',
             aktif INTEGER NOT NULL DEFAULT 1,
             dibuat TEXT DEFAULT ''
         )",
+        "CREATE INDEX IF NOT EXISTS ix_kar_kode ON sp_karyawan(kode)",
+        "CREATE INDEX IF NOT EXISTS ix_kar_token ON sp_karyawan(token)",
         "CREATE TABLE IF NOT EXISTS sp_absensi (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             karyawan_id INTEGER NOT NULL,
@@ -61,11 +70,15 @@ function sp_abs_tables_mysql() {
         "CREATE TABLE IF NOT EXISTS sp_karyawan (
             id INT AUTO_INCREMENT PRIMARY KEY,
             nama VARCHAR(60) NOT NULL,
+            kode VARCHAR(16) DEFAULT '',
+            token VARCHAR(64) DEFAULT '',
             jabatan VARCHAR(60) DEFAULT '',
             wa VARCHAR(16) DEFAULT '',
             aktif INT NOT NULL DEFAULT 1,
             dibuat VARCHAR(16) DEFAULT ''
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+        "CREATE INDEX ix_kar_kode ON sp_karyawan(kode)",
+        "CREATE INDEX ix_kar_token ON sp_karyawan(token)",
         "CREATE TABLE IF NOT EXISTS sp_absensi (
             id INT AUTO_INCREMENT PRIMARY KEY,
             karyawan_id INT NOT NULL,
@@ -94,12 +107,41 @@ function sp_abs_ensure($store) {
                 throw $e;
             }
         }
+        /* v12.1.0: migrasi kolom kode+token utk instalasi lama, lalu
+           backfill ID Pegawai & token bagi baris yang belum punya */
+        sp_abs_migrate_columns($store, sp_stock_pdo_for($store));
         $done[$store] = true;
         return true;
     } catch (Throwable $e) {
         sp_abs_log('DDL ' . $store . ' gagal: ' . $e->getMessage());
         return false;
     }
+}
+/* ---------- v12.1.0 migrasi: kolom kode + token + backfill ---------- */
+function sp_abs_migrate_columns($store, $pdo) {
+    try {
+        $have = [];
+        if ($store === 'sqlite') {
+            foreach ((array)$pdo->query('PRAGMA table_info(sp_karyawan)')->fetchAll() as $c) $have[(string)$c['name']] = true;
+        } else {
+            foreach ((array)$pdo->query('SHOW COLUMNS FROM sp_karyawan')->fetchAll() as $c) $have[(string)$c['Field']] = true;
+        }
+        if (empty($have)) return;
+        if (!isset($have['kode']))  $pdo->exec($store === 'sqlite' ? "ALTER TABLE sp_karyawan ADD COLUMN kode TEXT DEFAULT ''" : "ALTER TABLE sp_karyawan ADD COLUMN kode VARCHAR(16) DEFAULT ''");
+        if (!isset($have['token'])) $pdo->exec($store === 'sqlite' ? "ALTER TABLE sp_karyawan ADD COLUMN token TEXT DEFAULT ''" : "ALTER TABLE sp_karyawan ADD COLUMN token VARCHAR(64) DEFAULT ''");
+        foreach ((array)$pdo->query("SELECT id FROM sp_karyawan WHERE kode IS NULL OR kode = '' OR token IS NULL OR token = '' ORDER BY id")->fetchAll() as $r) {
+            $q = $pdo->prepare('UPDATE sp_karyawan SET kode = ?, token = ? WHERE id = ?');
+            $q->execute([sp_abs_next_kode($pdo), bin2hex(random_bytes(16)), (int)$r['id']]);
+        }
+    } catch (Throwable $e) { sp_abs_log('migrasi kolom: ' . $e->getMessage()); }
+}
+/* ID Pegawai berikutnya: K001, K002, … (angka terbesar + 1) */
+function sp_abs_next_kode($pdo) {
+    $max = 0;
+    foreach ((array)$pdo->query("SELECT kode FROM sp_karyawan WHERE kode LIKE 'K%'")->fetchAll() as $r) {
+        if (preg_match('/^K(\d+)$/i', (string)$r['kode'], $m)) $max = max($max, (int)$m[1]);
+    }
+    return 'K' . str_pad((string)($max + 1), 3, '0', STR_PAD_LEFT);
 }
 function sp_abs_stores() {
     $out = [];
@@ -137,27 +179,54 @@ function sp_abs_karyawan_list($aktifOnly = false) {
         return (array)$q->fetchAll();
     } catch (Throwable $e) { sp_abs_log('list karyawan: ' . $e->getMessage()); return []; }
 }
-function sp_abs_karyawan_add($nama, $jabatan, $wa) {
+function sp_abs_karyawan_add($nama, $jabatan, $wa, $kode = '') {
     $nama = trim((string)$nama); $jabatan = mb_substr(trim((string)$jabatan), 0, 60);
     $wa = preg_replace('/\D/', '', (string)$wa);
     if ($nama === '' || mb_strlen($nama) > 40) return [false, 'Nama 1–40 karakter.'];
+    $kodeIn = strtoupper(trim((string)$kode));
+    if ($kodeIn !== '' && !preg_match('/^[A-Z0-9\-]{2,12}$/', $kodeIn)) return [false, 'ID Pegawai: 2–12 huruf/angka/tanda minus (mis. K004 atau SP-1).'];
+    $pri = sp_stock_primary();
+    if ($pri === null || !sp_abs_ensure($pri)) return [false, 'Tidak ada store siap (SQLite/MySQL mati).'];
+    $pdoPri = sp_stock_pdo_for($pri);
+    if ($kodeIn !== '') {
+        try {
+            $q = $pdoPri->prepare('SELECT id FROM sp_karyawan WHERE UPPER(kode) = ?'); $q->execute([$kodeIn]);
+            if ($q->fetchColumn()) return [false, 'ID Pegawai ' . $kodeIn . ' sudah dipakai karyawan lain.'];
+        } catch (Throwable $e) { sp_abs_log('cek kode: ' . $e->getMessage()); }
+    } else {
+        $kodeIn = sp_abs_next_kode($pdoPri);
+    }
+    $tok = bin2hex(random_bytes(16));
     $stores = sp_abs_stores(); if (!$stores) return [false, 'Tidak ada store siap (SQLite/MySQL mati).'];
     $ok = false;
     foreach ($stores as $pdo) {
         try {
-            $q = $pdo->prepare('INSERT INTO sp_karyawan (nama, jabatan, wa, aktif, dibuat) VALUES (?, ?, ?, 1, ?)');
-            $q->execute([$nama, $jabatan, mb_substr($wa, 0, 16), date('Y-m-d H:i')]);
+            $q = $pdo->prepare('INSERT INTO sp_karyawan (nama, kode, token, jabatan, wa, aktif, dibuat) VALUES (?, ?, ?, ?, ?, 1, ?)');
+            $q->execute([$nama, $kodeIn, $tok, $jabatan, mb_substr($wa, 0, 16), date('Y-m-d H:i')]);
             $ok = true;
         } catch (Throwable $e) { sp_abs_log('add karyawan: ' . $e->getMessage()); }
     }
-    if ($ok) sp_abs_audit('tambah karyawan', $nama . ($jabatan !== '' ? ' · ' . $jabatan : ''));
-    return [$ok, $ok ? 'Karyawan ' . $nama . ' ditambahkan (' . count($stores) . ' store).' : 'Semua store gagal.'];
+    if ($ok) sp_abs_audit('tambah karyawan', $kodeIn . ' · ' . $nama . ($jabatan !== '' ? ' · ' . $jabatan : ''));
+    return [$ok, $ok ? 'Karyawan ' . $nama . ' ditambahkan — ID Pegawai ' . $kodeIn . ' (' . count($stores) . ' store).' : 'Semua store gagal.'];
 }
-/* $fields whitelist: nama, jabatan, wa, aktif */
+/* $fields whitelist: nama, kode, jabatan, wa, aktif */
 function sp_abs_karyawan_set($id, array $fields) {
     $id = (int)$id;
     $allowed = [];
     if (isset($fields['nama'])) { $n = trim((string)$fields['nama']); if ($n === '' || mb_strlen($n) > 40) return [false, 'Nama 1–40 karakter.']; $allowed['nama'] = $n; }
+    if (isset($fields['kode'])) {
+        $kk = strtoupper(trim((string)$fields['kode']));
+        if ($kk !== '' && !preg_match('/^[A-Z0-9\-]{2,12}$/', $kk)) return [false, 'ID Pegawai: 2–12 huruf/angka/tanda minus.'];
+        if ($kk !== '') {
+            $pri = sp_stock_primary();
+            if ($pri !== null && sp_abs_ensure($pri)) {
+                try { $q = sp_stock_pdo_for($pri)->prepare('SELECT id FROM sp_karyawan WHERE UPPER(kode) = ? AND id != ?'); $q->execute([$kk, $id]);
+                      if ($q->fetchColumn()) return [false, 'ID Pegawai ' . $kk . ' sudah dipakai karyawan lain.']; }
+                catch (Throwable $e) { sp_abs_log('cek kode set: ' . $e->getMessage()); }
+            }
+        }
+        $allowed['kode'] = $kk;
+    }
     if (isset($fields['jabatan'])) $allowed['jabatan'] = mb_substr(trim((string)$fields['jabatan']), 0, 60);
     if (isset($fields['wa'])) $allowed['wa'] = mb_substr(preg_replace('/\D/', '', (string)$fields['wa']), 0, 16);
     if (isset($fields['aktif'])) $allowed['aktif'] = ((int)$fields['aktif'] === 1) ? 1 : 0;
@@ -187,6 +256,94 @@ function sp_abs_karyawan_del($id) {
     }
     if ($ok) sp_abs_audit('hapus karyawan #' . $id, 'riwayat absensi dipertahankan');
     return [$ok, $ok ? 'Karyawan dihapus (riwayat absensi tetap tersimpan).' : 'Tidak ada yang terhapus.'];
+}
+
+/* ---------- v12.1.0 NAMETAG: token tautan pribadi & absen mandiri ---------- */
+/* cari karyawan AKTIF berdasar token tautan pribadi (32 hex) */
+function sp_abs_karyawan_by_token($token) {
+    $token = strtolower(trim((string)$token));
+    if (!preg_match('/^[a-f0-9]{32}$/', $token)) return null;
+    $pri = sp_stock_primary(); if ($pri === null || !sp_abs_ensure($pri)) return null;
+    try {
+        $q = sp_stock_pdo_for($pri)->prepare('SELECT * FROM sp_karyawan WHERE token = ? AND aktif = 1');
+        $q->execute([$token]);
+        $r = $q->fetch();
+        return $r ? (array)$r : null;
+    } catch (Throwable $e) { sp_abs_log('by_token: ' . $e->getMessage()); return null; }
+}
+/* buat token baru (tautan nametag lama mati) */
+function sp_abs_token_regen($id) {
+    $id = (int)$id;
+    if ($id <= 0) return [false, 'ID tidak sah.'];
+    $tok = bin2hex(random_bytes(16));
+    $stores = sp_abs_stores(); $ok = false;
+    foreach ($stores as $pdo) {
+        try {
+            $q = $pdo->prepare('UPDATE sp_karyawan SET token = ? WHERE id = ?');
+            $q->execute([$tok, $id]);
+            if ($q->rowCount()) $ok = true;
+        } catch (Throwable $e) { sp_abs_log('regen: ' . $e->getMessage()); }
+    }
+    if ($ok) sp_abs_audit('regen token karyawan #' . $id, 'tautan nametag lama tidak berlaku');
+    return [$ok, $ok ? 'Token baru dibuat — tautan nametag lama tidak berlaku lagi.' : 'Tidak ada yang berubah.'];
+}
+/* resolve input bebas → karyawan: "K001", "k1", URL nametag (token diekstrak), token polos */
+function sp_abs_resolve_input($input) {
+    $s = trim((string)$input);
+    if ($s === '') return null;
+    if (preg_match('/([a-f0-9]{32})/i', $s, $m)) {
+        $k = sp_abs_karyawan_by_token($m[1]);
+        if ($k) return $k;
+    }
+    $kode = strtoupper(preg_replace('/[^A-Za-z0-9\-]/', '', $s));
+    if ($kode === '') return null;
+    $pri = sp_stock_primary(); if ($pri === null || !sp_abs_ensure($pri)) return null;
+    try {
+        $q = sp_stock_pdo_for($pri)->prepare('SELECT * FROM sp_karyawan WHERE UPPER(kode) = ?');
+        $q->execute([$kode]);
+        $r = $q->fetch();
+        return $r ? (array)$r : null;
+    } catch (Throwable $e) { sp_abs_log('resolve: ' . $e->getMessage()); return null; }
+}
+/* baris absensi hari ini di store utama (utk halaman nametag) */
+function sp_abs_today_row($kid) {
+    $pri = sp_stock_primary(); if ($pri === null || !sp_abs_ensure($pri)) return null;
+    try {
+        $q = sp_stock_pdo_for($pri)->prepare('SELECT * FROM sp_absensi WHERE karyawan_id = ? AND tanggal = ?');
+        $q->execute([(int)$kid, date('Y-m-d')]);
+        $r = $q->fetch();
+        return $r ? (array)$r : null;
+    } catch (Throwable $e) { sp_abs_log('today_row: ' . $e->getMessage()); return null; }
+}
+/* ABSEN via scan/ketik: aksi 'masuk' | 'pulang' | '' (dipilih otomatis) */
+function sp_abs_scan($input, $aksi = '') {
+    $k = sp_abs_resolve_input($input);
+    if (!$k) return [false, 'ID Pegawai / tautan nametag tidak dikenal.'];
+    if ((int)$k['aktif'] !== 1) return [false, 'Karyawan ' . $k['nama'] . ' berstatus NONAKTIF — aktifkan dulu di tab Karyawan.'];
+    $tgl = date('Y-m-d'); $now = date('H:i'); $kid = (int)$k['id'];
+    $row = sp_abs_today_row($kid);
+    $masuk = (string)($row['jam_masuk'] ?? '');
+    $keluar = (string)($row['jam_keluar'] ?? '');
+    $status = (string)($row['status'] ?? '');
+    $cat = (string)($row['catatan'] ?? '');
+    if ($aksi !== 'masuk' && $aksi !== 'pulang') $aksi = ($masuk === '') ? 'masuk' : 'pulang';
+    if ($aksi === 'masuk') {
+        if ($status !== '' && $status !== 'HADIR') return [false, $k['nama'] . ' hari ini sudah dicatat ' . $status . ' — ubah manual di tab Absen Hari Ini bila keliru.'];
+        if ($masuk !== '') return [false, $k['nama'] . ' sudah absen MASUK jam ' . $masuk . ' hari ini.'];
+        [$ok, $p] = sp_abs_mark(['tanggal' => $tgl, 'karyawan_id' => $kid, 'status' => 'HADIR', 'jam_masuk' => $now, 'jam_keluar' => '', 'catatan' => $cat !== '' ? $cat : 'Absen masuk (nametag)']);
+        if (!$ok) return [false, $p];
+        sp_abs_audit('scan masuk', $tgl . ' · ' . $k['kode'] . ' · ' . $k['nama'] . ' · ' . $now);
+        $telat = strtotime('1970-01-01T' . $now . ':00') > strtotime('1970-01-01T' . sp_abs_jam_masuk() . ':00');
+        return [true, $k['nama'] . ' — absen MASUK ' . $now . ' tersimpan' . ($telat ? ' (telat dihitung otomatis dari ' . sp_abs_jam_masuk() . ')' : '') . '.'];
+    }
+    if ($masuk === '') return [false, $k['nama'] . ' belum absen MASUK hari ini — tidak bisa absen pulang.'];
+    if ($keluar !== '') return [false, $k['nama'] . ' sudah absen PULANG jam ' . $keluar . ' hari ini.'];
+    [$ok, $p] = sp_abs_mark(['tanggal' => $tgl, 'karyawan_id' => $kid, 'status' => 'HADIR', 'jam_masuk' => $masuk, 'jam_keluar' => $now, 'catatan' => $cat]);
+    if (!$ok) return [false, $p];
+    $min = strtotime('1970-01-01T' . $now . ':00') - strtotime('1970-01-01T' . $masuk . ':00');
+    $dur = $min > 0 ? ' · jam kerja ' . floor($min / 60) . ' jam ' . ($min % 60) . ' menit' : '';
+    sp_abs_audit('scan pulang', $tgl . ' · ' . $k['kode'] . ' · ' . $k['nama'] . ' · ' . $now);
+    return [true, $k['nama'] . ' — absen PULANG ' . $now . ' tersimpan' . $dur . '.'];
 }
 
 /* ---------- absen harian ---------- */
@@ -266,7 +423,7 @@ function sp_abs_day($tgl) {
         foreach ((array)$q->fetchAll() as $r) $rows[(int)$r['karyawan_id']] = $r;
         foreach ($kry as $id => $k) {
             $r = $rows[$id] ?? null;
-            $out[] = ['id' => (int)$k['id'], 'nama' => (string)$k['nama'], 'jabatan' => (string)$k['jabatan'],
+            $out[] = ['id' => (int)$k['id'], 'kode' => (string)$k['kode'], 'nama' => (string)$k['nama'], 'jabatan' => (string)$k['jabatan'],
                       'aktif' => (int)$k['aktif'],
                       'status' => $r ? (string)$r['status'] : '',
                       'jam_masuk' => $r ? (string)$r['jam_masuk'] : '',
@@ -277,7 +434,7 @@ function sp_abs_day($tgl) {
         /* karyawan yang sudah dihapus tapi punya riwayat hari ini tetap tampil */
         foreach ($rows as $kid => $r) {
             if (!isset($kry[(int)$kid])) {
-                $out[] = ['id' => 0, 'nama' => (string)$r['nama'] . ' (dihapus)', 'jabatan' => '', 'aktif' => 0,
+                $out[] = ['id' => 0, 'kode' => '', 'nama' => (string)$r['nama'] . ' (dihapus)', 'jabatan' => '', 'aktif' => 0,
                           'status' => (string)$r['status'], 'jam_masuk' => (string)$r['jam_masuk'],
                           'jam_keluar' => (string)$r['jam_keluar'], 'telat_menit' => (int)$r['telat_menit'],
                           'catatan' => (string)$r['catatan']];
@@ -302,7 +459,8 @@ function sp_abs_rekap($bulan) {
         foreach ((array)$q->fetchAll() as $r) {
             $kid = (int)$r['karyawan_id'];
             if (!isset($acc[$kid])) {
-                $acc[$kid] = ['nama' => (isset($kry[$kid]) ? (string)$kry[$kid]['nama'] : (string)$r['nama']),
+                $acc[$kid] = ['kode' => isset($kry[$kid]) ? (string)$kry[$kid]['kode'] : '',
+                              'nama' => (isset($kry[$kid]) ? (string)$kry[$kid]['nama'] : (string)$r['nama']),
                               'jabatan' => isset($kry[$kid]) ? (string)$kry[$kid]['jabatan'] : '',
                               'HADIR' => 0, 'IZIN' => 0, 'SAKIT' => 0, 'CUTI' => 0, 'ALPHA' => 0,
                               'telat_kali' => 0, 'telat_menit' => 0, 'kerja_menit' => 0];
@@ -329,8 +487,8 @@ function sp_abs_export_csv($bulan) {
     header('Content-Type: text/csv; charset=utf-8');
     header('Content-Disposition: attachment; filename="absensi-' . $bulan . '.csv"');
     $out = fopen('php://output', 'w');
-    fputcsv($out, ['nama', 'jabatan', 'hadir', 'telat_kali', 'telat_menit', 'izin', 'sakit', 'cuti', 'alpha', 'jam_kerja_jam']);
-    foreach ($rows as $r) fputcsv($out, [$r['nama'], $r['jabatan'], $r['HADIR'], $r['telat_kali'], $r['telat_menit'], $r['IZIN'], $r['SAKIT'], $r['CUTI'], $r['ALPHA'], round($r['kerja_menit'] / 60, 1)]);
+    fputcsv($out, ['id_pegawai', 'nama', 'jabatan', 'hadir', 'telat_kali', 'telat_menit', 'izin', 'sakit', 'cuti', 'alpha', 'jam_kerja_jam']);
+    foreach ($rows as $r) fputcsv($out, [$r['kode'], $r['nama'], $r['jabatan'], $r['HADIR'], $r['telat_kali'], $r['telat_menit'], $r['IZIN'], $r['SAKIT'], $r['CUTI'], $r['ALPHA'], round($r['kerja_menit'] / 60, 1)]);
     fclose($out);
     sp_abs_audit('ekspor csv rekap', $bulan . ' · ' . count($rows) . ' karyawan');
     exit;

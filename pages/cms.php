@@ -384,7 +384,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['cms_action
     } elseif ($act === 'abs_karyawan_add') {
         /* v12.0.0 MESIN OPS — absensi: tambah karyawan */
         require_once SP_BASE_DIR . '/includes/sp_absensi.php';
-        [$okA, $pA] = sp_abs_karyawan_add((string)($_POST['abs_nama'] ?? ''), (string)($_POST['abs_jabatan'] ?? ''), (string)($_POST['abs_wa'] ?? ''));
+        [$okA, $pA] = sp_abs_karyawan_add((string)($_POST['abs_nama'] ?? ''), (string)($_POST['abs_jabatan'] ?? ''), (string)($_POST['abs_wa'] ?? ''), (string)($_POST['abs_kode'] ?? ''));
         $okA ? $msg = $pA : $err = $pA;
     } elseif ($act === 'abs_karyawan_set') {
         /* v12.0.0 MESIN OPS — absensi: ubah data / aktif-nonaktif karyawan */
@@ -393,6 +393,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['cms_action
         if (isset($_POST['abs_nama'])) $fields['nama'] = (string)$_POST['abs_nama'];
         if (isset($_POST['abs_jabatan'])) $fields['jabatan'] = (string)$_POST['abs_jabatan'];
         if (isset($_POST['abs_wa'])) $fields['wa'] = (string)$_POST['abs_wa'];
+        if (isset($_POST['abs_kode'])) $fields['kode'] = (string)$_POST['abs_kode'];
         $fields['aktif'] = isset($_POST['abs_aktif']) ? 1 : 0;
         [$okA, $pA] = sp_abs_karyawan_set((int)($_POST['abs_id'] ?? 0), $fields);
         $okA ? $msg = $pA : $err = $pA;
@@ -413,6 +414,16 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['cms_action
         require_once SP_BASE_DIR . '/includes/sp_absensi.php';
         $mAll = trim((string)($_POST['abs_masuk'] ?? ''));
         [$okA, $pA] = sp_abs_mark_all((string)($_POST['abs_tanggal'] ?? ''), $mAll !== '' ? $mAll : sp_abs_jam_masuk());
+        $okA ? $msg = $pA : $err = $pA;
+    } elseif ($act === 'abs_scan') {
+        /* v12.1.0 NAMETAG — absen cepat: ketik ID Pegawai / scan QR nametag (USB scanner) */
+        require_once SP_BASE_DIR . '/includes/sp_absensi.php';
+        [$okA, $pA] = sp_abs_scan((string)($_POST['abs_input'] ?? ''));
+        $okA ? $msg = $pA : $err = $pA;
+    } elseif ($act === 'abs_token_regen') {
+        /* v12.1.0 NAMETAG — buat token tautan pribadi baru (tautan lama mati) */
+        require_once SP_BASE_DIR . '/includes/sp_absensi.php';
+        [$okA, $pA] = sp_abs_token_regen((int)($_POST['abs_id'] ?? 0));
         $okA ? $msg = $pA : $err = $pA;
     } elseif ($act === 'fin_add') {
         /* v12.0.0 MESIN OPS — keuangan: input manual penjualan / biaya */
@@ -1250,18 +1261,19 @@ layout_header($page);
 <?php if ($vA === 'karyawan'): $kry = sp_abs_karyawan_list(false); ?>
   <div class="cms-card">
     <h3>👥 Daftar karyawan — <?= count($kry) ?> orang</h3>
-    <p class="hint">Tambah, ubah, atau hapus karyawan. Menghapus karyawan TIDAK menghapus riwayat absensinya — rekap bulan lama tetap terbaca. Karyawan nonaktif tidak muncul di tombol "Semua HADIR".</p>
+    <p class="hint">Tiap karyawan otomatis mendapat <b>ID Pegawai</b> unik (K001, K002, … — boleh custom, mis. SP-1) dan <b>nametag elektronik</b>: klik <b>🏷️ Buka</b> untuk melihat/mencetak kartu QR-nya — karyawan bisa <b>absen mandiri</b> (masuk &amp; pulang) dari tautan itu di HP-nya. Tombol 🔄 membuat tautan baru bila HP karyawan hilang. Menghapus karyawan TIDAK menghapus riwayat absensinya.</p>
     <form method="post" action="<?= e(url('/cms/absensi')) ?>" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px">
       <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
       <input type="hidden" name="cms_action" value="abs_karyawan_add">
       <div class="cms-row" style="margin:0"><label>Nama</label><input class="inp" type="text" name="abs_nama" required maxlength="40" placeholder="mis. Budi" style="max-width:170px"></div>
+      <div class="cms-row" style="margin:0"><label>ID Pegawai</label><input class="inp" type="text" name="abs_kode" maxlength="12" placeholder="kosong = otomatis" style="max-width:140px;text-transform:uppercase"></div>
       <div class="cms-row" style="margin:0"><label>Jabatan</label><input class="inp" type="text" name="abs_jabatan" maxlength="60" placeholder="mis. Sales" style="max-width:140px"></div>
       <div class="cms-row" style="margin:0"><label>WA (62…)</label><input class="inp" type="text" name="abs_wa" maxlength="16" placeholder="62812…" style="max-width:140px;direction:ltr"></div>
       <div class="cms-acts" style="margin:0"><button class="btn btn-gold btn-sm" type="submit">+ Tambah Karyawan</button></div>
     </form>
     <?php if ($kry): ?>
     <div style="overflow-x:auto"><table class="cms-table">
-      <tr><th>Nama</th><th>Jabatan</th><th>WhatsApp</th><th>Status</th><th>Aksi</th></tr>
+      <tr><th>Nama</th><th>ID Pegawai</th><th>Jabatan</th><th>WhatsApp</th><th>Nametag</th><th>Status</th><th>Aksi</th></tr>
       <?php foreach ($kry as $k): ?>
       <tr>
         <form method="post" action="<?= e(url('/cms/absensi')) ?>">
@@ -1269,8 +1281,16 @@ layout_header($page);
         <input type="hidden" name="cms_action" value="abs_karyawan_set">
         <input type="hidden" name="abs_id" value="<?= (int)$k['id'] ?>">
         <td><input class="inp" type="text" name="abs_nama" value="<?= e((string)$k['nama']) ?>" maxlength="40" required style="max-width:160px"></td>
+        <td><input class="inp" type="text" name="abs_kode" value="<?= e((string)$k['kode']) ?>" maxlength="12" style="max-width:90px;text-transform:uppercase"></td>
         <td><input class="inp" type="text" name="abs_jabatan" value="<?= e((string)$k['jabatan']) ?>" maxlength="60" style="max-width:130px"></td>
         <td><input class="inp" type="text" name="abs_wa" value="<?= e((string)$k['wa']) ?>" maxlength="16" style="max-width:120px;direction:ltr"></td>
+        <td style="white-space:nowrap"><a class="btn btn-ghost btn-sm" href="<?= e(url('/nametag?t=' . urlencode((string)$k['token']))) ?>" target="_blank" rel="noopener">🏷️ Buka</a>
+          <form method="post" action="<?= e(url('/cms/absensi')) ?>" style="display:inline" data-confirm="Buat token baru? Tautan nametag LAMA tidak berlaku lagi.">
+            <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+            <input type="hidden" name="cms_action" value="abs_token_regen">
+            <input type="hidden" name="abs_id" value="<?= (int)$k['id'] ?>">
+            <button class="btn btn-ghost btn-sm" type="submit" title="Tautan baru">🔄</button>
+          </form></td>
         <td><label style="display:inline-flex;gap:6px;align-items:center;font-size:.8rem"><input type="checkbox" name="abs_aktif" <?= (int)$k['aktif'] === 1 ? 'checked' : '' ?>> aktif</label></td>
         <td style="white-space:nowrap"><button class="btn btn-gold btn-sm" type="submit">Simpan</button>
         </form>
@@ -1315,9 +1335,10 @@ layout_header($page);
     </div>
     <?php if ($rekap): ?>
     <div style="overflow-x:auto"><table class="cms-table">
-      <tr><th>Karyawan</th><th>Hadir</th><th>Telat</th><th>Izin</th><th>Sakit</th><th>Cuti</th><th>Alpha</th><th>Jam kerja</th></tr>
+      <tr><th>ID</th><th>Karyawan</th><th>Hadir</th><th>Telat</th><th>Izin</th><th>Sakit</th><th>Cuti</th><th>Alpha</th><th>Jam kerja</th></tr>
       <?php foreach ($rekap as $rk): ?>
       <tr>
+        <td style="color:var(--muted);font-size:.78rem"><?= e((string)$rk['kode']) ?></td>
         <td><b><?= e((string)$rk['nama']) ?></b><?= (string)$rk['jabatan'] !== '' ? '<br><span style="color:var(--muted);font-size:.72rem">' . e((string)$rk['jabatan']) . '</span>' : '' ?></td>
         <td style="color:#16a34a;font-weight:700"><?= (int)$rk['HADIR'] ?></td>
         <td><?= (int)$rk['telat_kali'] ?>× · <?= (int)$rk['telat_menit'] ?> mnt</td>
@@ -1332,6 +1353,16 @@ layout_header($page);
     <?php else: ?><p class="m-note">Belum ada data absensi untuk <?= e($bulanA) ?> — isi absen di sub-tab <b>Absen Hari Ini</b>.</p><?php endif; ?>
   </div>
 <?php else: $day = sp_abs_day($tglA); ?>
+  <div class="cms-card">
+    <h3>⏱ Absen cepat — ketik ID / scan nametag</h3>
+    <p class="hint">Ketik <b>ID Pegawai</b> (mis. <b>K001</b>) atau scan QR nametag karyawan dengan <b>USB scanner</b> ke kolom ini, lalu tekan Enter. Mesin otomatis mencatat <b>MASUK</b> (bila belum absen) atau <b>PULANG</b> (bila sudah masuk); keterlambatan dihitung dari <?= e(sp_abs_jam_masuk()) ?>.</p>
+    <form method="post" action="<?= e(url('/cms/absensi')) ?>" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+      <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+      <input type="hidden" name="cms_action" value="abs_scan">
+      <div class="cms-row" style="margin:0"><label>ID Pegawai / QR</label><input class="inp" type="text" name="abs_input" maxlength="120" placeholder="K001 — atau scan QR nametag" style="max-width:230px" autofocus></div>
+      <div class="cms-acts" style="margin:0"><button class="btn btn-gold btn-sm" type="submit">⏱ Absen Sekarang</button></div>
+    </form>
+  </div>
   <div class="cms-card">
     <h3>🗓 Absensi <?= e($tglA) ?></h3>
     <p class="hint">Pilih status lalu simpan. Isi <b>jam masuk &amp; pulang</b> untuk status Hadir — keterlambatan dihitung OTOMATIS dari batas <?= e(sp_abs_jam_masuk()) ?> (maks. 480 menit). Status selain Hadir mengabaikan jam. Tombol <b>Semua HADIR</b> mengisi semua karyawan aktif sekaligus.</p>
@@ -1354,7 +1385,7 @@ layout_header($page);
       <tr><th>Karyawan</th><th>Status kini</th><th>Status</th><th>Jam masuk</th><th>Jam pulang</th><th>Catatan</th><th></th></tr>
       <?php foreach ($day as $d): $isAktif = (int)$d['aktif'] === 1 && (int)$d['id'] > 0; ?>
       <tr>
-        <td><b><?= e((string)$d['nama']) ?></b><?= (string)$d['jabatan'] !== '' ? '<br><span style="color:var(--muted);font-size:.72rem">' . e((string)$d['jabatan']) . '</span>' : '' ?><?= !$isAktif ? ' <span class="abs-chip" style="background:rgba(113,113,122,.2);color:#71717a">nonaktif</span>' : '' ?>
+        <td><b><?= e((string)$d['nama']) ?></b><?= (string)$d['kode'] !== '' ? ' <span style="color:var(--muted);font-size:.72rem;direction:ltr">' . e((string)$d['kode']) . '</span>' : '' ?><?= (string)$d['jabatan'] !== '' ? '<br><span style="color:var(--muted);font-size:.72rem">' . e((string)$d['jabatan']) . '</span>' : '' ?><?= !$isAktif ? ' <span class="abs-chip" style="background:rgba(113,113,122,.2);color:#71717a">nonaktif</span>' : '' ?>
         <?php if ((int)$d['telat_menit'] > 0): ?><br><span class="abs-chip" style="background:rgba(245,158,11,.18);color:#d97706">telat <?= (int)$d['telat_menit'] ?> mnt</span><?php endif; ?></td>
         <td><?php if ((string)$d['status'] !== ''): ?><span class="abs-chip" style="background:<?= e($absBg[(string)$d['status']] ?? 'rgba(113,113,122,.2)') ?>;color:<?= e($absInk[(string)$d['status']] ?? '#71717a') ?>"><?= e($hlabel[(string)$d['status']] ?? (string)$d['status']) ?></span><?php else: ?><span style="color:var(--dim);font-size:.75rem">belum diabsen</span><?php endif; ?></td>
         <?php if ($isAktif): ?>
