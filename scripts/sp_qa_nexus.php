@@ -193,7 +193,7 @@ sama($lb2, '', 'abs_cell status asing → kosong');
 
 /* ---------- 5. HEALTH ---------- */
 $h = sp_nexus_health();
-sama($h['versi'], '14.0.0', 'health membaca versi 14.0.0');
+sama($h['versi'], '14.1.0', 'health membaca versi 14.1.0');
 sama($h['sqlite_ok'], true, 'health sqlite OK');
 ok(isset($h['log_err']) && isset($h['tmp_kb']) && isset($h['php']), 'health membawa log/tmp/php');
 

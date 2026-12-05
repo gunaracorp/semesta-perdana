@@ -187,6 +187,24 @@ function sp_nexus_leaderboard($bulan, $nowTs = null) {
     return $out;
 }
 
+/* ---------- v14.1.0: ekspor CSV papan skor (stream + exit) ----------
+   Kolom lengkap utk rapat penilaian/gaji: peringkat + skor 0-100 +
+   seluruh rincian kehadiran. Mengikuti pola sp_abs_export_csv. */
+function sp_nexus_export_csv($bulan, $nowTs = null) {
+    if (!sp_nexus_bulan_ok((string)$bulan)) $bulan = date('Y-m');
+    $lead = sp_nexus_leaderboard($bulan, $nowTs);
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="papan-skor-' . $bulan . '.csv"');
+    $out = fopen('php://output', 'w');
+    fputcsv($out, ['peringkat', 'id_pegawai', 'nama', 'jabatan', 'skor', 'hadir_hari', 'kehadiran_persen', 'telat_kali', 'telat_menit', 'izin', 'sakit', 'cuti', 'alpha', 'jam_kerja_jam']);
+    foreach ($lead as $ix => $l) {
+        fputcsv($out, [$ix + 1, $l['kode'], $l['nama'], $l['jabatan'], $l['skor'], $l['hadir'], $l['pct'], $l['telat_kali'], $l['telat_menit'], $l['izin'], $l['sakit'], $l['cuti'], $l['alpha'], $l['jam']]);
+    }
+    fclose($out);
+    sp_abs_audit('ekspor csv papan skor', $bulan . ' · ' . count($lead) . ' karyawan');
+    exit;
+}
+
 /* ---------- rentetan hari HADIR terakhir (dihitung dari kemarin; hari ini boleh belum) ---------- */
 function sp_nexus_streak($kid, $nowTs = null) {
     $ts = $nowTs === null ? time() : (int)$nowTs;

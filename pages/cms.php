@@ -77,6 +77,11 @@ if (sp_cms_logged() && isset($_GET['export'])) {
         require_once SP_BASE_DIR . '/includes/sp_finance.php';
         sp_fin_export_csv(sp_fin_filters_from($_GET));
     }
+    /* v14.1.0 NEXUS: ekspor CSV papan skor (rank + skor 0-100 + detail kinerja) */
+    if ((string)$_GET['export'] === 'skor') {
+        require_once SP_BASE_DIR . '/includes/sp_nexus.php';
+        sp_nexus_export_csv((string)($_GET['bulan'] ?? date('Y-m')));
+    }
 }
 
 /* ---------- PROSES AKSI POST (dulu, sebelum output apa pun) ---------- */
@@ -162,6 +167,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['cms_action
         else $new['canonical_base'] = rtrim($cb, '/');
         if ($err === '') {
             $new['per_page'] = $i('per_page', 12, 4, 48);
+            /* v14.1.0 NEXUS: target penjualan bulanan kini bisa diedit pemilik
+               langsung dari CMS (0 = otomatis 110% bulan lalu) */
+            $new['nexus']['target_bulanan'] = max(0, min(9999999999, (int)($_POST['nexus_target'] ?? 0)));
             $new['live']['enabled'] = isset($_POST['live_enabled']);
             $new['live']['checkout'] = isset($_POST['live_checkout']);
             $new['live']['floor'] = $i('live_floor', 0, 0, 999);
@@ -781,6 +789,10 @@ layout_header($page);
       <div style="color:var(--acc)">
         <?= sp_nexus_svg_area($nxSer, 760, 210, 'nxmain') ?>
         <p class="hint" style="margin:6px 0 0">7 hari terakhir: <b>Rp <?= number_format((int)$nx['pen7'], 0, ',', '.') ?></b> · <?= (int)$nx['unit7'] ?> unit · rata <b>Rp <?= number_format((int)round($rata7), 0, ',', '.') ?></b>/hari</p>
+        <div style="margin-top:8px;color:var(--acc2);max-width:300px">
+          <?= sp_nexus_svg_bars(array_slice(array_column($nxSer, 'unit'), -7), 300, 52, 'nxunit') ?>
+          <p class="hint" style="margin:4px 0 0">Unit terjual — 7 hari terakhir (batang per hari)</p>
+        </div>
       </div>
       <div>
         <div style="display:flex;gap:14px;align-items:center">
@@ -903,6 +915,8 @@ layout_header($page);
       <div class="cms-row"><label>WA admin (62…)</label><input class="inp" type="text" name="wa_admin" value="<?= e($C['wa_admin']) ?>" maxlength="16"></div>
       <div class="cms-row"><label>Domain kanonik</label><input class="inp" type="text" name="canonical_base" value="<?= e($C['canonical_base']) ?>" placeholder="https://domain"></div>
       <div class="cms-row"><label>Nomor per halaman</label><input class="inp" type="number" name="per_page" value="<?= (int)$C['per_page'] ?>" min="4" max="48"></div>
+      <div class="cms-row"><label>Target penjualan bulanan<br><span style="font-weight:400;font-size:.72rem">Rupiah · 0 = otomatis (110% bulan lalu) · tampil di dashboard NEXUS</span></label>
+        <input class="inp" type="number" name="nexus_target" value="<?= (int)($C['nexus']['target_bulanan'] ?? 0) ?>" min="0" max="9999999999" step="100000" style="max-width:240px" inputmode="numeric"></div>
       <div class="cms-row"><label>Widget pengunjung live</label>
         <span style="display:flex;gap:18px;align-items:center;padding-top:8px;flex-wrap:wrap">
           <label style="display:inline-flex;gap:7px;align-items:center"><input type="checkbox" name="live_enabled" <?= !empty($C['live']['enabled']) ? 'checked' : '' ?>> aktif</label>
@@ -1647,6 +1661,7 @@ layout_header($page);
       <input type="hidden" name="v" value="skor">
       <div class="cms-row" style="margin:0"><label>Bulan</label><input class="inp" type="month" name="bulan" value="<?= e($bulanS) ?>"></div>
       <button class="btn btn-ghost btn-sm" type="submit">Tampilkan</button>
+      <a class="btn btn-ghost btn-sm" href="<?= e(url('/cms/absensi?export=skor&bulan=' . $bulanS)) ?>">⬇ CSV</a>
     </form>
     <?php if ($pod): ?>
     <div class="sk-podium">

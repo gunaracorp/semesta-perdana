@@ -1,4 +1,4 @@
-# SEMESTA PERDANA — v14.0.0 ⌘ NEXUS COMMAND
+# SEMESTA PERDANA — v14.1.0 ⌘ NEXUS COMMAND
 
 <p align="center">
   <img src="assets/readme/banner.svg" alt="SEMESTA PERDANA — banner beranimasi" width="100%"/>
@@ -18,18 +18,18 @@ animasi, tanpa layanan berbayar.
   <img alt="PHP" src="https://img.shields.io/badge/PHP-8.3-777bb4?style=for-the-badge&logo=php&logoColor=white"/>
   <img alt="dataset" src="https://img.shields.io/badge/Dataset-177.855%20nomor-22d3ee?style=for-the-badge"/>
   <img alt="bahasa" src="https://img.shields.io/badge/Bahasa-10%20(1%20RTL)-fbbf24?style=for-the-badge"/>
-  <img alt="QA" src="https://img.shields.io/badge/QA-78%2B56%20PASS%2F0%20FAIL-34d399?style=for-the-badge"/>
+  <img alt="QA" src="https://img.shields.io/badge/QA-78%2B61%20PASS%2F0%20FAIL-34d399?style=for-the-badge"/>
 </p>
 
 <p align="center">
   <img src="assets/readme/nexus-preview.svg" alt="Pratinjau animasi dashboard NEXUS COMMAND" width="100%"/>
 </p>
 
-> **Status: produksi v14.0.0 "NEXUS COMMAND"** — permintaan pemilik
+> **Status: produksi v14.1.0 "NEXUS COMMAND"** — permintaan pemilik
 > *"dashboard admin, karyawan, dan owner wajib futuristik & fungsional —
 > terutama owner"* — terpenuhi dengan satu mesin baru (`includes/sp_nexus.php`),
 > dashboard owner yang dibangun ulang total, fitur karyawan yang naik kelas,
-> 2 bug laten yang dibasmi di akar, dan QA tiga lapis (78 + 56 asersi,
+> 2 bug laten yang dibasmi di akar, dan QA tiga lapis (78 + 61 asersi,
 > 0 gagal).
 
 ---
@@ -134,7 +134,8 @@ ikut berganti tanpa sentuh kode.
 - Dashboard owner 8 kartu (lihat tabel di atas), papan skor + heatmap absensi,
   nametag Rekorku + streak + jam live, Nexus radar di `/admin`, gerbang login
   aurora, 3 bug dibasmi, harness QA baru `scripts/sp_qa_nexus.php` (78 asersi).
-- Kunci config baru: `nexus.target_bulanan` (Rupiah; `0` = otomatis).
+- v14.1.0: Target Bulanan kini diedit langsung dari CMS › Pengaturan · mini-bar unit 7 hari di kartu Radar · ekspor CSV Papan Skor (⬇ CSV).
+- Kunci config: `nexus.target_bulanan` (Rupiah; `0` = otomatis).
 </details>
 
 <details>
@@ -259,7 +260,7 @@ tidak pernah menggagalkan aksi utama · audit JSONL tanpa data pribadi.
 3. Pengaturan produksi pemilik tinggal di `config-local.php` (lihat
    `config-local.php.example` + `docs/CONFIG-LOCAL.md`).
 
-**Pengaturan v14 baru:** target bulanan dashboard — di `config-local.php`:
+**Pengaturan v14:** target bulanan dashboard — kini cukup dari **CMS › Pengaturan** (field Target Penjualan Bulanan), atau via `config-local.php`:
 
 ```php
 'nexus' => array('target_bulanan' => 25000000), // 0 = otomatis (110% bulan lalu)
@@ -295,10 +296,10 @@ Dokumentasi lengkap: [`docs/PANDUAN-DEPLOY.md`](docs/PANDUAN-DEPLOY.md) ·
    izin-tak-memutus, papan skor terurut, heatmap, timeline 4 sumber, SVG
    clamp, tanggal/bulan absurd ditolak, regresi fungsi lama; dijalankan pada
    SALINAN DB terisolasi — repo pristina)
-3. SMOKE HTTP     end-to-end PHP 8.3 built-in server                    → 56 PASS / 0 FAIL
+3. SMOKE HTTP     end-to-end PHP 8.3 built-in server                    → 61 PASS / 0 FAIL
    (login CMS → dashboard NEXUS → tambah karyawan → absen scan → papan skor
-   → nametag nyata + Rekorku + pulang → fin_add + CSV → otomasi Mode UJI →
-   8 tab → logout → CSRF palsu ditolak → 0 warning/fatal)
+   → nametag nyata + Rekorku + pulang → fin_add + CSV → simpan Target via CMS
+   → ekspor CSV skor → otomasi Mode UJI → 8 tab → logout → CSRF ditolak → 0 warning)
 ```
 
 CI (`deploy.yml`) menjalankan lint di **versi PHP yang sama dengan produksi
@@ -358,6 +359,7 @@ Riwayat lengkap, transparan, satu sumber kebenaran: **[WORKLOG.md](WORKLOG.md)**
 
 | Versi | Judul | 
 |---|---|
+| **v14.1.0** | ⌘ **NEXUS PELANGKAPAN** — target bulanan dari CMS, mini-bar unit, ekspor CSV papan skor |
 | **v14.0.0** | ⌘ **NEXUS COMMAND** — pusat komando pemilik, papan skor karyawan, nametag pintar, 3 bug dibasmi |
 | v13.0.0 | 🤖 FUTURA 2045 — foto profil, korir WhatsApp, Sentinel Pagi, Aura |
 | v12.1.0 | 🏷️ NAMETAG — ID Pegawai + kartu QR + absen mandiri |
