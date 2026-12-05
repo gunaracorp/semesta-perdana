@@ -11,6 +11,7 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 
 | Versi | Tanggal | Judul Upgrade | Status |
 |---|---|---|---|
+| v15.1.0 | 2026-12-05 | KATALOG RAPIH (permintaan pemilik: "upgrade fitur2 katalog, tidak bisa ketika klik kategori katalog"). 3 bug dibasmi di lingkungan hidup: (1) `?cat=` ber-SLUG (ekor-88, pola-ab-ab, …) dibuang diam-diam → katalog menampilkan SEMUA 177.855 nomor seolah filter tidak jalan → slug dipetakan balik via cat_by_slug (ekor-88 = 7.793 ✓); (2) submenu kategori header tak terjangkau di layar sentuh >900px (hover-only) → ketukan pertama membuka, ketukan kedua navigasi, desktop mouse & drawer ≤900px tak berubah — deteksi `(hover:none) and (pointer:coarse)` (query OR salah tangkap desktop headless, diganti AND); (3) pilih kategori/operator/status/harga kini langsung memfilter tanpa tombol Cari (requestSubmit). UPGRADE: chips 31 kategori di katalog + ringkasan FILTER AKTIF ber-× per filter (i18n filters.active ×10 bahasa); cache-bust CSS v27/JS v37 + SW BUILD sp-v15.1.0. QA: harness HTTP 90 PASS/0 FAIL + Playwright end-to-end (iPad Pro & desktop) + lint hijau + 0 geser samping 375px; role lengkap aktif di sandbox (CMS owner, /admin, karyawan-stok & nametag K001–K003). config 15.1.0 | ✅ Rilis |
 | v15.0.0 | 2026-12-05 | KARYAWAN STOK (permintaan pemilik: "push dan update readme — buat 2 tutorial: 1 untuk karyawan yang update stok, 2 untuk owner"). (1) FITUR BARU halaman /karyawan-stok ber-token (token sama dengan nametag): karyawan mencari nomor dan menandai TERSEDIA / BOOKING / TERJUAL dari HP tanpa login CMS; mesin stok sama dengan CMS (dual-store transaksional) + nomor TERJUAL otomatis masuk pembukuan dengan markup — diverifikasi nyata: sp_transaksi tercatat Rp 5.752.000 dari harga sumber 5.001.000; setiap aksi tercatat di audit absensi → garis waktu dashboard; keamanan whitelist status (HIDDEN tidak diekspos), nomor 9–13 digit, rate-limit 60/jam, POST-only, token palsu ditolak ramah; tombol silang nametag ⇄ stok; seksi Riwayat Aksiku. (2) QA: php -l 85 berkas LOLOS; harness 87 PASS/0 FAIL (+9 asersi); smoke 67 PASS/0 FAIL (+6 asersi). (3) README: 2 panduan resmi (Karyawan Update Stok + Owner) + versi/badge sinkron; docs/PANDUAN-KARYAWAN-STOK.md; 2 PDF di luar repo; packer v15.0.0 (ZIP 239 entri). config 15.0.0 | ✅ Rilis |
 | v14.1.0 | 2026-12-05 | NEXUS COMMAND — PELANGKAPAN (permintaan pemilik: "adakah fitur yang belum lengkap? kalau ada lengkapi"). (1) Target bulanan kini diedit dari CMS › Pengaturan (field Rupiah, 0 = otomatis 110% bulan lalu; save_config ternilai clamp 0–9.999.999.999) — dashboard langsung tampil mode (dipasang); smoke membuktikan: simpan 25.000.000 via CMS → config tersinkron → dashboard tampil. (2) Mini-bar unit 7 hari di kartu Radar Penjualan — renderer sp_nexus_svg_bars yang sebelumnya tanpa pemakai kini terpakai (batang tumbuh + tooltip). (3) Ekspor CSV Papan Skor — tombol ⬇ CSV + handler export=skor (sp_nexus_export_csv: peringkat, ID, nama, jabatan, skor 0–100, hadir, kehadiran %, telat, izin/sakit/cuti, alpha, jam kerja) + audit (tampil di garis waktu). QA: harness 78 PASS/0 FAIL; smoke 61 PASS/0 FAIL (+4 asersi: field ada, simpan via CMS, config sinkron 14.1.0, CSV ber-header peringkat); php -l 83 berkas LOLOS. config 14.1.0 | ✅ Rilis |
 | v14.0.0 | 2026-12-05 | NEXUS COMMAND — permintaan pemilik: "dashboard admin, karyawan, dan owner wajib futuristik & fungsional (terutama owner); keluarkan semua super idea, upgrade satu versi yang jauh lebih lengkap, pastikan tidak ada bug, update worklog, buat README tercanggih full animasi". MESIN NEXUS sp_nexus.php: analitik dashboard PHP murni — seri penjualan N hari, KPI sekali jalan (±delta%, laba, unit, hari terbaik, streak penjualan), target bulanan (config nexus.target_bulanan; 0 = otomatis 110% bulan lalu; null jujur bila tanpa dasar), matriks kehadiran karyawan×hari, papan skor 0–100 (kehadiran 60% + jam kerja 25% − penalti alpha/telat), streak (izin/cuti tidak memutus), garis waktu gabungan 4 audit, status mesin, 3 renderer SVG animasi SMIL (area menggambar-diri + tooltip, donat progres, bar tumbuh) ber-warna currentColor (ikut aksen brand CMS) & hormat reduced-motion. DASHBOARD OWNER rebuild total: hero pusat komando + 6 KPI count-up + grafik 30 hari ber-tooltip + donat target/prediksi/skor + panel tim hari ini berfoto + podium 3 besar + timeline + status mesin + aksi cepat. KARYAWAN: sub-tab 🏆 Papan Skor (podium + tabel bar progres + heatmap 14 hari); nametag memuat Rekorku bulan berjalan + strip 14 hari + streak 🔥 + jam server live. /ADMIN: kartu Nexus radar (grafik 14 hari + donat skor). LOGIN CMS: bingkai aurora beranimasi + medan bintang CSS murni. BUG DIBASMI: tanggal absurd diterima regex polos (2026-13-40) → checkdate wajib di sp_abs_mark/mark_all/fin_add; bulan URL tervalidasi 01–12; rekap pribadi nametag tak pernah tampil (format bulan salah — ditemukan smoke) → fix; footer CMS versi hardcode → dinamis; berkas sampah repo '[a-z_]+" dihapus. QA: harness baru scripts/sp_qa_nexus.php 78 PASS/0 FAIL (waktu dibekukan, DB salinan terisolasi, repo pristina); smoke HTTP end-to-end 56 PASS/0 FAIL (login→dashboard→karyawan→scan→papan skor→nametag nyata+pulang→fin CSV→otomasi UJI→8 tab→logout→CSRF ditolak→0 warning); php -l 83 file + node --check. README ditulis ulang kelas dunia beranimasi (banner SVG SMIL, arsitektur mermaid, matriks fitur). config 14.0.0 + kunci nexus | ✅ Rilis |
@@ -248,6 +249,58 @@ sp_seo_robot.php, pages/rss.php, pages/admin.php, index.php, header.php,
 scripts/sp_seo_robot_run.php, scripts/sp_seo_robot.sh, lang ×10, config
 (11.5.0). QA: lint PHP bersih; RSS valid (ElementTree, 6 item); /admin 200
 dengan kartu robot (screenshot); sweep rute hijau; SQLite 177.855 utuh.
+
+---
+
+## v15.1.0 — KATALOG RAPIH (Bug Klik Kategori Dibasmi + Filter Langsung Jalan)
+
+Permintaan pemilik: *"aku mau upgrade fitur2 katalog nya soalnya tidak bisa
+ketika kita klik kategori katalog masih banyak bug nya"*. Tiga akar masalah
+dibedah di lingkungan hidup (PHP 8.3 + SQLite, 177.855 nomor), semuanya
+direproduksi dulu sebelum dibenahi:
+
+1. **`?cat=` ber-SLUP DIBUANG DIAM-DIAM (bug utama).** Link/filter yang
+   membawa slug kategori (mis. `/katalog?cat=ekor-88`, `pola-ab-ab`,
+   `pasangan-abcd-abcd` — bentuk yang justru terlihat di URL `/kategori/{slug}`)
+   gagal lolos whitelist kunci dan di-`$cat = ''` tanpa pesan, sehingga katalog
+   menampilkan SEMUA 177.855 nomor seolah klik kategori tidak berfungsi.
+   Perbaikan: slug dijemput `cat_by_slug()` dan dipetakan balik ke kunci
+   (ekor-88 → 7.793 nomor, pola-ab-ab → 13.202, pasangan-abcd-abcd → 839 —
+   terverifikasi HTTP). Kunci sah & nilai ngasal berperilaku lama.
+
+2. **SUBMENU KATEGORI TIDAK TERJANGKAU DI LAYAR SENTUH >900px.** Dropdown
+   header ("Nomor ▾" berisi 4 kategori + 5 pasangan) hanya terbuka lewat
+   `:hover` CSS — di tablet/ponsel landscape tidak ada hover dan burger belum
+   muncul, jadi tautan `/kategori/*` di menu tidak bisa diklik sama sekali.
+   Perbaikan: ketukan pertama pada induk submenu MEMBUKA daftar (tanpa
+   navigasi), ketukan kedua mengikuti tautan, ketukan di luar menutup; desktop
+   mouse & drawer ≤900px tidak berubah. Deteksi memakai
+   `(hover: none) and (pointer: coarse)` — query OR terbukti salah menangkap
+   desktop headless saat QA dan diganti AND. CSS `.has-sub.open>.sub` +
+   `aria-expanded` dipasang JS. Terverifikasi Playwright: iPad Pro (1024px,
+   coarse) tap→buka→klik kategori→`/kategori/kembar`; desktop 1280px klik
+   induk tetap menuju `/operator`.
+
+3. **FILTER KATALOG TANPA UMpan BALIK LANGSUNG.** Memilih Kategori/Operator/
+   Status/Harga/Urutan/Kode Toko dulu harus mencari tombol "Cari" — terasa
+   "tidak jalan". Kini setiap `<select>` di baris filter & checkbox operator
+   multi-pilih langsung menyaring halaman (`requestSubmit`, riwayat pencarian
+   tetap jalan); kotak harga min–max tetap menunggu Enter/Cari.
+
+**UPGRADE TAMBAHAN.** (a) Chips kategori cepat 31 kategori di atas filter
+katalog (paritas tampilan dengan halaman kategori; kategori aktif ditandai
+`cur`); (b) ringkasan FILTER AKTIF — tiap filter berjalan tampil sebagai chip
+dengan × untuk melepas SATU filter tanpa menghapus lainnya
+(i18n `filters.active` × 10 bahasa); (c) cache-bust CSS v27 / JS v37 + BUILD
+service worker naik ke sp-v15.1.0 agar aset lama tidak menutup versi baru.
+
+**File:** pages/catalog.php, assets/js/main.js, assets/css/style.css,
+includes/layout/header.php, includes/layout/footer.php, sw.js, lang ×10,
+config (15.1.0), README (riwayat versi). QA: `php -l` hijau; harness HTTP
+90 PASS/0 FAIL (31 slug kategori + pagination + 11 kombinasi filter +
+operator + sitemap); Playwright end-to-end auto-submit & menu sentuh PASS;
+scroll horizontal 375px nihil; login CMS owner, /admin?admin_key,
+/karyawan-stok & /nametag ber-token K001–K003 aktif (sandbox).
 
 ---
 

@@ -437,6 +437,7 @@ Riwayat lengkap, transparan, satu sumber kebenaran: **[WORKLOG.md](WORKLOG.md)**
 
 | Versi | Judul | 
 |---|---|
+| **v15.1.0** | 🧭 **KATALOG RAPIH** — fix bug kategori (slug diabaikan, menu sentuh, filter tanpa klik Cari) + chips kategori & filter aktif |
 | **v15.0.0** | 📦 **KARYAWAN STOK** — karyawan update stok ber-token, pembukuan otomatis, 2 panduan resmi |
 | **v14.1.0** | ⌘ **NEXUS PELANGKAPAN** — target bulanan dari CMS, mini-bar unit, ekspor CSV papan skor |
 | **v14.0.0** | ⌘ **NEXUS COMMAND** — pusat komando pemilik, papan skor karyawan, nametag pintar, 3 bug dibasmi |

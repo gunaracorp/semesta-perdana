@@ -1036,7 +1036,15 @@ html[dir="rtl"] .wac-panel{right:auto;left:18px}
 .nav li{position:relative}
 .nav .sub-caret{width:13px;height:13px;vertical-align:-2px;margin-inline-start:4px;opacity:.75;transition:transform .25s var(--ease)}
 .nav .has-sub:hover>.sub,.nav .has-sub:focus-within>.sub{display:flex}
-.nav .has-sub:focus-within .sub-caret,.nav .has-sub:hover .sub-caret{transform:rotate(180deg)}
+/* v15.1.0: submenu terbuka lewat ketukan di layar sentuh (kelas .open dipasang
+   main.js — tablet/ponsel landscape >900px tidak punya :hover) */
+.nav .has-sub.open>.sub{display:flex}
+.nav .has-sub.open>a{color:var(--acc2)}
+/* v15.1.0: chip filter aktif di katalog — label + × untuk melepas filter */
+.sp-act-chip{display:inline-flex;align-items:center;gap:7px}
+.sp-act-chip .sp-chip-x{font-weight:700;font-size:1.05em;line-height:1;opacity:.75}
+.sp-act-chip:hover .sp-chip-x{opacity:1}
+.nav .has-sub:focus-within .sub-caret,.nav .has-sub:hover .sub-caret,.nav .has-sub.open .sub-caret{transform:rotate(180deg)}
 .nav .sub{position:absolute;top:100%;inset-inline-start:0;min-width:228px;background:var(--panel2);border:1px solid var(--line2);border-radius:14px;box-shadow:var(--shadow);padding:8px;display:none;flex-direction:column;gap:2px;z-index:60}
 .nav .sub a{display:block;padding:9px 12px;border-radius:10px;font-size:.86rem;font-weight:500;color:var(--ink);border-bottom:none}
 .nav .sub a:hover,.nav .sub a:focus{background:var(--acc-hi);color:var(--acc2)}

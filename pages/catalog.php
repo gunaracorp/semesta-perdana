@@ -45,7 +45,14 @@ if ($q !== '') sp_search_hit($q);
 $ops = sp_op_meta();
 if ($op !== '' && !isset($ops[$op])) $op = '';
 $catKeys = array_keys(sp_cat_meta());
-if ($cat !== '' && !in_array($cat, $catKeys, true)) $cat = '';
+/* v15.1.0 FIX BUG KATEGORI: ?cat= yang membawa SLUG (mis. 'ekor-88', 'pola-ab-ab'
+   — bentuk yang terlihat di URL /kategori/{slug}) sebelumnya DIBUANG diam-diam
+   ($cat = ''), sehingga katalog menampilkan SEMUA nomor seolah filter tidak
+   jalan. Kini slug dijemput dan dipetakan balik ke kunci kategorinya. */
+if ($cat !== '' && !in_array($cat, $catKeys, true)) {
+    $catBySlug = cat_by_slug($cat);
+    $cat = $catBySlug !== null ? (string)$catBySlug : '';
+}
 if (!in_array($status, ['AVAILABLE', 'RESERVED', 'SOLD'], true)) $status = '';
 if (!in_array($sort, ['new', 'asc', 'desc', 'score'], true)) $sort = 'new'; /* v8.0.0: +tercantik */
 $ranges = price_ranges();
@@ -82,6 +89,49 @@ $selPrice = function ($r) use ($price) {
   <?= crumb_html([[t('nav.home'), '/'], [t('catalog_page.crumb'), '']]) ?>
   <?php /* v11.2.0: banner darurat mode CSV 600 — tidak pernah diam-diam lagi */ ?>
   <?= sp_src_banner_html() ?>
+
+  <?php /* v15.1.0 UPGRADE KATALOG: chips kategori cepat — satu klik langsung
+     memfilter kategori (paritas tampilan dengan halaman /kategori/*). Chip
+     kategori aktif ditandai `cur`. */ ?>
+  <div class="cat-quick" style="margin-top:8px">
+    <?php foreach (sp_cat_meta() as $spCk => $spCm): ?>
+    <a class="h-chip<?= $spCk === $cat ? ' cur' : '' ?>" href="<?= e(url('/katalog?cat=' . rawurlencode($spCk))) ?>"><?= e(t('cats.' . $spCk)) ?></a>
+    <?php endforeach; ?>
+  </div>
+
+  <?php /* v15.1.0 UPGRADE KATALOG: ringkasan filter aktif — setiap filter
+     yang sedang berlaku tampil sebagai chip dengan × untuk melepasnya satu
+     per satu tanpa menghapus filter lain (Reset tetap tersedia). */ ?>
+  <?php
+  $spActChips = [];
+  $spRanges = $ranges;
+  $spAddChip = function ($key, $label) use (&$spActChips) {
+      $gp = $_GET;
+      unset($gp[$key], $gp['page']);
+      $qs = http_build_query($gp);
+      $spActChips[] = ['label' => $label, 'href' => url('/katalog') . ($qs !== '' ? '?' . $qs : '')];
+  };
+  if ($q !== '')        $spAddChip('q', '"' . $q . '"');
+  if ($cat !== '')      $spAddChip('cat', t('cats.' . $cat));
+  if ($op !== '')       $spAddChip('op', $op);
+  if ($opsSel)          $spAddChip('ops', implode(', ', $opsSel));
+  if ($status !== '')   $spAddChip('status', status_label($status));
+  if ($price !== '' && isset($spRanges[(int)$price])) $spAddChip('price', $selPrice($spRanges[(int)$price]));
+  if ($pmin !== '' || $pmax !== '') $spAddChip('pmin', t('fields2.pmin') . ' ' . fmt_compact((float)($pmin !== '' ? $pmin : 0)) . ' – ' . t('fields2.pmax') . ' ' . ($pmax !== '' ? fmt_compact((float)$pmax) : '∞'));
+  if ($twin !== '')     $spAddChip('twin', $twin . '×');
+  if ($seq !== '')      $spAddChip('seq', $seq . ' ' . t('fields2.seq'));
+  if ($kode !== '' && $kode !== '*') $spAddChip('kode', t('fields.kode') . ': ' . $kode);
+  if ($pos !== '')      $spAddChip('pos', t('fields2.pos_' . $pos));
+  if ($sort !== 'new')  $spAddChip('sort', t('sorts.' . $sort));
+  ?>
+  <?php if ($spActChips): ?>
+  <div class="cat-quick" style="margin-top:8px">
+    <span class="own-label"><?= e(t('filters.active')) ?></span>
+    <?php foreach ($spActChips as $spAc): ?>
+    <a class="h-chip cur sp-act-chip" href="<?= e($spAc['href']) ?>" title="<?= e(t('actions.reset')) ?>"><span><?= e($spAc['label']) ?></span><span class="sp-chip-x" aria-hidden="true">&times;</span></a>
+    <?php endforeach; ?>
+  </div>
+  <?php endif; ?>
 
   <form class="filters reveal" method="get" action="<?= e(url('/katalog')) ?>" id="spSearchForm">
     <div class="search-row" style="position:relative">

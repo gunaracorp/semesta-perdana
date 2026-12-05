@@ -33,6 +33,41 @@
     });
   }
 
+  /* v15.1.0 FIX BUG "KATEGORI TIDAK BISA DIKLIK": di layar sentuh lebih lebar
+     dari 900px (tablet & ponsel landscape) submenu kategori header hanya
+     terbuka lewat :hover yang tidak ada di sentuhan — tautan /kategori/* jadi
+     tidak terjangkau sama sekali. Sekarang ketukan pertama pada "Nomor ▾" /
+     "Bantuan ▾" MEMBUKA submenu (tanpa navigasi), ketukan kedua mengikuti
+     tautan; ketukan di luar menutupnya. Desktop mouse tidak berubah. */
+  var touchMenu = window.matchMedia('(hover: none) and (pointer: coarse)');
+  d.querySelectorAll('.nav .has-sub > a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (!touchMenu.matches || window.innerWidth <= 900) return; /* drawer ≤900px submenu-nya selalu tampak */
+      var li = a.parentElement;
+      if (!li.classList.contains('open')) {
+        e.preventDefault();
+        d.querySelectorAll('.nav .has-sub.open').forEach(function (o) {
+          if (o !== li) {
+            o.classList.remove('open');
+            var oa = o.querySelector(':scope > a');
+            if (oa) oa.setAttribute('aria-expanded', 'false');
+          }
+        });
+        li.classList.add('open');
+        a.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+  d.addEventListener('click', function (e) {
+    if (!e.target.closest('.nav .has-sub')) {
+      d.querySelectorAll('.nav .has-sub.open').forEach(function (o) {
+        o.classList.remove('open');
+        var oa = o.querySelector(':scope > a');
+        if (oa) oa.setAttribute('aria-expanded', 'false');
+      });
+    }
+  });
+
   /* pemilih bahasa */
   var langBtn = d.getElementById('langBtn');
   var langMenu = d.getElementById('langMenu');
@@ -320,6 +355,26 @@ function sp_consult_submit(ev) {
     set(list);
   });
   render();
+})();
+
+/* ===== v15.1.0: FILTER LANGSUNG JALAN — pilih kategori/operator/status/harga/
+   urutan/kode toko di katalog langsung memfilter tanpa harus mencari tombol
+   "Cari" (keluhan: klik kategori di katalog terasa tidak berfungsi). Checkbox
+   operator multi-pilih ikut; kotak harga min–max tetap menunggu Enter/Cari.
+   requestSubmit() dipakai agar handler submit (riwayat pencarian) tetap jalan. */
+(function () {
+  var form = document.querySelector('.page-catalog form.filters');
+  if (!form) return;
+  var go = function () {
+    if (form.requestSubmit) form.requestSubmit();
+    else form.submit();
+  };
+  form.querySelectorAll('.select-row select').forEach(function (s) {
+    s.addEventListener('change', go);
+  });
+  form.querySelectorAll('.ops-checks input[type=checkbox]').forEach(function (c) {
+    c.addEventListener('change', go);
+  });
 })();
 
 /* ===== v4.23.0 (Hari 23): wishlist favorit — localStorage + kirim daftar via WhatsApp ===== */
