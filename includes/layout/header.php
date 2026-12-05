@@ -71,8 +71,8 @@ function layout_header($page) {
 <?php /* v9.1.0 "SATU CAHAYA": sistem tema siang/malam DIHAPUS TOTAL (permintaan
    pemilik) — satu tema gelap kontras absolut; tidak ada lagi localStorage
    sp_theme, tombol 🌙, atau anti-flash script yang bisa membuat tombol mati. */ ?>
-<link rel="preload" as="style" fetchpriority="high" href="<?= e($basePath . '/assets/css/style.css?v=27') ?>">
-<link rel="stylesheet" href="<?= e($basePath . '/assets/css/style.css?v=27') ?>">
+<link rel="preload" as="style" fetchpriority="high" href="<?= e($basePath . '/assets/css/style.css?v=28') ?>">
+<link rel="stylesheet" href="<?= e($basePath . '/assets/css/style.css?v=28') ?>">
 <?php /* v10.0.0 CMS: override aksen brand dari CMS (config.brand_accent) —
    kosong = pakai bawaan tema AMETHIS IMPERIUM */ ?>
 <?php if (function_exists('sp_accent_vars') && !empty($CFG['brand_accent'])): ?><style><?= sp_accent_vars($CFG['brand_accent']) ?></style><?php endif; ?>
@@ -150,6 +150,10 @@ foreach ($allLd as $ld): ?>
     'base' => SP_CANONICAL,
     'cmp_bar' => t('cmp.bar'), 'cmp_go' => t('cmp.go'), 'cmp_clear' => t('cmp.clear'),
     'hx_title' => t('hx.title'), 'hx_clear' => t('hx.clear'),
+    /* v15.2.0: filter tersimpan katalog (localStorage) */
+    'filters_saved' => t('filters.saved'), 'filters_save' => t('filters.save'),
+    'filters_share' => t('filters.share'), 'filters_copied' => t('filters.copied'),
+    'filters_ask_name' => t('filters.ask_name'),
     'fav_title' => t('fav.title'), 'fav_add' => t('fav.add'), 'fav_on' => t('fav.on'),
     'fav_bar' => t('fav.bar'), 'fav_wa' => t('fav.wa'), 'fav_clear' => t('fav.clear'),
     'fav_none' => t('fav.none'), 'fav_wamsg' => t('fav.wamsg'),

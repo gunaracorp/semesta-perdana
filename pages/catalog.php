@@ -27,6 +27,12 @@ $sort   = isset($_GET['sort']) ? (string)$_GET['sort'] : 'new';
 $pmin   = isset($_GET['pmin']) && preg_match('/^\d+$/', (string)$_GET['pmin']) ? (string)$_GET['pmin'] : '';
 $pmax   = isset($_GET['pmax']) && preg_match('/^\d+$/', (string)$_GET['pmax']) ? (string)$_GET['pmax'] : '';
 if ($pmin !== '' && $pmax !== '' && (float)$pmin > (float)$pmax) { [$pmin, $pmax] = [$pmax, $pmin]; }
+/* v15.2.0 FIX BUG 500 (produksi sejak v4.18.0!): $ops dipakai di bawah
+   (array_keys($ops) utk ops[]) SEBELUM didefinisikan — sp_op_meta() baru
+   dipanggil di baris 45, sehingga SETIAP submit checkbox operator
+   multi-pilih (?ops[]=…) meledak TypeError → HTTP 500. Sekarang meta
+   operator dimuat lebih awal; baris lama dihapus (tak diduplikasi). */
+$ops = sp_op_meta();
 $opsSel = isset($_GET['ops']) && is_array($_GET['ops']) ? array_values(array_intersect($_GET['ops'], array_keys($ops))) : [];
 $twin   = isset($_GET['twin']) && in_array((string)$_GET['twin'], ['2','3','4','5'], true) ? (string)$_GET['twin'] : '';
 $seq    = isset($_GET['seq']) && in_array((string)$_GET['seq'], ['3','4','5','6'], true) ? (string)$_GET['seq'] : '';
@@ -42,7 +48,6 @@ $pageno = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
 /* v4.77.0 (Hari 77): catat pencarian nyata (digit ≥3, anonim) — dasar /trending */
 if ($q !== '') sp_search_hit($q);
 
-$ops = sp_op_meta();
 if ($op !== '' && !isset($ops[$op])) $op = '';
 $catKeys = array_keys(sp_cat_meta());
 /* v15.1.0 FIX BUG KATEGORI: ?cat= yang membawa SLUG (mis. 'ekor-88', 'pola-ab-ab'

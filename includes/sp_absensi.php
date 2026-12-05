@@ -129,11 +129,147 @@ function sp_abs_migrate_columns($store, $pdo) {
         if (empty($have)) return;
         if (!isset($have['kode']))  $pdo->exec($store === 'sqlite' ? "ALTER TABLE sp_karyawan ADD COLUMN kode TEXT DEFAULT ''" : "ALTER TABLE sp_karyawan ADD COLUMN kode VARCHAR(16) DEFAULT ''");
         if (!isset($have['token'])) $pdo->exec($store === 'sqlite' ? "ALTER TABLE sp_karyawan ADD COLUMN token TEXT DEFAULT ''" : "ALTER TABLE sp_karyawan ADD COLUMN token VARCHAR(64) DEFAULT ''");
+        /* v15.2.0 NAMETAG SOSIAL: link media sosial karyawan (JSON — kunci
+           di-whitelist sp_abs_sosmed_meta) untuk kartu nametag elektronik */
+        if (!isset($have['sosmed'])) $pdo->exec($store === 'sqlite' ? "ALTER TABLE sp_karyawan ADD COLUMN sosmed TEXT DEFAULT ''" : "ALTER TABLE sp_karyawan ADD COLUMN sosmed TEXT NULL");
         foreach ((array)$pdo->query("SELECT id FROM sp_karyawan WHERE kode IS NULL OR kode = '' OR token IS NULL OR token = '' ORDER BY id")->fetchAll() as $r) {
             $q = $pdo->prepare('UPDATE sp_karyawan SET kode = ?, token = ? WHERE id = ?');
             $q->execute([sp_abs_next_kode($pdo), bin2hex(random_bytes(16)), (int)$r['id']]);
         }
     } catch (Throwable $e) { sp_abs_log('migrasi kolom: ' . $e->getMessage()); }
+}
+
+/* ---------- v15.2.0 NAMETAG SOSIAL — link media sosial karyawan ----------
+   Tujuan: kartu nametag elektronik memuat ikon sosial media yang bisa
+   diklik pelanggan (mengikuti toko, bukan "hanya nomor telepon").
+   Penyimpanan: kolom sp_karyawan.sosmed berisi JSON {kunci: URL} — kunci
+   dibatasi whitelist di bawah; URL selalu https & host resmi platform
+   (dibangun ulang dari @username bila admin menempelkan username saja). */
+function sp_abs_sosmed_meta() {
+    return [
+        'ig'       => ['label' => 'Instagram',  'base' => 'https://instagram.com/',   'handle' => true],
+        'tiktok'   => ['label' => 'TikTok',     'base' => 'https://tiktok.com/@',     'handle' => true],
+        'fb'       => ['label' => 'Facebook',   'base' => 'https://facebook.com/',    'handle' => true],
+        'x'        => ['label' => 'X (Twitter)','base' => 'https://x.com/',           'handle' => true],
+        'yt'       => ['label' => 'YouTube',    'base' => 'https://youtube.com/@',    'handle' => true],
+        'linkedin' => ['label' => 'LinkedIn',   'base' => 'https://linkedin.com/in/', 'handle' => true],
+        'web'      => ['label' => 'Website',    'base' => '',                          'handle' => false],
+    ];
+}
+/* Rapikan satu input sosmed: "username/@user/URL penuh" → URL https resmi
+   platform, atau '' bila kosong/tak valid. Boleh dipanggil pada input mentah
+   dari CMS — tidak pernah melewatkan javascript: atau host asing. */
+function sp_abs_sosmed_norm($key, $raw) {
+    $meta = sp_abs_sosmed_meta();
+    if (!isset($meta[$key])) return '';
+    $v = trim((string)$raw);
+    if ($v === '') return '';
+    $okHost = [
+        'ig' => ['instagram.com', 'instagr.am', 'ig.me'],
+        'tiktok' => ['tiktok.com', 'vt.tiktok.com'],
+        'fb' => ['facebook.com', 'fb.com', 'fb.me', 'm.facebook.com'],
+        'x' => ['x.com', 'twitter.com'],
+        'yt' => ['youtube.com', 'youtu.be', 'm.youtube.com'],
+        'linkedin' => ['linkedin.com', 'lnkd.in'],
+    ][$key] ?? [];
+    if ($key === 'web') {
+        if (!preg_match('#^https?://#i', $v)) $v = 'https://' . $v;
+        $p = parse_url($v);
+        if (!$p || empty($p['host']) || !preg_match('/^[a-z0-9.\-]+\.[a-z]{2,}$/i', (string)$p['host'])) return '';
+        $v = 'https://' . $p['host'] . (isset($p['path']) ? rtrim((string)$p['path'], '/') : '');
+        return mb_substr($v, 0, 200);
+    }
+    /* platform ber-handle: alur bersih —
+       1) buang skema; 2) bila ada domain di awal WAJIB host platform resmi
+       (subdomain resmi diizinkan) selain itu TOLAK — URL host asing tidak
+       pernah dipercaya; 3) buang '/', '@', awalan in/ (LinkedIn), akhiran
+       halaman umum, query/hash; 4) segmen pertama = handle. */
+    $v = preg_replace('#^https?://#i', '', $v);
+    /* domain di awal hanya dianggap domain bila berakhiran TLD dikenal —
+       handle sah seperti "budi.cantik" / "budi.perdana" (dengan titik) tetap
+       diterima sebagai username; host asing seperti "situs-jahat.example"
+       ditolak lewat jaring pengaman TLD di bawah. */
+    if (preg_match('#^[a-z0-9.\-]+\.(?:com|net|org|id|co|io|me|gov|edu|xyz|info|biz|my|dev|app|tv|store|site|online|shop|web|blog|news|media|art|company|be|us|uk|eu|sg|my\.id|co\.id|or\.id|web\.id)(?:\.[a-z]{2,})?(?=/|$)#i', $v, $dm)) {
+        $dom = strtolower(rtrim($dm[0], '/'));
+        $domOk = false;
+        foreach ($okHost as $oh) {
+            if ($dom === $oh || substr($dom, -strlen('.' . $oh)) === '.' . $oh) { $domOk = true; break; }
+        }
+        if (!$domOk) return '';
+        $v = substr($v, strlen($dm[0]));
+    }
+    $v = trim((string)$v, '/');
+    $v = ltrim((string)$v, '@');
+    if ($key === 'linkedin') $v = preg_replace('#^in/(?=[^/])#i', '', (string)$v);
+    $v = preg_replace('#/(about|posts|videos|reel|reels|p|channel|c|user|public|recovery)(?=/|$)#i', '', (string)$v);
+    $v = explode('?', (string)$v)[0];
+    $v = explode('#', (string)$v)[0];
+    $v = trim((string)$v, '/');
+    $v = explode('/', (string)$v)[0];
+    if ($v === '' || !preg_match('/^[A-Za-z0-9._\-]{1,60}$/', $v)) return '';
+    /* nama handle jarang mengandung domain — ".com/.id/…" menandakan admin
+       menempel URL aneh → tolak (jangan simpan host asing). */
+    if (preg_match('#\.(com|net|org|id|co|io|me|web|xyz|my|dev|info|biz|example)(\.|$)#i', $v)) return '';
+    return $meta[$key]['base'] . $v;
+}
+/* Decode kolom sosmed → [kunci => URL] yang AMAN untuk dirender (skema https,
+   host resmi platform per kunci — dihitung ulang saat render, tidak percaya isi
+   kolom). Dipakai nametag & CMS. */
+function sp_abs_sosmed_decode($raw) {
+    $out = [];
+    $arr = json_decode((string)$raw, true);
+    if (!is_array($arr)) return $out;
+    $okHostAll = [
+        'ig' => ['instagram.com', 'instagr.am', 'ig.me'],
+        'tiktok' => ['tiktok.com', 'vt.tiktok.com'],
+        'fb' => ['facebook.com', 'fb.com', 'fb.me', 'm.facebook.com'],
+        'x' => ['x.com', 'twitter.com'],
+        'yt' => ['youtube.com', 'youtu.be', 'm.youtube.com'],
+        'linkedin' => ['linkedin.com', 'lnkd.in'],
+    ];
+    foreach (sp_abs_sosmed_meta() as $key => $m) {
+        $v = isset($arr[$key]) ? (string)$arr[$key] : '';
+        if ($v === '') continue;
+        $p = parse_url($v);
+        if (!$p || strtolower((string)($p['scheme'] ?? '')) !== 'https' || empty($p['host'])) continue;
+        $host = strtolower((string)$p['host']);
+        if ($key === 'web') {
+            if (preg_match('/^[a-z0-9.\-]+\.[a-z]{2,}$/i', $host)) $out[$key] = $v;
+            continue;
+        }
+        $ok = false;
+        foreach ($okHostAll[$key] ?? [] as $oh) {
+            if ($host === $oh || substr($host, -strlen('.' . $oh)) === '.' . $oh) { $ok = true; break; }
+        }
+        if ($ok) $out[$key] = $v;
+    }
+    return $out;
+}
+/* Encode array input CMS (kunci → input mentah) menjadi JSON tersimpan. */
+function sp_abs_sosmed_encode($input) {
+    $out = [];
+    foreach (sp_abs_sosmed_meta() as $key => $m) {
+        $v = sp_abs_sosmed_norm($key, (string)($input[$key] ?? ''));
+        if ($v !== '') $out[$key] = $v;
+    }
+    return $out ? json_encode($out, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : '';
+}
+/* Ikon inline SVG (stroke, currentColor) per platform — dipakai nametag,
+   karyawan-stok & CMS. Tanpa berkas gambar: nol dependensi. */
+function sp_abs_sosmed_icon($key) {
+    $s = 'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"';
+    $icons = [
+        'ig'       => '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/>',
+        'tiktok'   => '<path d="M14.5 3v10.5a3.8 3.8 0 1 1-3.8-3.8"/><path d="M14.5 3.6c.5 2.5 2.3 4.4 4.9 4.9"/>',
+        'fb'       => '<path d="M14.8 7.5h-1.3c-.9 0-1.3.5-1.3 1.3v1.7h2.6l-.4 2.8h-2.2V21h-3v-7.7H7.2v-2.8h2.4V8.6c0-2.3 1.4-3.6 3.6-3.6h1.6z" fill="currentColor" stroke="none"/>',
+        'x'        => '<path d="M4.5 4.5l15 15M19.5 4.5l-15 15"/>',
+        'yt'       => '<rect x="2.5" y="6" width="19" height="12" rx="3.5"/><path d="M10.4 9.6l4.2 2.4-4.2 2.4z" fill="currentColor" stroke="none"/>',
+        'linkedin' => '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 10.7v6.3M7.5 7.6v.1M11.7 17v-3.5c0-1.3 1-2.3 2.3-2.3s2.3 1 2.3 2.3V17"/>',
+        'web'      => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4.1 5.6 4.1 9s-1.4 6.4-4.1 9M12 3c-2.7 2.6-4.1 5.6-4.1 9s1.4 6.4 4.1 9"/>',
+    ];
+    $body = $icons[$key] ?? '';
+    if ($body === '') return '';
+    return '<svg viewBox="0 0 24 24" width="16" height="16" ' . $s . ' aria-hidden="true">' . $body . '</svg>';
 }
 /* ID Pegawai berikutnya: K001, K002, … (angka terbesar + 1) */
 function sp_abs_next_kode($pdo) {
@@ -209,7 +345,7 @@ function sp_abs_karyawan_add($nama, $jabatan, $wa, $kode = '') {
     if ($ok) sp_abs_audit('tambah karyawan', $kodeIn . ' · ' . $nama . ($jabatan !== '' ? ' · ' . $jabatan : ''));
     return [$ok, $ok ? 'Karyawan ' . $nama . ' ditambahkan — ID Pegawai ' . $kodeIn . ' (' . count($stores) . ' store).' : 'Semua store gagal.'];
 }
-/* $fields whitelist: nama, kode, jabatan, wa, aktif */
+/* $fields whitelist: nama, kode, jabatan, wa, aktif, sosmed (v15.2.0) */
 function sp_abs_karyawan_set($id, array $fields) {
     $id = (int)$id;
     $allowed = [];
@@ -230,6 +366,11 @@ function sp_abs_karyawan_set($id, array $fields) {
     if (isset($fields['jabatan'])) $allowed['jabatan'] = mb_substr(trim((string)$fields['jabatan']), 0, 60);
     if (isset($fields['wa'])) $allowed['wa'] = mb_substr(preg_replace('/\D/', '', (string)$fields['wa']), 0, 16);
     if (isset($fields['aktif'])) $allowed['aktif'] = ((int)$fields['aktif'] === 1) ? 1 : 0;
+    /* v15.2.0 NAMETAG SOSIAL: setiap kunci dirapikan & di-whitelist
+       (sp_abs_sosmed_encode) sebelum masuk kolom JSON */
+    if (isset($fields['sosmed']) && is_array($fields['sosmed'])) {
+        $allowed['sosmed'] = sp_abs_sosmed_encode($fields['sosmed']);
+    }
     if ($id <= 0 || !$allowed) return [false, 'Tidak ada perubahan yang valid.'];
     $stores = sp_abs_stores(); $ok = false;
     $set = implode(', ', array_map(function ($c) { return $c . ' = ?'; }, array_keys($allowed)));

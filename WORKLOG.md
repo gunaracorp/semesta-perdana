@@ -11,6 +11,7 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 
 | Versi | Tanggal | Judul Upgrade | Status |
 |---|---|---|---|
+| v15.2.0 | 2026-12-05 | NAMETAG SOSIAL + FILTER TERSIMPAN (permintaan pemilik: "perkaya fitur karyawan nametag dengan foto profile link sosial media; pastikan di katalog semua filter bisa dipakai; keluarkan super idea brilliantmu"). (1) NAMETAG SOSIAL: mesin sp_abs_sosmed_* (meta/norm/encode/decode/ikon SVG inline 7 platform — IG/TikTok/FB/X/YouTube/LinkedIn/Web), kolom sp_karyawan.sosmed (JSON, migrasi otomatis SQLite+MySQL), normalisasi input 22/22 kasus uji PASS (@username, URL tanpa skema, m.facebook.com/…/about; host asing & javascript: DITOLAK — decode memvalid ulang https+host whitelist saat render); render ikon di kartu nametag (CSS .nt-sosmed, ikut dicetak), kartu profil /karyawan-stok (foto profil + ikon), editor CMS › Absensi › Karyawan (details terlipat 7 input per baris, ikut tombol 💾; foto profil tersimpan via jalur resmi sp_abs_foto_*). (2) BUG PRODUKSI DIBASMI: `/katalog?ops[]=…` HTTP 500 sejak v4.18.0 — `$ops` dipakai (array_keys) SEBELUM didefinisikan (sp_op_meta() baru baris 45) → TypeError fatal di SETIAP submit checkbox operator; meta operator kini dimuat lebih awal. AUDIT FILTER PENUH scripts/sp_audit_filter.php: 108 PASS/0 FAIL vs ground-truth SQL independen (31 kunci kategori + 31 slug + operator tunggal & multi + status + 9 rentang harga + pmin/pmax auto-swap + twin/seq + kode toko + q + pos + sort asc/desc dibanding id kartu = id SQL + per halaman 12/24/48/96 + kombinasi 4 filter). (3) SUPER IDEA — FILTER TERSIMPAN: simpan kombinasi filter favorit di localStorage (maks 10, prompt nama, dedupe; chips klik=terapkan ×=hapus) + tombol 🔗 Salin tautan filter (clipboard) — progressive enhancement, i18n filters.* 7 kunci × 10 bahasa; cache-bust CSS v28/JS v38. config 15.2.0 | ✅ Rilis |
 | v15.1.0 | 2026-12-05 | KATALOG RAPIH (permintaan pemilik: "upgrade fitur2 katalog, tidak bisa ketika klik kategori katalog"). 3 bug dibasmi di lingkungan hidup: (1) `?cat=` ber-SLUG (ekor-88, pola-ab-ab, …) dibuang diam-diam → katalog menampilkan SEMUA 177.855 nomor seolah filter tidak jalan → slug dipetakan balik via cat_by_slug (ekor-88 = 7.793 ✓); (2) submenu kategori header tak terjangkau di layar sentuh >900px (hover-only) → ketukan pertama membuka, ketukan kedua navigasi, desktop mouse & drawer ≤900px tak berubah — deteksi `(hover:none) and (pointer:coarse)` (query OR salah tangkap desktop headless, diganti AND); (3) pilih kategori/operator/status/harga kini langsung memfilter tanpa tombol Cari (requestSubmit). UPGRADE: chips 31 kategori di katalog + ringkasan FILTER AKTIF ber-× per filter (i18n filters.active ×10 bahasa); cache-bust CSS v27/JS v37 + SW BUILD sp-v15.1.0. QA: harness HTTP 90 PASS/0 FAIL + Playwright end-to-end (iPad Pro & desktop) + lint hijau + 0 geser samping 375px; role lengkap aktif di sandbox (CMS owner, /admin, karyawan-stok & nametag K001–K003). config 15.1.0 | ✅ Rilis |
 | v15.0.0 | 2026-12-05 | KARYAWAN STOK (permintaan pemilik: "push dan update readme — buat 2 tutorial: 1 untuk karyawan yang update stok, 2 untuk owner"). (1) FITUR BARU halaman /karyawan-stok ber-token (token sama dengan nametag): karyawan mencari nomor dan menandai TERSEDIA / BOOKING / TERJUAL dari HP tanpa login CMS; mesin stok sama dengan CMS (dual-store transaksional) + nomor TERJUAL otomatis masuk pembukuan dengan markup — diverifikasi nyata: sp_transaksi tercatat Rp 5.752.000 dari harga sumber 5.001.000; setiap aksi tercatat di audit absensi → garis waktu dashboard; keamanan whitelist status (HIDDEN tidak diekspos), nomor 9–13 digit, rate-limit 60/jam, POST-only, token palsu ditolak ramah; tombol silang nametag ⇄ stok; seksi Riwayat Aksiku. (2) QA: php -l 85 berkas LOLOS; harness 87 PASS/0 FAIL (+9 asersi); smoke 67 PASS/0 FAIL (+6 asersi). (3) README: 2 panduan resmi (Karyawan Update Stok + Owner) + versi/badge sinkron; docs/PANDUAN-KARYAWAN-STOK.md; 2 PDF di luar repo; packer v15.0.0 (ZIP 239 entri). config 15.0.0 | ✅ Rilis |
 | v14.1.0 | 2026-12-05 | NEXUS COMMAND — PELANGKAPAN (permintaan pemilik: "adakah fitur yang belum lengkap? kalau ada lengkapi"). (1) Target bulanan kini diedit dari CMS › Pengaturan (field Rupiah, 0 = otomatis 110% bulan lalu; save_config ternilai clamp 0–9.999.999.999) — dashboard langsung tampil mode (dipasang); smoke membuktikan: simpan 25.000.000 via CMS → config tersinkron → dashboard tampil. (2) Mini-bar unit 7 hari di kartu Radar Penjualan — renderer sp_nexus_svg_bars yang sebelumnya tanpa pemakai kini terpakai (batang tumbuh + tooltip). (3) Ekspor CSV Papan Skor — tombol ⬇ CSV + handler export=skor (sp_nexus_export_csv: peringkat, ID, nama, jabatan, skor 0–100, hadir, kehadiran %, telat, izin/sakit/cuti, alpha, jam kerja) + audit (tampil di garis waktu). QA: harness 78 PASS/0 FAIL; smoke 61 PASS/0 FAIL (+4 asersi: field ada, simpan via CMS, config sinkron 14.1.0, CSV ber-header peringkat); php -l 83 berkas LOLOS. config 14.1.0 | ✅ Rilis |
@@ -249,6 +250,67 @@ sp_seo_robot.php, pages/rss.php, pages/admin.php, index.php, header.php,
 scripts/sp_seo_robot_run.php, scripts/sp_seo_robot.sh, lang ×10, config
 (11.5.0). QA: lint PHP bersih; RSS valid (ElementTree, 6 item); /admin 200
 dengan kartu robot (screenshot); sweep rute hijau; SQLite 177.855 utuh.
+
+---
+
+## v15.2.0 — NAMETAG SOSIAL + FILTER TERSIMPAN (Foto, Sosmed, Semua Filter Hidup)
+
+Permintaan pemilik: *"perkaya fitur karyawan nametag dengan foto profile link
+sosial media, pastikan di katalog semua filter itu bisa dipakai, keluarkan
+semua super idea brilliantmu dan kemampuan supermu dan sempurnakan"*.
+
+**1. NAMETAG SOSIAL — media sosial karyawan di kartu elektronik.** Mesin baru
+`sp_abs_sosmed_*` di includes/sp_absensi.php: meta 7 platform (IG, TikTok,
+Facebook, X, YouTube, LinkedIn, Website), normalisasi input (menerima
+`@username`, `username`, URL penuh dengan/tanpa skema; memotong akhiran halaman
+`/about` dsb.), penyimpanan JSON di kolom baru `sp_karyawan.sosmed` (migrasi
+otomatis SQLite & MySQL mengikuti pola kode/token), decode yang MEMVALIDASI
+ULANG saat render (skema https + host whitelist per platform — isi kolom tidak
+pernah dipercaya mentah), dan ikon SVG inline (stroke, currentColor, tanpa
+berkas gambar). Tampil di: kartu nametag (baris ikon bulat emas, ikut
+dicetak), kartu profil `/karyawan-stok` (plus foto profil kini tampil di sana
+juga), dan editor **CMS › Absensi › Karyawan** — details terlipat berisi 7
+input per baris, terkirim bersama tombol 💾 baris tersebut. QA mesin: 22/22
+kasus uji PASS — termasuk penolakan `javascript:alert(1)`, host asing
+(`situs-jahat.example`), dan URL platform+user tidak valid; handle ber-dot
+(`budi.cantik`, `budi.perdana`) tetap diterima. Foto profil demo dibuat untuk
+K001/K002 (PNG — jalur fallback resmi; build PHP sandbox ini tanpa libjpeg).
+
+**2. BUG PRODUKSI HTTP 500 DIBASMI — checkbox operator multi-pilih.** Audit
+semua filter (lihat di bawah) menemukan: `/katalog?ops[]=…` meledak
+`TypeError: array_keys(): Argument #1 ($array) must be of type array, null
+given` di pages/catalog.php baris 30 — `$ops` dipakai sebelum `$ops =
+sp_op_meta()` (baris 45) dijalankan; bug mewarisi sejak v4.18.0 dan menimpa
+SETIAP submit checkbox operator (500), sekaligus mematikan fitur
+"Operator (pilih banyak)" di UI. Perbaikan: meta operator dimuat lebih awal,
+pemanggilan duplikat dihapus. Terverifikasi: `ops[]=TELKOMSEL+XL+AXIS` =
+163.807 nomor = persis ground-truth SQL.
+
+**3. AUDIT SEMUA FILTER — 108 PASS / 0 FAIL vs SQL INDEPENDEN.** Harness baru
+`scripts/sp_audit_filter.php` membandingkan total HTTP katalog dengan COUNT()
+SQLite langsung (bukan kode filter aplikasi): 31 kunci kategori + 31 slug
+(fix v15.1.0 ikut diverifikasi ulang), operator tunggal & multi, status
+(AVAILABLE/RESERVED/SOLD), 9 rentang harga, pmin/pmax + auto-swap terbalik,
+twin 2–5, seq 3–6, kode toko (6 + `*`), pencarian q (888/0811/7777/12345),
+posisi pola (depan/belakang dengan q=888), sort asc & desc (id 3 kartu pertama
+= id SQL), per halaman 12/24/48/96, dan kombinasi 4 filter. Semua OK.
+
+**4. SUPER IDEA — FILTER TERSIMPAN + SALIN TAUTAN.** Di katalog kini ada tombol
+"💾 Simpan filter" (prompt nama, tersimpan localStorage maks 10, dedupe per
+kombinasi) dan "🔗 Salin tautan" (clipboard). Chips "Filter tersimpan" tampil
+di atas form: klik = terapkan persis, × = hapus satu. Progressive enhancement
+murni — tanpa JS semua tetap berfungsi; label i18n `filters.*` (7 kunci ×
+10 bahasa). Cache-bust CSS v28, JS v38.
+
+**PT & identitas tidak berubah** — semua fitur tetap memakai nama resmi
+**PT Solusi Digital Manajemen Internasional** (Tasikmalaya) yang sudah ada di
+situs.
+
+**File:** includes/sp_absensi.php, pages/nametag.php, pages/karyawan-stok.php,
+pages/cms.php, pages/catalog.php (fix ops), assets/js/main.js,
+assets/css/style.css, includes/layout/header.php, includes/layout/footer.php,
+lang ×10, config (15.2.0), README, WORKLOG. QA: php -l & node --check hijau;
+audit 108/0; harness HTTP 90/0; Playwright: simpan→terapkan→hapus filter PASS.
 
 ---
 

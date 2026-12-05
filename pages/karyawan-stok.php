@@ -109,10 +109,22 @@ if (is_file($fA)) {
   <div style="max-width:760px;margin:0 auto">
 
     <div style="background:var(--panel,#fff);border:1px solid var(--line2,#e5e1f0);border-radius:20px;padding:22px 24px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
-      <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--acc,#6d5ef0),var(--acc2,#9b8cff));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.25rem;flex-shrink:0"><?= e(mb_strtoupper(mb_substr((string)$kS['nama'], 0, 1))) ?></div>
+      <?php /* v15.2.0: foto profil tampil di sini juga (bukan hanya nametag) */ ?>
+      <?php $furiS = sp_abs_foto_data_uri((int)$kS['id'], true, 200000); ?>
+      <?php if ($furiS !== ''): ?><img src="<?= $furiS ?>" alt="Foto <?= e((string)$kS['nama']) ?>" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--acc2,#9b8cff);flex-shrink:0">
+      <?php else: ?><div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--acc,#6d5ef0),var(--acc2,#9b8cff));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.25rem;flex-shrink:0"><?= e(mb_strtoupper(mb_substr((string)$kS['nama'], 0, 1))) ?></div><?php endif; ?>
       <div style="flex:1;min-width:180px">
         <div style="font-weight:800;font-size:1.05rem"><?= e((string)$kS['nama']) ?> <span style="font-weight:600;color:var(--muted,#71717a)">· <?= e((string)$kS['kode']) ?></span></div>
         <div style="color:var(--muted,#71717a);font-size:.85rem"><?= e((string)$kS['jabatan']) ?> — Update Stok</div>
+        <?php /* v15.2.0 NAMETAG SOSIAL: ikon tautan sosial media karyawan */ ?>
+        <?php $smdS = sp_abs_sosmed_decode((string)($kS['sosmed'] ?? '')); ?>
+        <?php if ($smdS): ?>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+          <?php foreach ($smdS as $skS => $suS): ?>
+          <a href="<?= e($suS) ?>" target="_blank" rel="noopener" title="<?= e(sp_abs_sosmed_meta()[$skS]['label']) ?>" style="width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--acc-hi,rgba(109,94,240,.12));border:1px solid var(--line2,#e5e1f0);color:var(--acc2,#6d28d9)"><?= sp_abs_sosmed_icon($skS) ?></a>
+          <?php endforeach; ?>
+        </div>
+        <?php endif; ?>
       </div>
       <a class="btn btn-ghost btn-sm" href="<?= e(url('/nametag?t=' . $tokS)) ?>">🏷️ Nametagku</a>
     </div>

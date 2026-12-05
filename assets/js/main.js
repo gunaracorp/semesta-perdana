@@ -377,6 +377,102 @@ function sp_consult_submit(ev) {
   });
 })();
 
+/* ===== v15.2.0 "FILTER TERSIMPAN" — simpan kombinasi filter favorit di
+   localStorage (maks 10), tampil sebagai chips di atas form katalog; klik
+   chip = terapkan, × = hapus. Plus tombol 🔗 Salin tautan filter.
+   Progressive enhancement: tanpa JS, katalog tetap utuh. ===== */
+(function () {
+  var L = window.SP_L10N || {};
+  var KEY = 'sp_flt';
+  var form = document.querySelector('.page-catalog form.filters');
+  if (!form) return;
+  var action = form.getAttribute('action') || '/katalog';
+
+  function get() { try { return JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { return []; } }
+  function set(v) { try { localStorage.setItem(KEY, JSON.stringify(v.slice(0, 10))); } catch (e) {} }
+  function qsNow() { return new URLSearchParams(new FormData(form)).toString(); }
+
+  function render() {
+    var host = document.getElementById('spFSaved');
+    if (host) host.remove();
+    var list = get();
+    if (!list.length) return;
+    host = document.createElement('div');
+    host.id = 'spFSaved';
+    host.className = 'cat-quick';
+    var lbl = document.createElement('span');
+    lbl.className = 'own-label';
+    lbl.textContent = L.filters_saved || 'Saved filters';
+    host.appendChild(lbl);
+    list.forEach(function (it, i) {
+      var a = document.createElement('a');
+      a.className = 'h-chip';
+      a.href = action + '?' + it.q;
+      a.title = it.q;
+      var s1 = document.createElement('span');
+      s1.textContent = it.n;
+      var s2 = document.createElement('span');
+      s2.className = 'sp-chip-x';
+      s2.textContent = '\u00d7';
+      s2.title = L.filters_saved || '';
+      a.appendChild(s1);
+      a.appendChild(s2);
+      a.addEventListener('click', function (ev) {
+        if (ev.target === s2) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          var cur = get();
+          cur.splice(i, 1);
+          set(cur);
+          render();
+        }
+      });
+      host.appendChild(a);
+    });
+    form.parentNode.insertBefore(host, form);
+  }
+
+  /* tombol aksi di baris filter-submit */
+  var bar = form.querySelector('.filter-submit');
+  if (bar) {
+    var btnSave = document.createElement('button');
+    btnSave.type = 'button';
+    btnSave.className = 'btn btn-ghost';
+    btnSave.textContent = L.filters_save || '\ud83d\udcbe Save';
+    btnSave.addEventListener('click', function () {
+      var q = qsNow();
+      if (!q) return;
+      var list = get();
+      var def = (L.filters_saved || 'Filter') + ' ' + (list.length + 1);
+      var name = '';
+      try { name = window.prompt(L.filters_ask_name || def, def) || ''; } catch (e) { name = def; }
+      if (!name) return;
+      list = list.filter(function (it) { return it.q !== q; });
+      list.unshift({ n: String(name).slice(0, 40), q: q });
+      set(list);
+      render();
+    });
+    var btnShare = document.createElement('button');
+    btnShare.type = 'button';
+    btnShare.className = 'btn btn-ghost';
+    btnShare.textContent = L.filters_share || '\ud83d\udd17 Copy link';
+    btnShare.addEventListener('click', function () {
+      var q = qsNow();
+      var url = location.origin + action + (q ? '?' + q : '');
+      var done = function () {
+        btnShare.textContent = L.filters_copied || 'Copied \u2713';
+        setTimeout(function () { btnShare.textContent = L.filters_share || '\ud83d\udd17 Copy link'; }, 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () {});
+      else { try { window.prompt('', url); done(); } catch (e) {} }
+    });
+    bar.insertBefore(btnSave, bar.firstChild);
+    bar.insertBefore(btnShare, btnSave.nextSibling);
+  }
+
+  render();
+})();
+
 /* ===== v4.23.0 (Hari 23): wishlist favorit — localStorage + kirim daftar via WhatsApp ===== */
 (function () {
   var L = window.SP_L10N || {};

@@ -1080,3 +1080,8 @@ html[dir="rtl"] .wac-panel{right:auto;left:18px}
 .range-n{font-size:.75rem;color:var(--muted)}
 .op-strip .range-lbl{font-family:ui-monospace,monospace;letter-spacing:.03em}
 @media(max-width:640px){.range-strip{gap:8px}.range-chip{min-width:calc(50% - 8px)}}
+/* v15.2.0 NAMETAG SOSIAL — editor sosmed di CMS (terlipat per baris karyawan) */
+.cms-sosmed-edit summary{cursor:pointer;font-size:.78rem;font-weight:600;color:var(--acc2,#6d28d9);user-select:none}
+.cms-sosmed-edit summary:hover{color:var(--acc,#6d5ef0)}
+.cms-sosmed-edit[open]{padding:6px 4px}
+.cms-sosmed-edit .inp{width:100%;min-width:120px}

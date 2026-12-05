@@ -77,6 +77,16 @@ $stNxMap = ['HADIR' => ['H', 'rgba(34,197,94,.82)'], 'IZIN' => ['I', 'rgba(245,1
       <?php else: ?><div class="nt-foto nt-foto-ini"><?= e(mb_strtoupper(mb_substr((string)$kN['nama'], 0, 1))) ?></div><?php endif; ?>
       <div class="nt-name"><?= e((string)$kN['nama']) ?></div>
       <div class="nt-meta"><?= e((string)$kN['kode']) ?><?= (string)$kN['jabatan'] !== '' ? ' · ' . e((string)$kN['jabatan']) : '' ?></div>
+      <?php /* v15.2.0 NAMETAG SOSIAL — ikon media sosial karyawan; URL tervalidasi
+         ulang saat render (sp_abs_sosmed_decode: https + host whitelist). */ ?>
+      <?php $smdN = sp_abs_sosmed_decode((string)($kN['sosmed'] ?? '')); ?>
+      <?php if ($smdN): ?>
+      <div class="nt-sosmed">
+        <?php foreach ($smdN as $skN => $suN): ?>
+        <a href="<?= e($suN) ?>" target="_blank" rel="noopener" title="<?= e(sp_abs_sosmed_meta()[$skN]['label']) ?>" aria-label="<?= e(sp_abs_sosmed_meta()[$skN]['label']) ?>"><?= sp_abs_sosmed_icon($skN) ?></a>
+        <?php endforeach; ?>
+      </div>
+      <?php endif; ?>
       <div id="nt-qr"></div>
       <div class="nt-hint">QR = tautan kartu ini · absen mandiri di dalamnya</div>
     </div>
@@ -176,6 +186,10 @@ new QRCode(document.getElementById('nt-qr'), {
   .nt-foto-ini{display:inline-flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:800;background:linear-gradient(135deg,#c9b968,#8a7a3a);color:#1a1a2e}
   .nt-name{font-size:1.45rem;font-weight:800;line-height:1.2}
   .nt-meta{font-size:.85rem;color:#c9b968;margin:4px 0 16px;letter-spacing:1px}
+  .nt-sosmed{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:-6px 0 16px}
+  .nt-sosmed a{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(201,185,104,.14);border:1px solid rgba(201,185,104,.45);color:#c9b968;transition:transform .2s var(--ease),background .2s}
+  .nt-sosmed a:hover,.nt-sosmed a:focus{transform:translateY(-2px);background:rgba(201,185,104,.3);color:#fff}
+  .nt-sosmed svg{width:16px;height:16px}
   #nt-qr{background:#fff;display:inline-block;padding:10px;border-radius:14px}
   #nt-qr img,#nt-qr canvas{display:block}
   .nt-hint{font-size:.66rem;color:rgba(255,255,255,.65);margin-top:10px}

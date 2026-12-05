@@ -402,6 +402,12 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['cms_action
         if (isset($_POST['abs_jabatan'])) $fields['jabatan'] = (string)$_POST['abs_jabatan'];
         if (isset($_POST['abs_wa'])) $fields['wa'] = (string)$_POST['abs_wa'];
         if (isset($_POST['abs_kode'])) $fields['kode'] = (string)$_POST['abs_kode'];
+        /* v15.2.0 NAMETAG SOSIAL: link media sosial — array sudah bersih dari
+           sp_clean_input (rekursif); tiap kunci dirapikan & di-whitelist di
+           mesin sp_abs_sosmed_* sebelum masuk kolom JSON */
+        if (isset($_POST['abs_sosmed']) && is_array($_POST['abs_sosmed'])) {
+            $fields['sosmed'] = $_POST['abs_sosmed'];
+        }
         $fields['aktif'] = isset($_POST['abs_aktif']) ? 1 : 0;
         [$okA, $pA] = sp_abs_karyawan_set((int)($_POST['abs_id'] ?? 0), $fields);
         $okA ? $msg = $pA : $err = $pA;
@@ -1519,7 +1525,7 @@ layout_header($page);
     </form>
     <?php if ($kry): ?>
     <div style="overflow-x:auto"><table class="cms-table">
-      <tr><th>Foto</th><th>Nama</th><th>ID Pegawai</th><th>Jabatan</th><th>WhatsApp</th><th>Status</th><th>Aksi</th></tr>
+      <tr><th>Foto</th><th>Nama</th><th>ID Pegawai</th><th>Jabatan</th><th>WhatsApp</th><th>Sosmed</th><th>Status</th><th>Aksi</th></tr>
       <?php foreach ($kry as $k): ?>
       <tr>
         <td style="white-space:nowrap">
@@ -1550,6 +1556,24 @@ layout_header($page);
         <td><input class="inp" type="text" name="abs_kode" value="<?= e((string)$k['kode']) ?>" maxlength="12" style="max-width:90px;text-transform:uppercase"></td>
         <td><input class="inp" type="text" name="abs_jabatan" value="<?= e((string)$k['jabatan']) ?>" maxlength="60" style="max-width:130px"></td>
         <td><input class="inp" type="text" name="abs_wa" value="<?= e((string)$k['wa']) ?>" maxlength="16" style="max-width:120px;direction:ltr"></td>
+        <?php /* v15.2.0 NAMETAG SOSIAL: editor link media sosial per karyawan —
+           terlipat (details) agar tabel tetap rapih; ikut terkirim oleh tombol
+           💾 karena berada di dalam form abs_karyawan_set. Isi boleh @username
+           atau URL penuh; mesin sp_abs_sosmed_* merapikan & mem-whitelist. */ ?>
+        <?php $smdK = sp_abs_sosmed_decode((string)($k['sosmed'] ?? '')); ?>
+        <td style="max-width:170px">
+          <details class="cms-sosmed-edit">
+            <summary title="Media sosial karyawan (tampil di nametag)">
+              <?= count($smdK) ?> tautan<?= count($smdK) ? '' : ' — isi' ?>
+            </summary>
+            <?php foreach (sp_abs_sosmed_meta() as $sKey => $sMeta): ?>
+            <label style="display:flex;align-items:center;gap:6px;margin:3px 0;font-size:.72rem;color:var(--muted,#71717a)">
+              <span style="width:16px;flex-shrink:0;color:var(--acc2,#6d28d9)"><?= sp_abs_sosmed_icon($sKey) ?></span>
+              <input class="inp" type="text" name="abs_sosmed[<?= e($sKey) ?>]" value="<?= e((string)($smdK[$sKey] ?? '')) ?>" placeholder="<?= e($sMeta['label']) ?>" style="max-width:150px;height:26px;font-size:.74rem;padding:2px 8px" maxlength="200">
+            </label>
+            <?php endforeach; ?>
+          </details>
+        </td>
         <td><label style="display:inline-flex;gap:6px;align-items:center;font-size:.8rem"><input type="checkbox" name="abs_aktif" <?= (int)$k['aktif'] === 1 ? 'checked' : '' ?>> aktif</label></td>
         <td style="white-space:nowrap"><button class="btn btn-gold btn-sm" type="submit" title="Simpan perubahan">💾</button>
         </form>

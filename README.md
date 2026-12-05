@@ -437,6 +437,7 @@ Riwayat lengkap, transparan, satu sumber kebenaran: **[WORKLOG.md](WORKLOG.md)**
 
 | Versi | Judul | 
 |---|---|
+| **v15.2.0** | 🏷️ **NAMETAG SOSIAL + FILTER TERSIMPAN** — foto profil & link sosmed di nametag, bug 500 ops[] dibasmi, audit filter 108 PASS |
 | **v15.1.0** | 🧭 **KATALOG RAPIH** — fix bug kategori (slug diabaikan, menu sentuh, filter tanpa klik Cari) + chips kategori & filter aktif |
 | **v15.0.0** | 📦 **KARYAWAN STOK** — karyawan update stok ber-token, pembukuan otomatis, 2 panduan resmi |
 | **v14.1.0** | ⌘ **NEXUS PELANGKAPAN** — target bulanan dari CMS, mini-bar unit, ekspor CSV papan skor |
