@@ -76,6 +76,14 @@ $L = $LNG['data'];
 
 /* ---------- data inventaris (CSV atau MySQL — lihat config.storage) ---------- */
 $INDEX = sp_build_index();
+
+/* v13.0.0 FUTURA 2045: tick otomasi WA — rekap bulanan + Sentinel Pagi.
+   Murah: langkah pertama membaca state-file hari (0 baca DB bila hari
+   ini sudah berjalan). Aman untuk cron-less shared hosting. */
+if (is_file(SP_BASE_DIR . '/includes/sp_wa.php')) {
+    require_once SP_BASE_DIR . '/includes/sp_wa.php';
+    sp_wa_tick();
+}
 $CATS = sp_cat_meta();
 $OPS = sp_op_meta();
 

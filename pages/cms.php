@@ -425,6 +425,41 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['cms_action
         require_once SP_BASE_DIR . '/includes/sp_absensi.php';
         [$okA, $pA] = sp_abs_token_regen((int)($_POST['abs_id'] ?? 0));
         $okA ? $msg = $pA : $err = $pA;
+    } elseif ($act === 'abs_foto_upload') {
+        /* v13.0.0 FUTURA — foto profil karyawan (tampil di nametag elektronik) */
+        require_once SP_BASE_DIR . '/includes/sp_absensi.php';
+        [$okA, $pA] = sp_abs_foto_save((int)($_POST['abs_id'] ?? 0), $_FILES['abs_foto'] ?? null);
+        $okA ? $msg = $pA : $err = $pA;
+    } elseif ($act === 'abs_foto_del') {
+        /* v13.0.0 FUTURA — hapus foto profil (kembali ke inisial) */
+        require_once SP_BASE_DIR . '/includes/sp_absensi.php';
+        [$okA, $pA] = sp_abs_foto_del((int)($_POST['abs_id'] ?? 0));
+        $okA ? $msg = $pA : $err = $pA;
+    } elseif ($act === 'wa_save') {
+        /* v13.0.0 FUTURA — pengaturan gateway WhatsApp (file runtime rahasia) */
+        require_once SP_BASE_DIR . '/includes/sp_wa.php';
+        [$okA, $pA] = sp_wa_save($_POST);
+        $okA ? $msg = $pA : $err = $pA;
+    } elseif ($act === 'wa_test') {
+        /* v13.0.0 FUTURA — pesan uji ke WA pemilik */
+        require_once SP_BASE_DIR . '/includes/sp_wa.php';
+        $sW = sp_wa_settings();
+        if ($sW['wa_pemilik'] === '') {
+            $err = 'Isi dulu "WA pemilik" lalu tekan Simpan Pengaturan.';
+        } else {
+            [$okA, $pA] = sp_wa_send($sW['wa_pemilik'], "🤖 *TES OTOMASI 2045*\nGateway berjalan — dari sini rekap bulanan & Sentinel Pagi akan dikirim.\n— *SEMESTA PERDANA*");
+            $okA ? $msg = $pA : $err = $pA;
+        }
+    } elseif ($act === 'wa_kirim') {
+        /* v13.0.0 FUTURA — kirim rekap bulanan SEKARANG (manual) */
+        require_once SP_BASE_DIR . '/includes/sp_wa.php';
+        $bW = (string)($_POST['wa_bulan'] ?? '');
+        if (!preg_match('/^\d{4}-\d{2}$/', $bW)) {
+            $err = 'Bulan tidak sah.';
+        } else {
+            $hW = sp_wa_kirim_rekap_bulan($bW, false);
+            $msg = 'Kirim rekap ' . $bW . ': ' . $hW['ringkas'] . ($hW['detail'] ? ' · ' . implode(' · ', array_slice($hW['detail'], 0, 5)) : '');
+        }
     } elseif ($act === 'fin_add') {
         /* v12.0.0 MESIN OPS — keuangan: input manual penjualan / biaya */
         require_once SP_BASE_DIR . '/includes/sp_finance.php';
@@ -536,6 +571,7 @@ $spTabs = [
     'database' => ['Database', '🗄'],
     'absensi' => ['Absensi', '🧾'],
     'keuangan' => ['Keuangan', '💰'],
+    'otomasi' => ['Otomasi 2045', '🤖'],
     'artikel' => ['Artikel', '✎'],
     'tampilan' => ['Warna Aksen', '◍'],
     'sandi' => ['Sandi & Akses', '★'],
@@ -659,6 +695,44 @@ layout_header($page);
       <a class="btn btn-ghost btn-sm" href="<?= e(url('/katalog')) ?>">Buka katalog</a>
     </div>
     <p class="hint" style="margin-top:14px">Rantai sumber v10: SQLite → MySQL → <b>CSV penuh 177.855 (baru — anti bug "600")</b> → CSV 600. Situs hanya bisa turun ke 600 kalau EMPAT lapis gagal sekaligus.</p>
+  </div>
+
+  <?php /* v13.0.0 FUTURA 2045: AURA — sparkline 14 hari, prediksi akhir bulan (regresi), skor kesehatan 3 pilar */
+    if (is_file(SP_BASE_DIR . '/includes/sp_aura.php')) {
+        require_once SP_BASE_DIR . '/includes/sp_aura.php';
+        $au14 = sp_aura_harian_14();
+        $auPred = sp_aura_prediksi();
+        $auVal = array_column($au14, 'penjualan');
+        $au7 = array_slice($auVal, 7, 7);
+        $auRata7 = count($au7) ? array_sum($au7) / count($au7) : 0.0;
+        require_once SP_BASE_DIR . '/includes/sp_absensi.php';
+        $dayAu = sp_abs_day(date('Y-m-d'));
+        $totAu = 0; $hAu = 0;
+        foreach ($dayAu as $dAu) { if ((int)$dAu['aktif'] !== 1) continue; $totAu++; if (($dAu['status'] ?? '') === 'HADIR') $hAu++; }
+        $khAu = $totAu > 0 ? 100 * $hAu / $totAu : 0.0;
+        $auSkor = sp_aura_skor($khAu, $finHari, $auRata7, $total > 0 ? 100 * $avail / $total : 0.0);
+        $auMax = max(1, max($auVal));
+        $auPts = []; $auI = 0;
+        foreach ($au14 as $dA) { $auPts[] = round($auI * 560 / 13) . ',' . (58 - round(54 * $dA['penjualan'] / $auMax)); $auI++; }
+    }
+  ?>
+  <div class="cms-card">
+    <h3>🔮 Aura 2045 — prediksi, tren &amp; skor kesehatan toko</h3>
+    <p class="hint">Analitik murni dari data mesinmu sendiri (tanpa layanan luar). Prediksi = regresi linear bulan berjalan — makin banyak hari berjalan, makin tajam.</p>
+    <?php if (isset($auPts)): ?>
+    <svg viewBox="0 0 560 64" style="width:100%;height:64px;display:block" preserveAspectRatio="none" role="img" aria-label="Sparkline penjualan 14 hari">
+      <polyline points="<?= e(implode(' ', $auPts)) ?>" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+    <p class="hint" style="margin:2px 0 12px">Penjualan 14 hari terakhir · puncak Rp <?= number_format($auMax, 0, ',', '.') ?></p>
+    <div class="cms-kv">
+      <div><b><?= $auPred ? 'Rp ' . number_format($auPred['prediksi_akhir'], 0, ',', '.') : '—' ?></b><span>Prediksi penjualan akhir <?= e((string)($auPred['bulan'] ?? date('Y-m'))) ?></span></div>
+      <div><b style="color:<?= ($auPred['tren_harian'] ?? 0) >= 0 ? '#4ade80' : '#f87171' ?>"><?= ($auPred['tren_harian'] ?? 0) >= 0 ? '▲' : '▼' ?> <?= number_format(abs((float)($auPred['tren_harian'] ?? 0)), 0, ',', '.') ?>/hari</b><span>Tren harian (regresi)</span></div>
+      <div><b style="color:#4ade80"><?= (int)$auSkor['skor'] ?>/100</b><span>Skor kesehatan toko</span></div>
+      <div><b><?= (int)$auSkor['kehadiran'] ?>%</b><span>Pilar: kehadiran hari ini</span></div>
+      <div><b><?= (int)$auSkor['penjualan'] ?>%</b><span>Pilar: penjualan vs rata-7 hari</span></div>
+      <div><b><?= (int)$auSkor['stok'] ?>%</b><span>Pilar: stok tersedia</span></div>
+    </div>
+    <?php else: ?><p class="m-note">Mesin aura belum siap — pastikan includes/sp_aura.php ada.</p><?php endif; ?>
   </div>
 
 <?php elseif ($spTab === 'pengaturan'): $C = $GLOBALS['CFG']; ?>
@@ -1261,7 +1335,7 @@ layout_header($page);
 <?php if ($vA === 'karyawan'): $kry = sp_abs_karyawan_list(false); ?>
   <div class="cms-card">
     <h3>👥 Daftar karyawan — <?= count($kry) ?> orang</h3>
-    <p class="hint">Tiap karyawan otomatis mendapat <b>ID Pegawai</b> unik (K001, K002, … — boleh custom, mis. SP-1) dan <b>nametag elektronik</b>: klik <b>🏷️ Buka</b> untuk melihat/mencetak kartu QR-nya — karyawan bisa <b>absen mandiri</b> (masuk &amp; pulang) dari tautan itu di HP-nya. Tombol 🔄 membuat tautan baru bila HP karyawan hilang. Menghapus karyawan TIDAK menghapus riwayat absensinya.</p>
+    <p class="hint">Tiap karyawan otomatis mendapat <b>ID Pegawai</b> unik (K001, K002, … — boleh custom, mis. SP-1) dan <b>nametag elektronik</b>: klik <b>🏷️</b> untuk melihat/mencetak kartu QR-nya — karyawan bisa <b>absen mandiri</b> (masuk &amp; pulang) dari tautan itu di HP-nya. Tombol <b>📷</b> mengunggah <b>foto profil</b> yang tampil di kartu (tanpa foto: inisial). Tombol 🔄 membuat tautan baru bila HP karyawan hilang. Menghapus karyawan TIDAK menghapus riwayat absensinya.</p>
     <form method="post" action="<?= e(url('/cms/absensi')) ?>" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px">
       <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
       <input type="hidden" name="cms_action" value="abs_karyawan_add">
@@ -1273,9 +1347,29 @@ layout_header($page);
     </form>
     <?php if ($kry): ?>
     <div style="overflow-x:auto"><table class="cms-table">
-      <tr><th>Nama</th><th>ID Pegawai</th><th>Jabatan</th><th>WhatsApp</th><th>Nametag</th><th>Status</th><th>Aksi</th></tr>
+      <tr><th>Foto</th><th>Nama</th><th>ID Pegawai</th><th>Jabatan</th><th>WhatsApp</th><th>Status</th><th>Aksi</th></tr>
       <?php foreach ($kry as $k): ?>
       <tr>
+        <td style="white-space:nowrap">
+          <?php $furiK = sp_abs_foto_data_uri((int)$k['id'], true, 200000); ?>
+          <?php if ($furiK !== ''): ?><img src="<?= $furiK ?>" alt="" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--line2);vertical-align:middle">
+          <?php else: ?><span style="display:inline-flex;width:38px;height:38px;border-radius:50%;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--acc-hi),var(--acc-deep));color:#fff;font-weight:800;vertical-align:middle"><?= e(mb_strtoupper(mb_substr((string)$k['nama'], 0, 1))) ?></span><?php endif; ?>
+          <form method="post" action="<?= e(url('/cms/absensi')) ?>" enctype="multipart/form-data" style="display:inline">
+            <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+            <input type="hidden" name="cms_action" value="abs_foto_upload">
+            <input type="hidden" name="abs_id" value="<?= (int)$k['id'] ?>">
+            <input type="file" name="abs_foto" accept="image/jpeg,image/png,image/webp" style="display:none" onchange="this.form.submit()">
+            <button class="btn btn-ghost btn-sm" type="button" onclick="this.previousElementSibling.click()" title="Unggah foto profil">📷</button>
+          </form>
+          <?php if ($furiK !== ''): ?>
+          <form method="post" action="<?= e(url('/cms/absensi')) ?>" style="display:inline" data-confirm="Hapus foto profil ini?">
+            <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+            <input type="hidden" name="cms_action" value="abs_foto_del">
+            <input type="hidden" name="abs_id" value="<?= (int)$k['id'] ?>">
+            <button class="btn btn-ghost btn-sm" type="submit" title="Hapus foto">🗑</button>
+          </form>
+          <?php endif; ?>
+        </td>
         <form method="post" action="<?= e(url('/cms/absensi')) ?>">
         <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
         <input type="hidden" name="cms_action" value="abs_karyawan_set">
@@ -1284,21 +1378,21 @@ layout_header($page);
         <td><input class="inp" type="text" name="abs_kode" value="<?= e((string)$k['kode']) ?>" maxlength="12" style="max-width:90px;text-transform:uppercase"></td>
         <td><input class="inp" type="text" name="abs_jabatan" value="<?= e((string)$k['jabatan']) ?>" maxlength="60" style="max-width:130px"></td>
         <td><input class="inp" type="text" name="abs_wa" value="<?= e((string)$k['wa']) ?>" maxlength="16" style="max-width:120px;direction:ltr"></td>
-        <td style="white-space:nowrap"><a class="btn btn-ghost btn-sm" href="<?= e(url('/nametag?t=' . urlencode((string)$k['token']))) ?>" target="_blank" rel="noopener">🏷️ Buka</a>
+        <td><label style="display:inline-flex;gap:6px;align-items:center;font-size:.8rem"><input type="checkbox" name="abs_aktif" <?= (int)$k['aktif'] === 1 ? 'checked' : '' ?>> aktif</label></td>
+        <td style="white-space:nowrap"><button class="btn btn-gold btn-sm" type="submit" title="Simpan perubahan">💾</button>
+        </form>
+          <a class="btn btn-ghost btn-sm" href="<?= e(url('/nametag?t=' . urlencode((string)$k['token']))) ?>" target="_blank" rel="noopener" title="Buka nametag elektronik">🏷️</a>
           <form method="post" action="<?= e(url('/cms/absensi')) ?>" style="display:inline" data-confirm="Buat token baru? Tautan nametag LAMA tidak berlaku lagi.">
             <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
             <input type="hidden" name="cms_action" value="abs_token_regen">
             <input type="hidden" name="abs_id" value="<?= (int)$k['id'] ?>">
-            <button class="btn btn-ghost btn-sm" type="submit" title="Tautan baru">🔄</button>
-          </form></td>
-        <td><label style="display:inline-flex;gap:6px;align-items:center;font-size:.8rem"><input type="checkbox" name="abs_aktif" <?= (int)$k['aktif'] === 1 ? 'checked' : '' ?>> aktif</label></td>
-        <td style="white-space:nowrap"><button class="btn btn-gold btn-sm" type="submit">Simpan</button>
-        </form>
+            <button class="btn btn-ghost btn-sm" type="submit" title="Tautan nametag baru">🔄</button>
+          </form>
           <form method="post" action="<?= e(url('/cms/absensi')) ?>" style="display:inline" data-confirm="Hapus karyawan <?= e((string)$k['nama']) ?>? Riwayat absensinya tetap tersimpan.">
             <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
             <input type="hidden" name="cms_action" value="abs_karyawan_del">
             <input type="hidden" name="abs_id" value="<?= (int)$k['id'] ?>">
-            <button class="btn btn-ghost btn-sm" type="submit" style="color:#dc2626">Hapus</button>
+            <button class="btn btn-ghost btn-sm" type="submit" style="color:#dc2626" title="Hapus karyawan">🗑</button>
           </form></td>
       </tr>
       <?php endforeach; ?>
@@ -1693,6 +1787,97 @@ layout_header($page);
   </div>
 <?php endif; ?>
 
+<?php elseif ($spTab === 'otomasi'):
+  /* v13.0.0 FUTURA 2045 — MESIN OTOMASI: gateway WhatsApp (Fonnte/Wablas/
+     CallMeBot/Webhook/Mode UJI), rekap bulanan otomatis ke WA karyawan,
+     Sentinel Pagi ke pemilik, pratinjau & kirim manual, riwayat audit. */
+  require_once SP_BASE_DIR . '/includes/sp_wa.php';
+  $sW = sp_wa_settings();
+  $bulanW = (string)($_GET['bulan'] ?? date('Y-m', time() - 86400));
+  if (!preg_match('/^\d{4}-\d{2}$/', $bulanW)) $bulanW = date('Y-m', time() - 86400);
+  $repW = sp_abs_rekap($bulanW);
+  $kryW = sp_abs_karyawan_list(true);
+  $stHariW = @json_decode((string)@file_get_contents(SP_BASE_DIR . '/data/tmp/wa-state/hari.json'), true);
+  $stRekapW = @json_decode((string)@file_get_contents(SP_BASE_DIR . '/data/tmp/wa-state/rekap.json'), true);
+  $fotoN = 0; foreach ($kryW as $kW) if (sp_abs_foto_ada((int)$kW['id'])) $fotoN++;
+  $riwayatW = is_file(SP_BASE_DIR . '/data/tmp/wa-audit.jsonl') ? array_reverse(array_slice(file(SP_BASE_DIR . '/data/tmp/wa-audit.jsonl', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES), -12)) : [];
+?>
+  <div class="cms-card">
+    <h3>🤖 Gateway WhatsApp — pengaturan otomasi</h3>
+    <p class="hint">Pilih provider sesuai layanan yang kamu langganan (Fonnte / Wablas / CallMeBot / Webhook). Token disimpan di <b>data/wa-gateway.php</b> — rahasia, tidak pernah ikut Git/ZIP. <b>Mode UJI</b> tidak butuh internet: pesan hanya dicatat ke file, aman untuk percobaan.</p>
+    <form method="post" action="<?= e(url('/cms/otomasi')) ?>" class="cms-form">
+      <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+      <input type="hidden" name="cms_action" value="wa_save">
+      <div class="cms-row"><label>Gateway</label><select class="inp" name="provider">
+        <?php foreach (['uji' => 'Mode UJI (tanpa kirim nyata)', 'fonnte' => 'Fonnte', 'wablas' => 'Wablas', 'callmebot' => 'CallMeBot (per nomor, gratis)', 'webhook' => 'Webhook custom (JSON)'] as $pk => $pl): ?><option value="<?= e($pk) ?>" <?= $sW['provider'] === $pk ? 'selected' : '' ?>><?= e($pl) ?></option><?php endforeach; ?>
+      </select></div>
+      <div class="cms-row"><label>Token / API key</label><input class="inp" type="text" name="token" value="<?= e((string)$sW['token']) ?>" maxlength="200" style="direction:ltr"></div>
+      <div class="cms-row"><label>URL webhook</label><input class="inp" type="text" name="url_webhook" value="<?= e((string)$sW['url_webhook']) ?>" maxlength="200" style="direction:ltr" placeholder="https://… (khusus provider webhook)"></div>
+      <div class="cms-row"><label>WA pemilik (62…)</label><input class="inp" type="text" name="wa_pemilik" value="<?= e((string)$sW['wa_pemilik']) ?>" maxlength="16" style="direction:ltr" placeholder="62812…"></div>
+      <div class="cms-row"><label>Jadwal rekap (tanggal)</label><input class="inp" type="number" name="jadwal_rekap" min="1" max="28" value="<?= (int)$sW['jadwal_rekap'] ?>" style="max-width:90px"></div>
+      <div class="cms-row"><label>Jam Sentinel (HH:MM)</label><input class="inp" type="text" name="jam_sentinel" value="<?= e((string)$sW['jam_sentinel']) ?>" maxlength="5" style="max-width:90px"></div>
+      <div class="cms-row"><label>&nbsp;</label><span style="display:inline-flex;gap:16px;flex-wrap:wrap;font-size:.85rem">
+        <label style="display:inline-flex;gap:8px;align-items:center"><input type="checkbox" name="aktif" value="1" <?= (int)$sW['aktif'] === 1 ? 'checked' : '' ?>> <b>Gateway AKTIF</b></label>
+        <label style="display:inline-flex;gap:8px;align-items:center"><input type="checkbox" name="rekap" value="1" <?= (int)$sW['rekap'] === 1 ? 'checked' : '' ?>> Rekap bulanan otomatis</label>
+        <label style="display:inline-flex;gap:8px;align-items:center"><input type="checkbox" name="sentinel" value="1" <?= (int)$sW['sentinel'] === 1 ? 'checked' : '' ?>> Sentinel Pagi</label>
+      </span></div>
+      <div class="cms-acts"><button class="btn btn-gold btn-sm" type="submit">💾 Simpan Pengaturan</button></div>
+    </form>
+    <form method="post" action="<?= e(url('/cms/otomasi')) ?>" style="margin-top:10px">
+      <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+      <input type="hidden" name="cms_action" value="wa_test">
+      <button class="btn btn-ghost btn-sm" type="submit">📣 Kirim pesan TES ke WA pemilik</button>
+    </form>
+  </div>
+
+  <div class="cms-card">
+    <h3>📡 Status mesin otomasi</h3>
+    <div class="cms-kv">
+      <div><b style="color:<?= (int)$sW['aktif'] === 1 ? '#4ade80' : '#f87171' ?>"><?= (int)$sW['aktif'] === 1 ? 'AKTIF' : 'NONAKTIF' ?></b><span>Gateway (<?= e((string)$sW['provider']) ?>)</span></div>
+      <div><b><?= $kryW ? count($kryW) . ' orang' : '—' ?></b><span>Karyawan aktif</span></div>
+      <div><b><?= $fotoN ? $fotoN . ' berfoto' : 'belum ada' ?></b><span>Foto profil nametag</span></div>
+      <div><b><?= e((string)($stHariW['hari'] ?? '—')) ?></b><span>Tick otomasi terakhir dijalankan</span></div>
+      <div><b style="color:<?= (int)$sW['sentinel'] === 1 ? '#4ade80' : 'inherit' ?>"><?= (int)$sW['sentinel'] === 1 ? e((string)$sW['jam_sentinel']) : 'mati' ?></b><span>Sentinel Pagi (jam mulai cek)</span></div>
+      <div><b style="color:<?= (int)$sW['rekap'] === 1 ? '#4ade80' : 'inherit' ?>"><?= e((string)($stRekapW['bulan'] ?? '—')) ?></b><span>Rekap otomatis terakhir<?= ($stRekapW['ringkas'] ?? '') !== '' ? ' · ' . e((string)$stRekapW['ringkas']) : '' ?></span></div>
+    </div>
+  </div>
+
+  <div class="cms-card">
+    <h3>💬 Rekap WhatsApp — pratinjau &amp; kirim manual</h3>
+    <p class="hint">Ini persis pesan yang dikirim otomatis pada tanggal <?= (int)$sW['jadwal_rekap'] ?> tiap bulan (rekap bulan SEBELUMNYA). Karyawan tanpa nomor WA dilewati; pemilik selalu menerima ringkasan tim.</p>
+    <form method="get" action="<?= e(url('/cms/otomasi')) ?>" style="display:flex;gap:8px;align-items:flex-end;margin-bottom:12px">
+      <div class="cms-row" style="margin:0"><label>Bulan rekap</label><input class="inp" type="month" name="bulan" value="<?= e($bulanW) ?>"></div>
+      <button class="btn btn-ghost btn-sm" type="submit">Tampilkan pratinjau</button>
+    </form>
+    <?php $plW = sp_wa_pesan_rekap_pemilik($bulanW, $repW); ?>
+    <div style="display:grid;gap:10px">
+      <?php foreach ($kryW as $kW): $prW = sp_wa_pesan_rekap($bulanW, $kW, $repW); if ($prW === null) continue; ?>
+      <div style="background:rgba(0,0,0,.05);border:1px solid var(--line2);border-radius:12px;padding:12px 14px">
+        <b style="font-size:.8rem"><?= e((string)$kW['kode'] . ' · ' . (string)$kW['nama']) ?></b><?= (string)$kW['wa'] !== '' ? ' <span style="color:var(--muted);font-size:.72rem">→ +' . e((string)$kW['wa']) . '</span>' : ' <span style="color:#d97706;font-size:.72rem">· tanpa nomor WA</span>' ?>
+        <pre style="white-space:pre-wrap;font-size:.72rem;margin:6px 0 0;font-family:inherit"><?= e($prW['pesan']) ?></pre>
+      </div>
+      <?php endforeach; ?>
+      <?php if ($plW !== null): ?>
+      <div style="background:rgba(201,185,104,.08);border:1px solid var(--line2);border-radius:12px;padding:12px 14px">
+        <b style="font-size:.8rem">👤 Ringkasan tim → WA pemilik</b>
+        <pre style="white-space:pre-wrap;font-size:.72rem;margin:6px 0 0;font-family:inherit"><?= e($plW) ?></pre>
+      </div>
+      <?php endif; ?>
+    </div>
+    <form method="post" action="<?= e(url('/cms/otomasi')) ?>" style="margin-top:12px" data-confirm="Kirim rekap <?= e($bulanW) ?> ke semua karyawan (yang punya WA) + pemilik SEKARANG?">
+      <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+      <input type="hidden" name="cms_action" value="wa_kirim">
+      <input type="hidden" name="wa_bulan" value="<?= e($bulanW) ?>">
+      <button class="btn btn-gold btn-sm" type="submit">🚀 Kirim rekap <?= e($bulanW) ?> sekarang</button>
+    </form>
+  </div>
+
+  <div class="cms-card">
+    <h3>📜 Riwayat otomasi (12 terakhir)</h3>
+    <?php if ($riwayatW): ?><div style="overflow-x:auto"><table class="cms-table"><?php foreach ($riwayatW as $rw): $jW = @json_decode((string)$rw, true); if (!is_array($jW)) continue; ?>
+      <tr><td style="white-space:nowrap;color:var(--muted);font-size:.72rem"><?= e(mb_substr((string)($jW['t'] ?? ''), 0, 16)) ?></td><td style="white-space:nowrap"><b><?= e((string)($jW['aksi'] ?? '')) ?></b></td><td style="font-size:.8rem"><?= e(mb_substr((string)($jW['detail'] ?? ''), 0, 120)) ?></td></tr>
+    <?php endforeach; ?></table></div><?php else: ?><p class="m-note">Belum ada riwayat — jalankan pesan TES atau kirim manual untuk mulai.</p><?php endif; ?>
+  </div>
 <?php elseif ($spTab === 'artikel'): ?>
   <?php
     $editSlug = preg_replace('/[^a-z0-9\-]/', '', (string)($_GET['edit'] ?? ''));

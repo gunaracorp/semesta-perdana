@@ -14,3 +14,7 @@ config-local.php
 # v11.2.1: kredensial CMS — HASH sandi pemilik TIDAK di-commit lagi; deploy
 # tidak pernah menimpa sandi CMS. Pemasangan baru membuatnya via /cms (setup).
 data/cms_auth.php
+
+# v13.0.0 FUTURA: otomasi WA (token gateway = rahasia) + foto profil karyawan
+data/wa-gateway.php
+data/karyawan-foto/

@@ -55,9 +55,12 @@ $qN = $masukN === '' ? 'masuk' : ($keluarN === '' ? 'pulang' : '');
 ?>
 <div class="container" style="padding-top:24px">
   <div class="nametag-wrap">
-    <div class="nametag-card">
+    <div class="nametag-card nt-holo">
       <div class="nt-brand"><span class="nt-logo">💎</span> SEMESTA PERDANA</div>
-      <div class="nt-sub">KARTU PEGAWAI ELEKTRONIK</div>
+      <div class="nt-sub">KARTU PEGAWAI ELEKTRONIK · 2045</div>
+      <?php $fotoN = sp_abs_foto_data_uri((int)$kN['id'], false); ?>
+      <?php if ($fotoN !== ''): ?><img class="nt-foto" src="<?= $fotoN ?>" alt="Foto <?= e((string)$kN['nama']) ?>">
+      <?php else: ?><div class="nt-foto nt-foto-ini"><?= e(mb_strtoupper(mb_substr((string)$kN['nama'], 0, 1))) ?></div><?php endif; ?>
       <div class="nt-name"><?= e((string)$kN['nama']) ?></div>
       <div class="nt-meta"><?= e((string)$kN['kode']) ?><?= (string)$kN['jabatan'] !== '' ? ' · ' . e((string)$kN['jabatan']) : '' ?></div>
       <div id="nt-qr"></div>
@@ -105,6 +108,12 @@ new QRCode(document.getElementById('nt-qr'), {
   .nt-brand{font-weight:800;letter-spacing:2px;font-size:.95rem}
   .nt-logo{font-size:1.1rem}
   .nt-sub{font-size:.62rem;letter-spacing:3px;color:#c9b968;margin:8px 0 16px}
+  .nt-holo{position:relative;overflow:hidden}
+  .nt-holo::before{content:'';position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent 0 82%,rgba(201,185,104,.28) 86%,rgba(255,255,255,.22) 89%,rgba(201,185,104,.28) 93%,transparent 97% 100%);animation:nt-holo 7s linear infinite;pointer-events:none}
+  @keyframes nt-holo{to{transform:rotate(360deg)}}
+  @media print{.nt-holo::before{animation:none}}
+  .nt-foto{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid rgba(201,185,104,.75);box-shadow:0 0 22px rgba(201,185,104,.4);margin:4px 0 10px}
+  .nt-foto-ini{display:inline-flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:800;background:linear-gradient(135deg,#c9b968,#8a7a3a);color:#1a1a2e}
   .nt-name{font-size:1.45rem;font-weight:800;line-height:1.2}
   .nt-meta{font-size:.85rem;color:#c9b968;margin:4px 0 16px;letter-spacing:1px}
   #nt-qr{background:#fff;display:inline-block;padding:10px;border-radius:14px}

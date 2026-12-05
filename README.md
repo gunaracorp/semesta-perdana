@@ -1,11 +1,11 @@
-# SEMESTA PERDANA — v12.1.0 🏷 NAMETAG
+# SEMESTA PERDANA — v13.0.0 🤖 FUTURA 2045
 
 **Dunia Nomor Cantik dalam Satu Semesta.**
 Marketplace nomor cantik premium Indonesia — PHP murni, tanpa database wajib,
 tanpa Composer, tanpa build step. Upload ke shared hosting Indonesia dan
 langsung jalan — kini lengkap dengan **CMS Perdana** untuk pemilik.
 
-> Status: **produksi v12.1.0 "NAMETAG"** — tiap karyawan punya **ID Pegawai** (K001, K002, …) + **nametag elektronik** ber-QR (`/nametag?t=…`): kartu bisa dicetak, karyawan **absen mandiri** MASUK/PULANG dari HP-nya, dan admin **absen cepat** via ketik ID / USB scanner (telat otomatis dari 08:00, jam kerja terhitung). Warisan **v12.0.0 "MESIN OPS"**: 🧾 Absensi (kehadiran karyawan, rekap bulanan) & 💰 Keuangan (penjualan otomatis dari nomor TERJUAL, laporan harian/bulanan hulu-hilir, laba, CSV). Pewaris **v11.6.0 "DATABASE"** — **SELURUH DATABASE STOK KINI DIATUR DARI CMS,
+> Status: **produksi v13.0.0 "FUTURA 2045"** — mesin **Otomasi**: 📷 **foto profil** di nametag karyawan, 📬 **rekap kehadiran otomatis ke WhatsApp** tiap karyawan di akhir bulan (Fonnte/Wablas/CallMeBot/Webhook + Mode UJI, tanpa cron), 🌅 **Sentinel Pagi** (siapa belum absen → laporan WA ke pemilik), 🔮 **Aura 2045** (sparkline 14 hari, prediksi penjualan akhir bulan via regresi, skor kesehatan toko 3 pilar). Warisan **v12.1.0 "NAMETAG"**: ID Pegawai (K001, …) + kartu QR `/nametag?t=…` + absen mandiri & absen cepat scanner. Warisan **v12.0.0 "MESIN OPS"**: 🧾 Absensi (rekap bulanan) & 💰 Keuangan (penjualan otomatis dari nomor TERJUAL, laporan hulu-hilir, laba, CSV). Pewaris **v11.6.0 "DATABASE"** — **SELURUH DATABASE STOK KINI DIATUR DARI CMS,
 > TANPA PHPMYADMIN** (permintaan pemilik): tab baru **🗄 Database** (`/cms/database`) dengan
 > **penjelajah 177.855 nomor** (filter 6 dimensi: potongan nomor/operator/kategori/status/
 > rentang harga/kode toko + 5 sortir + 3.558 halaman), **sunting per baris** (status, harga,

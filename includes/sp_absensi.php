@@ -243,6 +243,90 @@ function sp_abs_karyawan_set($id, array $fields) {
     if ($ok) sp_abs_audit('ubah karyawan #' . $id, implode(', ', array_keys($allowed)));
     return [$ok, $ok ? 'Data karyawan diperbarui.' : 'Tidak ada yang berubah.'];
 }
+/* ---------- v13.0.0 FOTO PROFIL (nametag elektronik) ----------
+   Dua jalur: (1) GD lengkap (hosting umum) → crop persegi tengah +
+   resize: kartu 480px JPEG + thumbnail 120px utk CMS; (2) GD terbatas
+   (mis. build tanpa libjpeg) / tidak ada → berkas asli disimpan apa
+   adanya (maks 3 MB, tervalidasi getimagesize). Folder data/karyawan-
+   foto/ di-gitignore — tak pernah ke Git. */
+function sp_abs_foto_dir() { return SP_BASE_DIR . '/data/karyawan-foto'; }
+function sp_abs_foto_path($id, $thumb = false) {
+    return sp_abs_foto_dir() . '/' . (int)$id . ($thumb ? '-t' : '') . '.jpg';
+}
+/* berkas foto yang benar-benar ada (bisa .jpg/.png/.webp pada jalur fallback) */
+function sp_abs_foto_file($id) {
+    foreach (['jpg', 'png', 'webp'] as $e) {
+        $f = sp_abs_foto_dir() . '/' . (int)$id . '.' . $e;
+        if (is_file($f)) return $f;
+    }
+    return null;
+}
+function sp_abs_foto_ada($id) {
+    return sp_abs_foto_file($id) !== null || is_file(sp_abs_foto_path($id, true));
+}
+/* data-URI utk <img> di nametag & baris CMS (tanpa route berkas publik);
+   $maks: batas ukuran sumber agar halaman tak membengkak ('' bila melebihi) */
+function sp_abs_foto_data_uri($id, $thumb = false, $maks = 3145728) {
+    $f = $thumb ? sp_abs_foto_path($id, true) : sp_abs_foto_file($id);
+    if ($thumb && !is_file($f)) $f = sp_abs_foto_file($id);
+    if ($f === null || !is_file($f)) return '';
+    $uk = (int)@filesize($f);
+    if ($uk <= 0 || $uk > $maks) return '';
+    $mime = (string)(@getimagesize($f)['mime'] ?? '');
+    if (!in_array($mime, ['image/jpeg', 'image/png', 'image/webp'], true)) return '';
+    return 'data:' . $mime . ';base64,' . base64_encode((string)file_get_contents($f));
+}
+function sp_abs_foto_save($id, $file) {
+    $id = (int)$id;
+    if ($id <= 0) return [false, 'ID tidak sah.'];
+    if (!is_array($file) || ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) return [false, 'Upload bermasalah (kode ' . (int)($file['error'] ?? -1) . ').'];
+    if ((int)$file['size'] > 3 * 1048576) return [false, 'Foto maksimal 3 MB.'];
+    $info = @getimagesize($file['tmp_name']);
+    if (!$info || !in_array($info[2], [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP], true)) return [false, 'Format harus JPG / PNG / WebP.'];
+    $dir = sp_abs_foto_dir();
+    if (!is_dir($dir)) @mkdir($dir, 0775, true);
+    $ext = $info[2] === IMAGETYPE_PNG ? 'png' : ($info[2] === IMAGETYPE_WEBP ? 'webp' : 'jpg');
+    /* GD penuh tersedia? (imagejpeg bisa hilang pada gd tanpa libjpeg) */
+    $gdOk = function_exists('imagecreatetruecolor') && function_exists('imagejpeg')
+        && (($info[2] === IMAGETYPE_JPEG && function_exists('imagecreatefromjpeg'))
+            || ($info[2] === IMAGETYPE_PNG && function_exists('imagecreatefrompng'))
+            || ($info[2] === IMAGETYPE_WEBP && function_exists('imagecreatefromwebp')));
+    if ($gdOk) {
+        if ($info[2] === IMAGETYPE_JPEG) $im = @imagecreatefromjpeg($file['tmp_name']);
+        elseif ($info[2] === IMAGETYPE_PNG) $im = @imagecreatefrompng($file['tmp_name']);
+        else { $raw = @file_get_contents($file['tmp_name']); $im = $raw !== false ? @imagecreatefromstring($raw) : false; }
+        if ($im) {
+            $w = imagesx($im); $h = imagesy($im);
+            $side = min($w, $h);
+            $srcX = (int)(($w - $side) / 2); $srcY = (int)(($h - $side) / 2);
+            $okAll = true;
+            foreach ([[480, sp_abs_foto_path($id, false), 86], [120, sp_abs_foto_path($id, true), 80]] as $sz) {
+                $cv = imagecreatetruecolor($sz[0], $sz[0]);
+                imagecopyresampled($cv, $im, 0, 0, $srcX, $srcY, $sz[0], $sz[0], $side, $side);
+                $okAll = imagejpeg($cv, $sz[1], $sz[2]) && $okAll;
+                imagedestroy($cv);
+            }
+            imagedestroy($im);
+            if ($okAll) {
+                sp_abs_audit('foto karyawan #' . $id, 'diperbarui (kartu 480 + thumb 120)');
+                return [true, 'Foto profil diperbarui — langsung tampil di nametag elektronik.'];
+            }
+        }
+    }
+    /* fallback: simpan berkas asli apa adanya (sudah tervalidasi getimagesize) */
+    $dest = $dir . '/' . $id . '.' . $ext;
+    $ok = (is_uploaded_file($file['tmp_name']) ? @move_uploaded_file($file['tmp_name'], $dest) : @copy($file['tmp_name'], $dest));
+    if ($ok) sp_abs_audit('foto karyawan #' . $id, 'diperbarui (fallback asli ' . $ext . ')');
+    return [$ok, $ok ? 'Foto profil diperbarui — langsung tampil di nametag elektronik.' : 'Gagal menulis berkas foto — cek izin folder data/.'];
+}
+function sp_abs_foto_del($id) {
+    $id = (int)$id;
+    $ada = sp_abs_foto_ada($id);
+    foreach (glob(sp_abs_foto_dir() . '/' . $id . '.*') ?: [] as $f) @unlink($f);
+    if ($ada) sp_abs_audit('foto karyawan #' . $id, 'dihapus');
+    return [$ada, $ada ? 'Foto profil dihapus — nametag memakai inisial.' : 'Tidak ada foto untuk karyawan ini.'];
+}
+
 function sp_abs_karyawan_del($id) {
     $id = (int)$id;
     if ($id <= 0) return [false, 'ID tidak sah.'];
@@ -254,7 +338,11 @@ function sp_abs_karyawan_del($id) {
             if ($q->rowCount()) $ok = true;
         } catch (Throwable $e) { sp_abs_log('del karyawan: ' . $e->getMessage()); }
     }
-    if ($ok) sp_abs_audit('hapus karyawan #' . $id, 'riwayat absensi dipertahankan');
+    if ($ok) {
+        sp_abs_audit('hapus karyawan #' . $id, 'riwayat absensi dipertahankan');
+        /* v13.0.0: foto profil ikut dibersihkan (file, bukan DB) */
+        foreach (glob(sp_abs_foto_dir() . '/' . $id . '.*') ?: [] as $f) @unlink($f);
+    }
     return [$ok, $ok ? 'Karyawan dihapus (riwayat absensi tetap tersimpan).' : 'Tidak ada yang terhapus.'];
 }
 
