@@ -11,7 +11,7 @@
    - Semua tulisan config/artikel lewat backup + validasi (include uji) —
      gagal validasi = tidak pernah menimpa berkas asli
    - Fail-closed: kredensial tidak ada / salah → form login saja
-   Tab: dashboard | pengaturan | nomor | artikel | tampilan | sandi | log
+   Tab: dashboard | pengaturan | nomor | stok | database | absensi | keuangan | artikel | tampilan | sandi | log
    UI internal pemilik — bahasa Indonesia (tidak masuk switcher 10 bahasa).
    ============================================================ */
 
@@ -67,6 +67,15 @@ if (sp_cms_logged() && isset($_GET['export'])) {
     if ((string)$_GET['export'] === 'db') {
         $f = sp_db_filters_from($_GET);
         sp_db_export($f); /* streams CSV lalu exit */
+    }
+    /* v12.0.0 MESIN OPS: ekspor CSV absensi (rekap bulan) & keuangan (pembukuan) */
+    if ((string)$_GET['export'] === 'absensi') {
+        require_once SP_BASE_DIR . '/includes/sp_absensi.php';
+        sp_abs_export_csv((string)($_GET['bulan'] ?? date('Y-m')));
+    }
+    if ((string)$_GET['export'] === 'keuangan') {
+        require_once SP_BASE_DIR . '/includes/sp_finance.php';
+        sp_fin_export_csv(sp_fin_filters_from($_GET));
     }
 }
 
@@ -372,6 +381,52 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['cms_action
                 $msg = 'Aksi massal ' . ['status' => 'ubah status', 'harga_set' => 'pasang harga', 'harga_pct' => 'sesuaikan harga ±%', 'delete' => 'hapus'][$modeB] . ' selesai: ' . number_format((int)$tot, 0, ',', '.') . ' nomor terdampak ✓ (' . sp_stock_report_text($rep) . '). Cache dibersihkan.';
             }
         }
+    } elseif ($act === 'abs_karyawan_add') {
+        /* v12.0.0 MESIN OPS — absensi: tambah karyawan */
+        require_once SP_BASE_DIR . '/includes/sp_absensi.php';
+        [$okA, $pA] = sp_abs_karyawan_add((string)($_POST['abs_nama'] ?? ''), (string)($_POST['abs_jabatan'] ?? ''), (string)($_POST['abs_wa'] ?? ''));
+        $okA ? $msg = $pA : $err = $pA;
+    } elseif ($act === 'abs_karyawan_set') {
+        /* v12.0.0 MESIN OPS — absensi: ubah data / aktif-nonaktif karyawan */
+        require_once SP_BASE_DIR . '/includes/sp_absensi.php';
+        $fields = [];
+        if (isset($_POST['abs_nama'])) $fields['nama'] = (string)$_POST['abs_nama'];
+        if (isset($_POST['abs_jabatan'])) $fields['jabatan'] = (string)$_POST['abs_jabatan'];
+        if (isset($_POST['abs_wa'])) $fields['wa'] = (string)$_POST['abs_wa'];
+        $fields['aktif'] = isset($_POST['abs_aktif']) ? 1 : 0;
+        [$okA, $pA] = sp_abs_karyawan_set((int)($_POST['abs_id'] ?? 0), $fields);
+        $okA ? $msg = $pA : $err = $pA;
+    } elseif ($act === 'abs_karyawan_del') {
+        require_once SP_BASE_DIR . '/includes/sp_absensi.php';
+        [$okA, $pA] = sp_abs_karyawan_del((int)($_POST['abs_id'] ?? 0));
+        $okA ? $msg = $pA : $err = $pA;
+    } elseif ($act === 'abs_set') {
+        /* v12.0.0 MESIN OPS — absensi: simpan kehadiran satu karyawan satu hari
+           (keterlambatan dihitung otomatis dari batas 08:00) */
+        require_once SP_BASE_DIR . '/includes/sp_absensi.php';
+        [$okA, $pA] = sp_abs_mark(['tanggal' => (string)($_POST['abs_tanggal'] ?? ''), 'karyawan_id' => (int)($_POST['abs_id'] ?? 0),
+                                   'status' => (string)($_POST['abs_status'] ?? ''), 'jam_masuk' => (string)($_POST['abs_masuk'] ?? ''),
+                                   'jam_keluar' => (string)($_POST['abs_keluar'] ?? ''), 'catatan' => (string)($_POST['abs_catatan'] ?? '')]);
+        $okA ? $msg = $pA : $err = $pA;
+    } elseif ($act === 'abs_all_hadir') {
+        /* v12.0.0 MESIN OPS — absensi: tandai SEMUA karyawan aktif HADIR */
+        require_once SP_BASE_DIR . '/includes/sp_absensi.php';
+        $mAll = trim((string)($_POST['abs_masuk'] ?? ''));
+        [$okA, $pA] = sp_abs_mark_all((string)($_POST['abs_tanggal'] ?? ''), $mAll !== '' ? $mAll : sp_abs_jam_masuk());
+        $okA ? $msg = $pA : $err = $pA;
+    } elseif ($act === 'fin_add') {
+        /* v12.0.0 MESIN OPS — keuangan: input manual penjualan / biaya */
+        require_once SP_BASE_DIR . '/includes/sp_finance.php';
+        [$okF, $pF] = sp_fin_add(['tanggal' => (string)($_POST['fin_tanggal'] ?? ''), 'jenis' => (string)($_POST['fin_jenis'] ?? 'PENJUALAN'),
+                                  'nomor' => (string)($_POST['fin_nomor'] ?? ''), 'keterangan' => (string)($_POST['fin_ket'] ?? ''),
+                                  'operator' => (string)($_POST['fin_op'] ?? ''), 'kode_toko' => (string)($_POST['fin_kode'] ?? ''),
+                                  'metode' => (string)($_POST['fin_metode'] ?? 'Transfer'), 'harga' => (int)($_POST['fin_harga'] ?? 0),
+                                  'modal' => (int)($_POST['fin_modal'] ?? 0)]);
+        $okF ? $msg = $pF : $err = $pF;
+    } elseif ($act === 'fin_del') {
+        require_once SP_BASE_DIR . '/includes/sp_finance.php';
+        [$okF, $pF] = sp_fin_delete((int)($_POST['fin_id'] ?? 0));
+        $okF ? $msg = $pF : $err = $pF;
     } elseif ($act === 'save_article') {
         $judul = trim((string)($_POST['art_judul'] ?? ''));
         $slugRaw = trim((string)($_POST['art_slug'] ?? ''));
@@ -468,6 +523,8 @@ $spTabs = [
     'nomor' => ['Nomor & Harga', '☰'],
     'stok' => ['Stok Mingguan', '📦'],
     'database' => ['Database', '🗄'],
+    'absensi' => ['Absensi', '🧾'],
+    'keuangan' => ['Keuangan', '💰'],
     'artikel' => ['Artikel', '✎'],
     'tampilan' => ['Warna Aksen', '◍'],
     'sandi' => ['Sandi & Akses', '★'],
@@ -560,6 +617,15 @@ layout_header($page);
     $sqAda = is_file(SP_BASE_DIR . '/database/numbers.sqlite');
     $cfAda = is_file(SP_BASE_DIR . '/data/numbers-full.csv');
     $logN = count(sp_log_tail(200));
+    /* v12.0.0 MESIN OPS: ringkasan keuangan nyata di dashboard (nol bila store mati) */
+    $finHari = 0; $finHariUnit = 0; $finBulan = 0;
+    if (is_file(SP_BASE_DIR . '/includes/sp_finance.php')) {
+        require_once SP_BASE_DIR . '/includes/sp_finance.php';
+        $dF = sp_fin_dashboard();
+        $finHari = (int)($dF['hari']['penjualan'] ?? 0);
+        $finHariUnit = (int)($dF['hari']['unit'] ?? 0);
+        $finBulan = (int)($dF['bulan']['penjualan'] ?? 0);
+    }
   ?>
   <div class="cms-card">
     <h3>Kesehatan situs — kondisi nyata saat ini</h3>
@@ -572,6 +638,8 @@ layout_header($page);
       <div><b><?= $cfAda ? 'ADA' : 'HILANG' ?></b><span>numbers-full.csv (anti-600)</span></div>
       <div><b><?= (int)$bkAktif ?></b><span>Booking aktif</span></div>
       <div><b><?= (int)$logN ?></b><span>Entri log error</span></div>
+      <div><b style="direction:ltr">Rp <?= number_format($finHari, 0, ',', '.') ?></b><span>Penjualan hari ini (<?= $finHariUnit ?> unit)</span></div>
+      <div><b style="direction:ltr">Rp <?= number_format($finBulan, 0, ',', '.') ?></b><span>Penjualan bulan ini</span></div>
       <div><b>v<?= e($CFG['app_version'] ?? '10.0.0') ?></b><span>Versi aplikasi</span></div>
     </div>
     <div class="cms-acts">
@@ -1147,6 +1215,453 @@ layout_header($page);
     <?php else: ?><p class="m-note">Tidak ada nomor yang cocok dengan filter — longgarkan filter lalu terapkan lagi.</p><?php endif; ?>
   </div>
 <?php endif; ?>
+<?php elseif ($spTab === 'absensi'):
+  /* v12.0.0 "MESIN OPS" — MESIN ABSENSI: daftar karyawan, absen harian
+     (status + jam + telat otomatis dari batas 08:00), rekap bulanan per
+     karyawan, ekspor CSV. Tabel sp_karyawan & sp_absensi dibuat otomatis
+     di store aktif; tulis ke SEMUA store yang tersambung. */
+  require_once SP_BASE_DIR . '/includes/sp_absensi.php';
+  $vA = (string)($_GET['v'] ?? 'hari');
+  if (!in_array($vA, ['karyawan', 'hari', 'rekap'], true)) $vA = 'hari';
+  $tglA = (string)($_GET['tgl'] ?? date('Y-m-d'));
+  if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $tglA)) $tglA = date('Y-m-d');
+  $bulanA = (string)($_GET['bulan'] ?? date('Y-m'));
+  if (!preg_match('/^\d{4}-\d{2}$/', $bulanA)) $bulanA = date('Y-m');
+  $hlabel = ['HADIR' => 'Hadir', 'IZIN' => 'Izin', 'SAKIT' => 'Sakit', 'CUTI' => 'Cuti', 'ALPHA' => 'Alpha'];
+  $absBg = ['HADIR' => 'rgba(34,197,94,.16)', 'IZIN' => 'rgba(245,158,11,.18)', 'SAKIT' => 'rgba(59,130,246,.16)', 'CUTI' => 'rgba(139,92,246,.18)', 'ALPHA' => 'rgba(239,68,68,.16)'];
+  $absInk = ['HADIR' => '#16a34a', 'IZIN' => '#d97706', 'SAKIT' => '#2563eb', 'CUTI' => '#7c3aed', 'ALPHA' => '#dc2626'];
+?>
+  <style>
+    .abs-subnav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+    .abs-subnav a{padding:8px 16px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);font-weight:600;font-size:.85rem;background:var(--glass)}
+    .abs-subnav a.cur{color:var(--acc-ink);background:linear-gradient(135deg,var(--acc-hi),var(--acc) 55%,var(--acc-deep));border-color:transparent}
+    .abs-chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.5px}
+    .abs-inp{background:var(--glass);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:6px 8px;font-family:inherit;font-size:.85rem}
+    .ops-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0 4px}
+    .ops-stat{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:14px 16px}
+    .ops-stat b{display:block;font-size:1.4rem;font-variant-numeric:tabular-nums;color:var(--ink)}
+    .ops-stat span{font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+  </style>
+  <div class="abs-subnav">
+    <a class="<?= $vA === 'karyawan' ? 'cur' : '' ?>" href="<?= e(url('/cms/absensi?v=karyawan')) ?>">👥 Karyawan</a>
+    <a class="<?= $vA === 'hari' ? 'cur' : '' ?>" href="<?= e(url('/cms/absensi?v=hari')) ?>">🗓 Absen Hari Ini</a>
+    <a class="<?= $vA === 'rekap' ? 'cur' : '' ?>" href="<?= e(url('/cms/absensi?v=rekap')) ?>">📊 Rekap Bulanan</a>
+  </div>
+<?php if ($vA === 'karyawan'): $kry = sp_abs_karyawan_list(false); ?>
+  <div class="cms-card">
+    <h3>👥 Daftar karyawan — <?= count($kry) ?> orang</h3>
+    <p class="hint">Tambah, ubah, atau hapus karyawan. Menghapus karyawan TIDAK menghapus riwayat absensinya — rekap bulan lama tetap terbaca. Karyawan nonaktif tidak muncul di tombol "Semua HADIR".</p>
+    <form method="post" action="<?= e(url('/cms/absensi')) ?>" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px">
+      <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+      <input type="hidden" name="cms_action" value="abs_karyawan_add">
+      <div class="cms-row" style="margin:0"><label>Nama</label><input class="inp" type="text" name="abs_nama" required maxlength="40" placeholder="mis. Budi" style="max-width:170px"></div>
+      <div class="cms-row" style="margin:0"><label>Jabatan</label><input class="inp" type="text" name="abs_jabatan" maxlength="60" placeholder="mis. Sales" style="max-width:140px"></div>
+      <div class="cms-row" style="margin:0"><label>WA (62…)</label><input class="inp" type="text" name="abs_wa" maxlength="16" placeholder="62812…" style="max-width:140px;direction:ltr"></div>
+      <div class="cms-acts" style="margin:0"><button class="btn btn-gold btn-sm" type="submit">+ Tambah Karyawan</button></div>
+    </form>
+    <?php if ($kry): ?>
+    <div style="overflow-x:auto"><table class="cms-table">
+      <tr><th>Nama</th><th>Jabatan</th><th>WhatsApp</th><th>Status</th><th>Aksi</th></tr>
+      <?php foreach ($kry as $k): ?>
+      <tr>
+        <form method="post" action="<?= e(url('/cms/absensi')) ?>">
+        <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+        <input type="hidden" name="cms_action" value="abs_karyawan_set">
+        <input type="hidden" name="abs_id" value="<?= (int)$k['id'] ?>">
+        <td><input class="inp" type="text" name="abs_nama" value="<?= e((string)$k['nama']) ?>" maxlength="40" required style="max-width:160px"></td>
+        <td><input class="inp" type="text" name="abs_jabatan" value="<?= e((string)$k['jabatan']) ?>" maxlength="60" style="max-width:130px"></td>
+        <td><input class="inp" type="text" name="abs_wa" value="<?= e((string)$k['wa']) ?>" maxlength="16" style="max-width:120px;direction:ltr"></td>
+        <td><label style="display:inline-flex;gap:6px;align-items:center;font-size:.8rem"><input type="checkbox" name="abs_aktif" <?= (int)$k['aktif'] === 1 ? 'checked' : '' ?>> aktif</label></td>
+        <td style="white-space:nowrap"><button class="btn btn-gold btn-sm" type="submit">Simpan</button>
+        </form>
+          <form method="post" action="<?= e(url('/cms/absensi')) ?>" style="display:inline" data-confirm="Hapus karyawan <?= e((string)$k['nama']) ?>? Riwayat absensinya tetap tersimpan.">
+            <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+            <input type="hidden" name="cms_action" value="abs_karyawan_del">
+            <input type="hidden" name="abs_id" value="<?= (int)$k['id'] ?>">
+            <button class="btn btn-ghost btn-sm" type="submit" style="color:#dc2626">Hapus</button>
+          </form></td>
+      </tr>
+      <?php endforeach; ?>
+    </table></div>
+    <?php else: ?><p class="m-note">Belum ada karyawan — tambahkan di atas untuk mulai absensi.</p><?php endif; ?>
+  </div>
+<?php elseif ($vA === 'rekap'):
+    $rekap = sp_abs_rekap($bulanA);
+    $totA = ['HADIR' => 0, 'IZIN' => 0, 'SAKIT' => 0, 'CUTI' => 0, 'ALPHA' => 0]; $totTelat = 0; $totMenit = 0;
+    foreach ($rekap as $rk) {
+        foreach ($totA as $sk => $sv) $totA[$sk] += (int)$rk[$sk];
+        $totTelat += (int)$rk['telat_kali']; $totMenit += (int)$rk['kerja_menit'];
+    }
+?>
+  <div class="cms-card">
+    <h3>📊 Rekap bulanan — <?= e($bulanA) ?></h3>
+    <p class="hint">Ringkasan kehadiran per karyawan bulan terpilih — dasar pembukuan &amp; gaji. <b>Jam kerja</b> = jumlah (jam pulang − jam masuk) dari baris yang terisi lengkap. <b>Telat</b> dihitung otomatis dari batas jam masuk <?= e(sp_abs_jam_masuk()) ?>.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px">
+      <form method="get" action="<?= e(url('/cms/absensi')) ?>" style="display:flex;gap:8px;align-items:flex-end">
+        <input type="hidden" name="v" value="rekap">
+        <div class="cms-row" style="margin:0"><label>Bulan</label><input class="inp" type="month" name="bulan" value="<?= e($bulanA) ?>"></div>
+        <button class="btn btn-ghost btn-sm" type="submit">Tampilkan</button>
+      </form>
+      <a class="btn btn-ghost btn-sm" href="<?= e(url('/cms/absensi?export=absensi&bulan=' . $bulanA)) ?>">⬇ Unduh CSV rekap</a>
+    </div>
+    <div class="ops-stats" style="margin-bottom:14px">
+      <div class="ops-stat"><span>Hadir</span><b style="color:#16a34a"><?= number_format($totA['HADIR'], 0, ',', '.') ?></b></div>
+      <div class="ops-stat"><span>Telat (kali)</span><b style="color:#d97706"><?= number_format($totTelat, 0, ',', '.') ?></b></div>
+      <div class="ops-stat"><span>Izin</span><b><?= number_format($totA['IZIN'], 0, ',', '.') ?></b></div>
+      <div class="ops-stat"><span>Sakit</span><b><?= number_format($totA['SAKIT'], 0, ',', '.') ?></b></div>
+      <div class="ops-stat"><span>Cuti</span><b><?= number_format($totA['CUTI'], 0, ',', '.') ?></b></div>
+      <div class="ops-stat"><span>Alpha</span><b style="color:#dc2626"><?= number_format($totA['ALPHA'], 0, ',', '.') ?></b></div>
+      <div class="ops-stat"><span>Total jam kerja</span><b><?= number_format(round($totMenit / 60, 1), 1, ',', '.') ?> jam</b></div>
+    </div>
+    <?php if ($rekap): ?>
+    <div style="overflow-x:auto"><table class="cms-table">
+      <tr><th>Karyawan</th><th>Hadir</th><th>Telat</th><th>Izin</th><th>Sakit</th><th>Cuti</th><th>Alpha</th><th>Jam kerja</th></tr>
+      <?php foreach ($rekap as $rk): ?>
+      <tr>
+        <td><b><?= e((string)$rk['nama']) ?></b><?= (string)$rk['jabatan'] !== '' ? '<br><span style="color:var(--muted);font-size:.72rem">' . e((string)$rk['jabatan']) . '</span>' : '' ?></td>
+        <td style="color:#16a34a;font-weight:700"><?= (int)$rk['HADIR'] ?></td>
+        <td><?= (int)$rk['telat_kali'] ?>× · <?= (int)$rk['telat_menit'] ?> mnt</td>
+        <td><?= (int)$rk['IZIN'] ?></td>
+        <td><?= (int)$rk['SAKIT'] ?></td>
+        <td><?= (int)$rk['CUTI'] ?></td>
+        <td style="color:<?= (int)$rk['ALPHA'] > 0 ? '#dc2626' : 'inherit' ?>"><?= (int)$rk['ALPHA'] ?></td>
+        <td><?= number_format(round((int)$rk['kerja_menit'] / 60, 1), 1, ',', '.') ?> jam</td>
+      </tr>
+      <?php endforeach; ?>
+    </table></div>
+    <?php else: ?><p class="m-note">Belum ada data absensi untuk <?= e($bulanA) ?> — isi absen di sub-tab <b>Absen Hari Ini</b>.</p><?php endif; ?>
+  </div>
+<?php else: $day = sp_abs_day($tglA); ?>
+  <div class="cms-card">
+    <h3>🗓 Absensi <?= e($tglA) ?></h3>
+    <p class="hint">Pilih status lalu simpan. Isi <b>jam masuk &amp; pulang</b> untuk status Hadir — keterlambatan dihitung OTOMATIS dari batas <?= e(sp_abs_jam_masuk()) ?> (maks. 480 menit). Status selain Hadir mengabaikan jam. Tombol <b>Semua HADIR</b> mengisi semua karyawan aktif sekaligus.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px">
+      <form method="get" action="<?= e(url('/cms/absensi')) ?>" style="display:flex;gap:8px;align-items:flex-end">
+        <input type="hidden" name="v" value="hari">
+        <div class="cms-row" style="margin:0"><label>Tanggal</label><input class="inp" type="date" name="tgl" value="<?= e($tglA) ?>"></div>
+        <button class="btn btn-ghost btn-sm" type="submit">Tampilkan</button>
+      </form>
+      <form method="post" action="<?= e(url('/cms/absensi')) ?>">
+        <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+        <input type="hidden" name="cms_action" value="abs_all_hadir">
+        <input type="hidden" name="abs_tanggal" value="<?= e($tglA) ?>">
+        <input type="hidden" name="abs_masuk" value="<?= e(sp_abs_jam_masuk()) ?>">
+        <button class="btn btn-gold btn-sm" type="submit">✅ Semua HADIR (<?= e(sp_abs_jam_masuk()) ?>)</button>
+      </form>
+    </div>
+    <?php if ($day): ?>
+    <div style="overflow-x:auto"><table class="cms-table">
+      <tr><th>Karyawan</th><th>Status kini</th><th>Status</th><th>Jam masuk</th><th>Jam pulang</th><th>Catatan</th><th></th></tr>
+      <?php foreach ($day as $d): $isAktif = (int)$d['aktif'] === 1 && (int)$d['id'] > 0; ?>
+      <tr>
+        <td><b><?= e((string)$d['nama']) ?></b><?= (string)$d['jabatan'] !== '' ? '<br><span style="color:var(--muted);font-size:.72rem">' . e((string)$d['jabatan']) . '</span>' : '' ?><?= !$isAktif ? ' <span class="abs-chip" style="background:rgba(113,113,122,.2);color:#71717a">nonaktif</span>' : '' ?>
+        <?php if ((int)$d['telat_menit'] > 0): ?><br><span class="abs-chip" style="background:rgba(245,158,11,.18);color:#d97706">telat <?= (int)$d['telat_menit'] ?> mnt</span><?php endif; ?></td>
+        <td><?php if ((string)$d['status'] !== ''): ?><span class="abs-chip" style="background:<?= e($absBg[(string)$d['status']] ?? 'rgba(113,113,122,.2)') ?>;color:<?= e($absInk[(string)$d['status']] ?? '#71717a') ?>"><?= e($hlabel[(string)$d['status']] ?? (string)$d['status']) ?></span><?php else: ?><span style="color:var(--dim);font-size:.75rem">belum diabsen</span><?php endif; ?></td>
+        <?php if ($isAktif): ?>
+        <form method="post" action="<?= e(url('/cms/absensi')) ?>">
+        <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+        <input type="hidden" name="cms_action" value="abs_set">
+        <input type="hidden" name="abs_id" value="<?= (int)$d['id'] ?>">
+        <input type="hidden" name="abs_tanggal" value="<?= e($tglA) ?>">
+        <td><select name="abs_status" class="abs-inp">
+          <option value="">— pilih —</option>
+          <?php foreach ($hlabel as $sk => $sl): ?><option value="<?= e($sk) ?>" <?= (string)$d['status'] === $sk ? 'selected' : '' ?>><?= e($sl) ?></option><?php endforeach; ?>
+        </select></td>
+        <td><input class="inp" type="time" name="abs_masuk" value="<?= e((string)$d['jam_masuk']) ?>" style="max-width:110px"></td>
+        <td><input class="inp" type="time" name="abs_keluar" value="<?= e((string)$d['jam_keluar']) ?>" style="max-width:110px"></td>
+        <td><input class="inp" type="text" name="abs_catatan" value="<?= e((string)$d['catatan']) ?>" maxlength="120" placeholder="opsional" style="max-width:150px"></td>
+        <td><button class="btn btn-gold btn-sm" type="submit">Simpan</button></td>
+        </form>
+        <?php else: ?>
+        <td><?= e($hlabel[(string)$d['status']] ?? (string)$d['status']) ?></td>
+        <td style="direction:ltr"><?= e((string)$d['jam_masuk']) ?></td>
+        <td style="direction:ltr"><?= e((string)$d['jam_keluar']) ?></td>
+        <td><?= e((string)$d['catatan']) ?></td>
+        <td></td>
+        <?php endif; ?>
+      </tr>
+      <?php endforeach; ?>
+    </table></div>
+    <?php else: ?><p class="m-note">Belum ada karyawan — buka sub-tab <b>Karyawan</b> dulu.</p><?php endif; ?>
+  </div>
+  <div class="cms-card">
+    <h3>❢ Riwayat aksi absensi</h3>
+    <p class="hint">Catatan otomatis tanpa data pribadi: <code>data/tmp/abs-audit.jsonl</code>.</p>
+    <?php $absLog = sp_abs_log_tail(20); if ($absLog): ?>
+    <div style="overflow-x:auto"><table class="cms-table">
+      <?php foreach ($absLog as $ln): $jA = json_decode((string)$ln, true); $jA = is_array($jA) ? $jA : []; ?>
+      <tr><td style="width:150px;color:var(--muted);font-size:.78rem;direction:ltr"><?= e((string)($jA['t'] ?? '?')) ?></td><td><b><?= e((string)($jA['a'] ?? '?')) ?></b></td><td style="color:var(--muted)"><?= e((string)($jA['d'] ?? '')) ?></td></tr>
+      <?php endforeach; ?>
+    </table></div>
+    <?php else: ?><p class="m-note">Belum ada aksi tercatat.</p><?php endif; ?>
+  </div>
+<?php endif; ?>
+
+<?php elseif ($spTab === 'keuangan'):
+  /* v12.0.0 "MESIN OPS" — MESIN KEUANGAN: pembukuan penjualan & biaya
+     dari hulu ke hilir. Hulu: nomor ditandai TERJUAL di tab Database/Stok
+     otomatis masuk sini + input manual. Hilir: dashboard, laporan harian,
+     laporan bulanan (per hari/operator/toko/metode), laba, ekspor CSV. */
+  require_once SP_BASE_DIR . '/includes/sp_finance.php';
+  $vF = (string)($_GET['v'] ?? 'dashboard');
+  if (!in_array($vF, ['dashboard', 'transaksi', 'harian', 'bulanan'], true)) $vF = 'dashboard';
+  $fF = sp_fin_filters_from($_GET);
+  $tglF = (string)($_GET['tgl'] ?? date('Y-m-d'));
+  if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $tglF)) $tglF = date('Y-m-d');
+  $bulanF = (string)($_GET['bulan'] ?? date('Y-m'));
+  if (!preg_match('/^\d{4}-\d{2}$/', $bulanF)) $bulanF = date('Y-m');
+  $halF = max(1, (int)($_GET['hal'] ?? 1));
+  $dashF = sp_fin_dashboard();
+  $metodes = ['Transfer', 'QRIS', 'Tunai', 'E-Wallet', 'Marketplace'];
+  $finJenisBg = ['PENJUALAN' => 'rgba(34,197,94,.16)', 'BIAYA' => 'rgba(239,68,68,.16)'];
+  $finJenisInk = ['PENJUALAN' => '#16a34a', 'BIAYA' => '#dc2626'];
+?>
+  <style>
+    .fin-subnav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+    .fin-subnav a{padding:8px 16px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);font-weight:600;font-size:.85rem;background:var(--glass)}
+    .fin-subnav a.cur{color:var(--acc-ink);background:linear-gradient(135deg,var(--acc-hi),var(--acc) 55%,var(--acc-deep));border-color:transparent}
+    .fin-chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.5px}
+    .fin-inp{background:var(--glass);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:9px 12px;font-family:inherit;font-size:.9rem}
+    .ops-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0 4px}
+    .ops-stat{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:14px 16px}
+    .ops-stat b{display:block;font-size:1.4rem;font-variant-numeric:tabular-nums;color:var(--ink)}
+    .ops-stat span{font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+  </style>
+  <div class="fin-subnav">
+    <a class="<?= $vF === 'dashboard' ? 'cur' : '' ?>" href="<?= e(url('/cms/keuangan')) ?>">⌂ Dashboard</a>
+    <a class="<?= $vF === 'transaksi' ? 'cur' : '' ?>" href="<?= e(url('/cms/keuangan?v=transaksi')) ?>">🧾 Transaksi</a>
+    <a class="<?= $vF === 'harian' ? 'cur' : '' ?>" href="<?= e(url('/cms/keuangan?v=harian')) ?>">☀ Laporan Harian</a>
+    <a class="<?= $vF === 'bulanan' ? 'cur' : '' ?>" href="<?= e(url('/cms/keuangan?v=bulanan')) ?>">📆 Laporan Bulanan</a>
+  </div>
+<?php if ($vF === 'dashboard'):
+    $dH = $dashF['hari']; $dB = $dashF['bulan']; $dBp = (array)($dB['prev'] ?? []);
+    $deltaB = (int)($dBp['penjualan'] ?? 0) > 0 ? round((((int)($dB['penjualan'] ?? 0)) - ((int)$dBp['penjualan'])) / ((int)$dBp['penjualan']) * 100) : null;
+    $finLog = sp_fin_log_tail(25);
+?>
+  <div class="cms-card">
+    <h3>💰 Hari ini — <?= e(date('d-m-Y')) ?></h3>
+    <p class="hint">Angka dihitung langsung dari pembukuan (tabel sp_transaksi) — bukan klaim.</p>
+    <div class="ops-stats">
+      <div class="ops-stat"><span>Penjualan hari ini</span><b style="direction:ltr">Rp <?= number_format((int)($dH['penjualan'] ?? 0), 0, ',', '.') ?></b></div>
+      <div class="ops-stat"><span>Unit terjual</span><b><?= (int)($dH['unit'] ?? 0) ?></b></div>
+      <div class="ops-stat"><span>Biaya hari ini</span><b style="direction:ltr;color:#dc2626">Rp <?= number_format((int)($dH['biaya'] ?? 0), 0, ',', '.') ?></b></div>
+      <div class="ops-stat"><span>Laba bersih hari ini</span><b style="direction:ltr;color:#16a34a">Rp <?= number_format((int)($dH['laba_bersih'] ?? 0), 0, ',', '.') ?></b></div>
+    </div>
+  </div>
+  <div class="cms-card">
+    <h3>📅 Bulan ini — <?= e(date('m-Y')) ?></h3>
+    <div class="ops-stats">
+      <div class="ops-stat"><span>Penjualan bulan ini</span><b style="direction:ltr">Rp <?= number_format((int)($dB['penjualan'] ?? 0), 0, ',', '.') ?></b></div>
+      <div class="ops-stat"><span>Unit</span><b><?= (int)($dB['unit'] ?? 0) ?></b></div>
+      <div class="ops-stat"><span>Rata-rata / nomor</span><b style="direction:ltr">Rp <?= number_format((int)($dB['rata'] ?? 0), 0, ',', '.') ?></b></div>
+      <div class="ops-stat"><span>Biaya bulan ini</span><b style="direction:ltr;color:#dc2626">Rp <?= number_format((int)($dB['biaya'] ?? 0), 0, ',', '.') ?></b></div>
+      <div class="ops-stat"><span>Laba bersih</span><b style="direction:ltr;color:#16a34a">Rp <?= number_format((int)($dB['laba_bersih'] ?? 0), 0, ',', '.') ?></b></div>
+      <div class="ops-stat"><span>Bulan lalu (<?= e(date('m-Y', strtotime($bulanF . '-01 -1 month'))) ?>)</span><b style="direction:ltr">Rp <?= number_format((int)($dBp['penjualan'] ?? 0), 0, ',', '.') ?><?= $deltaB !== null ? ($deltaB >= 0 ? ' <span style="font-size:.8rem;color:#16a34a">▲ ' . $deltaB . '%</span>' : ' <span style="font-size:.8rem;color:#dc2626">▼ ' . abs((int)$deltaB) . '%</span>') : '' ?></b></div>
+    </div>
+    <p class="hint" style="margin-top:10px"><b>Alur hulu → hilir:</b> ① nomor laku di tab <b>🗄 Database</b> / <b>📦 Stok Mingguan</b> → otomatis masuk pembukuan (dedup per nomor). ② catat biaya &amp; penjualan non-katalog lewat input manual di bawah. ③ lihat <b>Laporan Harian / Bulanan</b>, unduh CSV untuk pembukuan.</p>
+  </div>
+  <div class="cms-card">
+    <h3>➕ Input manual — penjualan / biaya</h3>
+    <p class="hint">Untuk penjualan di luar katalog (WA langsung, Marketplace) atau biaya operasional (pulsa, kirim, sewa). <b>Modal</b> = harga beli nomor (opsional) untuk menghitung laba. Tersimpan ke SEMUA store sekaligus.</p>
+    <form method="post" action="<?= e(url('/cms/keuangan')) ?>" class="cms-form">
+      <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+      <input type="hidden" name="cms_action" value="fin_add">
+      <div class="cms-row"><label>Jenis</label>
+        <span style="display:flex;gap:16px;padding-top:8px">
+          <label style="display:inline-flex;gap:6px;align-items:center"><input type="radio" name="fin_jenis" value="PENJUALAN" checked> 💜 Penjualan</label>
+          <label style="display:inline-flex;gap:6px;align-items:center"><input type="radio" name="fin_jenis" value="BIAYA"> 🧾 Biaya</label>
+        </span></div>
+      <div class="cms-row"><label>Tanggal</label><input class="inp" type="date" name="fin_tanggal" value="<?= e(date('Y-m-d')) ?>" style="max-width:180px"></div>
+      <div class="cms-row"><label>Nomor (opsional)</label><input class="inp" type="text" name="fin_nomor" inputmode="numeric" placeholder="mis. 081311666616" maxlength="13" style="max-width:220px;direction:ltr"></div>
+      <div class="cms-row"><label>Nominal (Rp)</label><input class="inp" type="number" name="fin_harga" min="1" step="1000" required style="max-width:200px"></div>
+      <div class="cms-row"><label>Modal (Rp)<br><span style="font-weight:400;font-size:.72rem">khusus penjualan; untuk hitung laba</span></label><input class="inp" type="number" name="fin_modal" min="0" step="1000" value="0" style="max-width:200px"></div>
+      <div class="cms-row"><label>Metode</label>
+        <select name="fin_metode" class="fin-inp" style="max-width:200px">
+          <?php foreach ($metodes as $md): ?><option value="<?= e($md) ?>"><?= e($md) ?></option><?php endforeach; ?>
+        </select></div>
+      <div class="cms-row"><label>Operator / Toko<br><span style="font-weight:400;font-size:.72rem">opsional — untuk laporan per operator &amp; toko</span></label>
+        <span style="display:flex;gap:8px;flex-wrap:wrap">
+          <input class="inp" type="text" name="fin_op" maxlength="16" placeholder="Telkomsel" style="max-width:150px">
+          <input class="inp" type="text" name="fin_kode" maxlength="12" placeholder="Kode toko" style="max-width:150px">
+        </span></div>
+      <div class="cms-row"><label>Keterangan</label><input class="inp" type="text" name="fin_ket" maxlength="160" placeholder="mis. bonus ekor 88 via WA" style="max-width:420px"></div>
+      <div class="cms-acts"><button class="btn btn-gold" type="submit">💾 Catat Transaksi</button></div>
+    </form>
+  </div>
+  <div class="cms-card">
+    <h3>❢ Riwayat aksi keuangan</h3>
+    <p class="hint">Berkas audit: <code>data/tmp/fin-audit.jsonl</code> (tanpa data pribadi).</p>
+    <?php if ($finLog): ?>
+    <div style="overflow-x:auto"><table class="cms-table">
+      <?php foreach ($finLog as $ln): $jF2 = json_decode((string)$ln, true); $jF2 = is_array($jF2) ? $jF2 : []; ?>
+      <tr><td style="width:150px;color:var(--muted);font-size:.78rem;direction:ltr"><?= e((string)($jF2['t'] ?? '?')) ?></td><td><b><?= e((string)($jF2['a'] ?? '?')) ?></b></td><td style="color:var(--muted)"><?= e((string)($jF2['d'] ?? '')) ?></td></tr>
+      <?php endforeach; ?>
+    </table></div>
+    <?php else: ?><p class="m-note">Belum ada aksi tercatat.</p><?php endif; ?>
+  </div>
+<?php elseif ($vF === 'transaksi'):
+    [$rowsF, $totF] = sp_fin_list($fF, 50, ($halF - 1) * 50);
+    $fpages = max(1, (int)ceil($totF / 50));
+    $qsF = http_build_query(array_filter(['d1' => $fF['d1'], 'd2' => $fF['d2'], 'jenis' => $fF['jenis'], 'metode' => $fF['metode'], 'q' => $fF['q']]));
+?>
+  <div class="cms-card">
+    <h3>🧾 Daftar transaksi — <?= number_format((int)$totF, 0, ',', '.') ?> baris</h3>
+    <p class="hint">Semua catatan penjualan &amp; biaya. Sumber "stok" = otomatis saat nomor ditandai TERJUAL; "manual" = diinput tangan. Nominal penjualan memakai harga jual etalase (mesin markup) saat dicatat.</p>
+    <form method="get" action="<?= e(url('/cms/keuangan')) ?>" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px">
+      <input type="hidden" name="v" value="transaksi">
+      <div class="cms-row" style="margin:0"><label>Dari</label><input class="inp" type="date" name="d1" value="<?= $fF['d1'] !== '' ? e($fF['d1']) : '' ?>" style="max-width:150px"></div>
+      <div class="cms-row" style="margin:0"><label>Sampai</label><input class="inp" type="date" name="d2" value="<?= $fF['d2'] !== '' ? e($fF['d2']) : '' ?>" style="max-width:150px"></div>
+      <div class="cms-row" style="margin:0"><label>Jenis</label>
+        <select name="jenis" class="fin-inp"><option value="">Semua</option>
+          <option value="PENJUALAN" <?= $fF['jenis'] === 'PENJUALAN' ? 'selected' : '' ?>>Penjualan</option>
+          <option value="BIAYA" <?= $fF['jenis'] === 'BIAYA' ? 'selected' : '' ?>>Biaya</option>
+        </select></div>
+      <div class="cms-row" style="margin:0"><label>Metode</label>
+        <select name="metode" class="fin-inp"><option value="">Semua</option>
+          <?php foreach ($metodes as $md): ?><option value="<?= e($md) ?>" <?= $fF['metode'] === $md ? 'selected' : '' ?>><?= e($md) ?></option><?php endforeach; ?>
+        </select></div>
+      <div class="cms-row" style="margin:0"><label>Nomor</label><input class="inp" type="text" name="q" inputmode="numeric" value="<?= e($fF['q']) ?>" placeholder="potongan nomor" style="max-width:150px"></div>
+      <button class="btn btn-ghost btn-sm" type="submit">Filter</button>
+      <a class="btn btn-ghost btn-sm" href="<?= e(url('/cms/keuangan?export=keuangan' . ($qsF !== '' ? '&' . $qsF : ''))) ?>">⬇ CSV</a>
+    </form>
+    <?php if ($rowsF): ?>
+    <div style="overflow-x:auto"><table class="cms-table">
+      <tr><th>Tanggal</th><th>Jenis</th><th>Nomor</th><th>Keterangan</th><th>Op / Toko</th><th>Metode</th><th>Nominal</th><th>Modal</th><th></th></tr>
+      <?php foreach ($rowsF as $rF): ?>
+      <tr>
+        <td style="direction:ltr;color:var(--muted)"><?= e((string)$rF['tanggal']) ?></td>
+        <td><span class="fin-chip" style="background:<?= e($finJenisBg[(string)$rF['jenis']] ?? 'rgba(113,113,122,.2)') ?>;color:<?= e($finJenisInk[(string)$rF['jenis']] ?? '#71717a') ?>"><?= e((string)$rF['jenis']) ?></span></td>
+        <td style="direction:ltr"><b><?= e((string)$rF['nomor'] !== '' ? fnum((string)$rF['nomor']) : '—') ?></b></td>
+        <td style="color:var(--muted)"><?= e((string)$rF['keterangan'] !== '' ? $rF['keterangan'] : '—') ?></td>
+        <td><?= e((string)$rF['operator'] !== '' ? $rF['operator'] : '—') ?><?= (string)$rF['kode_toko'] !== '' ? ' · ' . e((string)$rF['kode_toko']) : '' ?></td>
+        <td><?= e((string)$rF['metode']) ?></td>
+        <td style="direction:ltr"><b>Rp <?= number_format((int)$rF['harga'], 0, ',', '.') ?></b></td>
+        <td style="direction:ltr;<?= (int)$rF['modal'] > 0 ? '' : 'color:var(--dim)' ?>">Rp <?= number_format((int)$rF['modal'], 0, ',', '.') ?></td>
+        <td><form method="post" action="<?= e(url('/cms/keuangan')) ?>" data-confirm="Hapus transaksi #<?= (int)$rF['id'] ?> (Rp <?= number_format((int)$rF['harga'], 0, ',', '.') ?>)?">
+          <input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>">
+          <input type="hidden" name="cms_action" value="fin_del">
+          <input type="hidden" name="fin_id" value="<?= (int)$rF['id'] ?>">
+          <button class="btn btn-ghost btn-sm" type="submit" style="color:#dc2626">🗑</button>
+        </form></td>
+      </tr>
+      <?php endforeach; ?>
+    </table></div>
+    <?php if ($fpages > 1): ?>
+    <p style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <?php if ($halF > 1): ?><a class="btn btn-ghost btn-sm" href="<?= e(url('/cms/keuangan?v=transaksi' . ($qsF !== '' ? '&' . $qsF : '') . '&hal=' . ($halF - 1))) ?>">← Sebelumnya</a><?php endif; ?>
+      <span style="color:var(--muted);font-size:.8rem">Halaman <?= $halF ?>/<?= $fpages ?></span>
+      <?php if ($halF < $fpages): ?><a class="btn btn-ghost btn-sm" href="<?= e(url('/cms/keuangan?v=transaksi' . ($qsF !== '' ? '&' . $qsF : '') . '&hal=' . ($halF + 1))) ?>">Berikutnya →</a><?php endif; ?>
+    </p>
+    <?php endif; ?>
+    <?php else: ?><p class="m-note">Belum ada transaksi — tandai nomor TERJUAL di tab Database/Stok, atau input manual di Dashboard Keuangan.</p><?php endif; ?>
+  </div>
+<?php elseif ($vF === 'harian'):
+    $rH = sp_fin_report_harian($tglF);
+?>
+  <div class="cms-card">
+    <h3>☀ Laporan harian — <?= e($tglF) ?></h3>
+    <form method="get" action="<?= e(url('/cms/keuangan')) ?>" style="display:flex;gap:8px;align-items:flex-end;margin-bottom:14px">
+      <input type="hidden" name="v" value="harian">
+      <div class="cms-row" style="margin:0"><label>Tanggal</label><input class="inp" type="date" name="tgl" value="<?= e($tglF) ?>"></div>
+      <button class="btn btn-ghost btn-sm" type="submit">Tampilkan</button>
+    </form>
+    <?php if ($rH !== null): ?>
+    <div class="ops-stats" style="margin-bottom:14px">
+      <div class="ops-stat"><span>Penjualan</span><b style="direction:ltr">Rp <?= number_format((int)($rH['penjualan'] ?? 0), 0, ',', '.') ?></b></div>
+      <div class="ops-stat"><span>Unit terjual</span><b><?= (int)($rH['unit'] ?? 0) ?></b></div>
+      <div class="ops-stat"><span>Rata-rata</span><b style="direction:ltr">Rp <?= number_format((int)($rH['rata'] ?? 0), 0, ',', '.') ?></b></div>
+      <div class="ops-stat"><span>Biaya</span><b style="direction:ltr;color:#dc2626">Rp <?= number_format((int)($rH['biaya'] ?? 0), 0, ',', '.') ?></b></div>
+      <div class="ops-stat"><span>Laba bersih</span><b style="direction:ltr;color:#16a34a">Rp <?= number_format((int)($rH['laba_bersih'] ?? 0), 0, ',', '.') ?></b></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">
+      <div><p class="hint" style="margin-bottom:6px"><b>Per metode</b></p>
+        <table class="cms-table"><tr><th>Metode</th><th>Nominal</th></tr>
+        <?php foreach (($rH['per_metode'] ?? []) as $k => $v): ?><tr><td><?= e((string)$k) ?></td><td style="direction:ltr">Rp <?= number_format((int)$v, 0, ',', '.') ?></td></tr><?php endforeach; ?>
+        </table></div>
+      <div><p class="hint" style="margin-bottom:6px"><b>Per operator</b></p>
+        <table class="cms-table"><tr><th>Operator</th><th>Nominal</th></tr>
+        <?php foreach (($rH['per_op'] ?? []) as $k => $v): ?><tr><td><?= e((string)$k) ?></td><td style="direction:ltr">Rp <?= number_format((int)$v, 0, ',', '.') ?></td></tr><?php endforeach; ?>
+        </table></div>
+      <div><p class="hint" style="margin-bottom:6px"><b>Per toko</b></p>
+        <table class="cms-table"><tr><th>Toko</th><th>Nominal</th></tr>
+        <?php foreach (($rH['per_toko'] ?? []) as $k => $v): ?><tr><td><?= e((string)$k) ?></td><td style="direction:ltr">Rp <?= number_format((int)$v, 0, ',', '.') ?></td></tr><?php endforeach; ?>
+        </table></div>
+    </div>
+    <?php if ($rH['rows']): ?>
+    <h3 style="margin-top:18px">Detail transaksi hari ini</h3>
+    <div style="overflow-x:auto"><table class="cms-table">
+      <tr><th>Jenis</th><th>Nomor</th><th>Keterangan</th><th>Metode</th><th>Nominal</th></tr>
+      <?php foreach ($rH['rows'] as $rF): ?>
+      <tr>
+        <td><span class="fin-chip" style="background:<?= e($finJenisBg[(string)$rF['jenis']] ?? 'rgba(113,113,122,.2)') ?>;color:<?= e($finJenisInk[(string)$rF['jenis']] ?? '#71717a') ?>"><?= e((string)$rF['jenis']) ?></span></td>
+        <td style="direction:ltr"><b><?= e((string)$rF['nomor'] !== '' ? fnum((string)$rF['nomor']) : '—') ?></b></td>
+        <td style="color:var(--muted)"><?= e((string)$rF['keterangan'] !== '' ? $rF['keterangan'] : '—') ?></td>
+        <td><?= e((string)$rF['metode']) ?></td>
+        <td style="direction:ltr">Rp <?= number_format((int)$rF['harga'], 0, ',', '.') ?></td>
+      </tr>
+      <?php endforeach; ?>
+    </table></div>
+    <?php else: ?><p class="m-note">Belum ada transaksi pada tanggal ini.</p><?php endif; ?>
+    <?php else: ?><p class="m-note">Tanggal tidak sah.</p><?php endif; ?>
+  </div>
+<?php else:
+    $rB = sp_fin_report_bulanan($bulanF);
+    $rBp = is_array($rB) ? (array)($rB['prev'] ?? []) : [];
+    $dBul = (is_array($rB) && (int)($rBp['penjualan'] ?? 0) > 0) ? round((((int)($rB['penjualan'] ?? 0)) - ((int)$rBp['penjualan'])) / ((int)$rBp['penjualan']) * 100) : null;
+?>
+  <div class="cms-card">
+    <h3>📆 Laporan bulanan — <?= e($bulanF) ?></h3>
+    <form method="get" action="<?= e(url('/cms/keuangan')) ?>" style="display:flex;gap:8px;align-items:flex-end;margin-bottom:14px;flex-wrap:wrap">
+      <input type="hidden" name="v" value="bulanan">
+      <div class="cms-row" style="margin:0"><label>Bulan</label><input class="inp" type="month" name="bulan" value="<?= e($bulanF) ?>"></div>
+      <button class="btn btn-ghost btn-sm" type="submit">Tampilkan</button>
+      <a class="btn btn-ghost btn-sm" href="<?= e(url('/cms/keuangan?export=keuangan&d1=' . $bulanF . '-01&d2=' . date('Y-m-t', strtotime($bulanF . '-01')))) ?>">⬇ Unduh CSV bulan ini</a>
+    </form>
+    <?php if ($rB !== null): ?>
+    <div class="ops-stats" style="margin-bottom:14px">
+      <div class="ops-stat"><span>Penjualan</span><b style="direction:ltr">Rp <?= number_format((int)($rB['penjualan'] ?? 0), 0, ',', '.') ?></b></div>
+      <div class="ops-stat"><span>Unit</span><b><?= (int)($rB['unit'] ?? 0) ?></b></div>
+      <div class="ops-stat"><span>Modal</span><b style="direction:ltr">Rp <?= number_format((int)($rB['modal'] ?? 0), 0, ',', '.') ?></b></div>
+      <div class="ops-stat"><span>Biaya</span><b style="direction:ltr;color:#dc2626">Rp <?= number_format((int)($rB['biaya'] ?? 0), 0, ',', '.') ?></b></div>
+      <div class="ops-stat"><span>Laba bersih</span><b style="direction:ltr;color:#16a34a">Rp <?= number_format((int)($rB['laba_bersih'] ?? 0), 0, ',', '.') ?></b></div>
+      <div class="ops-stat"><span>vs <?= e(date('m-Y', strtotime($bulanF . '-01 -1 month'))) ?></span><b style="direction:ltr">Rp <?= number_format((int)($rBp['penjualan'] ?? 0), 0, ',', '.') ?><?= $dBul !== null ? ($dBul >= 0 ? ' <span style="font-size:.8rem;color:#16a34a">▲ ' . (int)$dBul . '%</span>' : ' <span style="font-size:.8rem;color:#dc2626">▼ ' . abs((int)$dBul) . '%</span>') : '' ?></b></div>
+    </div>
+    <h3>Per hari</h3>
+    <div style="overflow-x:auto"><table class="cms-table">
+      <tr><th>Tanggal</th><th>Unit</th><th>Penjualan</th><th>Biaya</th><th>Laba hari itu</th></tr>
+      <?php foreach (($rB['per_hari'] ?? []) as $d => $v): ?>
+      <tr><td style="direction:ltr"><?= e(date('d-m', strtotime((string)$d))) ?></td><td><?= (int)($v['unit'] ?? 0) ?></td>
+      <td style="direction:ltr">Rp <?= number_format((int)($v['penjualan'] ?? 0), 0, ',', '.') ?></td>
+      <td style="direction:ltr;color:<?= (int)($v['biaya'] ?? 0) > 0 ? '#dc2626' : 'inherit' ?>">Rp <?= number_format((int)($v['biaya'] ?? 0), 0, ',', '.') ?></td>
+      <td style="direction:ltr">Rp <?= number_format(((int)($v['penjualan'] ?? 0)) - ((int)($v['biaya'] ?? 0)), 0, ',', '.') ?></td></tr>
+      <?php endforeach; ?>
+      <tr><td><b>Total <?= e($bulanF) ?></b></td><td><b><?= (int)($rB['unit'] ?? 0) ?></b></td>
+      <td style="direction:ltr"><b>Rp <?= number_format((int)($rB['penjualan'] ?? 0), 0, ',', '.') ?></b></td>
+      <td style="direction:ltr"><b>Rp <?= number_format((int)($rB['biaya'] ?? 0), 0, ',', '.') ?></b></td>
+      <td style="direction:ltr"><b>Rp <?= number_format((int)($rB['laba_bersih'] ?? 0), 0, ',', '.') ?></b></td></tr>
+    </table></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px">
+      <div><p class="hint" style="margin-bottom:6px"><b>Per operator</b></p>
+        <table class="cms-table"><tr><th>Operator</th><th>Nominal</th></tr>
+        <?php foreach (($rB['per_op'] ?? []) as $k => $v): ?><tr><td><?= e((string)$k) ?></td><td style="direction:ltr">Rp <?= number_format((int)$v, 0, ',', '.') ?></td></tr><?php endforeach; ?>
+        </table></div>
+      <div><p class="hint" style="margin-bottom:6px"><b>Per toko</b></p>
+        <table class="cms-table"><tr><th>Toko</th><th>Nominal</th></tr>
+        <?php foreach (($rB['per_toko'] ?? []) as $k => $v): ?><tr><td><?= e((string)$k) ?></td><td style="direction:ltr">Rp <?= number_format((int)$v, 0, ',', '.') ?></td></tr><?php endforeach; ?>
+        </table></div>
+      <div><p class="hint" style="margin-bottom:6px"><b>Per metode</b></p>
+        <table class="cms-table"><tr><th>Metode</th><th>Nominal</th></tr>
+        <?php foreach (($rB['per_metode'] ?? []) as $k => $v): ?><tr><td><?= e((string)$k) ?></td><td style="direction:ltr">Rp <?= number_format((int)$v, 0, ',', '.') ?></td></tr><?php endforeach; ?>
+        </table></div>
+      <div><p class="hint" style="margin-bottom:6px"><b>5 nomor termahal bulan ini</b></p>
+        <table class="cms-table"><tr><th>Nomor</th><th>Harga jual</th></tr>
+        <?php foreach (($rB['top5'] ?? []) as $rT): ?><tr><td style="direction:ltr"><b><?= e(fnum((string)$rT['nomor'])) ?></b></td><td style="direction:ltr">Rp <?= number_format((int)$rT['harga'], 0, ',', '.') ?></td></tr><?php endforeach; ?>
+        </table></div>
+    </div>
+    <?php else: ?><p class="m-note">Bulan tidak sah.</p><?php endif; ?>
+  </div>
+<?php endif; ?>
+
 <?php elseif ($spTab === 'artikel'): ?>
   <?php
     $editSlug = preg_replace('/[^a-z0-9\-]/', '', (string)($_GET['edit'] ?? ''));
@@ -1236,7 +1751,7 @@ layout_header($page);
   </div>
 <?php endif; ?>
 
-  <p class="m-note" style="margin:10px 0 30px">CMS Perdana v10.0.0 — bagian dari SEMESTA PERDANA. Aksi berbahaya tidak ada di panel ini: semua simpanan dibackup otomatis di data/tmp/backups/.</p>
+  <p class="m-note" style="margin:10px 0 30px">CMS Perdana v12.0.0 — bagian dari SEMESTA PERDANA. Aksi berbahaya tidak ada di panel ini: semua simpanan dibackup otomatis di data/tmp/backups/.</p>
 <?php endif; ?>
 </div></div>
 <?php layout_footer($page); ?>

@@ -159,6 +159,10 @@ function sp_stock_set_status(array $nomors, $status, $harga = null) {
     }
     $ok = (bool)array_filter($reports, function ($r) { return $r['ok'] && $r['affected'] > 0; });
     sp_stock_log($status . ' ' . count($nomors) . ' nomor (terdampak ' . $total . ')');
+    /* v12.0.0 MESIN OPS: nomor jadi SOLD → otomatis masuk pembukuan keuangan
+       (sp_transaksi, dedup per nomor). Kegagalan keuangan tidak menggagalkan
+       perubahan stok — semua dalam try/catch di dalam hook. */
+    if ($status === 'SOLD' && $total > 0) sp_stock_on_sold($nomors);
     return [$ok, '', $reports, $total];
 }
 
@@ -453,6 +457,11 @@ function sp_db_save($id, array $fields) {
     }
     $ok = (bool)array_filter($reports, function ($r) { return $r['ok'] && $r['affected'] > 0; });
     sp_stock_log('db-sunset id ' . (int)$id . ': ' . implode(',', array_keys($allowed)));
+    /* v12.0.0 MESIN OPS: suntingan yang menjadikan nomor SOLD → pembukuan otomatis */
+    if ($ok && (($allowed['status'] ?? '') === 'SOLD')) {
+        $rowS = sp_db_row($id);
+        if ($rowS) sp_stock_on_sold([(string)$rowS['nomor']]);
+    }
     return [$ok, '', $reports, $total];
 }
 /* hitung ulang kolom pola satu nomor dengan engine aplikasi sendiri */
@@ -592,4 +601,34 @@ function sp_db_log_tail($n = 60) {
     if (!is_file($f)) return [];
     $lines = @file($f, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [];
     return array_slice(array_reverse($lines), 0, (int)$n);
+}
+
+/* ============================================================
+   v12.0.0 "MESIN OPS" — jembatan stok → keuangan
+   Setiap nomor yang berstatus SOLD (alat mingguan, sunting per baris
+   penjelajah database, aksi massal status) otomatis masuk pembukuan
+   (tabel sp_transaksi) dengan harga jual etalase (mesin markup),
+   dedup per nomor. Aman: hanya baca dari store aktif; kegagalan
+   keuangan tidak pernah menggagalkan perubahan stok.
+   ============================================================ */
+function sp_stock_on_sold(array $nomors) {
+    if (!function_exists('sp_fin_record_sale')) {
+        $f = SP_BASE_DIR . '/includes/sp_finance.php';
+        if (is_file($f)) require_once $f;
+        if (!function_exists('sp_fin_record_sale')) return 0;
+    }
+    $nomors = array_values(array_unique(array_filter(array_map(function ($n) { return preg_replace('/\D/', '', (string)$n); }, $nomors))));
+    if (!$nomors) return 0;
+    $pri = sp_stock_primary();
+    if ($pri === null) return 0;
+    $pdo = sp_stock_pdo_for($pri);
+    $rows = [];
+    try {
+        foreach (sp_stock_chunks($nomors) as $ch) {
+            $q = $pdo->prepare('SELECT nomor, harga, status, operator, cat_primary, cats, kode_toko FROM numbers WHERE nomor IN (' . implode(',', array_fill(0, count($ch), '?')) . ')');
+            $q->execute($ch);
+            foreach ((array)$q->fetchAll() as $r) $rows[] = $r;
+        }
+    } catch (Throwable $e) { sp_stock_log('on-sold fetch: ' . $e->getMessage()); return 0; }
+    return function_exists('sp_fin_record_sales') ? sp_fin_record_sales($rows) : 0;
 }

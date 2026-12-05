@@ -1,11 +1,11 @@
-# SEMESTA PERDANA — v11.6.0 🗄 DATABASE
+# SEMESTA PERDANA — v12.0.0 ⚙ MESIN OPS
 
 **Dunia Nomor Cantik dalam Satu Semesta.**
 Marketplace nomor cantik premium Indonesia — PHP murni, tanpa database wajib,
 tanpa Composer, tanpa build step. Upload ke shared hosting Indonesia dan
 langsung jalan — kini lengkap dengan **CMS Perdana** untuk pemilik.
 
-> Status: **produksi v11.6.0 "DATABASE"** — **SELURUH DATABASE STOK KINI DIATUR DARI CMS,
+> Status: **produksi v12.0.0 "MESIN OPS"** — tab baru 🧾 Absensi (kehadiran karyawan, telat otomatis, rekap bulanan) & 💰 Keuangan (penjualan otomatis dari nomor TERJUAL, laporan harian/bulanan hulu-hilir, laba, CSV). Pewaris **v11.6.0 "DATABASE"** — **SELURUH DATABASE STOK KINI DIATUR DARI CMS,
 > TANPA PHPMYADMIN** (permintaan pemilik): tab baru **🗄 Database** (`/cms/database`) dengan
 > **penjelajah 177.855 nomor** (filter 6 dimensi: potongan nomor/operator/kategori/status/
 > rentang harga/kode toko + 5 sortir + 3.558 halaman), **sunting per baris** (status, harga,
@@ -84,7 +84,7 @@ langsung jalan — kini lengkap dengan **CMS Perdana** untuk pemilik.
 | Stack | PHP 8.3 murni (tanpa framework; hindari 8.5 — pdo_mysql belum ada), CSS & JS vanilla, PWA |
 | Data | **Rantai AUTO v10 (4 lapis): SQLite penuh 177.855** (`database/numbers.sqlite` skema v9, ikut repo, TANPA setup) → MySQL opsional (`database/numbers-mysql-bundle.sql.gz` v10 — 1 file: skema + 177.855 baris + tabel `toko`) → **CSV PENUH 177.855 (`data/numbers-full.csv`, BARU v10 — anti bug "600")** → CSV 600 premium; keputusan sumber tampil keras di `/status` + CMS Dashboard |
 | Tema | **SATU tema terang AURORA** (porselen aurora + tinta indigo + violet kekaisaran) — tanpa mode siang/malam; aksen dapat diganti dari CMS tanpa sentuh CSS |
-| Kelola (CMS) | **9 tab di `/cms`**: Dashboard · Pengaturan Situs · Nomor & Harga · Stok Mingguan (alat mingguan + ekspor) · **🗄 Database (v11.6 — penjelajah & editor 177.855 nomor, aksi massal, ekspor CSV, riwayat audit — tanpa phpMyAdmin)** · Artikel · Warna Aksen · Sandi & Akses · Log & Pemeliharaan |
+| Kelola (CMS) | **11 tab di `/cms`**: Dashboard · Pengaturan Situs · Nomor & Harga · Stok Mingguan (alat mingguan + ekspor) · **🗄 Database (v11.6 — penjelajah & editor 177.855 nomor, aksi massal, ekspor CSV, riwayat audit — tanpa phpMyAdmin)** · Artikel · Warna Aksen · Sandi & Akses · Log & Pemeliharaan · **🧾 Absensi (v12)** · **💰 Keuangan (v12: pembukuan otomatis dari nomor terjual, laporan harian/bulanan, laba, CSV)** |
 | Bahasa | 10: Indonesia, Inggris, 中文, 日本語, 한국어, Melayu, العربية (RTL), हिन्दी, Español, ไทย |
 | Kategori | **31 kategori pola** (semua kategori induk + eksklusif v9) — masing-masing berwarna + halaman SEO sendiri |
 | Halaman | 23 rute halaman (incl. `/toko`, `/warna`) + 28 halaman kode toko + sitemap berchunk + API mini |

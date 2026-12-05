@@ -11,6 +11,7 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 
 | Versi | Tanggal | Judul Upgrade | Status |
 |---|---|---|---|
+| v12.0.0 | 2026-12-05 | MESIN OPS — permintaan pemilik: "buatkan mesin canggih absensi, mesin keuangan laporan harian bulanan penjualan dari hulu ke hilir" + pusat database CMS (v11.6.0) tersambung penuh ke pembukuan. MESIN KEUANGAN sp_finance.php: tabel sp_transaksi DDL runtime dua dialek; nomor jadi SOLD di tab Database/Stok otomatis tercatat sebagai penjualan (harga jual etalase mesin markup asli, dedup per nomor via batch transaksional chunk 500); input manual penjualan/biaya (5 metode + modal utk laba); laporan harian & bulanan hulu-hilir (per hari/operator/toko/metode, 5 nomor termahal, laba bruto/bersih, pembanding bulan lalu ±%); ekspor CSV pembukuan; audit fin-audit.jsonl. MESIN ABSENSI sp_absensi.php: tabel sp_karyawan + sp_absensi (UNIQUE karyawan/tanggal); 5 status; jam masuk-pulang; telat otomatis dari batas 08:00 (maks 480 mnt); tombol Semua HADIR; rekap bulanan per karyawan (agregasi PHP dialek-netral); ekspor CSV rekap; snapshot nama anti-orphan; audit abs-audit.jsonl. INTEGRASI CMS: 2 tab baru (🧾 Absensi, 💰 Keuangan) + kartu keuangan dashboard + 7 handler POST ber-CSRF + 2 ekspor CSV; hook sp_stock_on_sold di set_status & sp_db_save (kegagalan keuangan tak pernah menggagalkan stok). QA GOD-MODE: php -l seluruh repo 0 error; harness engine 49 PASS/0 FAIL pada salinan numbers.sqlite (dedup, telat 45 mnt eksak, jam kerja 1010 mnt eksak, laba 300k/250k eksak, markup asli, 7 kasus penolakan); smoke end-to-end PHP 8.3 31 PASS/0 FAIL (login → 11 tab → POST → CSV → anti-CSRF); bug QA dibunuh di akar: guard require sp_stock.php di kedua engine; DB repo dipulihkan pristina pasca-uji. Zero-config: tabel ops dibuat otomatis saat dipakai pertama. config 12.0.0 | ✅ Rilis |
 | v11.6.1 | 2026-12-03 | PEMASANGAN SIAP — permintaan pemilik: "pakai file ini biar aku tinggal upload saja tidak usah rubah2 lagi settingannya" + paket update ZIP baru. Bedah config unggahan pemilik dengan parser Python (51 kunci config.php + 7 kunci config-local.php; seluruh nilai disamarkan di laporan): 4 beda nilai = app_version, storage 'auto'→'mysql' (live memakai MySQL), mysql.user/pass = kredensial live. DUA VARIAN CONFIG: (a) varian PAKET — nilai live pemilik dibake penuh ke config.php + config-local.php, upload & jalan tanpa edit apa pun; (b) varian REPO — kredensial placeholder repo DIPERTAHANKAN (repo GitHub PUBLIK, tidak menambah rahasia baru; hanya app_version 11.6.1 + storage), bukti otomatis git diff = 0 baris kredensial berubah. config-local.php pemilik dipasang di working tree dan TETAP di-gitignore (desain v11.1.0: index.php memuat config-local setelah config.php dan merge rekursif — kredensial tak pernah ikut deploy Git). PAKET BARU: semesta-perdana-v11.6.1-penuh.zip (277 berkas, config dibake, BACA-DULU hapus-ganti 8 langkah + catatan "TIDAK ADA yang perlu diedit") dan perdana-update-v11.6.1-config.zip BARU (config.php + config-local.php + BACA-DULU-CONFIG.txt — pembaruan 2 menit untuk situs yang sudah v11.6.0); verifikasi otomatis: mysql user/pass ZIP identik unggahan, config-local SHA-256 identik unggahan, storage mysql, versi 11.6.1. Catatan keamanan tercatat: repo publik → kredensial DB hanya lewat ZIP; disarankan rotasi admin_key & beralih ke repo privat bila ingin config ikut repo. config 11.6.1 | ✅ Rilis |
 | v11.6.0 | 2026-12-03 | DATABASE DI DALAM CMS — permintaan pemilik: "masuk ke database di CMS, bukan di MySQL... sistem di CMS yang bisa mengatur semua stok yang banyak itu" — tab baru /cms/database '🗄 Database' menggantikan phpMyAdmin untuk kerja stok harian: (1) PENJELAJAH 177.855 NOMOR — filter 6 dimensi (potongan nomor, operator top-40 berhitung, kategori, status, rentang harga, kode toko) + 5 sortir + 50/halaman sampai 3.558 halaman + ekspor CSV hasil filter sekali klik; (2) SUNTING PER BARIS — editor status/harga/operator/kategori/kode_toko + panel pola baca-saja (run/serial/ekor/harga jual mesin markup) + tombol Hitung Ulang Pola (engine analyze_number) + hapus tunggal ber-confirm; (3) AKSI MASSAL ATAS HASIL FILTER — 4 mode (status / pasang harga / sesuaikan ±% −95 s.d. 300 / hapus), batas aman 20.000 nomor/aksi, konfirmasi manual ketik YA, laporan per store; (4) RIWAYAT PERUBAHAN — audit JSONL data/tmp/db-audit.jsonl (tanpa data pribadi); (5) INFO TABEL — peta 13 kolom numbers (mana bisa diedit, mana mesin pola) + sebaran operator/kategori/harga + jumlah masuk ≤7 hari; (6) MESIN 14 FUNGSI sp_db_* di sp_stock.php — WHERE tunggal ber-parameter (anti-injection, q digit murni), whitelist kolom & sortir, dual-store transaksional sama dengan alat mingguan, MySQL dilewati anggun bila tak tersambung; (7) POLESAN — 24 warna gelap keras era tema-gelap CMS → token var(--panel)/var(--glass), form putih bersih di AURORA; (8) QA NYATA 14 LANGKAH PASS — login 302, filter 1.643 cocok/33 halaman, sunting harga terverifikasi SQLite, restock nomor uji via alat mingguan, massal SOLD terverifikasi, penolakan tanpa YA, repattern, ekspor CSV benar, bulk delete bersih 0 sisa, riwayat 6 entri, info tabel, halaman 3/3558; data asli dipulihkan pasca-QA; repo lokal sempat ter-rollback ke e4e81a5 akibat recycle sandbox → dipulihkan dari origin/main 02672a4 tanpa kehilangan satu pun perubahan. config 11.6.0 | ✅ Rilis |
 | v11.5.1 | 2026-12-02 | FIX LAYOUT — laporan pemilik + screenshot: label 'HARGA MAX (RP)' menumpuk 'URUTKAN' di /katalog — akar: field harga min–max diberi min-width:264px inline di dalam grid auto-fit minmax(158px,1fr) → meluber ke kolom tetangga; perbaikan menyeluruh anti-tumpuk: .select-row>.field{min-width:0}, label overflow-wrap:anywhere, field baru .field-wide (grid-column:span 2; reset 1 kolom di ponsel), catalog.php min-width inline diganti class; uji visual desktop 1366 & ponsel 375 (tanpa geser samping); config 11.5.1 | ✅ Rilis |
@@ -244,6 +245,44 @@ scripts/sp_seo_robot_run.php, scripts/sp_seo_robot.sh, lang ×10, config
 dengan kartu robot (screenshot); sweep rute hijau; SQLite 177.855 utuh.
 
 ---
+
+## v12.0.0 — MESIN OPS (Absensi + Keuangan hulu-hilir)
+
+Permintaan pemilik: mesin absensi, mesin keuangan dengan laporan harian & bulanan
+penjualan "dari hulu ke hilir", serta pusat database CMS (v11.6.0) yang kini
+tersambung penuh ke pembukuan — ketika nomor ditandai terjual, keuangan ikut.
+
+1. **Hulu — penjualan otomatis** — `sp_stock_on_sold()` dipanggil dari
+   `sp_stock_set_status()` (alat mingguan + aksi massal status) dan
+   `sp_db_save()` (sunting per baris Database). Setiap nomor yang menjadi
+   SOLD dicatat ke `sp_transaksi` dengan **harga jual etalase** (mesin
+   markup asli), dedup per nomor, batch transaksional chunk 500. Kegagalan
+   keuangan tidak pernah menggagalkan perubahan stok (try/catch + audit).
+2. **Mesin Keuangan** (`includes/sp_finance.php`) — tabel `sp_transaksi`
+   dibuat otomatis di SQLite & MySQL (DDL dua dialek); input manual
+   penjualan/biaya (Transfer/QRIS/Tunai/E-Wallet/Marketplace + modal);
+   laporan harian & bulanan: per hari, per operator, per toko, per metode,
+   5 nomor termahal, laba bruto/bersih, pembanding bulan lalu ±%; ekspor
+   CSV pembukuan; audit `fin-audit.jsonl`.
+3. **Mesin Absensi** (`includes/sp_absensi.php`) — tabel `sp_karyawan` +
+   `sp_absensi` (UNIQUE karyawan/tanggal); 5 status; jam masuk-pulang;
+   telat otomatis dari batas 08:00 (maks 480 menit); tombol Semua HADIR;
+   rekap bulanan per karyawan (hadir, telat, izin, sakit, cuti, alpha, jam
+   kerja — agregasi PHP dialek-netral); ekspor CSV rekap; snapshot nama
+   anti-orphan; audit `abs-audit.jsonl`.
+4. **Integrasi CMS** — tab 🧾 Absensi (3 sub-tampilan) & 💰 Keuangan
+   (4 sub-tampilan) + kartu keuangan di Dashboard + 7 handler POST ber-CSRF
+   + 2 ekspor CSV; footer CMS & daftar tab disinkron.
+5. **QA god-mode** — `php -l` seluruh repo 0 error; harness engine nyata
+   **49 PASS / 0 FAIL** pada salinan `numbers.sqlite` (dedup penjualan,
+   telat 45 menit eksak, jam kerja 1010 menit eksak, laba 300k/250k eksak,
+   markup asli, 7 kasus penolakan); smoke end-to-end server PHP 8.3
+   **31 PASS / 0 FAIL** (login → 11 tab → POST → CSV → anti-CSRF).
+6. **Bug QA dibunuh di akar** — fatal `Call to undefined function
+   sp_stock_primary()` (sp_stock.php hanya dimuat per-tab) kini mustahil:
+   guard `require_once` di kedua engine; DB repo dipulihkan pristina
+   pasca-uji (baris uji dihapus, tabel uji di-drop). Zero-config: tabel ops
+   dibuat otomatis saat dipakai pertama — tanpa phpMyAdmin. config 12.0.0
 
 ## v11.6.1 — PEMASANGAN SIAP (config produksi dibake ke paket)
 
