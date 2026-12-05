@@ -103,8 +103,9 @@ $stNxMap = ['HADIR' => ['H', 'rgba(34,197,94,.82)'], 'IZIN' => ['I', 'rgba(245,1
       <?php else: ?>
       <p class="nt-note" style="color:#16a34a">✓ Lengkap — sudah absen masuk &amp; pulang hari ini. Sampai jumpa besok!</p>
       <?php endif; ?>
-      <p style="margin:18px 0 0"><button class="btn btn-ghost nt-print" type="button" onclick="window.print()">🖨️ Cetak kartu ini</button></p>
-      <p class="nt-note" style="font-size:.72rem;color:var(--dim,#a1a1aa)">Simpan tautan ini di HP-mu (bookmark / shortcut layar utama). Jangan dibagikan — siapa pun yang memegang tautan bisa mengabsenkanmu.</p>
+      <p style="margin:18px 0 0"><button class="btn btn-ghost nt-print" type="button" onclick="window.print()">🖨️ Cetak kartu ini</button>
+      <a class="btn btn-ghost" style="margin-left:8px" href="<?= e(url('/karyawan-stok?t=' . urlencode($tokN))) ?>">📦 Update Stok</a></p>
+      <p class="nt-note" style="font-size:.72rem;color:var(--dim,#a1a1aa)">Simpan tautan ini di HP-mu (bookmark / shortcut layar utama). Jangan dibagikan — siapa pun yang memegang tautan bisa mengabsenkanmu dan mengubah stok.</p>
     </div>
   </div>
 

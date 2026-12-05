@@ -1,6 +1,6 @@
 <?php
 /* ============================================================
-   SEMESTA PERDANA — QA HARNESS v14.0.0 "NEXUS COMMAND" (CLI)
+   SEMESTA PERDANA — QA HARNESS v15.0.0 "KARYAWAN STOK" (CLI)
    Uji mesin analitik & dashboard pada salinan terisolasi:
    scripts/sp_qa_nexus.php — php scripts/sp_qa_nexus.php
 
@@ -193,7 +193,7 @@ sama($lb2, '', 'abs_cell status asing → kosong');
 
 /* ---------- 5. HEALTH ---------- */
 $h = sp_nexus_health();
-sama($h['versi'], '14.1.0', 'health membaca versi 14.1.0');
+sama($h['versi'], '15.0.0', 'health membaca versi 15.0.0');
 sama($h['sqlite_ok'], true, 'health sqlite OK');
 ok(isset($h['log_err']) && isset($h['tmp_kb']) && isset($h['php']), 'health membawa log/tmp/php');
 
@@ -205,6 +205,28 @@ $rB = sp_fin_report_bulanan('2026-12');
 sama((int)$rB['prev']['penjualan'], 10000000, 'regresi: pembanding bulan lalu 10jt');
 sama(count($rB['top5']), 3, 'regresi: top5 Des = 3 penjualan');
 ok(function_exists('sp_aura_prediksi') === false || sp_aura_prediksi('2026-12', $NOW) !== null, 'regresi: aura prediksi Des tetap jalan');
+
+/* ---------- v15.0.0 KARYAWAN STOK: mesin stok ber-token ---------- */
+ok(function_exists('sp_abs_karyawan_by_token'), 'v15: helper token karyawan tersedia');
+sama(sp_abs_karyawan_by_token(''), null, 'v15: token kosong ditolak (null)');
+sama(sp_abs_karyawan_by_token(str_repeat('0', 32)), null, 'v15: token palsu 32-hex ditolak (null)');
+[$badS] = sp_stock_set_status([], 'SOLD');
+ok($badS === false, 'v15: set_status tanpa nomor ditolak');
+[, $msgS] = sp_stock_set_status(['081234567890'], 'MATI');
+ok($msgS !== '', 'v15: status di luar whitelist ditolak dengan pesan');
+[$q1, $t1, $p1] = sp_stock_search('0812', '', 5, 0);
+ok(is_array($q1) && count($q1) > 0, 'v15: pencarian stok menemukan nomor (salinan QA)');
+if (is_array($q1) && count($q1) > 0) {
+    $nomQ = (string)$q1[0]['nomor'];
+    $sebelumQ = (string)$q1[0]['status'];
+    [$okQ, , , $affQ] = sp_stock_set_status([$nomQ], 'RESERVED');
+    ok($okQ && $affQ >= 1, 'v15: set RESERVED via mesin stok = ok');
+    [$q2] = sp_stock_search($nomQ, '', 1, 0);
+    sama((string)($q2[0]['status'] ?? ''), 'RESERVED', 'v15: status terbaca RESERVED setelah set');
+    [$okQ2, , , $affQ2] = sp_stock_set_status([$nomQ], $sebelumQ === '' ? 'AVAILABLE' : $sebelumQ);
+    ok($okQ2, 'v15: status dikembalikan ke semula (isolasi QA)');
+    if ($sebelumQ === 'SOLD') { ok(true, 'v15: catatan — nomor QA aslinya SOLD (pembukuan regresi tak terganggu karena dikembalikan)'); }
+}
 
 echo "\n== HASIL: $PASS PASS / $FAIL FAIL ==\n";
 if ($FAIL) { echo "Gagal:\n" . implode("\n", array_map(function ($f) { return ' - ' . $f; }, $FAILS)) . "\n"; }

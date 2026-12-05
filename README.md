@@ -1,4 +1,4 @@
-# SEMESTA PERDANA — v14.1.0 ⌘ NEXUS COMMAND
+# SEMESTA PERDANA — v15.0.0 📦 KARYAWAN STOK
 
 <p align="center">
   <img src="assets/readme/banner.svg" alt="SEMESTA PERDANA — banner beranimasi" width="100%"/>
@@ -18,36 +18,107 @@ animasi, tanpa layanan berbayar.
   <img alt="PHP" src="https://img.shields.io/badge/PHP-8.3-777bb4?style=for-the-badge&logo=php&logoColor=white"/>
   <img alt="dataset" src="https://img.shields.io/badge/Dataset-177.855%20nomor-22d3ee?style=for-the-badge"/>
   <img alt="bahasa" src="https://img.shields.io/badge/Bahasa-10%20(1%20RTL)-fbbf24?style=for-the-badge"/>
-  <img alt="QA" src="https://img.shields.io/badge/QA-78%2B61%20PASS%2F0%20FAIL-34d399?style=for-the-badge"/>
+  <img alt="QA" src="https://img.shields.io/badge/QA-87%2B67%20PASS%2F0%20FAIL-34d399?style=for-the-badge"/>
 </p>
 
 <p align="center">
   <img src="assets/readme/nexus-preview.svg" alt="Pratinjau animasi dashboard NEXUS COMMAND" width="100%"/>
 </p>
 
-> **Status: produksi v14.1.0 "NEXUS COMMAND"** — permintaan pemilik
-> *"dashboard admin, karyawan, dan owner wajib futuristik & fungsional —
-> terutama owner"* — terpenuhi dengan satu mesin baru (`includes/sp_nexus.php`),
-> dashboard owner yang dibangun ulang total, fitur karyawan yang naik kelas,
-> 2 bug laten yang dibasmi di akar, dan QA tiga lapis (78 + 61 asersi,
-> 0 gagal).
+> **Status: produksi v15.0.0 "KARYAWAN STOK"** — permintaan pemilik
+> *"push dan update readme — buat 2 tutorial: 1 untuk karyawan yang updates
+> stok, 2 buat owner"* — terpenuhi dengan fitur baru **/karyawan-stok**
+> (karyawan memperbarui stok dari HP ber-token, nomor TERJUAL otomatis masuk
+> pembukuan dengan markup, tiap aksi terlihat di garis waktu pemilik),
+> **2 panduan resmi** di README ini (Karyawan + Owner), dan QA tiga lapis
+> (87 + 67 asersi, 0 gagal).
 
 ---
 
 ## Isi
 
-1. [NEXUS COMMAND — v14.0.0](#nexus-command--v1400)
-2. [Ringkasan](#ringkasan)
-3. [Fitur lengkap](#fitur-lengkap)
-4. [Arsitektur](#arsitektur)
-5. [Deploy](#deploy)
-6. [Keamanan](#keamanan)
-7. [QA](#qa--tiga-lapis-semua-terukur)
-8. [Design system](#design-system)
-9. [Struktur repo](#struktur-repo)
-10. [Riwayat versi](#riwayat-versi)
+1. [KARYAWAN STOK — v15.0.0 + 2 panduan resmi](#karyawan-stok--v1500--2-panduan-resmi)
+2. [NEXUS COMMAND — v14.0.0](#nexus-command--v1400)
+3. [Ringkasan](#ringkasan)
+4. [Fitur lengkap](#fitur-lengkap)
+5. [Arsitektur](#arsitektur)
+6. [Deploy](#deploy)
+7. [Keamanan](#keamanan)
+8. [QA](#qa--tiga-lapis-semua-terukur)
+9. [Design system](#design-system)
+10. [Struktur repo](#struktur-repo)
+11. [Riwayat versi](#riwayat-versi)
 
 ---
+
+## 📦 KARYAWAN STOK — v15.0.0 + 2 panduan resmi
+
+Permintaan pemilik: **2 tutorial — 1 untuk karyawan yang update stok, 2 untuk
+owner**. Audit menemukan kemampuan update stok untuk karyawan **belum ada** —
+maka fiturnya dibangun dulu (tutorial tanpa fitur = bohong), lalu kedua
+panduan ditulis resmi di bawah dan versi lengkapnya tersimpan di repo.
+
+**Fitur `/karyawan-stok`** (ber-token 32 hex, token sama dengan nametag — satu
+tautan untuk dua peran): karyawan membuka tautan pribadi di HP → cari nomor →
+satu klik menandai **TERSEDIA / BOOKING / TERJUAL**. Menulis lewat **mesin stok
+yang sama dengan CMS** (dual-store transaksional SQLite+MySQL); nomor TERJUAL
+**otomatis masuk pembukuan** dengan harga hasil markup — terverifikasi:
+aksi karyawan menghasilkan transaksi `PENJUALAN Rp 5.752.000` dari harga sumber
+`Rp 5.001.000`. Setiap aksi tercatat di audit → **tampil di garis waktu**
+dashboard pemilik. Pengaman: whitelist status (HIDDEN tidak diekspos), nomor
+9–13 digit, POST-only, rate-limit 60/jam, token bisa dicabut kapan pun (🔄).
+Panduan versi PDF: *Panduan Karyawan — Update Stok* & *Panduan Owner v15*
+(dikirim bersama paket rilis).
+
+### 📦 Tutorial 1 — untuk KARYAWAN (update stok)
+
+**Panduan super lengkap:** [docs/PANDUAN-KARYAWAN-STOK.md](docs/PANDUAN-KARYAWAN-STOK.md)
+· versi cetak: PDF *Panduan Karyawan* (7 halaman, siap dibagikan ke tim).
+
+1. **Minta tautanmu** — pemilik membuka CMS › Absensi › Karyawan → tekan 🏷 di
+   barismu → tautan seperti `https://situs/karyawan-stok?t=abcd1234…` dikirim ke
+   WhatsApp-mu. **Simpan** (Chrome → ⋮ → *Tambahkan ke Layar Utama*).
+2. **Buka tautan** — kartu identitasmu di atas, kotak **🔍 Cari nomor** di tengah.
+3. **Cari nomor** — ketik sebagian angka (mis. `8123456`) → **Cari** (maks. 25 hasil;
+   bisa difilter status).
+4. **Baca kartu nomor** — angka besar + kategori + harga + status sekarang
+   (🟢 tersedia · 🟡 booking · 🔴 terjual).
+5. **Tekan status yang benar** — `TERSEDIA` siap dijual · `BOOKING` ditahan untuk
+   calon pembeli · `TERJUAL` sudah dibayar lunas.
+6. **Konfirmasi** — pesan hijau "Tersimpan. Nomor … → Terjual ✓ — otomatis masuk
+   pembukuan." + laporan store (SQLite OK · MySQL OK). Pesan merah = coba lagi,
+   tetap merah → screenshot ke pemilik.
+7. **Cek ulang** — cari nomornya lagi: status baru harus terbaca.
+8. **Cek Riwayat Aksiku** — 8 aksi terakhirmu tercatat dengan jam.
+
+**3 aturan emas:** TERJUAL hanya setelah uang diterima · satu nomor satu status
+(perubahan terakhir menang) · jangan bagikan tautanmu. Salah tekan? Tandai ulang
+dengan status benar dan kabari pemilik — semua tercatat, tidak ada drama.
+
+### 👑 Tutorial 2 — untuk OWNER (kelola semesta)
+
+**Panduan super lengkap:** PDF *Panduan Owner v15* (16 halaman, hulu ke hilir)
++ `docs/PANDUAN-DEPLOY.md` (teknis) + `docs/PANDUAN-KARYAWAN-STOK.md` (yang
+dibagikan ke tim).
+
+1. **Harian — dashboard NEXUS** (`/cms/dashboard`): chip status mesin, 6 KPI,
+   radar 30 hari, donat target (Target Bulanan kini diatur dari **CMS ›
+   Pengaturan**), skor kesehatan, tim hari ini, garis waktu — termasuk aksi
+   stok karyawan.
+2. **Tim — buat karyawan** (`CMS › Absensi › Karyawan`): isi nama/jabatan/WA →
+   ID Pegawai otomatis (K001…) → tekan 🏷 kirim tautan (nametag + stok) via WA;
+   🔄 untuk mencabut akses lama.
+3. **Stok** (`CMS › Stok` / `CMS › Database`): bulk import, set massal, ekspor
+   CSV — dan kini **delegasi harian ke karyawan** lewat `/karyawan-stok` dengan
+   jejak audit.
+4. **Keuangan** (`CMS › Keuangan`): penjualan dari stok otomatis (markup dari
+   pengaturan); input manual untuk biaya & penjualan luar etalase; laporan
+   harian/bulanan + CSV.
+5. **Otomasi WhatsApp** (`CMS › Otomasi`): gateway (Fonnte/Wablas/CallMeBot/
+   Webhook/Mode UJI), Sentinel Pagi, rekap bulanan anti-dobel.
+6. **Pemeliharaan**: backup mingguan (`scripts/sp_backup_weekly.sh` via cron),
+   update 2 jalur (ZIP / Git cPanel *Update from Remote*), kesehatan di
+   `/status`, riwayat di `/riwayat-versi`.
 
 ## NEXUS COMMAND — v14.0.0
 
@@ -58,6 +129,10 @@ SVG beranimasi SMIL** (grafik garis "menggambar diri" dengan tooltip per titik,
 donat progres, bar tumbuh). Warna grafik mengikuti **aksen brand** yang bisa
 diganti pemilik dari CMS (`currentColor`) — ganti warna situs, seluruh grafik
 ikut berganti tanpa sentuh kode.
+
+**Dan sejak v15, karyawan bisa bekerja makin mandiri:** satu tautan pribadi
+(token yang sama dengan nametag) membuka halaman stok — cari nomor, tandai
+TERSEDIA / BOOKING / TERJUAL, pembukuan ikut otomatis.
 
 ### 🧑‍💼 Untuk OWNER — dashboard `/cms/dashboard` dibangun ulang total
 
@@ -289,17 +364,20 @@ Dokumentasi lengkap: [`docs/PANDUAN-DEPLOY.md`](docs/PANDUAN-DEPLOY.md) ·
 ## QA — tiga lapis, semua terukur
 
 ```text
-1. LINT           php -l 83 berkas PHP  +  node --check main.js        → LOLOS (CI)
-2. HARNESS ENGINE php scripts/sp_qa_nexus.php                           → 78 PASS / 0 FAIL
+1. LINT           php -l 85 berkas PHP  +  node --check main.js        → LOLOS (CI)
+2. HARNESS ENGINE php scripts/sp_qa_nexus.php                           → 87 PASS / 0 FAIL
    (waktu dibekukan 2026-12-05T10:00+07 → asersi eksak: seri harian, laba
    termasuk biaya, KPI ±delta%, target otomatis 110% & mode dipasang, streak
    izin-tak-memutus, papan skor terurut, heatmap, timeline 4 sumber, SVG
-   clamp, tanggal/bulan absurd ditolak, regresi fungsi lama; dijalankan pada
-   SALINAN DB terisolasi — repo pristina)
-3. SMOKE HTTP     end-to-end PHP 8.3 built-in server                    → 61 PASS / 0 FAIL
+   clamp, tanggal/bulan absurd ditolak, regresi fungsi lama; v15: token kosong/
+   palsu ditolak, set_status tanpa nomor/status liar ditolak, siklus RESERVED;
+   dijalankan pada SALINAN DB terisolasi — repo pristina)
+3. SMOKE HTTP     end-to-end PHP 8.3 built-in server                    → 67 PASS / 0 FAIL
    (login CMS → dashboard NEXUS → tambah karyawan → absen scan → papan skor
-   → nametag nyata + Rekorku + pulang → fin_add + CSV → simpan Target via CMS
-   → ekspor CSV skor → otomasi Mode UJI → 8 tab → logout → CSRF ditolak → 0 warning)
+   → nametag nyata + Rekorku + pulang → KARYAWAN STOK: cari nomor, BOOKING,
+   TERJUAL + pembukuan, garis waktu, token palsu ditolak → fin_add + CSV →
+   simpan Target via CMS → ekspor CSV skor → otomasi Mode UJI → 8 tab →
+   logout → CSRF ditolak → 0 warning)
 ```
 
 CI (`deploy.yml`) menjalankan lint di **versi PHP yang sama dengan produksi
@@ -359,6 +437,7 @@ Riwayat lengkap, transparan, satu sumber kebenaran: **[WORKLOG.md](WORKLOG.md)**
 
 | Versi | Judul | 
 |---|---|
+| **v15.0.0** | 📦 **KARYAWAN STOK** — karyawan update stok ber-token, pembukuan otomatis, 2 panduan resmi |
 | **v14.1.0** | ⌘ **NEXUS PELANGKAPAN** — target bulanan dari CMS, mini-bar unit, ekspor CSV papan skor |
 | **v14.0.0** | ⌘ **NEXUS COMMAND** — pusat komando pemilik, papan skor karyawan, nametag pintar, 3 bug dibasmi |
 | v13.0.0 | 🤖 FUTURA 2045 — foto profil, korir WhatsApp, Sentinel Pagi, Aura |

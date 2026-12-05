@@ -171,6 +171,7 @@ $ROUTES = [
     ['#^/langganan$#',           'langganan'],
     ['#^/lencana$#',             'lencana'],
     ['#^/nametag$#',             'nametag'], /* v12.1.0: nametag elektronik karyawan + absen mandiri */
+    ['#^/karyawan-stok$#',       'karyawan-stok'], /* v15.0.0: karyawan perbarui stok ber-token */
     ['#^/trending$#',            'trending'],
     ['#^/tasikmalaya$#',         'lokal'],
     ['#^/out/([0-9]+)$#',        'out'],

@@ -6,7 +6,7 @@
  * dipertahankan persis — aplikasi membaca kunci-kunci ini di seluruh situs.
  */
 return array (
-  'app_version' => '14.1.0',
+  'app_version' => '15.0.0',
   /* v14.0.0 NEXUS COMMAND — pengaturan pusat komando pemilik.
      nexus.target_bulanan: target penjualan bulanan (Rupiah).
      0 = otomatis (110% penjualan bulan lalu, dibulatkan ke 10 ribu);

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""sp_pack_site_zip.py — v14.1.0 (PANDUAN EMAS)
+"""sp_pack_site_zip.py — v15.0.0 (PANDUAN EMAS)
 Bangun ZIP situs "SEKALI-IMPORT LANGSUNG JALAN" untuk cPanel File Manager:
 - isi = SEMUA berkas terlacak git MINUS berkas pengembangan (scripts/, .github/,
   docs dev, WORKLOG/README/LICENSE/router-dev, .cpanel.yml) — persis daftar yang
@@ -24,9 +24,9 @@ EXCLUDE_EXACT = {
     ".cpanel.yml", ".gitignore", "WORKLOG.md", "README.md", "LICENSE",
     "router-dev.php", "data/cms_auth.php", "config-local.php",
 }
-DOCS_KEEP = {"docs/CONFIG-LOCAL.md", "docs/PANDUAN-DEPLOY.md", "docs/BACKUP-MINGGUAN.md"}
+DOCS_KEEP = {"docs/CONFIG-LOCAL.md", "docs/PANDUAN-DEPLOY.md", "docs/BACKUP-MINGGUAN.md", "docs/PANDUAN-KARYAWAN-STOK.md"}
 
-BACA_DULU = """SEMESTA PERDANA v14.1.0 NEXUS COMMAND — BACA DULU (setup 10 menit)
+BACA_DULU = """SEMESTA PERDANA v15.0.0 KARYAWAN STOK — BACA DULU (setup 10 menit)
 =======================================================================
 Paket ini LENGKAP: berisi database 177.855 nomor (SQLite) + jaring CSV
 penuh, jadi situs LANGSUNG JALAN setelah extract — tanpa impor apa pun.
@@ -42,7 +42,7 @@ LANGKAH (cPanel -> File Manager -> public_html):
 4. Salin config-local.php.example menjadi config-local.php bila mau memakai
    MySQL; kalau ragu, biarkan dulu - situs sudah jalan dengan SQLite.
 5. Buka situsmu: beranda harus tertulis "dari 177.855".
-   Cek /status -> semua hijau; /riwayat-versi -> chip v14.1.0 tercantum.
+   Cek /status -> semua hijau; /riwayat-versi -> chip v15.0.0 tercantum.
 5b. (OPSIONAL) Mode MySQL penuh: cPanel -> MySQL Databases buat db+user,
     phpMyAdmin -> Import -> database/numbers-mysql-bundle.sql.gz (impor
     SEKALI), lalu isi config-local.php (storage 'mysql' + kredensial).
@@ -55,7 +55,7 @@ PANDUAN SUPER LENGKAP (hulu ke hilir: 2 jalur pasang, operasi harian,
 backup, troubleshooting, checklist keamanan): PDF "Panduan Lengkap
 SEMESTA PERDANA v14" (terlampir terpisah dari ZIP) + docs/PANDUAN-DEPLOY.md
 di dalam ZIP ini. Setelan rahasia selamat dari deploy: docs/CONFIG-LOCAL.md.
-Versi paket: config.php -> app_version (14.1.0)
+Versi paket: config.php -> app_version (15.0.0)
 """
 
 def tracked_files():
@@ -97,13 +97,13 @@ def main():
     assert "data/cms_auth.php" not in names, "RAHASIA BOCOR ke ZIP!"
     assert not any(n.startswith(("scripts/", ".github/")) for n in names)
     # v14.1.0: mesin & fitur baru wajib ikut + versi config sesuai
-    for wajib in ("includes/sp_nexus.php", "includes/sp_absensi.php", "includes/sp_finance.php",
+    for wajib in ("pages/karyawan-stok.php", "includes/sp_nexus.php", "includes/sp_absensi.php", "includes/sp_finance.php",
                   "includes/sp_wa.php", "includes/sp_aura.php", "pages/versi.php",
                   "database/numbers-mysql-bundle.sql.gz", "docs/BACKUP-MINGGUAN.md"):
         assert wajib in names, f"HILANG dari ZIP: {wajib}"
     with zipfile.ZipFile(OUT) as z2:
         cfg = z2.read("config.php").decode("utf-8")
-    assert "'app_version' => '14.1.0'" in cfg, "config.php di ZIP bukan v14.1.0"
+    assert "'app_version' => '15.0.0'" in cfg, "config.php di ZIP bukan v15.0.0"
     print(f"OK  -> {OUT}")
     print(f"    {len(names)} entri | sumber {n_bytes/1048576:.1f} MB | ZIP {OUT.stat().st_size/1048576:.1f} MB")
     print(f"    kunci: sqlite={'database/numbers.sqlite' in names} csv={'data/numbers-full.csv' in names} mysql_gz={'database/numbers-mysql-bundle.sql.gz' in names}")
