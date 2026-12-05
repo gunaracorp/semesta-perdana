@@ -198,7 +198,8 @@ function sp_fin_add(array $t) {
     $jenis = strtoupper(trim((string)($t['jenis'] ?? 'PENJUALAN')));
     if (!in_array($jenis, ['PENJUALAN', 'BIAYA'], true)) return [false, 'Jenis harus PENJUALAN atau BIAYA.'];
     $tgl = (string)($t['tanggal'] ?? date('Y-m-d'));
-    if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $tgl)) return [false, 'Tanggal tidak sah (YYYY-MM-DD).'];
+    /* v14.0.0 FIX BUG LATEN: regex polos menerima 2026-13-40 — wajib tanggal kalender nyata */
+    if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $tgl) || !checkdate((int)substr($tgl, 5, 2), (int)substr($tgl, 8, 2), (int)substr($tgl, 0, 4))) return [false, 'Tanggal tidak sah (YYYY-MM-DD).'];
     $harga = max(0, (int)($t['harga'] ?? 0));
     if ($harga <= 0) return [false, 'Nominal harus lebih dari 0.'];
     $nomor = preg_replace('/\D/', '', (string)($t['nomor'] ?? ''));

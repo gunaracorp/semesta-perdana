@@ -435,10 +435,16 @@ function sp_abs_scan($input, $aksi = '') {
 }
 
 /* ---------- absen harian ---------- */
+/* v14.0.0 FIX BUG LATEN: regex \d{4}-\d{2}-\d{2} saja MENERIMA tanggal
+   absurd (2026-13-40 ikut tersimpan). Kini wajib tanggal kalender nyata. */
+function sp_abs_tgl_ok($tgl) {
+    return is_string($tgl) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $tgl)
+        && checkdate((int)substr($tgl, 5, 2), (int)substr($tgl, 8, 2), (int)substr($tgl, 0, 4));
+}
 /* $t = [tanggal, karyawan_id, status, jam_masuk, jam_keluar, catatan] */
 function sp_abs_mark(array $t) {
     $tgl = (string)($t['tanggal'] ?? '');
-    if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $tgl)) return [false, 'Tanggal tidak sah.'];
+    if (!sp_abs_tgl_ok($tgl)) return [false, 'Tanggal tidak sah.'];
     $kid = (int)($t['karyawan_id'] ?? 0);
     if ($kid <= 0) return [false, 'Karyawan tidak sah.'];
     $st = strtoupper(trim((string)($t['status'] ?? '')));
@@ -483,7 +489,7 @@ function sp_abs_mark(array $t) {
 }
 /* tandai SEMUA karyawan aktif HADIR (jam masuk default 08:00) */
 function sp_abs_mark_all($tgl, $masuk = '08:00') {
-    if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)$tgl)) return [false, 'Tanggal tidak sah.'];
+    if (!sp_abs_tgl_ok((string)$tgl)) return [false, 'Tanggal tidak sah.'];
     $kry = sp_abs_karyawan_list(true);
     if (!$kry) return [false, 'Belum ada karyawan aktif.'];
     $n = 0;
@@ -580,4 +586,67 @@ function sp_abs_export_csv($bulan) {
     fclose($out);
     sp_abs_audit('ekspor csv rekap', $bulan . ' · ' . count($rows) . ' karyawan');
     exit;
+}
+
+/* ============================================================
+   v14.0.0 "NEXUS COMMAND" — DATA PRIBADI KARYAWAN
+   Dipakai halaman /nametag (kartu pegawai elektronik): rekap
+   bulan berjalan pribadi + riwayat N hari terakhir utk heatmap
+   mini. Baca-saja dari store utama; gagal = null/[] yang jujur.
+   ============================================================ */
+
+/* rekap SATU karyawan utk satu bulan — [statistik|null] */
+function sp_abs_riwayat_pribadi($kid, $bulan, $nowTs = null) {
+    if (!preg_match('/^\d{4}-\d{2}$/', (string)$bulan)) return null;
+    $ts = $nowTs === null ? time() : (int)$nowTs;
+    $bulanBerjalan = ($bulan === date('Y-m', $ts));
+    $hariJalan = $bulanBerjalan ? max(1, (int)date('j', $ts)) : (int)date('t', strtotime($bulan . '-01'));
+    $pri = sp_stock_primary();
+    if ($pri === null || !sp_abs_ensure($pri)) return null;
+    try {
+        $pdo = sp_stock_pdo_for($pri);
+        $q = $pdo->prepare('SELECT status, jam_masuk, jam_keluar, telat_menit FROM sp_absensi WHERE karyawan_id = ? AND tanggal LIKE ?');
+        $q->execute([(int)$kid, $bulan . '-%']);
+        $acc = ['HADIR' => 0, 'IZIN' => 0, 'SAKIT' => 0, 'CUTI' => 0, 'ALPHA' => 0,
+                'telat_kali' => 0, 'telat_menit' => 0, 'kerja_menit' => 0, 'hari_catat' => 0];
+        foreach ((array)$q->fetchAll() as $r) {
+            $st = (string)$r['status'];
+            if (isset($acc[$st])) $acc[$st]++;
+            $acc['hari_catat']++;
+            $t = (int)$r['telat_menit'];
+            if ($t > 0) { $acc['telat_kali']++; $acc['telat_menit'] += $t; }
+            $mi = (string)$r['jam_masuk']; $mo = (string)$r['jam_keluar'];
+            if ($mi !== '' && $mo !== '') {
+                $d = strtotime('1970-01-01T' . $mo . ':00') - strtotime('1970-01-01T' . $mi . ':00');
+                if ($d > 0) $acc['kerja_menit'] += (int)round($d / 60);
+            }
+        }
+        $acc['bulan'] = $bulan;
+        $acc['hari_jalan'] = $hariJalan;
+        $acc['pct'] = (int)round($acc['HADIR'] / max(1, $hariJalan) * 100);
+        return $acc;
+    } catch (Throwable $e) { sp_abs_log('riwayat pribadi: ' . $e->getMessage()); return null; }
+}
+
+/* riwayat N hari terakhir satu karyawan — [['tanggal','status','jam_masuk','jam_keluar']] */
+function sp_abs_hari_terakhir($kid, $n = 14, $nowTs = null) {
+    $ts = $nowTs === null ? time() : (int)$nowTs;
+    $n = max(1, min(60, (int)$n));
+    $pri = sp_stock_primary();
+    if ($pri === null || !sp_abs_ensure($pri)) return [];
+    try {
+        $pdo = sp_stock_pdo_for($pri);
+        $q = $pdo->prepare('SELECT tanggal, status, jam_masuk, jam_keluar FROM sp_absensi WHERE karyawan_id = ? AND tanggal >= ? ORDER BY tanggal ASC');
+        $q->execute([(int)$kid, date('Y-m-d', $ts - ($n - 1) * 86400)]);
+        $by = [];
+        foreach ((array)$q->fetchAll() as $r) $by[(string)$r['tanggal']] = $r;
+        $out = [];
+        for ($i = $n - 1; $i >= 0; $i--) {
+            $d = date('Y-m-d', $ts - $i * 86400);
+            $r = $by[$d] ?? null;
+            $out[] = ['tanggal' => $d, 'status' => $r ? (string)$r['status'] : '',
+                      'jam_masuk' => $r ? (string)$r['jam_masuk'] : '', 'jam_keluar' => $r ? (string)$r['jam_keluar'] : ''];
+        }
+        return $out;
+    } catch (Throwable $e) { sp_abs_log('hari terakhir: ' . $e->getMessage()); return []; }
 }

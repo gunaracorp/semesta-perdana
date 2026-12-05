@@ -39,6 +39,27 @@ $page = [
 ];
 layout_header($page);
 $CFGg = $GLOBALS['CFG'];
+/* v14.0.0 NEXUS COMMAND: kartu radar mini — grafik 14 hari + skor kesehatan
+   + kehadiran hari ini. Baca-saja; semua angka nyata dari mesin internal.
+   Skor dihitung di kartu (butuh $total/$avail yang terisi setelah loop bawah). */
+$spNxAda = false;
+if (is_file(SP_BASE_DIR . '/includes/sp_nexus.php')) {
+    require_once SP_BASE_DIR . '/includes/sp_nexus.php';
+    require_once SP_BASE_DIR . '/includes/sp_aura.php';
+    $spNxAda = true;
+    $spNxSer = sp_nexus_sales_series(14);
+    require_once SP_BASE_DIR . '/includes/sp_absensi.php';
+    $spDayNx = sp_abs_day(date('Y-m-d'));
+    $spTotAu = 0; $spHAu = 0;
+    foreach ($spDayNx as $dAu) { if ((int)$dAu['aktif'] !== 1) continue; $spTotAu++; if (($dAu['status'] ?? '') === 'HADIR') $spHAu++; }
+    $spHariPenjualan = 0;
+    if (function_exists('sp_fin_report_harian')) {
+        $spHari = sp_fin_report_harian(date('Y-m-d'));
+        $spHariPenjualan = (int)($spHari['penjualan'] ?? 0);
+    }
+    $spSer7 = array_slice(array_column($spNxSer, 'penjualan'), -7);
+    $spRata7 = count($spSer7) ? array_sum($spSer7) / 7 : 0.0;
+}
 /* v5.1.0 fix: pakai $INDEX (bukan sp_load_numbers) — baris INDEX punya cats &
    op siap pakai. Sebelumnya $x['cats'] dibaca dari baris CSV mentah yang TIDAK
    punya kunci itu → "Stok per kategori" selalu kosong sejak v4.50.0. */
@@ -103,6 +124,28 @@ ksort($perOp);
         }
     ?></b></div>
   </div>
+
+  <?php /* v14.0.0 NEXUS COMMAND — radar mini (grafik 14 hari + skor + kehadiran) */ if ($spNxAda):
+    $spSkor = sp_aura_skor($spTotAu > 0 ? 100 * $spHAu / $spTotAu : 0.0, $spHariPenjualan, $spRata7, $total > 0 ? 100 * $avail / $total : 0.0);
+  ?>
+  <div class="reveal" style="margin-top:22px">
+    <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--acc);margin-bottom:12px">⌘ Nexus radar — 14 hari terakhir</h4>
+    <div style="display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center">
+      <div style="color:var(--acc)">
+        <?= sp_nexus_svg_area($spNxSer, 560, 130, 'nxadmin') ?>
+        <p class="m-note" style="margin:4px 0 0">7 hari terakhir: Rp <?= number_format((int)array_sum($spSer7), 0, ',', '.') ?> · penjualan hari ini Rp <?= number_format($spHariPenjualan, 0, ',', '.') ?></p>
+      </div>
+      <span style="color:var(--acc2)"><?= sp_nexus_svg_donut((int)$spSkor['skor'], 104, 'nxadskr', 'currentColor', 'sehat') ?></span>
+    </div>
+    <div class="m-meta" style="margin-top:10px">
+      <div>Kehadiran hari ini<b><?= $spTotAu > 0 ? $spHAu . '/' . $spTotAu : '—' ?></b></div>
+      <div>Skor kesehatan toko<b><?= (int)$spSkor['skor'] ?>/100</b></div>
+      <div>Pilar kehadiran<b><?= (int)$spSkor['kehadiran'] ?>%</b></div>
+      <div>Pilar penjualan<b><?= (int)$spSkor['penjualan'] ?>%</b></div>
+      <div>Pilar stok<b><?= (int)$spSkor['stok'] ?>%</b></div>
+    </div>
+  </div>
+  <?php endif; ?>
   <div class="reveal" style="margin-top:22px">
     <h4 style="font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--acc);margin-bottom:12px">Kesehatan log (<?= e(date('d-m-Y')) ?>)</h4>
     <?php $logTail = sp_log_tail(5); ?>

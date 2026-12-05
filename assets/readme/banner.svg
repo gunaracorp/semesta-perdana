@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="SEMESTA PERDANA — banner beranimasi">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0616"/>
+      <stop offset="55%" stop-color="#150b3d"/>
+      <stop offset="100%" stop-color="#1e0a33"/>
+    </linearGradient>
+    <linearGradient id="aurora" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.4"/>
+      <animateTransform attributeName="gradientTransform" type="translate" from="-1 0" to="1 0" dur="9s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="judul" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c4b5fd"/>
+      <stop offset="35%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#e9d5ff"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="0 0; 1 0; 0 0" dur="6s" repeatCount="indefinite"/>
+    </linearGradient>
+    <radialGradient id="planet" cx="35%" cy="35%" r="75%">
+      <stop offset="0%" stop-color="#c4b5fd"/>
+      <stop offset="45%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#2e1065"/>
+    </radialGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="320" fill="url(#bg)"/>
+  <rect width="1200" height="320" fill="url(#aurora)" opacity="0.5"/>
+
+  <!-- grid futuristik -->
+  <g stroke="#8b5cf6" stroke-opacity="0.10">
+    <path d="M0 250 H1200 M0 280 H1200 M0 310 H1200"/>
+    <path d="M80 320 L220 250 M260 320 L340 250 M460 320 L480 250 M660 320 L620 250 M860 320 L760 250 M1060 320 L900 250"/>
+  </g>
+
+  <!-- bintang berkedip -->
+  <g fill="#ffffff">
+    <circle cx="70" cy="60" r="1.6"><animate attributeName="opacity" values="0.15;1;0.15" dur="2.4s" repeatCount="indefinite"/></circle>
+    <circle cx="180" cy="140" r="1.2"><animate attributeName="opacity" values="1;0.1;1" dur="3.1s" repeatCount="indefinite"/></circle>
+    <circle cx="300" cy="50" r="2"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="2.8s" begin="0.4s" repeatCount="indefinite"/></circle>
+    <circle cx="420" cy="110" r="1.3"><animate attributeName="opacity" values="0.9;0.15;0.9" dur="2.2s" begin="0.8s" repeatCount="indefinite"/></circle>
+    <circle cx="560" cy="40" r="1.7"><animate attributeName="opacity" values="0.1;1;0.1" dur="3.4s" begin="1.2s" repeatCount="indefinite"/></circle>
+    <circle cx="700" cy="90" r="1.2"><animate attributeName="opacity" values="0.8;0.1;0.8" dur="2.6s" begin="0.2s" repeatCount="indefinite"/></circle>
+    <circle cx="840" cy="55" r="2"><animate attributeName="opacity" values="0.15;1;0.15" dur="2.9s" begin="1.6s" repeatCount="indefinite"/></circle>
+    <circle cx="980" cy="120" r="1.4"><animate attributeName="opacity" values="1;0.2;1" dur="2.3s" begin="0.6s" repeatCount="indefinite"/></circle>
+    <circle cx="1100" cy="70" r="1.7"><animate attributeName="opacity" values="0.2;0.95;0.2" dur="3.2s" begin="1s" repeatCount="indefinite"/></circle>
+    <circle cx="1160" cy="170" r="1.2"><animate attributeName="opacity" values="0.85;0.12;0.85" dur="2.7s" begin="1.8s" repeatCount="indefinite"/></circle>
+    <circle cx="240" cy="190" r="1.1"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="3s" begin="2.2s" repeatCount="indefinite"/></circle>
+    <circle cx="500" cy="165" r="1.3"><animate attributeName="opacity" values="0.9;0.15;0.9" dur="2.5s" begin="1.4s" repeatCount="indefinite"/></circle>
+    <circle cx="640" cy="200" r="1"><animate attributeName="opacity" values="0.15;0.85;0.15" dur="3.6s" begin="0.9s" repeatCount="indefinite"/></circle>
+    <circle cx="900" cy="185" r="1.5"><animate attributeName="opacity" values="0.8;0.2;0.8" dur="2.1s" begin="2.4s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- bintang jatuh -->
+  <g stroke="#e9d5ff" stroke-width="2" stroke-linecap="round" opacity="0">
+    <line x1="80" y1="30" x2="140" y2="55"><animate attributeName="opacity" values="0;0.9;0" dur="4s" begin="1s" repeatCount="indefinite"/></line>
+    <line x1="880" y1="25" x2="940" y2="50"><animate attributeName="opacity" values="0;0.85;0" dur="5s" begin="3s" repeatCount="indefinite"/></line>
+  </g>
+
+  <!-- planet + cincin orbit -->
+  <g transform="translate(1020 210)">
+    <ellipse cx="0" cy="0" rx="110" ry="34" fill="none" stroke="#a78bfa" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="10 8">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="22s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="0" cy="0" rx="78" ry="24" fill="none" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="4 10">
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="16s" repeatCount="indefinite"/>
+    </ellipse>
+    <circle r="46" fill="url(#planet)" filter="url(#glow)"/>
+    <circle r="8" cx="76" cy="-16" fill="#e9d5ff"><animate attributeName="cy" values="-16;-26;-16" dur="12s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- judul -->
+  <text x="72" y="128" font-family="Georgia, 'Times New Roman', serif" font-size="26" letter-spacing="14" fill="#a78bfa">💎 SEMESTA PERDANA</text>
+  <text x="70" y="188" font-family="Verdana, Geneva, sans-serif" font-weight="800" font-size="54" fill="url(#judul)" filter="url(#glow)">SEMESTA PERDANA</text>
+  <text x="72" y="224" font-family="Verdana, Geneva, sans-serif" font-size="17" fill="#c9b968" letter-spacing="3">DUNIA NOMOR CANTIK DALAM SATU SEMESTA</text>
+
+  <!-- chip versi beranimasi -->
+  <g font-family="Verdana, Geneva, sans-serif" font-size="15" font-weight="700">
+    <rect x="72" y="246" rx="17" width="230" height="34" fill="#7c3aed" fill-opacity="0.28" stroke="#a78bfa" stroke-opacity="0.7">
+      <animate attributeName="fill-opacity" values="0.16;0.4;0.16" dur="3.5s" repeatCount="indefinite"/>
+    </rect>
+    <text x="90" y="269" fill="#e9d5ff">⌘ v14.0.0 NEXUS COMMAND</text>
+    <rect x="316" y="246" rx="17" width="204" height="34" fill="#10b981" fill-opacity="0.16" stroke="#34d399" stroke-opacity="0.6"/>
+    <text x="334" y="269" fill="#a7f3d0">PHP 8.3 · cPanel READY</text>
+    <rect x="534" y="246" rx="17" width="238" height="34" fill="#22d3ee" fill-opacity="0.14" stroke="#67e8f9" stroke-opacity="0.6"/>
+    <text x="552" y="269" fill="#a5f3fc">177.855 NOMOR · 10 BAHASA</text>
+  </g>
+</svg>

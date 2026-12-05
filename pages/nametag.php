@@ -52,6 +52,20 @@ $masukN = (string)($rowN['jam_masuk'] ?? '');
 $keluarN = (string)($rowN['jam_keluar'] ?? '');
 $statusN = (string)($rowN['status'] ?? '');
 $qN = $masukN === '' ? 'masuk' : ($keluarN === '' ? 'pulang' : '');
+/* v14.0.0 NEXUS COMMAND — data pribadi: rekap bulan berjalan + 14 hari
+   terakhir + streak kehadiran (dihitung dari riwayat; izin/cuti tidak
+   memutus rentetan) */
+$priNx = sp_abs_riwayat_pribadi((int)$kN['id'], date('Y-m'));
+$lastNx = sp_abs_hari_terakhir((int)$kN['id'], 14);
+$streakNx = 0;
+for ($iNx = count($lastNx) - 1; $iNx >= 0; $iNx--) {
+    $dNx = $lastNx[$iNx];
+    if ($dNx['tanggal'] === date('Y-m-d') && $dNx['status'] === '') continue; /* hari ini belum diabsen — jangan hitung */
+    if ($dNx['status'] === 'HADIR') $streakNx++;
+    elseif ($dNx['status'] === 'IZIN' || $dNx['status'] === 'CUTI') continue;
+    else break;
+}
+$stNxMap = ['HADIR' => ['H', 'rgba(34,197,94,.82)'], 'IZIN' => ['I', 'rgba(245,158,11,.82)'], 'SAKIT' => ['S', 'rgba(59,130,246,.82)'], 'CUTI' => ['C', 'rgba(139,92,246,.82)'], 'ALPHA' => ['A', 'rgba(239,68,68,.82)']];
 ?>
 <div class="container" style="padding-top:24px">
   <div class="nametag-wrap">
@@ -68,7 +82,7 @@ $qN = $masukN === '' ? 'masuk' : ($keluarN === '' ? 'pulang' : '');
     </div>
     <div class="nt-panel">
       <h1 style="font-size:1.15rem;margin:0 0 4px">Absensi hari ini — <?= e(date('Y-m-d')) ?></h1>
-      <p class="nt-server">Jam server saat halaman dibuka: <b><?= e(date('H:i')) ?></b> · batas jam masuk <?= e(sp_abs_jam_masuk()) ?></p>
+      <p class="nt-server">Jam server saat halaman dibuka: <b><?= e(date('H:i')) ?></b> <span id="nt-clock" style="color:var(--acc2,#6d28d9)"></span> · batas jam masuk <?= e(sp_abs_jam_masuk()) ?></p>
       <?php if ($pesanN !== ''): ?>
         <p class="nt-msg" style="color:<?= $okN ? '#16a34a' : '#dc2626' ?>"><?= e($pesanN) ?></p>
       <?php endif; ?>
@@ -93,8 +107,53 @@ $qN = $masukN === '' ? 'masuk' : ($keluarN === '' ? 'pulang' : '');
       <p class="nt-note" style="font-size:.72rem;color:var(--dim,#a1a1aa)">Simpan tautan ini di HP-mu (bookmark / shortcut layar utama). Jangan dibagikan — siapa pun yang memegang tautan bisa mengabsenkanmu.</p>
     </div>
   </div>
+
+  <?php /* v14.0.0 NEXUS COMMAND — rekap pribadi + strip kehadiran 14 hari */ if ($priNx !== null): ?>
+  <div class="nt-recap" style="max-width:860px;margin:18px auto 0;background:var(--panel,#fff);border:1px solid var(--line2,#e5e1f0);border-radius:20px;padding:20px 22px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <h2 style="font-size:1.02rem;margin:0">📊 Rekorku — <?= e(date('m-Y')) ?></h2>
+      <?php if ($streakNx > 0): ?><span style="font-size:.74rem;font-weight:800;background:rgba(245,158,11,.16);color:#d97706;padding:4px 12px;border-radius:999px">🔥 Streak <?= (int)$streakNx ?> hari hadir</span><?php endif; ?>
+    </div>
+    <div class="nt-rgrid">
+      <div class="nt-rcell"><span>Kehadiran</span><b style="color:#16a34a"><?= (int)$priNx['pct'] ?>%</b></div>
+      <div class="nt-rcell"><span>Hadir</span><b><?= (int)$priNx['HADIR'] ?> hari</b></div>
+      <div class="nt-rcell"><span>Telat</span><b style="color:<?= (int)$priNx['telat_kali'] > 0 ? '#d97706' : 'inherit' ?>"><?= (int)$priNx['telat_kali'] ?>× · <?= (int)$priNx['telat_menit'] ?> mnt</b></div>
+      <div class="nt-rcell"><span>Izin / Sakit / Cuti</span><b><?= (int)$priNx['IZIN'] ?> / <?= (int)$priNx['SAKIT'] ?> / <?= (int)$priNx['CUTI'] ?></b></div>
+      <div class="nt-rcell"><span>Alpha</span><b style="color:<?= (int)$priNx['ALPHA'] > 0 ? '#dc2626' : 'inherit' ?>"><?= (int)$priNx['ALPHA'] ?> hari</b></div>
+      <div class="nt-rcell"><span>Jam kerja</span><b><?= e(number_format((int)$priNx['kerja_menit'] / 60, 1, ',', '.')) ?> jam</b></div>
+    </div>
+    <?php if ($lastNx): ?>
+    <p style="font-size:.72rem;color:var(--muted,#71717a);margin:12px 0 6px">14 hari terakhir:</p>
+    <div style="display:flex;gap:4px;flex-wrap:wrap">
+      <?php foreach ($lastNx as $dNx2): [$lbN, $bgN] = $stNxMap[$dNx2['status']] ?? ['', 'rgba(127,127,127,.12)']; ?>
+      <div style="width:38px;text-align:center" title="<?= e($dNx2['tanggal'] . ($dNx2['status'] !== '' ? ' · ' . $dNx2['status'] : ' · tanpa catatan')) ?>">
+        <div style="height:30px;border-radius:8px;background:<?= $bgN ?>;color:#fff;font-size:.66rem;font-weight:800;display:flex;align-items:center;justify-content:center"><?= e($lbN) ?></div>
+        <span style="font-size:.58rem;color:var(--dim,#a1a1aa)"><?= e(date('d', strtotime($dNx2['tanggal']))) ?></span>
+      </div>
+      <?php endforeach; ?>
+    </div>
+    <?php endif; ?>
+    <p style="font-size:.68rem;color:var(--dim,#a1a1aa);margin:12px 0 0">Angka otomatis dari mesin absensi SEMESTA PERDANA — kurang pas? Hubungi admin (koreksi manual bisa kapan pun).</p>
+  </div>
+  <?php endif; ?>
 </div>
 <script src="<?= e(url('/assets/js/qrcode.min.js')) ?>"></script>
+<script>
+/* v14.0.0: jam live — basis jam server saat halaman dibuka, lanjut detik demi detik */
+(function () {
+  var elClock = document.getElementById('nt-clock');
+  if (!elClock) return;
+  var base = <?= json_encode(time() * 1000) ?>;
+  var t0 = Date.now();
+  function tick() {
+    var d = new Date(base + (Date.now() - t0));
+    var hh = String(d.getHours()).padStart(2, '0'), mm = String(d.getMinutes()).padStart(2, '0'), ss = String(d.getSeconds()).padStart(2, '0');
+    elClock.textContent = '· ' + hh + ':' + mm + ':' + ss + ' (live)';
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
 <script>
 new QRCode(document.getElementById('nt-qr'), {
   text: <?= json_encode(url('/nametag?t=' . $tokN)) ?>,
@@ -130,8 +189,12 @@ new QRCode(document.getElementById('nt-qr'), {
   .nt-in{background:linear-gradient(135deg,#16a34a,#15803d)}
   .nt-out{background:linear-gradient(135deg,#dc2626,#b91c1c)}
   .nt-note{font-size:.8rem;color:var(--muted,#71717a);margin:10px 0 0;line-height:1.5}
+  .nt-rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+  .nt-rcell{background:rgba(0,0,0,.04);border-radius:12px;padding:10px 12px}
+  .nt-rcell span{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted,#71717a)}
+  .nt-rcell b{font-size:1.02rem;font-variant-numeric:tabular-nums}
   @media (max-width:640px){.nametag-wrap{grid-template-columns:1fr}}
-  @media print{header,footer,nav{display:none!important}.nt-print{display:none!important}.nametag-wrap{grid-template-columns:1fr;max-width:420px}body{background:#fff}}
+  @media print{header,footer,nav{display:none!important}.nt-print{display:none!important}.nametag-wrap{grid-template-columns:1fr;max-width:420px}body{background:#fff}.nt-recap{display:none!important}#nt-clock{display:none!important}}
 </style>
 <?php endif;
 layout_footer($page);

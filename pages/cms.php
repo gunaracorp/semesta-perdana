@@ -611,7 +611,22 @@ layout_header($page);
 </style>
 <div class="container"><div class="cms-wrap">
 <?php if (!sp_cms_logged()): ?>
-  <div class="cms-login cms-card" style="margin-top:9vh">
+  <?php /* v14.0.0 NEXUS COMMAND — gerbang login futuristik: aurora berputar
+     + medan bintang CSS murni (tanpa JS, hormat prefers-reduced-motion) */ ?>
+  <style>
+    .nx-gate{position:relative;max-width:424px;margin:7vh auto 0;border-radius:24px;padding:2px;background:linear-gradient(130deg,rgba(139,92,246,.75),rgba(37,99,235,.35) 40%,rgba(14,165,133,.45) 70%,rgba(139,92,246,.75));background-size:300% 300%;animation:nxGate 7s ease infinite}
+    @keyframes nxGate{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+    .nx-gate .cms-card{margin:0;border-radius:22px;position:relative;overflow:hidden;max-width:none}
+    .nx-gate .cms-card::before{content:'';position:absolute;inset:0;background-image:radial-gradient(1.4px 1.4px at 18% 22%,rgba(139,92,246,.5) 50%,transparent 51%),radial-gradient(1.2px 1.2px at 70% 15%,rgba(255,255,255,.45) 50%,transparent 51%),radial-gradient(1.6px 1.6px at 82% 62%,rgba(14,165,133,.4) 50%,transparent 51%),radial-gradient(1px 1px at 32% 74%,rgba(255,255,255,.35) 50%,transparent 51%),radial-gradient(1.3px 1.3px at 55% 45%,rgba(139,92,246,.35) 50%,transparent 51%);animation:nxStars 3.4s ease-in-out infinite alternate;pointer-events:none}
+    @keyframes nxStars{from{opacity:.45;transform:translateY(0)}to{opacity:1;transform:translateY(-3px)}}
+    .nx-gate .cms-card>*{position:relative}
+    .nx-gate h3{letter-spacing:.5px}
+    .nx-gate .nt-nx{font-size:.6rem;letter-spacing:4px;text-transform:uppercase;color:var(--acc2)}
+    @media(prefers-reduced-motion:reduce){.nx-gate{animation:none}.nx-gate .cms-card::before{animation:none}}
+  </style>
+  <div class="nx-gate">
+  <div class="cms-login cms-card" style="margin-top:0">
+    <p class="nt-nx">◆ NEXUS GATE 2145</p>
     <h3 style="font-size:1.3rem">CMS Perdana</h3>
     <p class="hint">Panel kelola situs — khusus pemilik. <?= e($CFG['site_name']) ?> · v<?= e($CFG['app_version'] ?? '10.0.0') ?></p>
     <?php if ($err !== ''): ?><div class="cms-msg bad"><?= e($err) ?></div><?php endif; ?>
@@ -639,6 +654,7 @@ layout_header($page);
     </form>
     <?php endif; ?>
   </div>
+  </div>
 <?php else: ?>
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px">
     <h1 class="sec-title" style="font-size:1.5rem">CMS Perdana</h1>
@@ -653,87 +669,227 @@ layout_header($page);
   <?php if ($err !== ''): ?><div class="cms-msg bad"><?= e($err) ?></div><?php endif; ?>
   <?php if (isset($_GET['saved'])): ?><div class="cms-msg ok">Tersimpan.</div><?php endif; ?>
 
-<?php if ($spTab === 'dashboard'): ?>
-  <?php
-    $idxAll = $GLOBALS['INDEX']; $total = count($idxAll);
-    $src = $GLOBALS['SP_SRC'] ?? 'csv';
-    $srcLbl = ['sqlite' => 'SQLite (utama)', 'mysql' => 'MySQL', 'csv-full' => 'CSV Penuh (jaring pengaman)', 'csv' => 'CSV 600 (FALLBACK!)'][$src] ?? $src;
-    $srcBad = ($src === 'csv');
-    $avail = 0; foreach ($idxAll as $x) if ($x['s'] === 'AVAILABLE') $avail++;
-    $bkAktif = count(sp_bookings_active());
-    $sqAda = is_file(SP_BASE_DIR . '/database/numbers.sqlite');
-    $cfAda = is_file(SP_BASE_DIR . '/data/numbers-full.csv');
-    $logN = count(sp_log_tail(200));
-    /* v12.0.0 MESIN OPS: ringkasan keuangan nyata di dashboard (nol bila store mati) */
-    $finHari = 0; $finHariUnit = 0; $finBulan = 0;
-    if (is_file(SP_BASE_DIR . '/includes/sp_finance.php')) {
-        require_once SP_BASE_DIR . '/includes/sp_finance.php';
-        $dF = sp_fin_dashboard();
-        $finHari = (int)($dF['hari']['penjualan'] ?? 0);
-        $finHariUnit = (int)($dF['hari']['unit'] ?? 0);
-        $finBulan = (int)($dF['bulan']['penjualan'] ?? 0);
-    }
-  ?>
-  <div class="cms-card">
-    <h3>Kesehatan situs — kondisi nyata saat ini</h3>
-    <p class="hint">Angka diambil langsung dari aplikasi (bukan klaim). Bila baris Sumber Data merah, buka <a href="<?= e(url('/status')) ?>" style="color:var(--acc2)">/status</a> untuk langkah perbaikan.</p>
-    <div class="cms-kv">
-      <div><b><?= fmt_num($total) ?></b><span>Total nomor</span></div>
-      <div><b><?= fmt_num($avail) ?></b><span>Tersedia</span></div>
-      <div><b style="color:<?= $srcBad ? '#f87171' : '#4ade80' ?>"><?= e($srcLbl) ?></b><span>Sumber data aktif</span></div>
-      <div><b><?= $sqAda ? 'ADA' : 'HILANG' ?></b><span>numbers.sqlite</span></div>
-      <div><b><?= $cfAda ? 'ADA' : 'HILANG' ?></b><span>numbers-full.csv (anti-600)</span></div>
-      <div><b><?= (int)$bkAktif ?></b><span>Booking aktif</span></div>
-      <div><b><?= (int)$logN ?></b><span>Entri log error</span></div>
-      <div><b style="direction:ltr">Rp <?= number_format($finHari, 0, ',', '.') ?></b><span>Penjualan hari ini (<?= $finHariUnit ?> unit)</span></div>
-      <div><b style="direction:ltr">Rp <?= number_format($finBulan, 0, ',', '.') ?></b><span>Penjualan bulan ini</span></div>
-      <div><b>v<?= e($CFG['app_version'] ?? '10.0.0') ?></b><span>Versi aplikasi</span></div>
+<?php if ($spTab === 'dashboard'):
+  /* v14.0.0 NEXUS COMMAND — Command Center pemilik: satu layar untuk uang,
+     tim, stok, dan mesin. Semua angka dihitung langsung dari mesin internal
+     (sp_nexus.php) — tanpa layanan luar; store mati = kartu jujur kosong. */
+  require_once SP_BASE_DIR . '/includes/sp_nexus.php';
+  $idxAll = $GLOBALS['INDEX']; $total = count($idxAll);
+  $src = $GLOBALS['SP_SRC'] ?? 'csv';
+  $srcLbl = ['sqlite' => 'SQLite (utama)', 'mysql' => 'MySQL', 'csv-full' => 'CSV Penuh (jaring pengaman)', 'csv' => 'CSV 600 (FALLBACK!)'][$src] ?? $src;
+  $srcBad = ($src === 'csv');
+  $avail = 0; foreach ($idxAll as $x) if ($x['s'] === 'AVAILABLE') $avail++;
+  $bkAktif = count(sp_bookings_active());
+  $logN = count(sp_log_tail(200));
+  /* inti NEXUS: KPI + seri 30 hari + target + kesehatan + garis waktu */
+  $nx = sp_nexus_kpi();
+  $nxSer = sp_nexus_sales_series(30);
+  $nxTgt = sp_nexus_target();
+  $nxH = sp_nexus_health();
+  $nxTl = sp_nexus_timeline(10);
+  $nxLead = sp_nexus_leaderboard(date('Y-m'));
+  /* AURA: prediksi akhir bulan (regresi) + skor kesehatan 3 pilar */
+  require_once SP_BASE_DIR . '/includes/sp_aura.php';
+  $auPred = sp_aura_prediksi();
+  $ser7 = array_slice(array_column($nxSer, 'penjualan'), -7);
+  $rata7 = count($ser7) ? array_sum($ser7) / 7 : 0.0;
+  $dayNx = sp_abs_day(date('Y-m-d'));
+  $totAu = 0; $hAu = 0; $alAu = 0; $blAu = 0;
+  foreach ($dayNx as $dAu) {
+      if ((int)$dAu['aktif'] !== 1) continue;
+      $totAu++;
+      $stAu2 = (string)($dAu['status'] ?? '');
+      if ($stAu2 === 'HADIR') $hAu++;
+      elseif ($stAu2 === 'ALPHA') $alAu++;
+      elseif ($stAu2 === '') $blAu++;
+  }
+  $khAu = $totAu > 0 ? 100 * $hAu / $totAu : 0.0;
+  $auSkor = sp_aura_skor($khAu, $nx['hari_penjualan'], $rata7, $total > 0 ? 100 * $avail / $total : 0.0);
+  $bulanNx = date('Y-m');
+  $jamGreet = (int)date('G');
+  $salamNx = $jamGreet < 11 ? 'Selamat pagi' : ($jamGreet < 15 ? 'Selamat siang' : ($jamGreet < 19 ? 'Selamat sore' : 'Selamat malam'));
+  $hariIDNx = ['Sun' => 'Minggu', 'Mon' => 'Senin', 'Tue' => 'Selasa', 'Wed' => 'Rabu', 'Thu' => 'Kamis', 'Fri' => 'Jumat', 'Sat' => 'Sabtu'];
+  $tglFullNx = ($hariIDNx[date('D')] ?? date('D')) . ', ' . date('d-m-Y');
+?>
+  <style>
+    .nx-hero{position:relative;overflow:hidden;border-radius:20px;padding:20px 22px;margin-bottom:18px;background:linear-gradient(120deg,rgba(109,40,217,.14),rgba(37,99,235,.10) 45%,rgba(14,165,133,.10));border:1px solid var(--line2)}
+    .nx-hero::before{content:'';position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 78%,rgba(139,92,246,.13) 84%,transparent 90% 100%);animation:nxSpin 9s linear infinite;pointer-events:none}
+    @keyframes nxSpin{to{transform:rotate(360deg)}}
+    .nx-hero h2{font-family:var(--font-d);font-size:1.3rem;margin:2px 0 4px;letter-spacing:.5px}
+    .nx-hero p{margin:0;font-size:.84rem;color:var(--muted)}
+    .nx-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .nx-chip{display:inline-flex;gap:6px;align-items:center;font-size:.74rem;font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--glass);color:var(--muted)}
+    .nx-chip b{font-variant-numeric:tabular-nums;color:var(--ink)}
+    .nx-ok{color:#16a34a;border-color:rgba(34,197,94,.4);background:rgba(34,197,94,.08)}
+    .nx-bad{color:#dc2626;border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.07)}
+    .nx-warn{color:#d97706;border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.08)}
+    .nx-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:18px}
+    .nx-kpi{position:relative;background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:14px 16px;overflow:hidden;opacity:0;transform:translateY(10px);animation:nxUp .5s ease forwards}
+    .nx-kpi:nth-child(2){animation-delay:.05s}.nx-kpi:nth-child(3){animation-delay:.1s}.nx-kpi:nth-child(4){animation-delay:.15s}.nx-kpi:nth-child(5){animation-delay:.2s}.nx-kpi:nth-child(6){animation-delay:.25s}
+    @keyframes nxUp{to{opacity:1;transform:none}}
+    .nx-kpi b{display:block;font-size:1.25rem;font-variant-numeric:tabular-nums;color:var(--ink)}
+    .nx-kpi span{font-size:.66rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+    .nx-kpi .nx-sub{font-size:.72rem;font-weight:600;margin-top:2px}
+    .nx-kpi::after{content:'';position:absolute;left:0;top:0;height:100%;width:3px;background:linear-gradient(180deg,var(--acc),transparent)}
+    .nx-anim{opacity:0;transform:translateY(10px);animation:nxUp .5s ease forwards}
+    .nx-bar{height:10px;border-radius:999px;background:rgba(127,127,127,.16);overflow:hidden;margin-top:8px}
+    .nx-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--acc),var(--acc2));animation:nxBar 1s .25s ease forwards}
+    @keyframes nxBar{to{width:var(--w)}}
+    .nx-grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;align-items:stretch}
+    @media(max-width:820px){.nx-grid2{grid-template-columns:1fr}}
+    .nx-pilar{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .nx-pilar div{flex:1;min-width:84px;background:var(--glass);border:1px solid var(--line2);border-radius:12px;padding:7px 9px;text-align:center}
+    .nx-pilar b{display:block;font-size:1rem;font-variant-numeric:tabular-nums}
+    .nx-pilar span{font-size:.62rem;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+    .nx-ava{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--line2)}
+    .nx-ava-ini{display:inline-flex;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--acc-hi),var(--acc-deep));color:#fff;font-weight:800;font-size:.9rem}
+    .nx-abs{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:8px}
+    .nx-abs a{display:flex;gap:8px;align-items:center;background:var(--glass);border:1px solid var(--line2);border-radius:12px;padding:7px 10px;color:var(--ink);text-decoration:none}
+    .nx-abs .st{font-size:.6rem;font-weight:800;padding:2px 8px;border-radius:999px;letter-spacing:.5px}
+    .nx-tl{position:relative;margin:6px 0 0;padding-left:18px}
+    .nx-tl::before{content:'';position:absolute;left:5px;top:4px;bottom:4px;width:2px;background:linear-gradient(180deg,var(--acc),transparent)}
+    .nx-tl div{position:relative;padding:5px 0 5px 6px;font-size:.8rem;color:var(--muted)}
+    .nx-tl div::before{content:'';position:absolute;left:-17px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+    .nx-tl b{color:var(--ink)}
+    .nx-qa{display:flex;gap:8px;flex-wrap:wrap}
+    @media(prefers-reduced-motion:reduce){.nx-kpi,.nx-anim{animation:none!important;opacity:1!important;transform:none!important}.nx-hero::before{animation:none!important}.nx-bar i{animation:none!important;width:var(--w)!important}}
+  </style>
+  <div class="nx-hero nx-anim">
+    <p style="font-size:.7rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--acc2);margin:0"><?= e($salamNx) ?>, Pemilik — <?= e($tglFullNx) ?></p>
+    <h2>⌘ NEXUS COMMAND — Pusat Komando Pemilik</h2>
+    <p>Satu layar untuk uang, tim, stok, dan mesin. Semua angka dihitung langsung dari mesin internal — bukan klaim. Situs v<?= e($CFG['app_version'] ?? '14.0.0') ?>.</p>
+    <div class="nx-chips">
+      <span class="nx-chip <?= $srcBad ? 'nx-bad' : 'nx-ok' ?>">Sumber data: <b><?= e($srcLbl) ?></b></span>
+      <span class="nx-chip">Stok tersedia: <b><?= fmt_num($avail) ?></b></span>
+      <span class="nx-chip">Booking aktif: <b><?= (int)$bkAktif ?></b></span>
+      <span class="nx-chip <?= $logN > 0 ? 'nx-warn' : 'nx-ok' ?>">Log error: <b><?= (int)$logN ?></b></span>
+      <span class="nx-chip <?= (int)$nxH['wa_aktif'] === 1 ? 'nx-ok' : '' ?>">Gateway WA: <b><?= (int)$nxH['wa_aktif'] === 1 ? 'AKTIF · ' . e($nxH['wa_provider']) : 'nonaktif' ?></b></span>
     </div>
-    <div class="cms-acts">
-      <form method="post" action="<?= e(url('/cms/dashboard')) ?>"><input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>"><input type="hidden" name="cms_action" value="clear_cache"><button class="btn btn-ghost btn-sm" type="submit">Bersihkan cache halaman</button></form>
-      <a class="btn btn-ghost btn-sm" href="<?= e(url('/status')) ?>">Buka /status</a>
-      <a class="btn btn-ghost btn-sm" href="<?= e(url('/katalog')) ?>">Buka katalog</a>
+  </div>
+  <div class="nx-kpis">
+    <div class="nx-kpi"><span>Penjualan hari ini</span><b class="nx-num" data-count="<?= (int)$nx['hari_penjualan'] ?>" data-pre="Rp ">Rp 0</b><div class="nx-sub" style="color:var(--muted)"><?= (int)$nx['hari_unit'] ?> unit terjual</div></div>
+    <div class="nx-kpi"><span>Penjualan bulan ini</span><b class="nx-num" data-count="<?= (int)$nx['bulan_penjualan'] ?>" data-pre="Rp ">Rp 0</b><div class="nx-sub" style="color:<?= ($nx['delta_pct'] ?? 0) >= 0 ? '#16a34a' : '#dc2626' ?>"><?= $nx['delta_pct'] === null ? '— vs bulan lalu' : (($nx['delta_pct'] >= 0 ? '▲ +' : '▼ ') . (int)$nx['delta_pct'] . '% vs bulan lalu') ?></div></div>
+    <div class="nx-kpi"><span>Laba bersih bulan ini</span><b class="nx-num" data-count="<?= (int)$nx['bulan_laba'] ?>" data-pre="Rp ">Rp 0</b><div class="nx-sub" style="color:var(--muted)">biaya Rp <?= number_format($nx['bulan_biaya'], 0, ',', '.') ?></div></div>
+    <div class="nx-kpi"><span>Unit terjual bulan ini</span><b class="nx-num" data-count="<?= (int)$nx['bulan_unit'] ?>">0</b><div class="nx-sub" style="color:var(--muted)">rata Rp <?= number_format($nx['bulan_rata'], 0, ',', '.') ?>/nomor</div></div>
+    <div class="nx-kpi"><span>Hari terbaik bulan ini</span><b class="nx-num" data-count="<?= (int)$nx['best']['penjualan'] ?>" data-pre="Rp ">Rp 0</b><div class="nx-sub" style="color:var(--muted)"><?= $nx['best']['tanggal'] !== '' ? e(sp_nexus_hari_pendek($nx['best']['tanggal']) . ' ' . date('d-m', strtotime($nx['best']['tanggal']))) : '—' ?></div></div>
+    <div class="nx-kpi"><span>Streak penjualan</span><b><?= (int)$nx['streak_jual'] ?> hari 🔥</b><div class="nx-sub" style="color:var(--muted)">berturut-turut ada penjualan</div></div>
+  </div>
+  <div class="cms-card nx-anim" style="animation-delay:.1s">
+    <h3>📈 Radar Penjualan 30 Hari · Target · Prediksi</h3>
+    <p class="hint">Garis = penjualan per hari (30 hari terakhir) dari pembukuan nyata. Arahkan kursor ke titik untuk detail harian. Belum ada transaksi? Grafik jujur tampil datar.</p>
+    <div class="nx-grid2">
+      <div style="color:var(--acc)">
+        <?= sp_nexus_svg_area($nxSer, 760, 210, 'nxmain') ?>
+        <p class="hint" style="margin:6px 0 0">7 hari terakhir: <b>Rp <?= number_format((int)$nx['pen7'], 0, ',', '.') ?></b> · <?= (int)$nx['unit7'] ?> unit · rata <b>Rp <?= number_format((int)round($rata7), 0, ',', '.') ?></b>/hari</p>
+      </div>
+      <div>
+        <div style="display:flex;gap:14px;align-items:center">
+          <span style="color:var(--acc);flex-shrink:0"><?= sp_nexus_svg_donut($nxTgt ? $nxTgt['pct'] : 0, 112, 'nxtgt', 'currentColor', 'progres') ?></span>
+          <div style="flex:1;min-width:0">
+            <b style="font-size:.95rem">Target <?= e($bulanNx) ?></b>
+            <p class="hint" style="margin:2px 0"><?= $nxTgt ? 'Rp ' . number_format($nxTgt['tercapai'], 0, ',', '.') . ' / Rp ' . number_format($nxTgt['target'], 0, ',', '.') . ' (' . e($nxTgt['mode']) . ')' : 'Belum bisa dihitung — butuh data penjualan bulan lalu.' ?></p>
+            <?php if ($nxTgt): ?>
+            <p class="hint" style="margin:2px 0">Sisa Rp <?= number_format($nxTgt['sisa'], 0, ',', '.') ?> → ± Rp <?= number_format($nxTgt['per_hari_sisa'], 0, ',', '.') ?>/hari.</p>
+            <div class="nx-bar" style="--w:<?= min(100, (int)$nxTgt['pct']) ?>%"><i></i></div>
+            <?php endif; ?>
+          </div>
+        </div>
+        <div style="display:flex;gap:14px;align-items:center;margin-top:16px">
+          <span style="color:var(--acc2);flex-shrink:0"><?= sp_nexus_svg_donut((int)$auSkor['skor'], 112, 'nxskr', 'currentColor', 'sehat') ?></span>
+          <div style="flex:1;min-width:0">
+            <b style="font-size:.95rem">Skor kesehatan toko — <?= (int)$auSkor['skor'] ?>/100</b>
+            <div class="nx-pilar">
+              <div><b><?= (int)$auSkor['kehadiran'] ?>%</b><span>Kehadiran</span></div>
+              <div><b><?= (int)$auSkor['penjualan'] ?>%</b><span>Penjualan</span></div>
+              <div><b><?= (int)$auSkor['stok'] ?>%</b><span>Stok</span></div>
+            </div>
+            <?php $trenTxtNx = ''; if ($auPred) { $trenTxtNx = ' · tren ' . (($auPred['tren_harian'] >= 0) ? '▲ +' : '▼ ') . number_format(abs((float)$auPred['tren_harian']), 0, ',', '.') . '/hari'; } ?>
+            <p class="hint" style="margin:6px 0 0">Prediksi akhir <?= e($bulanNx) ?>: <b><?= $auPred ? 'Rp ' . number_format($auPred['prediksi_akhir'], 0, ',', '.') : '—' ?></b><?= e($trenTxtNx) ?></p>
+          </div>
+        </div>
+      </div>
     </div>
-    <p class="hint" style="margin-top:14px">Rantai sumber v10: SQLite → MySQL → <b>CSV penuh 177.855 (baru — anti bug "600")</b> → CSV 600. Situs hanya bisa turun ke 600 kalau EMPAT lapis gagal sekaligus.</p>
   </div>
 
-  <?php /* v13.0.0 FUTURA 2045: AURA — sparkline 14 hari, prediksi akhir bulan (regresi), skor kesehatan 3 pilar */
-    if (is_file(SP_BASE_DIR . '/includes/sp_aura.php')) {
-        require_once SP_BASE_DIR . '/includes/sp_aura.php';
-        $au14 = sp_aura_harian_14();
-        $auPred = sp_aura_prediksi();
-        $auVal = array_column($au14, 'penjualan');
-        $au7 = array_slice($auVal, 7, 7);
-        $auRata7 = count($au7) ? array_sum($au7) / count($au7) : 0.0;
-        require_once SP_BASE_DIR . '/includes/sp_absensi.php';
-        $dayAu = sp_abs_day(date('Y-m-d'));
-        $totAu = 0; $hAu = 0;
-        foreach ($dayAu as $dAu) { if ((int)$dAu['aktif'] !== 1) continue; $totAu++; if (($dAu['status'] ?? '') === 'HADIR') $hAu++; }
-        $khAu = $totAu > 0 ? 100 * $hAu / $totAu : 0.0;
-        $auSkor = sp_aura_skor($khAu, $finHari, $auRata7, $total > 0 ? 100 * $avail / $total : 0.0);
-        $auMax = max(1, max($auVal));
-        $auPts = []; $auI = 0;
-        foreach ($au14 as $dA) { $auPts[] = round($auI * 560 / 13) . ',' . (58 - round(54 * $dA['penjualan'] / $auMax)); $auI++; }
-    }
-  ?>
-  <div class="cms-card">
-    <h3>🔮 Aura 2045 — prediksi, tren &amp; skor kesehatan toko</h3>
-    <p class="hint">Analitik murni dari data mesinmu sendiri (tanpa layanan luar). Prediksi = regresi linear bulan berjalan — makin banyak hari berjalan, makin tajam.</p>
-    <?php if (isset($auPts)): ?>
-    <svg viewBox="0 0 560 64" style="width:100%;height:64px;display:block" preserveAspectRatio="none" role="img" aria-label="Sparkline penjualan 14 hari">
-      <polyline points="<?= e(implode(' ', $auPts)) ?>" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-    </svg>
-    <p class="hint" style="margin:2px 0 12px">Penjualan 14 hari terakhir · puncak Rp <?= number_format($auMax, 0, ',', '.') ?></p>
-    <div class="cms-kv">
-      <div><b><?= $auPred ? 'Rp ' . number_format($auPred['prediksi_akhir'], 0, ',', '.') : '—' ?></b><span>Prediksi penjualan akhir <?= e((string)($auPred['bulan'] ?? date('Y-m'))) ?></span></div>
-      <div><b style="color:<?= ($auPred['tren_harian'] ?? 0) >= 0 ? '#4ade80' : '#f87171' ?>"><?= ($auPred['tren_harian'] ?? 0) >= 0 ? '▲' : '▼' ?> <?= number_format(abs((float)($auPred['tren_harian'] ?? 0)), 0, ',', '.') ?>/hari</b><span>Tren harian (regresi)</span></div>
-      <div><b style="color:#4ade80"><?= (int)$auSkor['skor'] ?>/100</b><span>Skor kesehatan toko</span></div>
-      <div><b><?= (int)$auSkor['kehadiran'] ?>%</b><span>Pilar: kehadiran hari ini</span></div>
-      <div><b><?= (int)$auSkor['penjualan'] ?>%</b><span>Pilar: penjualan vs rata-7 hari</span></div>
-      <div><b><?= (int)$auSkor['stok'] ?>%</b><span>Pilar: stok tersedia</span></div>
+  <div class="cms-card nx-anim" style="animation-delay:.15s">
+    <h3>🧑‍🚀 Tim Hari Ini — kehadiran &amp; papan skor</h3>
+    <p class="hint">Kehadiran langsung dari mesin absensi; klik kartu karyawan untuk membuka tab Absensi. Papan skor = kinerja bulan berjalan (skor 0–100: kehadiran 60% + jam kerja 25% − penalti telat/alpha).</p>
+    <?php if ($totAu > 0): ?>
+    <p class="hint" style="margin-bottom:8px">Hadir <b style="color:#16a34a"><?= $hAu ?>/<?= $totAu ?></b><?= $blAu > 0 ? ' · <b style="color:#d97706">' . (int)$blAu . ' belum absen</b>' : '' ?><?= $alAu > 0 ? ' · <b style="color:#dc2626">' . (int)$alAu . ' alpha</b>' : '' ?> · batas jam masuk <?= e(sp_abs_jam_masuk()) ?></p>
+    <div class="nx-abs">
+      <?php foreach ($dayNx as $dAu): if ((int)$dAu['aktif'] !== 1) continue; $stNx = (string)$dAu['status'];
+        $stBgNx = ['HADIR' => 'rgba(34,197,94,.14);color:#16a34a', 'IZIN' => 'rgba(245,158,11,.16);color:#d97706', 'SAKIT' => 'rgba(59,130,246,.14);color:#2563eb', 'CUTI' => 'rgba(139,92,246,.16);color:#7c3aed', 'ALPHA' => 'rgba(239,68,68,.14);color:#dc2626'][$stNx] ?? 'rgba(127,127,127,.14);color:var(--muted)'; ?>
+      <a href="<?= e(url('/cms/absensi?v=hari')) ?>">
+        <?php $fuNx = sp_abs_foto_data_uri((int)$dAu['id'], true, 120000); ?>
+        <?php if ($fuNx !== ''): ?><img class="nx-ava" src="<?= $fuNx ?>" alt=""><?php else: ?><span class="nx-ava-ini"><?= e(mb_strtoupper(mb_substr((string)$dAu['nama'], 0, 1))) ?></span><?php endif; ?>
+        <span style="flex:1;min-width:0"><b style="font-size:.82rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><?= e((string)$dAu['nama']) ?></b><span style="font-size:.68rem;color:var(--muted)"><?= e((string)$dAu['kode']) ?></span></span>
+        <span class="st" style="background:<?= e($stBgNx) ?>"><?= e($stNx !== '' ? $stNx : '—') ?></span>
+      </a>
+      <?php endforeach; ?>
     </div>
-    <?php else: ?><p class="m-note">Mesin aura belum siap — pastikan includes/sp_aura.php ada.</p><?php endif; ?>
+    <?php else: ?><p class="m-note">Belum ada karyawan aktif — tambahkan di tab 🧾 Absensi › Karyawan.</p><?php endif; ?>
+    <?php if ($nxLead): ?>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:14px">
+      <?php $podNx = array_slice($nxLead, 0, 3); $medNx = ['🥇', '🥈', '🥉']; $iNx = 0; foreach ($podNx as $pNx): ?>
+      <div style="background:var(--glass);border:1px solid var(--line2);border-radius:14px;padding:10px 12px">
+        <b><?= $medNx[$iNx] ?> <?= e($pNx['nama']) ?></b>
+        <p class="hint" style="margin:3px 0 0">Skor <b><?= (int)$pNx['skor'] ?>/100</b> · hadir <?= (int)$pNx['hadir'] ?> hari · telat <?= (int)$pNx['telat_kali'] ?>× · <?= e(number_format((float)$pNx['jam'], 1, ',', '.')) ?> jam</p>
+        <div class="nx-bar" style="--w:<?= min(100, (int)$pNx['pct']) ?>%"><i></i></div>
+      </div>
+      <?php $iNx++; endforeach; ?>
+    </div>
+    <?php endif; ?>
+    <div class="nx-qa" style="margin-top:12px">
+      <a class="btn btn-ghost btn-sm" href="<?= e(url('/cms/absensi?v=skor')) ?>">🏆 Papan skor lengkap</a>
+      <a class="btn btn-ghost btn-sm" href="<?= e(url('/cms/absensi?v=hari')) ?>">🧾 Absen hari ini</a>
+      <a class="btn btn-ghost btn-sm" href="<?= e(url('/cms/keuangan')) ?>">💰 Pembukuan</a>
+      <a class="btn btn-ghost btn-sm" href="<?= e(url('/cms/stok')) ?>">📦 Kelola stok</a>
+    </div>
   </div>
+
+  <div class="nx-grid2" style="margin-bottom:18px">
+    <div class="cms-card nx-anim" style="animation-delay:.2s;margin-bottom:0">
+      <h3>⏱ Garis waktu aktivitas</h3>
+      <p class="hint">Gabungan audit keuangan, absensi, database &amp; otomasi — 10 kejadian terakhir (tanpa data pribadi).</p>
+      <div class="nx-tl">
+        <?php if ($nxTl): foreach ($nxTl as $tNx): ?>
+        <div><b><?= $tNx['ikon'] ?> <?= e($tNx['aksi']) ?></b> · <?= e($tNx['detail']) ?> <span style="color:var(--dim);font-size:.7rem"><?= e($tNx['waktu']) ?></span></div>
+        <?php endforeach; else: ?><div>Belum ada aktivitas tercatat — mulai dengan mengabsen tim atau mencatat transaksi.</div><?php endif; ?>
+      </div>
+    </div>
+    <div class="cms-card nx-anim" style="animation-delay:.25s;margin-bottom:0">
+      <h3>🩺 Status mesin</h3>
+      <p class="hint">Kondisi nyata semua lapisan pada <?= e($nxH['waktu']) ?>. Bila sumber data merah, buka <a href="<?= e(url('/status')) ?>" style="color:var(--acc2)">/status</a> untuk langkah perbaikan.</p>
+      <div class="nx-chips" style="margin-top:0">
+        <span class="nx-chip <?= $nxH['sqlite_ok'] ? 'nx-ok' : 'nx-bad' ?>">SQLite: <b><?= $nxH['sqlite_ok'] ? 'SIAP' : 'MATI' ?></b></span>
+        <span class="nx-chip <?= $nxH['mysql_ok'] ? 'nx-ok' : '' ?>">MySQL: <b><?= $nxH['mysql_ok'] ? 'TERSAMBUNG' : 'belum tersambung' ?></b></span>
+        <span class="nx-chip">Mode storage: <b><?= e($nxH['storage']) ?></b></span>
+        <span class="nx-chip <?= $nxH['log_err'] > 0 ? 'nx-warn' : 'nx-ok' ?>">Log error: <b><?= (int)$nxH['log_err'] ?></b></span>
+        <span class="nx-chip">Foto karyawan: <b><?= (int)$nxH['foto'] ?></b></span>
+        <span class="nx-chip">data/tmp: <b><?= (int)$nxH['tmp_kb'] ?> KB</b></span>
+        <span class="nx-chip">PHP: <b><?= e($nxH['php']) ?></b></span>
+        <span class="nx-chip">Versi: <b>v<?= e($nxH['versi']) ?></b></span>
+      </div>
+      <div class="nx-qa" style="margin-top:14px">
+        <form method="post" action="<?= e(url('/cms/dashboard')) ?>"><input type="hidden" name="csrf" value="<?= e(sp_cms_csrf()) ?>"><input type="hidden" name="cms_action" value="clear_cache"><button class="btn btn-ghost btn-sm" type="submit">Bersihkan cache halaman</button></form>
+        <a class="btn btn-ghost btn-sm" href="<?= e(url('/status')) ?>">Buka /status</a>
+        <a class="btn btn-ghost btn-sm" href="<?= e(url('/katalog')) ?>">Buka katalog</a>
+      </div>
+      <p class="hint" style="margin-top:12px">Rantai sumber: SQLite → MySQL → CSV penuh 177.855 → CSV 600. Turun ke 600 butuh EMPAT kegagalan sekaligus — dan tetap dengan banner darurat, bukan diam-diam.</p>
+    </div>
+  </div>
+  <script>
+  (function () {
+    /* angka KPI: hitung naik halus (count-up easing) */
+    document.querySelectorAll('.nx-num[data-count]').forEach(function (el) {
+      var target = parseInt(el.getAttribute('data-count'), 10) || 0, pre = el.getAttribute('data-pre') || '', t0 = null, dur = 1000;
+      function fmt(v) { return pre + Math.round(v).toLocaleString('id-ID'); }
+      if (!target) { el.textContent = fmt(0); return; }
+      function step(ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / dur), e2 = 1 - Math.pow(1 - p, 3); el.textContent = fmt(target * e2); if (p < 1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+  })();
+  </script>
 
 <?php elseif ($spTab === 'pengaturan'): $C = $GLOBALS['CFG']; ?>
   <div class="cms-card">
@@ -1306,8 +1462,9 @@ layout_header($page);
      karyawan, ekspor CSV. Tabel sp_karyawan & sp_absensi dibuat otomatis
      di store aktif; tulis ke SEMUA store yang tersambung. */
   require_once SP_BASE_DIR . '/includes/sp_absensi.php';
+  require_once SP_BASE_DIR . '/includes/sp_nexus.php';
   $vA = (string)($_GET['v'] ?? 'hari');
-  if (!in_array($vA, ['karyawan', 'hari', 'rekap'], true)) $vA = 'hari';
+  if (!in_array($vA, ['karyawan', 'hari', 'rekap', 'skor'], true)) $vA = 'hari';
   $tglA = (string)($_GET['tgl'] ?? date('Y-m-d'));
   if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $tglA)) $tglA = date('Y-m-d');
   $bulanA = (string)($_GET['bulan'] ?? date('Y-m'));
@@ -1331,6 +1488,7 @@ layout_header($page);
     <a class="<?= $vA === 'karyawan' ? 'cur' : '' ?>" href="<?= e(url('/cms/absensi?v=karyawan')) ?>">👥 Karyawan</a>
     <a class="<?= $vA === 'hari' ? 'cur' : '' ?>" href="<?= e(url('/cms/absensi?v=hari')) ?>">🗓 Absen Hari Ini</a>
     <a class="<?= $vA === 'rekap' ? 'cur' : '' ?>" href="<?= e(url('/cms/absensi?v=rekap')) ?>">📊 Rekap Bulanan</a>
+    <a class="<?= $vA === 'skor' ? 'cur' : '' ?>" href="<?= e(url('/cms/absensi?v=skor')) ?>">🏆 Papan Skor</a>
   </div>
 <?php if ($vA === 'karyawan'): $kry = sp_abs_karyawan_list(false); ?>
   <div class="cms-card">
@@ -1445,6 +1603,111 @@ layout_header($page);
       <?php endforeach; ?>
     </table></div>
     <?php else: ?><p class="m-note">Belum ada data absensi untuk <?= e($bulanA) ?> — isi absen di sub-tab <b>Absen Hari Ini</b>.</p><?php endif; ?>
+  </div>
+<?php elseif ($vA === 'skor'):
+    /* v14.0.0 NEXUS COMMAND — papan skor kinerja + heatmap kehadiran */
+    $bulanS = (string)($_GET['bulan'] ?? date('Y-m'));
+    if (!preg_match('/^\d{4}-\d{2}$/', $bulanS)) $bulanS = date('Y-m');
+    $lead = sp_nexus_leaderboard($bulanS);
+    $mat = sp_nexus_attendance_matrix($bulanS);
+    $pod = array_slice($lead, 0, 3);
+    $medS = ['🥇', '🥈', '🥉'];
+    $podBg = ['rgba(201,185,104,.14)', 'rgba(148,163,184,.14)', 'rgba(180,83,9,.12)'];
+?>
+  <style>
+    .nx-bar{height:10px;border-radius:999px;background:rgba(127,127,127,.16);overflow:hidden;margin-top:8px}
+    .nx-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--acc),var(--acc2));animation:nxBarAbs 1s .25s ease forwards}
+    @keyframes nxBarAbs{to{width:var(--w)}}
+    @media(prefers-reduced-motion:reduce){.nx-bar i{animation:none!important;width:var(--w)!important}}
+    .sk-podium{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0 18px}
+    .sk-podium>div{border:1px solid var(--line2);border-radius:16px;padding:14px 16px;background:var(--glass);position:relative;overflow:hidden;opacity:0;transform:translateY(10px);animation:skUp .5s ease forwards}
+    .sk-podium>div:nth-child(2){animation-delay:.07s}.sk-podium>div:nth-child(3){animation-delay:.14s}
+    @keyframes skUp{to{opacity:1;transform:none}}
+    @media(prefers-reduced-motion:reduce){.sk-podium>div{animation:none!important;opacity:1!important;transform:none!important}}
+    .sk-podium .med{font-size:1.5rem}
+    .sk-podium b{display:block;font-size:1.02rem;margin-top:2px}
+    .sk-podium .skor{font-size:1.7rem;font-variant-numeric:tabular-nums;color:var(--acc2);font-family:var(--font-d)}
+    .sk-heat{overflow-x:auto}
+    /* v14.0.1 FIX: baris-per-div dengan template kolom identik — grid tunggal
+       15 kolom rusak saat hari < 14 (auto-flow melompat kolom) */
+    .sk-hgrid{display:grid;grid-template-columns:150px repeat(14,26px);gap:3px;width:max-content}
+    .sk-hgrid + .sk-hgrid{margin-top:3px}
+    .sk-hcell{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:800;color:#fff}
+    .sk-hname{font-size:.76rem;color:var(--muted);display:flex;align-items:center;padding-right:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .sk-hday{text-align:center;font-size:.6rem;color:var(--dim);height:16px;display:flex;align-items:flex-end;justify-content:center}
+    .sk-leg{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:.72rem;color:var(--muted)}
+    .sk-leg span{display:inline-flex;gap:5px;align-items:center}
+    .sk-leg i{width:12px;height:12px;border-radius:4px;display:inline-block}
+    @media(max-width:640px){.sk-hgrid{grid-template-columns:110px repeat(14,24px)}.sk-hcell{width:24px}}
+  </style>
+  <div class="cms-card">
+    <h3>🏆 Papan skor — <?= e($bulanS) ?></h3>
+    <p class="hint">Kinerja tim bulan berjalan/terpilih dalam satu skor 0–100: kehadiran 60% + jam kerja 25% − penalti alpha (4/poin hari) &amp; telat (1,5/kali). Motivasi tim + dasar penilaian objektif.</p>
+    <form method="get" action="<?= e(url('/cms/absensi')) ?>" style="display:flex;gap:8px;align-items:flex-end;margin-bottom:6px">
+      <input type="hidden" name="v" value="skor">
+      <div class="cms-row" style="margin:0"><label>Bulan</label><input class="inp" type="month" name="bulan" value="<?= e($bulanS) ?>"></div>
+      <button class="btn btn-ghost btn-sm" type="submit">Tampilkan</button>
+    </form>
+    <?php if ($pod): ?>
+    <div class="sk-podium">
+      <?php $iS = 0; foreach ($pod as $pS): ?>
+      <div style="background:<?= $podBg[$iS] ?>">
+        <span class="med"><?= $medS[$iS] ?></span><span class="skor" style="float:right"><?= (int)$pS['skor'] ?></span>
+        <b><?= e($pS['nama']) ?></b>
+        <span style="font-size:.72rem;color:var(--muted)"><?= e($pS['kode']) ?><?= $pS['jabatan'] !== '' ? ' · ' . e($pS['jabatan']) : '' ?></span>
+        <p class="hint" style="margin:6px 0 0">Hadir <?= (int)$pS['hadir'] ?> hari (<?= (int)$pS['pct'] ?>%) · telat <?= (int)$pS['telat_kali'] ?>× · alpha <?= (int)$pS['alpha'] ?> · <?= e(number_format((float)$pS['jam'], 1, ',', '.')) ?> jam</p>
+        <div class="nx-bar" style="--w:<?= min(100, (int)$pS['pct']) ?>%"><i></i></div>
+      </div>
+      <?php $iS++; endforeach; ?>
+    </div>
+    <div style="overflow-x:auto"><table class="cms-table">
+      <tr><th>#</th><th>Karyawan</th><th>Skor</th><th>Hadir</th><th>Telat</th><th>Izin</th><th>Sakit</th><th>Cuti</th><th>Alpha</th><th>Jam kerja</th><th>Kehadiran</th></tr>
+      <?php $rS = 1; foreach ($lead as $lS): ?>
+      <tr>
+        <td><?= (int)$rS ?></td>
+        <td><b><?= e($lS['nama']) ?></b><br><span style="color:var(--muted);font-size:.72rem"><?= e($lS['kode']) ?></span></td>
+        <td><b style="color:<?= $rS === 1 ? 'var(--acc2)' : 'inherit' ?>"><?= (int)$lS['skor'] ?></b></td>
+        <td style="color:#16a34a;font-weight:700"><?= (int)$lS['hadir'] ?></td>
+        <td><?= (int)$lS['telat_kali'] ?>× · <?= (int)$lS['telat_menit'] ?> mnt</td>
+        <td><?= (int)$lS['izin'] ?></td>
+        <td><?= (int)$lS['sakit'] ?></td>
+        <td><?= (int)$lS['cuti'] ?></td>
+        <td style="color:<?= (int)$lS['alpha'] > 0 ? '#dc2626' : 'inherit' ?>"><?= (int)$lS['alpha'] ?></td>
+        <td><?= e(number_format((float)$lS['jam'], 1, ',', '.')) ?> jam</td>
+        <td style="min-width:120px"><div class="nx-bar" style="margin:0;--w:<?= min(100, (int)$lS['pct']) ?>%"><i></i></div></td>
+      </tr>
+      <?php $rS++; endforeach; ?>
+    </table></div>
+    <?php else: ?><p class="m-note">Belum ada data absensi <?= e($bulanS) ?> — isi absen di sub-tab <b>Absen Hari Ini</b> dulu.</p><?php endif; ?>
+  </div>
+  <div class="cms-card">
+    <h3>🔥 Heatmap kehadiran — 14 hari terakhir <?= e($bulanS) ?></h3>
+    <p class="hint">Satu kotak = satu hari satu karyawan. Pola warna langsung terlihat: hijau = hadir, biru = sakit, kuning = izin, ungu = cuti, merah = alpha, kelabu = tanpa catatan.</p>
+    <?php if ($mat): ?>
+    <?php $hariTampil = array_slice($mat['hari'], -14); ?>
+    <div class="sk-heat">
+      <div class="sk-hgrid">
+        <div class="sk-hname"></div>
+        <?php foreach ($hariTampil as $hS): ?><div class="sk-hday"><?= (int)$hS ?></div><?php endforeach; ?>
+      </div>
+      <?php foreach ($mat['karyawan'] as $kS): ?>
+      <div class="sk-hgrid">
+        <div class="sk-hname" title="<?= e($kS['nama']) ?>"><?= e(mb_substr($kS['nama'], 0, 18)) ?></div>
+        <?php foreach ($hariTampil as $hS): $stH = $mat['sel'][(int)$kS['id']][$hS] ?? ''; [$inkH, $bgH, $lbH] = sp_nexus_abs_cell($stH); ?>
+        <div class="sk-hcell" style="background:<?= $bgH ?>;<?= $inkH === null ? 'color:var(--dim)' : '' ?>" title="<?= e($kS['nama']) ?> · <?= e($bulanS) ?>-<?= e($hS) ?> · <?= e($stH !== '' ? $stH : 'tanpa catatan') ?>"><?= e($lbH) ?></div>
+        <?php endforeach; ?>
+      </div>
+      <?php endforeach; ?>
+    </div>
+    <div class="sk-leg">
+      <span><i style="background:rgba(34,197,94,.82)"></i> Hadir</span>
+      <span><i style="background:rgba(245,158,11,.82)"></i> Izin</span>
+      <span><i style="background:rgba(59,130,246,.82)"></i> Sakit</span>
+      <span><i style="background:rgba(139,92,246,.82)"></i> Cuti</span>
+      <span><i style="background:rgba(239,68,68,.82)"></i> Alpha</span>
+      <span><i style="background:rgba(127,127,127,.10)"></i> Tanpa catatan</span>
+    </div>
+    <?php else: ?><p class="m-note">Belum ada karyawan / store absensi belum siap.</p><?php endif; ?>
   </div>
 <?php else: $day = sp_abs_day($tglA); ?>
   <div class="cms-card">
@@ -1967,7 +2230,7 @@ layout_header($page);
   </div>
 <?php endif; ?>
 
-  <p class="m-note" style="margin:10px 0 30px">CMS Perdana v12.0.0 — bagian dari SEMESTA PERDANA. Aksi berbahaya tidak ada di panel ini: semua simpanan dibackup otomatis di data/tmp/backups/.</p>
+  <p class="m-note" style="margin:10px 0 30px">CMS Perdana v<?= e($CFG['app_version'] ?? '14.0.0') ?> — bagian dari SEMESTA PERDANA. Aksi berbahaya tidak ada di panel ini: semua simpanan dibackup otomatis di data/tmp/backups/.</p>
 <?php endif; ?>
 </div></div>
 <?php layout_footer($page); ?>
