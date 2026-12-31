@@ -1180,9 +1180,17 @@ function sp_accent_vars($hex) {
         elseif ($hh < 300) $rgb = [$x, 0, $c]; else $rgb = [$c, 0, $x];
         return sprintf('#%02x%02x%02x', (int)round(($rgb[0] + $m) * 255), (int)round(($rgb[1] + $m) * 255), (int)round(($rgb[2] + $m) * 255));
     };
+    /* v16.0.0 IMPERIUM: turunan HSL yang sama kini juga menerbitkan (1) --acc-brand
+       = hue aksen ASLI (untuk swatch/pemilih warna CMS) dan (2) blok .sp-dark =
+       varian lebih terang untuk MODE GELAP CMS (teks terang hanya di latar gelap —
+       hukum kontras tetap dijaga saat aksen brand diganti pemilik). Situs publik
+       tidak pernah memakai kelas .sp-dark → aturan itu tak berpengaruh di sana. */
+    $brand = strtolower($hex);
     return ':root{--acc:' . $out($h, $s, max(0.62, $l)) . ';--acc2:' . $out($h, max(.3, $s * .8), .88)
         . ';--acc-deep:' . $out($h, $s, .52) . ';--acc-hi:' . $out($h, max(.2, $s * .7), .95)
-        . ';--acc-ink:' . $out($h, .6, .12) . '}';
+        . ';--acc-ink:' . $out($h, .6, .12) . ';--acc-brand:#' . $brand . '}'
+        . '.sp-dark{--acc:' . $out($h, max(.35, $s), max(0.74, $l)) . ';--acc2:' . $out($h, max(.3, $s * .8), max(0.80, $l))
+        . ';--acc-deep:' . $out($h, $s, .62) . ';--acc-hi:' . $out($h, .5, .26) . ';--acc-ink:' . $out($h, .6, .12) . '}';
 }
 
 /* ---------- v4.64.0 (Hari 64): security headers + sanitasi input ----------

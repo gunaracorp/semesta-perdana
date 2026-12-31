@@ -6,7 +6,7 @@
  * dipertahankan persis — aplikasi membaca kunci-kunci ini di seluruh situs.
  */
 return array (
-  'app_version' => '15.2.0',
+  'app_version' => '16.0.0',
   /* v14.0.0 NEXUS COMMAND — pengaturan pusat komando pemilik.
      nexus.target_bulanan: target penjualan bulanan (Rupiah).
      0 = otomatis (110% penjualan bulan lalu, dibulatkan ke 10 ribu);
@@ -183,4 +183,15 @@ return array (
     'indexnow_key' => 'f3a9c1e7d24b5860a91c47e2b6d0583f',
   ),
   'brand_accent' => '',
+  /* v16.0.0 IMPERIUM */
+  'keamanan' =>
+  array (
+    'auto_lock_menit' => 15,
+  ),
+  'maintenance' =>
+  array (
+    'aktif' => 0,
+    'pesan' => '',
+    'diperbarui' => '',
+  ),
 );

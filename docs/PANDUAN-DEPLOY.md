@@ -128,6 +128,37 @@ Lakukan SEKALI. Setelah itu tidak pernah tersentuh lagi walau deploy seratus kal
 
 ---
 
+## 🔐 2FA, KUNCI LAYAR & MODE PEMELIHARAAN (sejak v16.0.0)
+
+Tiga pelindik baru ada di **CMS › Sandi & Keamanan** dan **CMS › Log & Pemeliharaan**.
+Semuanya memakai berkas yang sudah ada (`config.php`, `data/cms_auth.php`) —
+tidak ada yang perlu disetel ulang setelah deploy.
+
+**Mengaktifkan 2FA (sekali per HP):**
+1. Buka *CMS › Sandi & Keamanan › Verifikasi dua langkah* → **Buat rahasia & mulai**.
+2. Pindai QR dengan Google Authenticator / Authy / 1Password (atau ketik kode manual).
+3. Masukkan kode 6 digit yang muncul → **Aktifkan 2FA**. Mulai sekarang login = sandi + kode.
+
+### Lupa 2FA / HP hilang
+Jalan pulihnya lewat FTP atau File Manager cPanel (sandi CMS tetap yang lama):
+1. Unduh dulu `data/cms_auth.php` sebagai cadangan.
+2. Hapus **hanya** baris `'totp_secret' => '…'` dan `'totp_aktif' => 1,` (atau ubah angkanya menjadi `0`).
+   Jangan sentuh baris `'user'` dan `'hash'` — itu sandi CMS-mu.
+3. Simpan, unggah, masuk seperti biasa (hanya sandi), lalu buat rahasia baru di CMS.
+   CMS sendiri tidak menyediakan tombol "matikan tanpa sandi" — itu disengaja.
+
+**Kunci layar:** setelah N menit tanpa aktivitas (default 15; `0` = mati) CMS menampilkan layar
+kunci — sesi tetap aman, ketik sandi CMS untuk melanjutkan, atau **Keluar** bila memang ingin
+keluar. Cocok untuk komputer toko yang dipakai bergantian.
+
+**Mode pemeliharaan:** nyalakan dari *CMS › Log & Pemeliharaan* saat memperbaiki sesuatu.
+Pengunjung melihat halaman "Sedang Perawatan" (HTTP 503 + Retry-After, jadi mesin pencari
+diminta kembali — bukan menghapus indeks). **`/cms`, nametag, karyawan-stok tetap bisa dibuka**
+supaya kamu bisa mematikannya. Lupa mematikan? Edit `config.php`: cari blok `'maintenance'` dan
+ubah `'aktif' => 1` menjadi `'aktif' => 0`.
+
+---
+
 ## 🚨 TROUBLESHOOTING (gejala → obat)
 
 | Gejala | Penyebab | Obat |

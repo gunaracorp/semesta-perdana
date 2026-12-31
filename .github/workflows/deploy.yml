@@ -1,4 +1,4 @@
-# SEMESTA PERDANA — CI (v11.2.3)
+# SEMESTA PERDANA — CI (v16.0.0)
 # Push ke main → lint PHP seluruh file + cek sintaks JS + verifikasi dataset
 # (SQLite 177.855 + CSV penuh 177.855 + kredensial CMS TIDAK di repo).
 # Deploy produksi tetap via .cpanel.yml (cPanel Git → "Update from Remote") —
@@ -40,7 +40,10 @@ jobs:
           test "$FAIL" = "0" && echo "Semua file PHP LOLOS"
 
       - name: Cek sintaks JS
-        run: node --check assets/js/main.js && echo "main.js LOLOS"
+        # v16.0.0: kit UI CMS (assets/js/sp-ui.js) ikut diperiksa
+        run: |
+          node --check assets/js/main.js && echo "main.js LOLOS"
+          node --check assets/js/sp-ui.js && echo "sp-ui.js LOLOS"
 
       - name: Verifikasi dataset kanonik tunggal
         run: |
@@ -63,6 +66,26 @@ jobs:
           assert n == 177855, f'baris CSV {n} != 177855'
           print(f'data/numbers-full.csv OK — {n} baris (sumber ke-3 rantai auto)')
           PY
+
+      - name: QA harness mesin (v16.0.0)
+        # Uji mesin pada salinan terisolasi (SQLite disalin ke folder sementara,
+        # repo tidak tersentuh): keuangan/absensi NEXUS + tugas, pesan, notifikasi,
+        # kalender iCal, 2FA TOTP (vektor RFC 6238), kit UI, gerbang pemeliharaan.
+        run: |
+          php scripts/sp_qa_nexus.php > /tmp/sp-qa.out 2>&1; rc=$?
+          grep -c '^PASS' /tmp/sp-qa.out | xargs -I{} echo "{} pemeriksaan PASS"
+          tail -n 4 /tmp/sp-qa.out
+          test "$rc" = "0" || { echo "HARNESS GAGAL (lihat baris FAIL di atas)"; exit 1; }
+          echo "QA harness LOLOS"
+
+      - name: Audit kontras kit CMS (v16.0.0)
+        # Hukum kontras absolut: pasangan warna kit UI (terang & gelap) >= 4.5:1 (WCAG AA)
+        run: |
+          python3 scripts/sp_kontras_v16.py > /tmp/sp-kontras.out 2>&1; rc=$?
+          sed -n '2p' /tmp/sp-kontras.out
+          tail -n 12 /tmp/sp-kontras.out
+          test "$rc" = "0" || { echo "AUDIT KONTRAS GAGAL (lihat pasangan di bawah ambang)"; exit 1; }
+          echo "Audit kontras LOLOS"
 
       - name: Verifikasi kredensial CMS TIDAK di repo (v11.2.1)
         # v11.2.1: data/cms_auth.php TIDAK lagi terlacak (deploy tidak pernah

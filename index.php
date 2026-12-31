@@ -74,16 +74,38 @@ require SP_BASE_DIR . '/includes/layout/footer.php';
 $LNG = i18n_init($CFG);
 $L = $LNG['data'];
 
-/* ---------- data inventaris (CSV atau MySQL — lihat config.storage) ---------- */
-$INDEX = sp_build_index();
+/* ---------- tentukan path ---------- */
+$route = isset($_GET['route']) ? (string)$_GET['route'] : (isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '/');
+$path = parse_url($route, PHP_URL_PATH);
+if ($path === null || $path === false) $path = '/';
+if ($BASE !== '' && strpos($path, $BASE) === 0) $path = substr($path, strlen($BASE));
+$path = '/' . trim((string)$path, '/');
+if ($path === '/index.php') $path = '/';
 
 /* v13.0.0 FUTURA 2045: tick otomasi WA — rekap bulanan + Sentinel Pagi.
    Murah: langkah pertama membaca state-file hari (0 baca DB bila hari
-   ini sudah berjalan). Aman untuk cron-less shared hosting. */
+   ini sudah berjalan). Aman untuk cron-less shared hosting.
+   v16.0.0 IMPERIUM: dipanggil SEBELUM inventaris dimuat & sebelum gerbang
+   pemeliharaan — otomasi tetap jalan meski situs publik sedang 503. */
 if (is_file(SP_BASE_DIR . '/includes/sp_wa.php')) {
     require_once SP_BASE_DIR . '/includes/sp_wa.php';
     sp_wa_tick();
 }
+
+/* v16.0.0 IMPERIUM: MODE PEMELIHARAAN (pola maintenance AdminLTE v4 /
+   Gentelella) — dinyalakan dari CMS › Log & Pemeliharaan. Semua rute
+   publik menampilkan halaman 503 + Retry-After SEBELUM 177.855 baris
+   inventaris dimuat (hemat memori & waktu). Yang DIBEBASKAN agar pemilik
+   tetap bisa masuk & mematikannya: CMS, nametag, karyawan-stok, admin,
+   offline, sw.js, robots.txt, sitemap. */
+if (!empty($CFG['maintenance']['aktif'])
+    && !preg_match('#^/(?:cms|nametag|karyawan-stok|admin|offline|sw\.js|robots\.txt|sitemap(?:-[a-z]+(?:-\d+)?)?\.xml)(?:/|$)#', $path)) {
+    require SP_BASE_DIR . '/pages/maintenance.php';
+    exit;
+}
+
+/* ---------- data inventaris (CSV atau MySQL — lihat config.storage) ---------- */
+$INDEX = sp_build_index();
 $CATS = sp_cat_meta();
 $OPS = sp_op_meta();
 
@@ -121,13 +143,8 @@ register_shutdown_function(function () {
     require __DIR__ . '/pages/500.php';
 });
 
-/* ---------- tentukan path ---------- */
-$route = isset($_GET['route']) ? (string)$_GET['route'] : (isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '/');
-$path = parse_url($route, PHP_URL_PATH);
-if ($path === null || $path === false) $path = '/';
-if ($BASE !== '' && strpos($path, $BASE) === 0) $path = substr($path, strlen($BASE));
-$path = '/' . trim((string)$path, '/');
-if ($path === '/index.php') $path = '/';
+/* (v16.0.0: perhitungan $path dipindah ke atas — lihat "tentukan path"
+   sebelum tick WA & gerbang pemeliharaan) */
 
 /* ---------- tabel routing ---------- */
 $ROUTES = [

@@ -562,4 +562,10 @@ Por favor verifiquen disponibilidad. ¡Gracias!'],
         'banner_c' => 'Abrir /status',
     ],
 
+/* v16.0.0 IMPERIUM: halaman mode pemeliharaan (503) */
+'maint' => [
+    'title' => 'En Mantenimiento',
+    'body' => 'El sitio está en mantenimiento programado durante unos minutos. El catálogo y los pedidos volverán en breve. Para necesidades urgentes, contacta por WhatsApp.',
+    'back' => 'Hasta pronto',
+],
 ];

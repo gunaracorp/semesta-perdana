@@ -562,4 +562,10 @@ Sila semak ketersediaan. Terima kasih!'],
         'banner_c' => 'Buka /status',
     ],
 
+/* v16.0.0 IMPERIUM: halaman mode pemeliharaan (503) */
+'maint' => [
+    'title' => 'Penyenggaraan',
+    'body' => 'Laman sedang menjalani penyenggaraan berjadual beberapa minit. Katalog dan pesanan akan kembali sebentar lagi. Untuk keperluan segera, hubungi WhatsApp kami.',
+    'back' => 'Jumpa lagi segera',
+],
 ];

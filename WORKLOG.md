@@ -11,6 +11,7 @@ Catatan resmi semua upgrade aplikasi. Setiap perubahan wajib mencantumkan **vers
 
 | Versi | Tanggal | Judul Upgrade | Status |
 |---|---|---|---|
+| v16.0.0 | 2027-01-01 | IMPERIUM (permintaan pemilik: "maksimalkan websiteku dengan menambahkan fitur2 dari repo AdminLTE v4 & Gentelella; merge yang perlu dari cabang lain karena akan dihapus, tinggal main; keluarkan semua super idea; updates ke GitHub"). KIT UI CMS BARU dibangun native (tanpa Bootstrap/jQuery) di atas design system AURORA: kerangka sidebar-gelap + navbar (treeview, mini/collapse, layar penuh), MODE GELAP tersimpan per perangkat (anti-kilatan), kustomisasi tampilan, alat kartu, toast, dialog konfirmasi. KEAMANAN: kunci layar + kunci otomatis (config `keamanan.auto_lock_menit`), 2FA TOTP RFC 6238 (QR + kode manual, rahasia di data/cms_auth.php). PRODUKTIVITAS: papan tugas kanban seret-lepas (`/cms/tugas`), kalender usaha + ekspor iCal (`/cms/kalender`), obrolan tim 2 arah (`/cms/pesan`), pusat notifikasi beraturan (`/cms/notifikasi`), pencarian global Ctrl+K (`/cms/cari`), profil karyawan, kuitansi cetak, wizard restock 3 langkah + dropzone, tabel pintar, rentang cepat keuangan, dasbor small-box/linimasa/todo/kalender mini. OPERASIONAL: mode pemeliharaan 503 + Retry-After (`pages/maintenance.php`, 10 bahasa) + manajer cadangan. KARYAWAN: Tugasku + Pesan dari pemilik di nametag. QA: harness 151 PASS, uji asap HTTP baru `scripts/sp_smoke_http.php` 192 PASS, audit kontras `scripts/sp_kontras_v16.py` 191 pasangan, browser terang/gelap/mobile. 10 bug ditemukan & diperbaiki (lihat seksi). Cabang `output` digabung (2 SVG ular kontribusi). | STABIL |
 | v15.2.0 | 2026-12-05 | NAMETAG SOSIAL + FILTER TERSIMPAN (permintaan pemilik: "perkaya fitur karyawan nametag dengan foto profile link sosial media; pastikan di katalog semua filter bisa dipakai; keluarkan super idea brilliantmu"). (1) NAMETAG SOSIAL: mesin sp_abs_sosmed_* (meta/norm/encode/decode/ikon SVG inline 7 platform — IG/TikTok/FB/X/YouTube/LinkedIn/Web), kolom sp_karyawan.sosmed (JSON, migrasi otomatis SQLite+MySQL), normalisasi input 22/22 kasus uji PASS (@username, URL tanpa skema, m.facebook.com/…/about; host asing & javascript: DITOLAK — decode memvalid ulang https+host whitelist saat render); render ikon di kartu nametag (CSS .nt-sosmed, ikut dicetak), kartu profil /karyawan-stok (foto profil + ikon), editor CMS › Absensi › Karyawan (details terlipat 7 input per baris, ikut tombol 💾; foto profil tersimpan via jalur resmi sp_abs_foto_*). (2) BUG PRODUKSI DIBASMI: `/katalog?ops[]=…` HTTP 500 sejak v4.18.0 — `$ops` dipakai (array_keys) SEBELUM didefinisikan (sp_op_meta() baru baris 45) → TypeError fatal di SETIAP submit checkbox operator; meta operator kini dimuat lebih awal. AUDIT FILTER PENUH scripts/sp_audit_filter.php: 108 PASS/0 FAIL vs ground-truth SQL independen (31 kunci kategori + 31 slug + operator tunggal & multi + status + 9 rentang harga + pmin/pmax auto-swap + twin/seq + kode toko + q + pos + sort asc/desc dibanding id kartu = id SQL + per halaman 12/24/48/96 + kombinasi 4 filter). (3) SUPER IDEA — FILTER TERSIMPAN: simpan kombinasi filter favorit di localStorage (maks 10, prompt nama, dedupe; chips klik=terapkan ×=hapus) + tombol 🔗 Salin tautan filter (clipboard) — progressive enhancement, i18n filters.* 7 kunci × 10 bahasa; cache-bust CSS v28/JS v38. config 15.2.0 | ✅ Rilis |
 | v15.1.0 | 2026-12-05 | KATALOG RAPIH (permintaan pemilik: "upgrade fitur2 katalog, tidak bisa ketika klik kategori katalog"). 3 bug dibasmi di lingkungan hidup: (1) `?cat=` ber-SLUG (ekor-88, pola-ab-ab, …) dibuang diam-diam → katalog menampilkan SEMUA 177.855 nomor seolah filter tidak jalan → slug dipetakan balik via cat_by_slug (ekor-88 = 7.793 ✓); (2) submenu kategori header tak terjangkau di layar sentuh >900px (hover-only) → ketukan pertama membuka, ketukan kedua navigasi, desktop mouse & drawer ≤900px tak berubah — deteksi `(hover:none) and (pointer:coarse)` (query OR salah tangkap desktop headless, diganti AND); (3) pilih kategori/operator/status/harga kini langsung memfilter tanpa tombol Cari (requestSubmit). UPGRADE: chips 31 kategori di katalog + ringkasan FILTER AKTIF ber-× per filter (i18n filters.active ×10 bahasa); cache-bust CSS v27/JS v37 + SW BUILD sp-v15.1.0. QA: harness HTTP 90 PASS/0 FAIL + Playwright end-to-end (iPad Pro & desktop) + lint hijau + 0 geser samping 375px; role lengkap aktif di sandbox (CMS owner, /admin, karyawan-stok & nametag K001–K003). config 15.1.0 | ✅ Rilis |
 | v15.0.0 | 2026-12-05 | KARYAWAN STOK (permintaan pemilik: "push dan update readme — buat 2 tutorial: 1 untuk karyawan yang update stok, 2 untuk owner"). (1) FITUR BARU halaman /karyawan-stok ber-token (token sama dengan nametag): karyawan mencari nomor dan menandai TERSEDIA / BOOKING / TERJUAL dari HP tanpa login CMS; mesin stok sama dengan CMS (dual-store transaksional) + nomor TERJUAL otomatis masuk pembukuan dengan markup — diverifikasi nyata: sp_transaksi tercatat Rp 5.752.000 dari harga sumber 5.001.000; setiap aksi tercatat di audit absensi → garis waktu dashboard; keamanan whitelist status (HIDDEN tidak diekspos), nomor 9–13 digit, rate-limit 60/jam, POST-only, token palsu ditolak ramah; tombol silang nametag ⇄ stok; seksi Riwayat Aksiku. (2) QA: php -l 85 berkas LOLOS; harness 87 PASS/0 FAIL (+9 asersi); smoke 67 PASS/0 FAIL (+6 asersi). (3) README: 2 panduan resmi (Karyawan Update Stok + Owner) + versi/badge sinkron; docs/PANDUAN-KARYAWAN-STOK.md; 2 PDF di luar repo; packer v15.0.0 (ZIP 239 entri). config 15.0.0 | ✅ Rilis |
@@ -250,6 +251,127 @@ sp_seo_robot.php, pages/rss.php, pages/admin.php, index.php, header.php,
 scripts/sp_seo_robot_run.php, scripts/sp_seo_robot.sh, lang ×10, config
 (11.5.0). QA: lint PHP bersih; RSS valid (ElementTree, 6 item); /admin 200
 dengan kartu robot (screenshot); sweep rute hijau; SQLite 177.855 utuh.
+
+---
+
+## v16.0.0 — IMPERIUM (Kit Panel Ala AdminLTE v4 × Gentelella, Dibangun Native)
+
+Permintaan pemilik: *"https://adminlte.io/themes/v4/ dan
+https://github.com/ColorlibHQ/gentelella — tolong maksimalkan websiteku dengan
+menambahkan fitur2 dari repository diatas… merge jika ada yang diperlukan di
+branch karena akan dihapus tunggal tersisa main… keluarkan semua super idea dan
+kemampuan brilliantmu, terapkan di websitesku, updates ke GitHub"*.
+
+**Keputusan arsitektur.** Kedua repositori berlisensi MIT tetapi berbasis
+Bootstrap + jQuery + build step — bertentangan dengan aturan proyek (PHP murni,
+CSP ketat `connect-src 'self'`, `script-src 'self' 'unsafe-inline'`, tanpa
+Composer/build, WCAG "kontras absolut"). Maka **pola fitur** diadopsi dan
+**dibangun ulang secara native** (CSS + JS vanilla) di atas design system
+AURORA; tidak ada satu baris pun kode AdminLTE/Gentelella yang disalin. Ikon
+diadaptasi dari Feather Icons (MIT). Kredit & lisensi: THIRD-PARTY-NOTICES.md;
+pemetaan fitur → sumber: docs/ADMINLTE-GENTELLELA.md.
+
+**1. KIT UI CMS** — `includes/sp_ui.php` + `assets/css/sp-ui.css` (±500 aturan,
+kelas `sp-*`, hanya dimuat di `body.page-cms`) + `assets/js/sp-ui.js` (IIFE
+vanilla). `layout_header()` mendapat slot baru `$page['head']` untuk CSS/JS
+anti-kilatan. Kerangka: sidebar gelap dengan 6 grup menu (Komando, Inventori,
+Tim, Keuangan, Konten & Otomasi, Sistem) + treeview sub-menu + badge hitungan
+hidup (tugas terbuka, pesan belum dibaca), navbar lengket (push, cari, layar
+penuh, mode gelap, 🔔, 🔒, ⚙, menu akun), footer. Preferensi tampilan
+(mode gelap, mini, lipat, header/sidebar/footer tetap, kotak, padat, aksen)
+disimpan di `localStorage` (`sp.ui.prefs`) dan **diterapkan skrip inline sebelum
+cat pertama** — pengguna mode gelap tidak pernah melihat kilatan tema terang.
+Token gelap (`.sp-dark`) punya varian aksen lebih terang (`sp_accent_vars()`
+mengikuti saat pemilik mengganti aksen brand). Widget: small-box, info-box
+dengan progress, linimasa bersumber 5 jejak audit, papan kanban, kalender,
+obrolan, tabel pintar (cari/urut/CSV/cetak), switch, validasi, wizard,
+dropzone, dialog `<dialog>`, toast, layar kunci, kuitansi cetak, profil, kisi
+dasbor 3 kolom. Semua hormat `prefers-reduced-motion`.
+
+**2. KEAMANAN AKSES** — `includes/sp_auth.php`: kunci layar (tombol navbar,
+form tersembunyi di shell, **kunci otomatis** 0–240 menit dari
+`config.keamanan.auto_lock_menit`, peringatan T-60 dtk; semua aksi tertahan,
+AJAX → 423, tetap bisa keluar). **2FA TOTP**: RFC 4226/6238 (SHA1, 30 dtk,
+6 digit, jendela ±1), divalidasi ke 5 vektor RFC 6238; rahasia base32 160-bit
+tersimpan di `data/cms_auth.php` (gitignored, tidak ikut deploy), QR via
+qrcodejs + kode manual, aktif setelah kode cocok, mematikan wajib sandi +
+rate-limit 5/10 menit; login jadi 2 langkah (`cms_pre` 600 dtk, rate-limit
+10/10 menit). Jalan pulih bila HP hilang: hapus `totp_*` dari
+`data/cms_auth.php` lewat FTP (docs/PANDUAN-DEPLOY.md).
+
+**3. PRODUKTIVITAS** — `includes/sp_tugas.php` (tabel `sp_tugas`, dual-store,
+prioritas RENDAH/SEDANG/TINGGI, status ANTRIAN/KERJAKAN/SELESAI, penugasan,
+jatuh tempo, audit `tugas-audit.jsonl`), `includes/sp_pesan.php` (`sp_pesan`,
+pemilik ↔ karyawan, ≤500 karakter, **isi pesan tidak pernah masuk log**),
+`includes/sp_notif.php` (15 aturan: alpha, belum absen, tugas lewat/segera,
+target, stok <5.000/<500, booking, log error, cadangan, rekap WA, karyawan
+tanpa WA, pesan belum dibaca, pemeliharaan, tmp >30 MB, 2FA; cache 45 dtk;
+hilang sendiri saat selesai), `includes/sp_kalender.php` (kisi Senin-dulu,
+acara jual/biaya/hadir/alpha/izin/tugas/WA, statistik, rincian hari, **iCal
+RFC 5545** dengan lipatan 75 oktet), `includes/cms/v16.php` (dispatcher aksi
+POST + titik AJAX). Tab baru: `/cms/tugas`, `/cms/kalender`, `/cms/pesan`,
+`/cms/notifikasi`, `/cms/cari` → CMS kini **17 tab**. Halaman lama diperkaya:
+dasbor (linimasa + todo + kalender mini + obrolan), keuangan (small-box hari ini,
+diagram lingkaran metode, rentang cepat, tabel pintar, kuitansi per baris),
+stok (wizard 3 langkah + dropzone + pratinjau), artikel (slug, hitung
+kata/karakter, waktu baca), absensi (profil karyawan, switch), sandi (kunci +
+2FA), log (pemeliharaan + manajer cadangan + ruang data/tmp), tampilan (preset
+aken + tombol buka kustomisasi).
+
+**4. MODE PEMELIHARAAN** — `config.maintenance {aktif, pesan, diperbarui}` dari
+CMS › Log; `index.php` menampilkan `pages/maintenance.php` (HTTP **503** +
+`Retry-After: 600` + no-store + noindex, teks `maint.*` dalam 10 bahasa, tombol
+WA) untuk semua rute publik **sebelum** 177.855 baris inventaris dimuat.
+Dibebaskan: `/cms`, `/nametag`, `/karyawan-stok`, `/admin`, `/offline`,
+`/sw.js`, `robots.txt`, `sitemap*.xml`. Tick otomasi WA (`sp_wa_tick`)
+dipindah berjalan **sebelum** gerbang agar rekap bulanan tidak tertunda.
+
+**5. KARYAWAN** — `pages/nametag.php`: **Tugasku** (mulai / tandai selesai —
+hanya tugas milik pemegang token, validasi `karyawan_id`) dan **Pesan dari
+pemilik** (utas 60 pesan terakhir, otomatis ditandai dibaca, balasan langs
+tanpa login). Tiap jenis aksi punya jendela rate-limit sendiri
+(`nametag-tugas` 40/jam, `nametag-pesan` 20/jam); pesan kosong/aksi asing
+ditolak; pita status dipindah ke atas halaman agar terlihat tanpa gulir.
+
+**6. QA TIGA LAPIS + BROWSER** — (a) harness `scripts/sp_qa_nexus.php` 86 →
+**151 PASS / 0 FAIL** (TOTP 5 vektor, CRUD tugas, pesan + dibaca, notifikasi,
+kalender & iCal, menu 6 grup, kontrak berkas: kurung & komentar CSS seimbang,
+pola gerbang pemeliharaan, 10 bahasa); (b) **baru** `scripts/sp_smoke_http.php`
+— uji asap HTTP end-to-end dengan stream-context (tanpa curl) pada salinan
+terisolasi: 12 seksi, **192 PASS / 0 FAIL**; (c) **baru**
+`scripts/sp_kontras_v16.py` — audit kontras WCAG kit terang + gelap dan aturan
+CSS dengan latar transparan dikomposit: **191 pasangan LOLOS**; (d) Chromium
+headless: terang/gelap/mobile 390 px, layar kunci, dialog, seret-lepas kanban,
+obrolan AJAX, wizard, halaman 503, nametag. CI `deploy.yml` kini juga menjalankan
+`node --check sp-ui.js`, harness, dan audit kontras.
+
+**7. Bug yang ditemukan QA & diperbaiki di akar (10):**
+1. `?ajax=notif` / `?ajax=cari` langsung (tanpa render shell) → **fatal**
+   `undefined function sp_notif_daftar()/sp_tugas_label()` — mesin kini dimuat
+   di `sp_cms16_ajax()`, `sp_tugas_label` pindah ke sp_tugas.php (ditangkap uji asap HTTP).
+2. Komentar CSS `cms-*/nx-*` menutup komentar lebih awal → aturan token
+   `:where(html){…}` **dibuang browser** → seluruh tata letak hancur (ditangkap
+   browser; harness kini menjaga keseimbangan `/*`…`*/`).
+3. Benturan kelas `.sp-drop` (dropzone vs dropdown navbar) → kotak putus-putus
+   di navbar; dropzone berganti `.sp-zone`, bingkai QR `.sp-qr`.
+4. AJAX seret-lepas kanban & kirim obrolan mengirim `ajax` di badan POST,
+   server membaca query string → "Koneksi gagal"; kini `?ajax=…` di URL,
+   gelembung memproses larik balasan (ditangkap browser).
+5. `<dialog>` menempel di pojok (`*{margin:0}` style.css) → `margin:auto`.
+6. Kontras: `--sp-ok` 4,46:1 di atas tint → `#0a7549` (4,95:1); badge/pita mode
+   gelap memakai `--sp-ink-on-accent` (teks gelap di atas warna terang).
+7. `sp_nexus_svg_pie()` warning untuk masukan asing → saring aman.
+8. Alat kartu muncul di kartu login; input `.inp` di luar `.cms-row` tanpa gaya
+   → `data-tools="off"` + gaya `.sp-cari-bar/.sp-chat-form/#stokWizard`.
+9. Harness mematok `15.0.0` (gagal sejak 15.2.0) → membaca `app_version`.
+10. "Tidak ada tugas" di dasbor tampil tercoret (kelas `done`) → kelas kosong sendiri.
+
+**8. Repo** — cabang `output` digabung (2 SVG ular kontribusi GitHub dipindah ke
+`assets/readme/`); hanya `main` yang tersisa di remote. `app_version` 16.0.0.
+
+**Dokumentasi:** README (seksi IMPERIUM + ringkasan + QA + struktur), halaman ini,
+`pages/versi.php`, docs/ADMINLTE-GENTELLELA.md, THIRD-PARTY-NOTICES.md,
+docs/PANDUAN-DEPLOY.md (2FA & pemeliharaan).
 
 ---
 

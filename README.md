@@ -1,4 +1,4 @@
-# SEMESTA PERDANA — v15.0.0 📦 KARYAWAN STOK
+# SEMESTA PERDANA — v16.0.0 👑 IMPERIUM
 
 <p align="center">
   <img src="assets/readme/banner.svg" alt="SEMESTA PERDANA — banner beranimasi" width="100%"/>
@@ -10,44 +10,111 @@ Composer, tanpa build step. Upload ke shared hosting Indonesia dan langsung
 jalan. Sejak v14, situs ini punya **⌘ NEXUS COMMAND**: pusat komando pemilik
 dengan dashboard owner futuristik & fungsional, papan skor karyawan, nametag
 elektronik pintar, dan mesin otomasi WhatsApp — semuanya murni PHP + SVG
-animasi, tanpa layanan berbayar.
+animasi, tanpa layanan berbayar. Sejak **v16 👑 IMPERIUM** panel pemilik punya
+kit kerja sekelas **AdminLTE v4 × Gentelella** — mode gelap, kunci layar,
+2FA, papan tugas kanban, kalender + ekspor iCal, obrolan tim, pusat
+notifikasi, pencarian global (Ctrl+K), mode pemeliharaan 503 — dibangun
+ulang secara **native** (tanpa Bootstrap/jQuery) di atas design system sendiri.
 
 <p align="center">
+  <a href="#-imperium--v1600"><img alt="dashboard" src="https://img.shields.io/badge/Dashboard-IMPERIUM-6d28d9?style=for-the-badge"/></a>
   <a href="#-nexus-command--v1400"><img alt="dashboard" src="https://img.shields.io/badge/Dashboard-NEXUS%20COMMAND-8b5cf6?style=for-the-badge"/></a>
   <a href="https://github.com/gunaracorp/semesta-perdana/actions/workflows/deploy.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/gunaracorp/semesta-perdana/deploy.yml?branch=main&style=for-the-badge&label=CI"/></a>
   <img alt="PHP" src="https://img.shields.io/badge/PHP-8.3-777bb4?style=for-the-badge&logo=php&logoColor=white"/>
   <img alt="dataset" src="https://img.shields.io/badge/Dataset-177.855%20nomor-22d3ee?style=for-the-badge"/>
   <img alt="bahasa" src="https://img.shields.io/badge/Bahasa-10%20(1%20RTL)-fbbf24?style=for-the-badge"/>
-  <img alt="QA" src="https://img.shields.io/badge/QA-87%2B67%20PASS%2F0%20FAIL-34d399?style=for-the-badge"/>
+  <img alt="QA" src="https://img.shields.io/badge/QA-151%2B192%2B191%20PASS%2F0%20FAIL-34d399?style=for-the-badge"/>
 </p>
 
 <p align="center">
   <img src="assets/readme/nexus-preview.svg" alt="Pratinjau animasi dashboard NEXUS COMMAND" width="100%"/>
 </p>
 
-> **Status: produksi v15.0.0 "KARYAWAN STOK"** — permintaan pemilik
-> *"push dan update readme — buat 2 tutorial: 1 untuk karyawan yang updates
-> stok, 2 buat owner"* — terpenuhi dengan fitur baru **/karyawan-stok**
-> (karyawan memperbarui stok dari HP ber-token, nomor TERJUAL otomatis masuk
-> pembukuan dengan markup, tiap aksi terlihat di garis waktu pemilik),
-> **2 panduan resmi** di README ini (Karyawan + Owner), dan QA tiga lapis
-> (87 + 67 asersi, 0 gagal).
+> **Status: produksi v16.0.0 "IMPERIUM"** — permintaan pemilik
+> *"maksimalkan websiteku dengan menambahkan fitur-fitur dari AdminLTE v4 dan
+> Gentelella; merge yang perlu dari cabang lain (tinggal main); keluarkan
+> semua super ide; update ke GitHub"* — terpenuhi: **kit UI CMS baru**
+> (`assets/css/sp-ui.css` + `assets/js/sp-ui.js` + `includes/sp_ui.php`),
+> **7 mesin baru** (tugas, pesan, notifikasi, kalender, 2FA/kunci layar,
+> pemeliharaan, pencarian global), **Tugasku + Pesan** di nametag karyawan,
+> dan QA tiga lapis **151 + 192 + 191 pemeriksaan, 0 gagal** + verifikasi
+> browser nyata (terang/gelap/mobile).
 
 ---
 
 ## Isi
 
-1. [KARYAWAN STOK — v15.0.0 + 2 panduan resmi](#karyawan-stok--v1500--2-panduan-resmi)
-2. [NEXUS COMMAND — v14.0.0](#nexus-command--v1400)
-3. [Ringkasan](#ringkasan)
-4. [Fitur lengkap](#fitur-lengkap)
-5. [Arsitektur](#arsitektur)
-6. [Deploy](#deploy)
-7. [Keamanan](#keamanan)
-8. [QA](#qa--tiga-lapis-semua-terukur)
-9. [Design system](#design-system)
-10. [Struktur repo](#struktur-repo)
-11. [Riwayat versi](#riwayat-versi)
+1. [IMPERIUM — v16.0.0](#-imperium--v1600)
+2. [KARYAWAN STOK — v15.0.0 + 2 panduan resmi](#karyawan-stok--v1500--2-panduan-resmi)
+3. [NEXUS COMMAND — v14.0.0](#nexus-command--v1400)
+4. [Ringkasan](#ringkasan)
+5. [Fitur lengkap](#fitur-lengkap)
+6. [Arsitektur](#arsitektur)
+7. [Deploy](#deploy)
+8. [Keamanan](#keamanan)
+9. [QA](#qa--tiga-lapis-semua-terukur)
+10. [Design system](#design-system)
+11. [Struktur repo](#struktur-repo)
+12. [Riwayat versi](#riwayat-versi)
+
+---
+
+## 👑 IMPERIUM — v16.0.0
+
+Panel pemilik `/cms` dibangun ulang menjadi **ruang kerja** ala panel admin
+profesional: kerangka sidebar-gelap + navbar lengket, mode gelap, kunci layar,
+dan puluhan widget siap pakai. Fitur-fitur terbaik **AdminLTE v4** dan
+**Gentelella** diadopsi **secara native** (CSS/JS vanilla, tanpa Bootstrap,
+tanpa jQuery, tanpa build step — sesuai aturan proyek) di atas design system
+AURORA. Pemetaan fitur → sumber ada di
+[docs/ADMINLTE-GENTELLELA.md](docs/ADMINLTE-GENTELLELA.md), lisensi di
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+### 🧭 Ruang keraja baru — di mana & untuk apa
+
+| Fitur | Di mana | Dari pola | Untuk apa |
+|---|---|---|---|
+| **Kerangka admin** sidebar + navbar, menu bertingkat (treeview), mini/collapse, layar penuh | seluruh `/cms/*` | AdminLTE layout, Gentelella sidebar | navigasi 17 tab tanpa tersesat |
+| **Mode gelap** (terang/gelap, tersimpan per perangkat) | tombol ☾ di navbar | AdminLTE dark-mode, Gentelella | kerja malam nyaman; kontras AA tetap terjaga |
+| **Kustomisasi tampilan** (mode, sidebar, header/footer tetap, kotak/padat, aksen brand, salin/tempel/atur ulang) | tombol ⚙ kanan navbar | AdminLTE controllbar, Gentelella customizer | atur panel seenaknya |
+| **Kunci layar + kunci otomatis** (0–240 menit, tombol 🔒) | navbar + Sandi & Keamanan | AdminLTE lockscreen | komputer toko bersama tetap aman, sesi tak hilang |
+| **2FA TOTP** (Google Authenticator/Authy, QR + kode manual) | Sandi & Keamanan | Gentelella verify-2fa | lapisan kedua saat login |
+| **Pencarian global** `Ctrl+K` / `/` (menu, nomor, karyawan, transaksi, tugas, artikel) | navbar + `/cms/cari` | AdminLTE navbar-search, Gentelella search | satu kotak untuk semua |
+| **Pusat notifikasi** (aturan cerdas, filter tingkat, tandai lanjut, lenyap sendiri) | `/cms/notifikasi` + 🔔 navbar | AdminLTE notifications, Gentelella notification | tahu yang perlu ditindak, bukan spam |
+| **Papan tugas kanban** (seret-lepas, prioritas, penugasan, jatuh tempo, CSV) | `/cms/tugas` | Gentelella/todo + kanban | tugaskan & pantau tim |
+| **Kalender usaha** (penjualan, biaya, hadir/alpha, tugas, WA; rincian hari; **ekspor iCal**) | `/cms/kalender` | AdminLTE fullcalendar, Gentelella calendar | lihat satu bulan dalam sekejap |
+| **Obrolan tim** (pemilik ↔ karyawan, jajak otomatis, tanpa isi di log) | `/cms/pesan` | Gentelella direct-chat | instruksi singkat tanpa WhatsApp |
+| **Profil karyawan** (kartu, progress bar, streak, 14 hari, rekap) | Absensi → 🧑 Profil | AdminLTE profile, Gentelella profile | satu layar per karyawan |
+| **Kuitansi cetak** + salin nomor | Keuangan → baris transaksi | AdminLTE invoice, Gentelella invoice | bukti untuk pembeli |
+| **Dasbor lebih kaya** (small-box, diagram lingkaran metode, linimasa, todo, kalender mini, obrolan) | `/cms/dashboard`, Keuangan | AdminLTE widgets, Gentelella widgets | keputusan lebih cepat |
+| **Tabel pintar** (cari, urut, info baris, CSV, cetak) + **filter rentang cepat** | Keuangan/Log/Tugas | AdminLTE table, Gentelella tables | kerja data harian |
+| **Alat kartu** (lipat / maksimalkan), **toast**, **dialog konfirmasi**, **tombol sibak** | semua kartu CMS | AdminLTE card-tools, Gentelella | UI responsif & jelas |
+| **Wizard 3 langkah** + seret-lepas berkas | Stok Mingguan | Gentelella steps/wizard, dropzone | restock aman, pratinjau dulu |
+| **Editor artikel** (slug otomatis, hitung kata/karakter, waktu baca) | Artikel | Gentelella editor | menulis lebih rapi |
+| **Mode pemeliharaan** (halaman 503 + Retry-After, 10 bahasa; CMS tetap bisa dibuka) | Log & Pemeliharaan | AdminLTE maintenance, Gentelella maintenance | perbaikan tanpa tamu melihat error |
+| **Manajer cadangan** (unduh/hapus `.bak`, ruang data/tmp) | Log & Pemeliharaan | Gentelella file manager | arsip & bersih-bersih |
+| **Tugasku + Pesan dari pemilik** di kartu pegawai (mulai/selesai tugas, balas pesan — tanpa login) | `/nametag?t=…` | Gentelella todo + chat | karyawan ikut pakai panel |
+
+### 🔐 Cara pakai (pemilik)
+
+1. **Masuk `/cms`** → tombol **☾** untuk mode gelap, **⚙** untuk tampilan, **🔍/Ctrl+K** untuk cari.
+2. **Sandi & Keamanan**: isi *kunci otomatis* (menit), tekan **Buat rahasia & mulai** untuk 2FA →
+   pindai QR dengan aplikasi autentikator → masukkan kode 6 digit → **Aktifkan**.
+3. **Tugas & Kanban**: tulis judul, pilih karyawan, prioritas, jatuh tempo → seret kartu antar kolom.
+   Tugas yang ditugaskan otomatis muncul di **Tugasku** (nametag karyawan) dan di **kalender**.
+4. **Obrolan Tim**: pilih karyawan → ketik → kirim. Karyawan membalas dari nametag-nya; pesan
+   yang belum dibaca muncul di **Notifikasi**.
+5. **Log & Pemeliharaan**: nyalakan *Mode pemeliharaan* saat perbaikan; `/cms` tetap bisa
+   dibuka untuk mematikannya. Lupa sandi 2FA? Lihat
+   [docs/PANDUAN-DEPLOY.md](docs/PANDUAN-DEPLOY.md#lupa-2fa--hp-hilang).
+
+### 🧪 QA v16
+
+`php scripts/sp_qa_nexus.php` → **151 PASS / 0 FAIL** ·
+`php scripts/sp_smoke_http.php` (uji HTTP nyata: 12 seksi) → **192 PASS / 0 FAIL** ·
+`python3 scripts/sp_kontras_v16.py` (kontras terang+gelap) → **191 pasangan LOLOS** ·
+verifikasi browser Chromium: terang/gelap/mobile, kunci layar, dialog, kanban
+seret-lepas, obrolan AJAX, wizard, halaman 503.
 
 ---
 
@@ -186,8 +253,9 @@ TERSEDIA / BOOKING / TERJUAL, pembukuan ikut otomatis.
 |---|---|
 | Stack | PHP 8.3 murni (tanpa framework; hindari 8.5 — `pdo_mysql` belum ada), CSS & JS vanilla, PWA |
 | Data | **Rantai AUTO 4 lapis:** SQLite penuh 177.855 (`database/numbers.sqlite`, ikut repo, tanpa setup) → MySQL opsional (`database/numbers-mysql-bundle.sql.gz`) → CSV penuh 177.855 (`data/numbers-full.csv`) → CSV 600 premium; keputusan tampil keras di `/status` + dashboard |
-| Kelola | **12 tab di `/cms`**: ⌘ Dashboard NEXUS · Pengaturan · Nomor & Harga · 📦 Stok Mingguan · 🗄 Database (tanpa phpMyAdmin) · 🧾 Absensi + 🏆 Papan Skor · 💰 Keuangan · 🤖 Otomasi 2045 · Artikel · Warna Aksen · Sandi · Log |
-| Karyawan | ID Pegawai (K001…) · nametag QR + absen mandiri · absen cepat scanner USB · heatmap · papan skor · rekorku pribadi |
+| Kelola | **17 tab di `/cms`**: ⌘ Dashboard · Notifikasi · Kalender · Tugas & Kanban · Obrolan Tim · Pencarian Global · Nomor & Harga · 📦 Stok Mingguan · 🗄 Database (tanpa phpMyAdmin) · 🧾 Absensi + Papan Skor + Profil · 💰 Keuangan + Kuitansi · 🤖 Otomasi 2045 · Artikel · Warna Aksen · Sandi & Keamanan (2FA, kunci layar) · Log & Pemeliharaan |
+| Karyawan | ID Pegawai (K001…) · nametag QR + absen mandiri + **Tugasku & Pesan** · absen cepat scanner USB · heatmap · papan skor · rekorku pribadi |
+| Kit panel | Sidebar + navbar · **mode gelap** · kunci layar · 2FA · pencarian Ctrl+K · widget kartu/tabel/linimasa · mode pemeliharaan 503 (native, tanpa framework) |
 | Otomasi | Rekap bulanan otomatis ke WhatsApp tiap karyawan + ringkasan tim ke pemilik · Sentinel Pagi (belum absen → WA pemilik) · tick tanpa cron |
 | Keuangan | Penjualan otomatis dari nomor TERJUAL (dedup per nomor) + input manual · laporan harian/bulanan per hari/operator/toko/metode · laba bruto/bersih · CSV |
 | Bahasa | 10: Indonesia, Inggris, 中文, 日本語, 한국語, Melayu, العربية (RTL), हिन्दी, Español, ไทย |
@@ -353,7 +421,9 @@ Dokumentasi lengkap: [`docs/PANDUAN-DEPLOY.md`](docs/PANDUAN-DEPLOY.md) ·
 | Login CMS | bcrypt cost 12 · session HttpOnly SameSite=Lax · regenerate id saat login · rate-limit 5/10 menit · pemasangan pertama lewat form (kredensial **tidak** di repo) |
 | Semua form | Token CSRF (`hash_equals`) di **setiap** POST + anti klik-ganda + confirm untuk aksi merusak |
 | `/admin` | Fail-closed — tanpa `admin_key` yang cocok = 404, tanpa session |
-| `/nametag` | Token 32-hex sebagai kunci + rate-limit 20/jam/IP + regen sekali klik |
+| `/nametag` | Token 32-hex sebagai kunci + rate-limit per jenis aksi (absen/tugas/pesan) + regen sekali klik; tugas & pesan hanya milik pemegang token |
+| 2FA & kunci | TOTP RFC 6238 (SHA1, 30 dtk, ±1 langkah) · rahasia di `data/cms_auth.php` (gitignored) · matikan 2FA wajib sandi + rate-limit · kunci layar tahan semua aksi (AJAX → 423) |
+| Pemeliharaan | 503 + `Retry-After` + no-store + noindex untuk rute publik; CMS/nametag/karyawan-stok/admin/robots/sitemap dibebaskan |
 | Data | Prepared statement menyeluruh · whitelist kolom/sortir di penjelajah DB · escaping `e()` di semua output · batas aman 20.000 nomor/aksi massal + konfirmasi manual YA |
 | Headers | CSP + nosniff + SAMEORIGIN + Referrer-Policy + Permissions-Policy |
 | Privasi | Analitik tanpa IP/kuki pelacak · audit JSONL tanpa data pribadi · foto karyawan di luar Git |
@@ -364,25 +434,28 @@ Dokumentasi lengkap: [`docs/PANDUAN-DEPLOY.md`](docs/PANDUAN-DEPLOY.md) ·
 ## QA — tiga lapis, semua terukur
 
 ```text
-1. LINT           php -l 85 berkas PHP  +  node --check main.js        → LOLOS (CI)
-2. HARNESS ENGINE php scripts/sp_qa_nexus.php                           → 87 PASS / 0 FAIL
+1. LINT           php -l 105 berkas PHP  +  node --check main.js & sp-ui.js → LOLOS (CI)
+2. HARNESS ENGINE php scripts/sp_qa_nexus.php                           → 151 PASS / 0 FAIL
    (waktu dibekukan 2026-12-05T10:00+07 → asersi eksak: seri harian, laba
    termasuk biaya, KPI ±delta%, target otomatis 110% & mode dipasang, streak
    izin-tak-memutus, papan skor terurut, heatmap, timeline 4 sumber, SVG
    clamp, tanggal/bulan absurd ditolak, regresi fungsi lama; v15: token kosong/
    palsu ditolak, set_status tanpa nomor/status liar ditolak, siklus RESERVED;
-   dijalankan pada SALINAN DB terisolasi — repo pristina)
-3. SMOKE HTTP     end-to-end PHP 8.3 built-in server                    → 67 PASS / 0 FAIL
-   (login CMS → dashboard NEXUS → tambah karyawan → absen scan → papan skor
-   → nametag nyata + Rekorku + pulang → KARYAWAN STOK: cari nomor, BOOKING,
-   TERJUAL + pembukuan, garis waktu, token palsu ditolak → fin_add + CSV →
-   simpan Target via CMS → ekspor CSV skor → otomasi Mode UJI → 8 tab →
-   logout → CSRF ditolak → 0 warning)
+   v16: TOTP 5 vektor RFC 6238, jendela ±1, CRUD tugas, pesan+dibaca, notifikasi,
+   kalender Desember & iCal ≤75 oktet, menu 6 grup, keseimbangan kurung CSS,
+   pola gerbang pemeliharaan, 10 bahasa maint.*; pada SALINAN DB terisolasi)
+3. SMOKE HTTP     php scripts/sp_smoke_http.php (stream-context, tanpa curl) → 192 PASS / 0 FAIL
+   (rute publik → gerbang masuk → 17 tab → CSRF → tugas/kanban → pesan →
+   NAMETAG Tugasku+Pesan → kunci layar → 2FA penuh → PEMELIHARAAN 503 →
+   cadangan → keluar → 0 error PHP di log server)
+4. KONTRAS        python3 scripts/sp_kontras_v16.py (token terang+gelap & aturan CSS) → 191 LOLOS
+5. BROWSER        Chromium headless: terang/gelap/mobile, dialog, seret-lepas kanban,
+   obrolan AJAX, wizard, layar kunci, 503, nametag → tanpa error JS
 ```
 
 CI (`deploy.yml`) menjalankan lint di **versi PHP yang sama dengan produksi
-(8.3)** + verifikasi dataset kanonik (SQLite = CSV = 177.855) + penjaga
-kredensial (cms_auth tidak boleh masuk repo).
+(8.3)** + **harness** + **audit kontras** + verifikasi dataset kanonik
+(SQLite = CSV = 177.855) + penjaga kredensial (cms_auth tidak boleh masuk repo).
 
 ---
 
@@ -395,7 +468,12 @@ kredensial (cms_auth tidak boleh masuk repo).
   `--acc/--acc2/--acc-deep/--acc-hi` di seluruh situs, dan sejak v14 grafik
   dashboard ikut berganti (SVG `currentColor`).
 - Hukum kontras absolut: teks terang hanya di latar gelap, teks gelap hanya di
-  latar terang.
+  latar terang. Panel CMS punya **token gelap sendiri** (`.sp-dark` pada
+  `<html>`, diterapkan sebelum cat pertama — tanpa kilatan) dan hasil audit
+  kontrasnya diukur oleh `scripts/sp_kontras_v16.py` (≥ 4,5:1, WCAG AA).
+- **Kit UI CMS** (`assets/css/sp-ui.css` ±500 aturan, kelas `sp-*`): small-box,
+  info-box, timeline, kanban, kalender, obrolan, tabel pintar, wizard, dialog —
+  hanya dimuat di halaman CMS; situs publik tak tersentuh.
 - Animasi: CSS-first + SMIL singkat (≤1,2 dtk), semua hormat
   `prefers-reduced-motion`; cetak nametag tetap bersih.
 
@@ -416,13 +494,23 @@ kredensial (cms_auth tidak boleh masuk repo).
 │   ├── sp_wa.php           # otomasi WhatsApp + Sentinel Pagi
 │   ├── sp_stock.php        # dual-store stok + mesin sp_db_*
 │   ├── sp_aura.php         # prediksi regresi + skor kesehatan
-│   └── …
+│   ├── sp_ui.php           # v16 — kerangka panel: menu, ikon, shell, widget
+│   ├── sp_tugas.php        # v16 — papan tugas kanban (dual-store)
+│   ├── sp_pesan.php        # v16 — obrolan tim (isi tak masuk log)
+│   ├── sp_notif.php        # v16 — pusat notifikasi (aturan + cache 45 dtk)
+│   ├── sp_kalender.php      # v16 — kalender usaha + ekspor iCal
+│   ├── sp_auth.php         # v16 — kunci layar + 2FA TOTP (RFC 6238)
+│   └── cms/                # v16 — dispatcher aksi/AJAX + tab & bagian panel
+├── assets/css/sp-ui.css     # v16 — kit UI panel (terang + gelap)
+├── assets/js/sp-ui.js       # v16 — interaksi panel (vanilla, IIFE)
 ├── assets/
 │   ├── readme/banner.svg   # README banner beranimasi
 │   └── readme/nexus-preview.svg
 ├── database/numbers.sqlite # dataset kanonik 177.855 (ikut repo)
 ├── data/                   # CSV penuh, artikel, (runtime: tmp/, foto — gitignored)
-├── scripts/sp_qa_nexus.php # harness QA engine v14 (php scripts/sp_qa_nexus.php)
+├── scripts/sp_qa_nexus.php # harness QA engine (v14 + v16)
+├── scripts/sp_smoke_http.php# uji asap HTTP end-to-end (salinan uji, bukan produksi)
+├── scripts/sp_kontras_v16.py # audit kontras WCAG kit panel (terang + gelap)
 ├── docs/                   # deploy, SOP, audit, roadmap, biaya
 ├── .cpanel.yml             # deploy cPanel — melindungi database/ + kredensial
 └── WORKLOG.md              # sumber kebenaran seluruh riwayat
@@ -437,6 +525,7 @@ Riwayat lengkap, transparan, satu sumber kebenaran: **[WORKLOG.md](WORKLOG.md)**
 
 | Versi | Judul | 
 |---|---|
+| **v16.0.0** | 👑 **IMPERIUM** — kit panel ala AdminLTE × Gentelella (native): mode gelap, kunci layar, 2FA, kanban, kalender iCal, obrolan, notifikasi, cari Ctrl+K, pemeliharaan 503, Tugasku+Pesan di nametag |
 | **v15.2.0** | 🏷️ **NAMETAG SOSIAL + FILTER TERSIMPAN** — foto profil & link sosmed di nametag, bug 500 ops[] dibasmi, audit filter 108 PASS |
 | **v15.1.0** | 🧭 **KATALOG RAPIH** — fix bug kategori (slug diabaikan, menu sentuh, filter tanpa klik Cari) + chips kategori & filter aktif |
 | **v15.0.0** | 📦 **KARYAWAN STOK** — karyawan update stok ber-token, pembukuan otomatis, 2 panduan resmi |
@@ -461,6 +550,11 @@ Kode aplikasi milik **SEMESTA PERDANA** —
 **PT Solusi Digital Manajemen Internasional**, Tasikmalaya (NPWP
 03.989.768.1-425.000). Grup induk [basmallahperdana.com](https://basmallahperdana.com)
 · situs resmi [semestaperdana.web.id](https://semestaperdana.web.id).
+
+Pola fitur panel v16 diadopsi dari proyek sumber terbuka berlisensi MIT:
+**AdminLTE** (ColorlibHQ), **Gentelella** (Aigars Silkalns & Colorlib) dan
+**Feather Icons** (Cole Bemis) — tanpa menyalin kode sumbernya (semua dibangun
+ulang native). Teks lisensi lengkap: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 Dibangun dengan PHP murni, CSS & JS vanilla, dan SVG — tanpa framework,
 tanpa Composer, tanpa langkah build. Grafik dashboard dianimasikan dengan

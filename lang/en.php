@@ -562,4 +562,10 @@ Please check availability. Thank you!'],
         'banner_c' => 'Open /status',
     ],
 
+/* v16.0.0 IMPERIUM: halaman mode pemeliharaan (503) */
+'maint' => [
+    'title' => 'Under Maintenance',
+    'body' => 'The site is undergoing scheduled maintenance for a few minutes. The catalog and ordering will be back shortly. For urgent needs, contact our WhatsApp.',
+    'back' => 'See you soon',
+],
 ];

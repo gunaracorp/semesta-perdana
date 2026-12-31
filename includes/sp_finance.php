@@ -235,6 +235,19 @@ function sp_fin_delete($id) {
     return [$ok, $ok ? 'Transaksi #' . $id . ' dihapus.' : 'Tidak ada yang terhapus.'];
 }
 
+/* v16: satu baris transaksi utk kuitansi — null bila tidak ada */
+function sp_fin_row($id) {
+    $id = (int)$id; if ($id <= 0) return null;
+    $pri = sp_stock_primary(); if ($pri === null || !sp_fin_ensure($pri)) return null;
+    try {
+        $q = sp_stock_pdo_for($pri)->prepare('SELECT * FROM sp_transaksi WHERE id = ?');
+        $q->execute([$id]);
+        $r = $q->fetch();
+        return $r ? (array)$r : null;
+    } catch (Throwable $e) { sp_fin_log('row: ' . $e->getMessage()); return null; }
+}
+function sp_fin_metode_list() { return ['Transfer', 'QRIS', 'Tunai', 'E-Wallet', 'Marketplace']; }
+
 /* ---------- filter daftar ---------- */
 function sp_fin_where(array $f, array &$par) {
     $w = [];

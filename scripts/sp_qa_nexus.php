@@ -1,6 +1,6 @@
 <?php
 /* ============================================================
-   SEMESTA PERDANA — QA HARNESS v15.0.0 "KARYAWAN STOK" (CLI)
+   SEMESTA PERDANA — QA HARNESS v16.0.0 "IMPERIUM" (CLI)
    Uji mesin analitik & dashboard pada salinan terisolasi:
    scripts/sp_qa_nexus.php — php scripts/sp_qa_nexus.php
 
@@ -54,7 +54,7 @@ function ok($cond, $label) {
 }
 function sama($a, $b, $label) { ok($a === $b, $label . ' (' . var_export($a, true) . ' === ' . var_export($b, true) . ')'); }
 
-echo "== QA NEXUS COMMAND v14.0.0 ==\n";
+echo "== QA NEXUS COMMAND + IMPERIUM v16.0.0 ==\n";
 ok(sp_stock_primary() === 'sqlite', 'store utama = sqlite (salinan)');
 
 /* ---------- 1. KEUANGAN: data deterministik Desember + November ---------- */
@@ -193,7 +193,7 @@ sama($lb2, '', 'abs_cell status asing → kosong');
 
 /* ---------- 5. HEALTH ---------- */
 $h = sp_nexus_health();
-sama($h['versi'], '15.0.0', 'health membaca versi 15.0.0');
+sama($h['versi'], (string)$GLOBALS['CFG']['app_version'], 'health membaca versi dari config.php (' . $h['versi'] . ')');
 sama($h['sqlite_ok'], true, 'health sqlite OK');
 ok(isset($h['log_err']) && isset($h['tmp_kb']) && isset($h['php']), 'health membawa log/tmp/php');
 
@@ -227,6 +227,144 @@ if (is_array($q1) && count($q1) > 0) {
     ok($okQ2, 'v15: status dikembalikan ke semula (isolasi QA)');
     if ($sebelumQ === 'SOLD') { ok(true, 'v15: catatan — nomor QA aslinya SOLD (pembukuan regresi tak terganggu karena dikembalikan)'); }
 }
+
+/* ---------- v16.0.0 IMPERIUM: tugas, pesan, notifikasi, kalender, 2FA, kit UI ---------- */
+require_once SP_BASE_DIR . '/includes/sp_tugas.php';
+require_once SP_BASE_DIR . '/includes/sp_pesan.php';
+require_once SP_BASE_DIR . '/includes/sp_notif.php';
+require_once SP_BASE_DIR . '/includes/sp_kalender.php';
+require_once SP_BASE_DIR . '/includes/sp_auth.php';
+require_once SP_BASE_DIR . '/includes/sp_ui.php';
+if (!defined('SP_BASE_URL')) { define('SP_BASE_URL', 'https://qa.example.test'); define('SP_BASE_PATH', ''); }
+$GLOBALS['LNG'] = ['code' => (string)$GLOBALS['CFG']['default_lang']];
+$cfgV16 = $GLOBALS['CFG'];
+sama((string)$cfgV16['app_version'], '16.0.0', 'v16: config app_version = 16.0.0');
+ok(isset($cfgV16['keamanan']['auto_lock_menit']) && isset($cfgV16['maintenance']['aktif'], $cfgV16['maintenance']['pesan']), 'v16: kunci config keamanan & maintenance tersedia');
+sama((int)sp_auth_auto_lock_menit(), (int)$cfgV16['keamanan']['auto_lock_menit'], 'v16: auto-lock membaca config');
+
+/* 2FA — vektor RFC 6238 (SHA1, 30 detik), dipotong 6 digit */
+$secV = 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ';
+sama(sp_auth_totp_code($secV, 59), '287082', 'v16: TOTP t=59 → 287082 (RFC 6238)');
+sama(sp_auth_totp_code($secV, 1111111109), '081804', 'v16: TOTP t=1111111109 → 081804 (RFC 6238)');
+sama(sp_auth_totp_code($secV, 1234567890), '005924', 'v16: TOTP t=1234567890 → 005924 (RFC 6238)');
+sama(sp_auth_totp_code($secV, 2000000000), '279037', 'v16: TOTP t=2000000000 → 279037 (RFC 6238)');
+sama(sp_auth_totp_code($secV, 20000000000), '353130', 'v16: TOTP t=20000000000 → 353130 (RFC 6238)');
+ok(sp_auth_totp_verify($secV, sp_auth_totp_code($secV, $NOW - 30), $NOW, 1), 'v16: verify menerima kode satu langkah sebelumnya (window ±1)');
+ok(!sp_auth_totp_verify($secV, sp_auth_totp_code($secV, $NOW - 90), $NOW, 1), 'v16: verify menolak kode 3 langkah sebelumnya');
+ok(!sp_auth_totp_verify($secV, '000000' === sp_auth_totp_code($secV, $NOW) ? '111111' : '000000', $NOW), 'v16: verify menolak kode acak');
+ok(!sp_auth_totp_verify($secV, '12ab', $NOW) && !sp_auth_totp_verify($secV, '12345', $NOW), 'v16: verify menolak format bukan-6-digit');
+$secBaru = sp_auth_totp_secret();
+ok((bool)preg_match('/^[A-Z2-7]{16,64}$/', $secBaru) && $secBaru !== sp_auth_totp_secret(), 'v16: rahasia baru = base32 acak');
+sama(sp_auth_b32_decode(sp_auth_b32_encode('SEMESTA-16!')), 'SEMESTA-16!', 'v16: base32 enkode/dekode bolak-balik');
+$uriV = sp_auth_totp_uri('pemilik', $secV);
+ok(strpos($uriV, 'otpauth://totp/') === 0 && strpos($uriV, 'secret=' . $secV) !== false && strpos($uriV, 'digits=6') !== false, 'v16: uri otpauth lengkap (secret, digits=6)');
+
+/* TUGAS / KANBAN */
+[$okT, $mT, $idT] = sp_tugas_add(['judul' => 'QA tugas v16', 'karyawan_id' => 0, 'prioritas' => 'TINGGI', 'jatuh_tempo' => '2026-12-07', 'catatan' => 'uji']);
+ok($okT && $idT > 0, 'v16: tugas ditambahkan (' . $mT . ')');
+[$okBadT, $mBadT] = sp_tugas_add(['judul' => 'x', 'prioritas' => 'BOGUS', 'jatuh_tempo' => '2026-13-40']);
+ok(!$okBadT, 'v16: tugas prioritas/tanggal tak sah ditolak (' . $mBadT . ')');
+ok(!sp_tugas_add(['judul' => ''])[0] && !sp_tugas_add(['judul' => str_repeat('a', 121)])[0], 'v16: judul kosong / >120 karakter ditolak');
+if ($okT && $idT > 0) {
+    $rowT = sp_tugas_get($idT);
+    ok(is_array($rowT) && (string)$rowT['status'] === 'ANTRIAN' && (string)$rowT['prioritas'] === 'TINGGI', 'v16: tugas baru mulai di ANTRIAN');
+    $bT = sp_tugas_board();
+    ok(isset($bT['ANTRIAN']) && is_array($bT['ANTRIAN']) && isset($bT['KERJAKAN'], $bT['SELESAI']), 'v16: papan 3 kolom (ANTRIAN/KERJAKAN/SELESAI)');
+    ok(!sp_tugas_set($idT, ['prioritas' => 'BOGUS'])[0], 'v16: set prioritas tak sah ditolak');
+    sama((string)sp_tugas_label('ANTRIAN'), 'Antrian', 'v16: label status ANTRIAN');
+    [$okM] = sp_tugas_move($idT, 'KERJAKAN');
+    ok($okM && (string)(sp_tugas_get($idT)['status'] ?? '') === 'KERJAKAN', 'v16: pindah kolom → KERJAKAN');
+    ok(!sp_tugas_move($idT, 'BOGUS')[0], 'v16: status tak sah ditolak');
+    $dueT = sp_tugas_due(3, $NOW);
+    ok(isset($dueT['terlambat'], $dueT['segera']) && is_array($dueT['segera']), 'v16: tugas_due mengembalikan terlambat + segera');
+    $blnT = sp_tugas_bulan('2026-12');
+    $adaT = false; foreach ($blnT as $rBt) if ((string)$rBt['jatuh_tempo'] === '2026-12-07') $adaT = true;
+    ok($adaT && sp_tugas_bulan('2026-13') === [], 'v16: tugas_bulan menemukan tugas jatuh tempo 07-12-2026');
+    ok(function_exists('sp_tugas_export_csv') && function_exists('sp_kalender_kirim_ics'), 'v16: ekspor CSV/iCal tersedia (isi diuji lewat uji asap HTTP)');
+    [$okD] = sp_tugas_del($idT);
+    ok($okD && sp_tugas_get($idT) === null, 'v16: tugas dihapus (get → null)');
+    ok(is_file(SP_BASE_DIR . '/data/tmp/tugas-audit.jsonl') && strpos((string)file_get_contents(SP_BASE_DIR . '/data/tmp/tugas-audit.jsonl'), 'tugas') !== false, 'v16: jejak audit tugas tercatat');
+}
+
+/* PESAN */
+$kryP = sp_abs_karyawan_list(false);
+$kidP = $kryP ? (int)$kryP[0]['id'] : 0;
+[$okP, $mP, $rowP] = sp_pesan_kirim($kidP, 'pemilik', 'Halo, rapat pukul 08.00');
+ok($okP && is_array($rowP) && (string)$rowP['dari'] === 'pemilik', 'v16: pesan pemilik terkirim (' . $mP . ')');
+ok(!sp_pesan_kirim($kidP, 'bosong', 'x')[0], 'v16: pengirim tak sah ditolak');
+ok(!sp_pesan_kirim($kidP, 'pemilik', str_repeat('x', 501))[0] && !sp_pesan_kirim($kidP, 'pemilik', '   ')[0], 'v16: pesan kosong / >500 karakter ditolak');
+sama((int)sp_pesan_unread_karyawan($kidP), 1, 'v16: 1 pesan belum dibaca karyawan');
+sama((int)sp_pesan_tandai($kidP, 'karyawan'), 1, 'v16: tandai dibaca karyawan = 1 baris');
+sama((int)sp_pesan_unread_karyawan($kidP), 0, 'v16: pesan karyawan kini 0 belum dibaca');
+ok(sp_pesan_kirim($kidP, 'karyawan', 'Baik pemilik')[0], 'v16: balasan karyawan');
+ok(sp_pesan_unread_pemilik() >= 1, 'v16: balasan terhitung belum dibaca pemilik');
+$thP = sp_pesan_terakhir($kidP, 10);
+ok(count($thP) === 2 && $thP[0]['dari'] === 'pemilik' && $thP[1]['dari'] === 'karyawan', 'v16: utas urut naik (pemilik lalu karyawan)');
+$kontakP = sp_pesan_kontak();
+ok(is_array($kontakP) && count($kontakP) >= 1, 'v16: daftar kontak obrolan terisi');
+ok(sp_pesan_hapus($kidP)[0] && sp_pesan_thread($kidP, 0) === [], 'v16: hapus utas');
+ok(!sp_pesan_kirim(0, 'pemilik', 'x')[0], 'v16: karyawan id 0 ditolak');
+
+/* NOTIFIKASI */
+$hitN = sp_notif_hitung($NOW);
+ok(is_array($hitN) && count($hitN) >= 1, 'v16: aturan notifikasi menghitung item (' . count($hitN) . ')');
+$okItemN = true;
+foreach ($hitN as $itN) if (!isset($itN['id'], $itN['level'], $itN['judul'], $itN['teks'])) $okItemN = false;
+ok($okItemN && in_array($hitN[0]['level'] ?? '', array_keys(sp_notif_level()), true), 'v16: setiap notifikasi punya id/level/judul/teks sah');
+$dafN = sp_notif_daftar(true, $NOW);
+ok(is_array($dafN) && count($dafN) === count($hitN), 'v16: notifikasi_dilihat/daftar konsisten dengan aturan');
+sp_notif_daftar(true);
+ok(is_file(SP_BASE_DIR . '/data/tmp/notif-cache.json'), 'v16: cache notifikasi ditulis (data/tmp/notif-cache.json)');
+
+/* KALENDER + iCal */
+ok(sp_kalender_bulan_ok('2026-12') && !sp_kalender_bulan_ok('2026-13') && !sp_kalender_bulan_ok('abc'), 'v16: validasi bulan');
+$kalV = sp_kalender_bulan('2026-12', $NOW);
+ok(isset($kalV['grid']) && in_array(count($kalV['grid']), [28, 35, 42], true) && $kalV['judul'] !== '', 'v16: kisi bulan Desember ' . count($kalV['grid']) . ' sel');
+$senV = array_values(array_filter($kalV['grid'], function ($c) { return !empty($c['ini']); }));
+ok($senV && $senV[0]['tanggal'] === '2026-12-05', 'v16: "hari ini" = 05-12-2026 (waktu beku)');
+$icsV = sp_kalender_ics('2026-12', $NOW);
+$panjangV = true;
+foreach (explode("\r\n", $icsV) as $lnV) if (strlen($lnV) > 75) $panjangV = false;
+ok(strpos($icsV, 'BEGIN:VCALENDAR') === 0 && strpos($icsV, 'END:VCALENDAR') !== false && $panjangV, 'v16: iCal RFC 5545 (garis ≤ 75 oktet)');
+$pieV = sp_nexus_svg_pie([['Tunai', 3, '#111111'], ['QRIS', 1, '#222222'], ['Nol', 0, '#333333']], 120, 'uji16');
+ok(strpos($pieV, '<svg') !== false && substr_count($pieV, '<circle') === 2 && strpos($pieV, 'Tunai: 3 (75%)') !== false, 'v16: svg pie metode pembayaran (segmen nol dilewati, label persen)');
+sama(sp_nexus_svg_pie([]), '<p class="hint">Belum ada data.</p>', 'v16: svg pie tanpa data → pesan jujur');
+
+/* KIT UI */
+$menuV = sp_ui_menu();
+$tabV = [];
+foreach ($menuV as $gV) foreach ($gV['items'] as $itV) $tabV[] = $itV['tab'];
+ok(count($menuV) === 6 && !array_diff(['tugas', 'kalender', 'pesan', 'notifikasi', 'cari'], $tabV), 'v16: menu 6 grup memuat 5 tab baru');
+ok(strpos(sp_icon('check-square'), '<svg') !== false && sp_icon('') === '', 'v16: ikon kit (svg) + nama kosong → string kosong');
+$defV = sp_ui_prefs_defaults();
+ok($defV['dark'] === false && $defV['fixedHeader'] === true && $defV['fixedSidebar'] === true && isset($defV['compact']), 'v16: bawaan preferensi tampilan');
+$headV = sp_ui_head();
+ok(strpos($headV, 'sp-ui.css?v=' . SP_UI_V) !== false && strpos($headV, 'sp-ui.js?v=' . SP_UI_V) !== false && strpos($headV, 'sp.ui.prefs') !== false, 'v16: sp_ui_head (css+js+anti-kilat) v' . SP_UI_V);
+ok(SP_UI_V !== '16.0.0' && defined('SP_UI_V'), 'v16: versi kit dinaikkan (cache-bust) → ' . SP_UI_V);
+
+/* KONTRAK BERKAS (statik) */
+$cssV = (string)file_get_contents($REPO . '/assets/css/sp-ui.css');
+sama(substr_count($cssV, '{'), substr_count($cssV, '}'), 'v16: sp-ui.css kurung seimbang');
+sama(substr_count($cssV, '/*'), substr_count($cssV, '*/'), 'v16: sp-ui.css tanda komentar seimbang (bug "*/" di komentar = token hilang)');
+ok(strpos($cssV, ':where(html){') !== false && strpos($cssV, '--sp-side-w:262px') !== false, 'v16: token kit ada');
+$idxV = (string)file_get_contents($REPO . '/index.php');
+ok(strpos($idxV, "require SP_BASE_DIR . '/pages/maintenance.php';") !== false && strpos($idxV, 'sp_wa_tick();') !== false && strpos($idxV, 'sp_wa_tick();') < strpos($idxV, 'sp_build_index()'), 'v16: gerbang pemeliharaan terpasang; tick WA sebelum inventaris');
+$awV = strpos($idxV, "'#^/(?:cms"); $akV = $awV === false ? false : strpos($idxV, "#'", $awV + 1);
+$rxV = ($awV !== false && $akV !== false) ? [substr($idxV, $awV + 1, $akV - $awV)] : [];
+if ($rxV && @preg_match($rxV[0], '/cms') === 1) {
+    $bebV = ['/', '/katalog', '/nomor/123', '/cmsx', '/admin2', '/api/nomor'];
+    $lolosV = ['/cms', '/cms/dashboard', '/nametag', '/karyawan-stok', '/admin', '/sw.js', '/offline', '/robots.txt', '/sitemap.xml', '/sitemap-kategori-2.xml'];
+    $okA = true; $okB = true;
+    foreach ($bebV as $pV) if (preg_match($rxV[0], $pV)) $okA = false;
+    foreach ($lolosV as $pV) if (!preg_match($rxV[0], $pV)) $okB = false;
+    ok($okA && $okB, 'v16: rute publik → 503, rute operasional dibebaskan');
+}
+ok(is_file($REPO . '/pages/maintenance.php') && strpos((string)file_get_contents($REPO . '/pages/maintenance.php'), 'http_response_code(503)') !== false, 'v16: halaman pemeliharaan 503 ada');
+$ntV = (string)file_get_contents($REPO . '/pages/nametag.php');
+ok(strpos($ntV, 'tugas_mulai') !== false && strpos($ntV, 'tugas_selesai') !== false && strpos($ntV, 'name="aksi" value="pesan"') !== false && strpos($ntV, 'sp_pesan_terakhir') !== false && strpos($ntV, 'nametag-pesan') !== false, 'v16: nametag memuat Tugasku + Pesan (+ rate-limit sendiri)');
+$okL = true;
+foreach ((glob($REPO . '/lang/*.php') ?: []) as $fL) { $arrL = require $fL; if (!isset($arrL['maint']['title'], $arrL['maint']['body'], $arrL['maint']['back'])) $okL = false; }
+ok($okL && count((array)glob($REPO . '/lang/*.php')) === 10, 'v16: 10 bahasa memuat kunci maint.*');
 
 echo "\n== HASIL: $PASS PASS / $FAIL FAIL ==\n";
 if ($FAIL) { echo "Gagal:\n" . implode("\n", array_map(function ($f) { return ' - ' . $f; }, $FAILS)) . "\n"; }

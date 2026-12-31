@@ -190,6 +190,13 @@ if (!empty($CFG['live']['checkout']) && is_file(SP_BASE_DIR . '/data/checkout-du
 ?>
 <script>window.SP_LIVE={api:<?= json_encode(SP_BASE_PATH . '/api/live') ?>,label:<?= json_encode(t('live.online'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,title:<?= json_encode(t('live.label'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,tickHead:<?= json_encode(t('ticker.head'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,tickTpl:<?= json_encode(t('ticker.tpl'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,tickLive:<?= json_encode(t('ticker.live'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>};window.SP_CHECKOUT={just:<?= json_encode(t('co.just'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,ago:<?= json_encode(t('co.ago'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,list:<?= json_encode($spCoList, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>};</script>
 <?php endif; ?>
+<?php /* v16.0.0 IMPERIUM: slot $page['head'] — markup <head> tambahan MILIK APLIKASI
+   (dibangun server, bukan input pengguna). Dipakai CMS untuk (1) skrip anti-kilat
+   preferensi tampilan (mode gelap/dll. diterapkan SEBELUM cat pertama) dan
+   (2) tautan CSS/JS kit UI CMS. Halaman lain tidak mengisi slot ini = nol efek. */ ?>
+<?php if (!empty($page['head']) && is_string($page['head'])): ?>
+<?= $page['head'] ?>
+<?php endif; ?>
 </head>
 <body class="<?= e(isset($page['body_class']) ? $page['body_class'] : 'page') ?>" data-wa-admin="<?= e($CFG['wa_admin']) ?>" data-toast-copied="<?= e(t('number_page.copied')) ?>">
 <a class="skip" href="#main"><?= e(t('skip')) ?></a>

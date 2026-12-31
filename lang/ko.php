@@ -562,4 +562,10 @@ return [
         'banner_c' => '/status 열기',
     ],
 
+/* v16.0.0 IMPERIUM: halaman mode pemeliharaan (503) */
+'maint' => [
+    'title' => '점검 중',
+    'body' => '사이트가 몇 분간 정기 점검 중입니다. 카탈로그과 주문은 곧 재개됩니다. 긴급한 경우 WhatsApp으로 문의해 주세요.',
+    'back' => '곧 다시 만나요',
+],
 ];

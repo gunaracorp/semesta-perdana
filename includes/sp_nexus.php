@@ -39,6 +39,10 @@ if (!function_exists('sp_fin_report_harian')) {
 if (!function_exists('sp_abs_rekap')) {
     require_once SP_BASE_DIR . '/includes/sp_absensi.php';
 }
+/* v16: renderer pie memakai pemformat ringkas Rp dari mesin kalender */
+if (!function_exists('sp_kalender_pendek')) {
+    require_once SP_BASE_DIR . '/includes/sp_kalender.php';
+}
 
 /* ---------- data: seri penjualan N hari ---------- */
 function sp_nexus_sales_series($days = 30, $nowTs = null) {
@@ -235,6 +239,9 @@ function sp_nexus_timeline($n = 12, $nowTs = null) {
         ['f' => 'abs-audit.jsonl', 's' => 'Absensi', 'i' => '🧾'],
         ['f' => 'db-audit.jsonl',  's' => 'Database', 'i' => '🗄'],
         ['f' => 'wa-audit.jsonl',  's' => 'Otomasi',  'i' => '🤖'],
+        /* v16: dua mesin baru — tugas (kanban) & obrolan tim */
+        ['f' => 'tugas-audit.jsonl', 's' => 'Tugas',   'i' => '✔'],
+        ['f' => 'pesan-audit.jsonl', 's' => 'Pesan',   'i' => '✉'],
     ];
     $items = [];
     foreach ($src as $s) {
@@ -384,6 +391,27 @@ function sp_nexus_svg_bars(array $vals, $w = 240, $h = 64, $uid = 'nxb', $ink = 
         $i++;
     }
     $o .= '</svg>';
+    return $o;
+}
+
+/* v16: pie/donat multi-segmen (pola chart.js AdminLTE/Gentelella, SVG murni)
+   $segs = [[label, nilai, warna], ...] — tiap segmen busur stroke-dasharray. */
+function sp_nexus_svg_pie(array $segs, $size = 150, $uid = 'nxp', $ketebalan = 18) {
+    $segs = array_values(array_filter($segs, function ($s) { return is_array($s) && isset($s[1]) && (float)$s[1] > 0; }));
+    if (!$segs) return '<p class="hint">Belum ada data.</p>';
+    $total = array_sum(array_map(function ($s) { return (float)$s[1]; }, $segs));
+    $r = $size / 2 - $ketebalan / 2 - 2; $c = 2 * M_PI * $r; $cx = $size / 2;
+    $o = '<svg viewBox="0 0 ' . $size . ' ' . $size . '" style="width:' . $size . 'px;height:' . $size . 'px;display:block" role="img" aria-label="Diagram lingkaran">';
+    $off = 0; $i = 0;
+    foreach ($segs as $s) {
+        $len = $c * ((float)$s[1] / $total);
+        $o .= '<circle cx="' . $cx . '" cy="' . $cx . '" r="' . round($r, 1) . '" fill="none" stroke="' . e((string)$s[2]) . '" stroke-width="' . (int)$ketebalan . '" '
+            . 'stroke-dasharray="0 ' . round($c, 2) . '" stroke-dashoffset="-' . round($off, 2) . '" transform="rotate(-90 ' . $cx . ' ' . $cx . ')" stroke-linecap="butt">'
+            . '<title>' . e((string)$s[0] . ': ' . number_format((float)$s[1], 0, ',', '.') . ' (' . (int)round(100 * (float)$s[1] / $total) . '%)') . '</title>'
+            . '<animate attributeName="stroke-dasharray" to="' . round($len, 2) . ' ' . round($c - $len, 2) . '" dur="0.6s" begin="' . (0.05 * $i) . 's" fill="freeze"/></circle>';
+        $off += $len; $i++;
+    }
+    $o .= '<text x="50%" y="51%" text-anchor="middle" font-size="' . round($size / 9) . '" font-weight="800" fill="currentColor">' . e(sp_kalender_pendek($total)) . '</text></svg>';
     return $o;
 }
 
