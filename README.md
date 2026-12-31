@@ -29,6 +29,12 @@ ulang secara **native** (tanpa Bootstrap/jQuery) di atas design system sendiri.
 <p align="center">
   <img src="assets/readme/nexus-preview.svg" alt="Pratinjau animasi dashboard NEXUS COMMAND" width="100%"/>
 </p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/github-contribution-grid-snake-dark.svg"/>
+    <img alt="Ular kontribusi GitHub — animasi grid aktivitas (cabang output, digabung di v16)" src="assets/readme/github-contribution-grid-snake.svg" width="880"/>
+  </picture>
+</p>
 
 > **Status: produksi v16.0.0 "IMPERIUM"** — permintaan pemilik
 > *"maksimalkan websiteku dengan menambahkan fitur-fitur dari AdminLTE v4 dan
